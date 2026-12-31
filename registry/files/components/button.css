@@ -1,0 +1,223 @@
+/*
+  design/fluid-plasma.figcraft: "01.02 Button", "01.03 Nested button" and
+  "01.04 Icon button". Free-standing buttons are pills, nested ones squircles,
+  icon buttons circles. Ink fills carry the curved top light.
+*/
+@scope (fp-button, fp-icon-button) {
+  :scope {
+    --_height: var(--fp-control-height-s);
+    --_pad: 1.125rem;
+    --_font: var(--fp-ui-fsize-label);
+    --_radius: var(--fp-radius-pill);
+    --_shape: round;
+    --_bg: var(--fp-accent-brand);
+    --_bg-hover: var(--fp-button-accent-to);
+    --_bg-active: var(--fp-button-accent-to);
+    --_fg: var(--fp-button-on-accent);
+    --_edge: transparent;
+    --_edge-width: 0px;
+    --_light: 0 0 0 0 transparent;
+    --_halo: var(--fp-button-halo, var(--fp-halo-ink-focus));
+
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  :scope[size="s"] {
+    --_height: var(--fp-ui-control-height);
+    --_pad: 0.875rem;
+  }
+
+  :scope[size="l"] {
+    --_height: var(--fp-control-height-l);
+    --_pad: 1.375rem;
+    --_font: var(--fp-fsize-0);
+  }
+
+  :scope[size="xl"] {
+    --_height: calc(var(--fp-control-height-l) + var(--fp-space-2xs));
+    --_pad: 1.625rem;
+    --_font: var(--fp-fsize-0);
+  }
+
+  :scope[variant="secondary"] {
+    --_bg: var(--fp-ink);
+    --_bg-hover: var(--fp-ink-hover);
+    --_bg-active: var(--fp-ink-hover);
+    --_fg: var(--fp-ink-text-strong);
+    --_light: var(--fp-top-light);
+  }
+
+  :scope[variant="destructive"] {
+    --_bg: var(--fp-status-error);
+    --_bg-hover: var(--fp-status-error);
+    --_bg-active: var(--fp-status-error);
+    --_fg: var(--fp-orbit-2);
+  }
+
+  :scope[variant="outline"] {
+    --_bg: transparent;
+    --_bg-hover: var(--fp-accent-tint);
+    --_bg-active: var(--fp-accent-tint);
+    --_fg: var(--fp-text-default);
+    --_edge: var(--fp-border-strong);
+    --_edge-width: 1.5px;
+    --_halo: var(--fp-button-halo, var(--fp-halo-page-focus));
+  }
+
+  :scope[variant="ghost"] {
+    --_bg: transparent;
+    --_bg-hover: var(--fp-button-ghost-hover, var(--fp-accent-tint));
+    --_bg-active: var(--fp-button-ghost-hover, var(--fp-accent-tint));
+    --_fg: var(--fp-button-ghost-fg, var(--fp-text-default));
+    --_halo: var(--fp-button-halo, var(--fp-halo-page-focus));
+  }
+
+  :scope[variant="nested"] {
+    --_height: 1.9375rem;
+    --_radius: var(--fp-radius-s);
+    --_shape: var(--fp-corner-shape);
+    --_bg: var(--fp-ink-line);
+    --_bg-hover: var(--fp-ink-raised);
+    --_bg-active: var(--fp-ink-raised);
+    --_fg: var(--fp-ink-text-strong);
+    --_light: var(--fp-top-light);
+  }
+
+  :scope[variant="nested"][size="s"] {
+    --_height: 1.625rem;
+  }
+
+  :scope[variant="nested"][size="l"] {
+    --_height: var(--fp-ui-row-height);
+  }
+
+  :scope[variant="nested"][size="xl"] {
+    --_height: var(--fp-control-height-s);
+  }
+
+  :scope:not([hydrated]),
+  button,
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    position: relative;
+    box-sizing: border-box;
+    block-size: var(--_height);
+    min-inline-size: var(--_height);
+    padding-inline: var(--_pad);
+    border: var(--_edge-width) solid var(--_edge);
+    border-radius: var(--fp-button-radius, var(--_radius));
+    corner-shape: var(--_shape);
+    background: var(--_bg);
+    color: var(--_fg);
+    box-shadow: var(--_light);
+    font-family: var(--fp-font-label);
+    font-size: var(--_font);
+    font-weight: var(--fp-weight-semibold);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :scope:is(fp-icon-button):not([hydrated]),
+  :scope:is(fp-icon-button) :is(button, a) {
+    inline-size: var(--_height);
+    padding: 0;
+    border-radius: var(--fp-button-radius, var(--_radius));
+  }
+
+  :scope[hydrated] {
+    display: inline-flex;
+  }
+
+  button,
+  a {
+    appearance: none;
+    margin: 0;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-fast) var(--fp-motion-ease-out),
+      opacity var(--fp-motion-fast) var(--fp-motion-ease-out),
+      scale var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :is(button, a):where(:not(:disabled, [aria-disabled], [aria-busy])):hover {
+    background: var(--_bg-hover);
+  }
+
+  :is(button, a):where(:not(:disabled, [aria-disabled], [aria-busy])):active {
+    background: var(--_bg-active);
+    opacity: 0.82;
+    scale: 0.96;
+  }
+
+  :scope[variant="destructive"] :is(button, a):where(:not(:disabled, [aria-busy])):hover {
+    opacity: 0.9;
+  }
+
+  :is(button, a):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--_light), var(--_halo);
+  }
+
+  button:disabled,
+  a[aria-disabled]:not([aria-busy]),
+  :scope[disabled]:not([hydrated]) {
+    background: var(--fp-button-disabled);
+    border-color: transparent;
+    color: var(--fp-text-inactive);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  :scope[variant="ghost"] :is(button:disabled, a[aria-disabled]:not([aria-busy])) {
+    background: transparent;
+  }
+
+  :scope[variant="outline"] :is(button:disabled, a[aria-disabled]:not([aria-busy])) {
+    background: transparent;
+    border-color: var(--fp-border-default);
+  }
+
+  fp-icon {
+    flex: none;
+    font-size: 1.15em;
+  }
+
+  :scope:is(fp-icon-button) fp-icon {
+    font-size: calc(var(--_height) * 0.45);
+  }
+
+  :is(button, a)[aria-busy] {
+    cursor: progress;
+  }
+
+  :is(button, a)[aria-busy] > :not(canvas) {
+    visibility: hidden;
+  }
+
+  canvas[data-fp-part="spinner"] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    a {
+      transition: none;
+    }
+
+    button:active,
+    a:active {
+      scale: none;
+    }
+  }
+}

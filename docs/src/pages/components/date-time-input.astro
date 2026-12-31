@@ -1,0 +1,86 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const field = "inline-size:24rem;max-inline-size:100%";
+
+const anatomy: [string, string, string][] = [
+  ["Label", "Name", "Names both parts as one group."],
+  ["fp-date-picker", "Day", "Picks the day."],
+  ["fp-time-input", "Time", "Types or picks the time."],
+  ["Message", "Help or error", "Sits under both parts."],
+];
+---
+
+<ComponentDoc
+  title="Date time input"
+  lede="Picks one moment as a date and a time."
+  hero={`<fp-date-time-input style="${field}" label="Release at" help="Times are in UTC." value="2026-12-14T14:30"></fp-date-time-input>`}
+  preview={`<fp-date-time-input style="${field}" label="Unlock time" value="2026-12-14T14:30" data-playground-target></fp-date-time-input>`}
+  api={[
+    {
+      tag: "fp-date-time-input",
+      omit: ["text"],
+      options: {
+        value: ["2026-12-14T14:30", "2026-12-28T09:00"],
+        step: ["15", "30", "60"],
+        min: ["none", "2026-12-20T00:00"],
+        max: ["none", "2026-12-10T00:00"],
+        today: ["none", "2026-12-17"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-date-time-input style="${field}" label="Release at" help="Times are in UTC." value="2026-12-14T14:30"></fp-date-time-input>`,
+        text: "Say which time zone the moment is in.",
+      },
+      bad: {
+        html: `<fp-date-time-input style="${field}" label="Release at" value="2026-12-14T14:30"></fp-date-time-input>`,
+        text: "Leave the time zone to a guess.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-date-picker style="${field}" label="Birthday" value="1990-06-02"></fp-date-picker>`,
+        text: "Ask only for the day when only the day matters.",
+      },
+      bad: {
+        html: `<fp-date-time-input style="${field}" label="Birthday" value="1990-06-02T00:00"></fp-date-time-input>`,
+        text: "Ask for a time nobody needs.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Date time input</strong> when the exact moment matters, such as an unlock time.
+      For a day alone, use a <a href="/components/date-picker">Date picker</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>The value is set once both parts are filled.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-date-time-input label="Unlock time"></fp-date-time-input>
+<fp-date-time-input label="Unlock time" value="2026-12-14T14:30"></fp-date-time-input>`}
+  />
+
+  <h3 id="states">Error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-date-time-input label="Unlock time" value="2026-12-14T14:30" error="Pick a time in the future"></fp-date-time-input>
+<fp-date-time-input label="Unlock time" value="2026-12-14T14:30" disabled></fp-date-time-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Both parts sit in one group named by the label.</li>
+      <li>The parts are named Date and Time.</li>
+      <li>The help or error text describes the group.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

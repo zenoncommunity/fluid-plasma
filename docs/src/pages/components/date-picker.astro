@@ -1,0 +1,89 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const field = "inline-size:18rem;max-inline-size:100%";
+const half = "inline-size:10rem";
+
+const anatomy: [string, string, string][] = [
+  ["Label", "Name", "Names the field."],
+  ["Field", "Trigger", "Shows the picked date and opens the calendar."],
+  ["fp-calendar", "Panel", "Pours from the field as a dialog."],
+  ["Message", "Help or error", "Sits under the field."],
+];
+---
+
+<ComponentDoc
+  title="Date picker"
+  lede="A field that opens a calendar for a day or a range."
+  hero={`<fp-date-picker style="${field}" label="Statement period" mode="range" value="2026-12-08/2026-12-17"></fp-date-picker>`}
+  preview={`<fp-date-picker style="${field}" label="Unlock date" data-playground-target></fp-date-picker>`}
+  api={[
+    {
+      tag: "fp-date-picker",
+      omit: ["text"],
+      options: {
+        value: ["none", "2026-12-14", "2026-12-08/2026-12-17"],
+        mode: ["single", "range"],
+        month: ["none", "2027-01"],
+        min: ["none", "2026-12-10"],
+        max: ["none", "2026-12-18"],
+        today: ["none", "2026-12-17"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-date-picker style="${field}" label="Statement period" mode="range" value="2026-12-01/2026-12-31"></fp-date-picker>`,
+        text: "Use one range picker for a period.",
+      },
+      bad: {
+        html: `<fp-date-picker style="${half}" label="From" value="2026-12-01"></fp-date-picker><fp-date-picker style="${half}" label="To" value="2026-12-31"></fp-date-picker>`,
+        text: "Split a period into two fields that can contradict each other.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-date-picker style="${field}" label="Unlock date"></fp-date-picker>`,
+        text: "Say what the date is for.",
+      },
+      bad: {
+        html: `<fp-date-picker style="${field}" label="Date"></fp-date-picker>`,
+        text: "Label it only Date.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Date picker</strong> for a day or a period near today. When the month should stay
+      on screen, use a <a href="/components/calendar">Calendar</a>. When the time matters too, use a{" "}
+      <a href="/components/date-time-input">Date time input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-date-picker label="Date"></fp-date-picker>
+<fp-date-picker label="Period" mode="range" value="2026-12-08/2026-12-17"></fp-date-picker>`}
+  />
+
+  <h3 id="states">Error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-date-picker label="Date" value="2026-12-14" error="Date is in the future"></fp-date-picker>
+<fp-date-picker label="Date" disabled></fp-date-picker>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The field is a button named by its label and the picked date.</li>
+      <li>Enter, Space or Arrow Down opens the calendar and focuses the picked day.</li>
+      <li>Escape closes it and returns to the field.</li>
+      <li>The calendar opens as a dialog with the same name as the field.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

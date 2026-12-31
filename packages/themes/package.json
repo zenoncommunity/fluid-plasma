@@ -1,0 +1,8 @@
+{
+  "name": "@znn/fp-themes",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Fluid Plasma theme entry points",
+  "private": true,
+  "type": "module"
+}

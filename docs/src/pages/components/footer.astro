@@ -1,0 +1,92 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (title: string, links: string[]) => `
+  <nav slot="column" aria-label="${title}">
+    <p>${title}</p>
+${links.map((name) => `    <a href="#usage">${name}</a>`).join("\n")}
+  </nav>`;
+
+const content = `${column("Network", ["Explorer", "Pillars", "Sentinels"])}${column("Build", [
+  "Documentation",
+  "SDKs",
+  "RPC",
+])}${column("Community", ["Forum", "GitHub", "Discord"])}
+  <p slot="brand">Network of Momentum</p>
+  <a slot="legal" href="#usage">Source on GitHub</a>
+`;
+
+const small = (nav: string) =>
+  `<fp-footer>${nav}<p slot="brand">Network of Momentum</p></fp-footer>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot column", "Column", "A heading and its links."],
+  ["slot brand", "Product name", "A name or wordmark under the rule."],
+  ["slot legal", "Notice", "A source link or legal line."],
+];
+---
+
+<ComponentDoc
+  title="Footer"
+  lede="Closes a page with its links and source."
+  heroLayout="stack"
+  hero={`<fp-footer>${content}</fp-footer>`}
+  previewLayout="stack"
+  preview={`<fp-footer>${column("Build", ["Documentation", "SDKs"])}
+  <p slot="brand">Network of Momentum</p>
+  <a slot="legal" href="#fp-footer">Source on GitHub</a>
+</fp-footer>`}
+  api={[{ tag: "fp-footer", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: small(column("Build", ["Documentation", "SDKs"])),
+        text: "Put a heading over each group of links.",
+      },
+      bad: {
+        html: small(
+          `<nav slot="column" aria-label="Unsorted"><a href="#usage">Documentation</a><a href="#usage">SDKs</a></nav>`,
+        ),
+        text: "Collect links with no heading.",
+      },
+    },
+    {
+      good: {
+        html: small(column("Community", ["Forum", "Discord"])),
+        text: "Name where each link goes.",
+      },
+      bad: {
+        html: small(column("Community", ["Click here", "More"])),
+        text: "Use vague link text.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Footer</strong> once, at the end of a page. For the main destinations of a
+      product, use <a href="/components/header">Header</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="columns">Columns</h3>
+  <Demo layout="stack" html={`<fp-footer style="inline-size: 100%">${content}</fp-footer>`} />
+
+  <h3 id="narrow">Narrow</h3>
+  <p>Columns stack once the footer itself is narrow.</p>
+  <Demo html={`<fp-footer style="inline-size: 22.5rem">${content}</fp-footer>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Outside an article, aside, main, nav or section, the footer is the page's{" "}
+        <code>contentinfo</code> landmark.
+      </li>
+      <li>
+        Give each column <code>nav</code> an <code>aria-label</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

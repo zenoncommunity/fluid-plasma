@@ -1,0 +1,16 @@
+/**
+ * design/fluid-plasma.figcraft: "04.03 Date picker". The shared field with a
+ * trailing calendar glyph over the calendar panel.
+ */
+@scope (fp-date-picker) {
+  [data-fp-part="layer"] > [data-fp-part="panel"] {
+    padding: 0;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  [data-fp-part="panel"] > fp-calendar {
+    background: transparent;
+    box-shadow: none;
+  }
+}

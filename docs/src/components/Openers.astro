@@ -1,0 +1,9 @@
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    const opener = target.closest<HTMLElement>("[data-open]");
+    if (opener) document.getElementById(opener.dataset.open ?? "")?.setAttribute("open", "");
+    const closer = target.closest<HTMLElement>("[data-close]");
+    if (closer) document.getElementById(closer.dataset.close ?? "")?.removeAttribute("open");
+  });
+</script>

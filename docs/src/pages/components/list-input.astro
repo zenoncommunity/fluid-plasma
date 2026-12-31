@@ -1,0 +1,126 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const fields = JSON.stringify([
+  { key: "address", label: "Address", required: true },
+  { key: "amount", label: "Amount", width: "6rem" },
+]);
+const value = JSON.stringify([
+  { address: "z1qzal6…xp4s", amount: "120" },
+  { address: "z1qpq8d…m3ke", amount: "40" },
+]);
+const errors = JSON.stringify([{ row: 1, field: "address", message: "Address is too short" }]);
+const base = `label="Recipients" action="Add recipient" empty="No recipients yet" fields='${fields}'`;
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-list-input ${base} value='${value}'></fp-list-input>`),
+      text: "Name the add button after the thing it adds.",
+    },
+    bad: {
+      html: fill(
+        `<fp-list-input label="Recipients" fields='${fields}' value='${value}'></fp-list-input>`,
+      ),
+      text: "Leave the button to say Add item.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-input label="Memo" value="Rent"></fp-input>`),
+      text: "Use one input for one value.",
+    },
+    bad: {
+      html: fill(
+        `<fp-list-input label="Memo" fields='[{"key":"memo","label":"Memo"}]' value='[{"memo":"Rent"}]'></fp-list-input>`,
+      ),
+      text: "Make a list for a value that happens once.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["column headings", "Field labels", "One per entry in fields."],
+  ["row", "Record", "One input per column and a remove button."],
+  ["handle", "Reorder", "Moves a row when reorderable is set."],
+  ["add button", "Action", "Appends an empty row. Its text is the action attribute."],
+  ["message", "Error", "Errors for one row show under that row."],
+];
+---
+
+<ComponentDoc
+  title="List input"
+  lede="Enters several records of the same kind."
+  hero={column(
+    `<fp-list-input ${base} help="Send to several addresses at once" reorderable value='${value}'></fp-list-input>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-list-input data-playground-target ${base} value='${value}'></fp-list-input>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-list-input",
+      omit: ["text"],
+      options: {
+        value: ["[]", value],
+        fields: [fields, `[{"key":"address","label":"Address"}]`],
+        errors: ["[]", `[{"row":0,"field":"amount","message":"Too high"}]`],
+      },
+      note: "The empty text shows when the value has no rows.",
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>List input</strong> when people enter several records with the same fields, such
+      as recipients and amounts. For one value use <a href="/components/input">Input</a>. For short
+      single values use <a href="/components/tokenizer">Tokenizer</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      <code>fields</code> sets the columns. The component builds the rows.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>The value is a JSON array with one record per row.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-list-input ${base} help="Send to several addresses at once" value='${value}'></fp-list-input>`}
+  />
+
+  <h3 id="reorder">Reorder</h3>
+  <p>
+    Press a handle, move the row with the arrow keys and press Enter to drop it. Escape puts it
+    back. Handles can also be dragged.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-list-input ${base} reorderable value='${value}'></fp-list-input>`}
+  />
+
+  <h3 id="states">Empty, error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-list-input ${base}></fp-list-input>
+<fp-list-input ${base} value='${value}' errors='${errors}'></fp-list-input>
+<fp-list-input ${base} value='${value}' disabled></fp-list-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Each input is named by its column and row number.</li>
+      <li>Remove and move buttons are named by row number.</li>
+      <li>A row error describes the input it belongs to.</li>
+      <li>Adding a row moves focus into it. Removing one keeps focus in the list.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

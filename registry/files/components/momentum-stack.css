@@ -1,0 +1,15 @@
+@scope (fp-momentum-stack) {
+  :scope {
+    display: inline-block;
+    flex: none;
+    inline-size: 5.25rem;
+    max-inline-size: 100%;
+    line-height: 0;
+    vertical-align: bottom;
+  }
+
+  svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+}

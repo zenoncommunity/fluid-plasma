@@ -1,0 +1,17 @@
+@scope (fp-composed-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-bar {
+    fill: var(--_bar);
+  }
+
+  .ct-soft .ct-bar {
+    fill-opacity: 0.6;
+  }
+
+  .ct-soft[data-active] .ct-bar {
+    fill-opacity: 1;
+  }
+}

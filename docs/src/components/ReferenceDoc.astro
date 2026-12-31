@@ -1,0 +1,336 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+import PageActions from "./PageActions.astro";
+import { buildInfo } from "../lib/build-info.js";
+interface Props {
+  title: string;
+  lede: string;
+  parents: { label: string; href: string }[];
+  hero: string;
+  heroLayout: "stack" | "center";
+  preview: string;
+  previewLayout: "stack" | "center";
+  apiCount: number;
+  apiEvents?: string;
+  chart?: string;
+  actions?: { page: string; source?: string };
+}
+const {
+  title,
+  lede,
+  parents,
+  hero,
+  heroLayout,
+  preview,
+  previewLayout,
+  apiCount,
+  apiEvents,
+  chart,
+  actions,
+} = Astro.props;
+const build = buildInfo();
+---
+
+<DocLayout title={title} description={lede}>
+  <div class="doc-top">
+    <fp-breadcrumbs class="docs-trail">
+      <fp-crumb href="/" icon="grid-four" label="Overview"></fp-crumb>
+      {parents.map((parent) => (
+        <fp-crumb href={parent.href}>{parent.label}</fp-crumb>
+      ))}
+      <fp-crumb current>{title}</fp-crumb>
+    </fp-breadcrumbs>
+    {actions ? (
+      <PageActions
+        title={title}
+        page={actions.page}
+        source={actions.source}
+        version={`${build.name} ${build.version}`}
+        revision={build.revision}
+      />
+    ) : (
+      <p class="doc-version" aria-label="Documented version">
+        <span>
+          {build.name} {build.version}
+        </span>
+        {build.revision && <span>{build.revision}</span>}
+      </p>
+    )}
+  </div>
+
+  <fp-page-title class="doc-title">
+    <h1 slot="title">{title}</h1>
+    <p slot="description">{lede}</p>
+  </fp-page-title>
+
+  <fp-tabs class="doc-tabs" label={`${title} documentation`} value="overview" data-doc-tabs>
+    <fp-tab value="overview" selected>
+      {" "}
+      Overview{" "}
+    </fp-tab>
+    <fp-tab value="api" count={String(apiCount)}>
+      {" "}
+      API{" "}
+    </fp-tab>
+
+    <div slot="panel" data-value="overview" class="doc-panel">
+      <div class="doc-hero" data-layout={heroLayout} data-outline-skip set:html={hero} />
+
+      <slot />
+    </div>
+
+    <div
+      slot="panel"
+      data-value="api"
+      class="doc-panel"
+      hidden
+      data-playground={chart ? undefined : ""}
+      data-section={chart}
+      data-playground-events={apiEvents}
+      data-outline-skip
+    >
+      <div class="doc-pinned" aria-label="Live preview" data-outline-skip>
+        <div
+          class="doc-stage"
+          data-layout={previewLayout}
+          data-playground-stage
+          set:html={preview}
+        />
+        {!chart && <template data-playground-source set:html={preview} />}
+        <div class="doc-pinned-foot">
+          <span class="doc-label" role="status" data-playground-status>
+            {" "}
+            Live preview{" "}
+          </span>
+          <div class="doc-pinned-actions">
+            <slot name="preview-actions" />
+            {!chart && (
+              <fp-button size="s" variant="ghost" icon="code" data-playground-copy>
+                Copy code
+              </fp-button>
+            )}
+            <fp-button
+              size="s"
+              variant="ghost"
+              icon="arrow-counter-clockwise"
+              data-playground-reset={chart ? undefined : ""}
+              data-chart-reset={chart ? "" : undefined}
+            >
+              Reset
+            </fp-button>
+          </div>
+        </div>
+      </div>
+
+      <slot name="api" />
+    </div>
+  </fp-tabs>
+</DocLayout>
+
+<script>
+  function syncOutline(tabs: Element) {
+    const active = tabs.getAttribute("value") || "overview";
+    for (const panel of tabs.querySelectorAll<HTMLElement>(':scope > [slot="panel"]')) {
+      panel.toggleAttribute("data-outline-skip", panel.dataset.value !== active);
+    }
+    const marker = document.createComment("outline-sync");
+    tabs.append(marker);
+    marker.remove();
+  }
+
+  function mountPinned() {
+    const pinned = document.querySelector<HTMLElement>(".doc-pinned:not([data-pinned-bound])");
+    if (!pinned) return;
+    pinned.setAttribute("data-pinned-bound", "");
+    let height = pinned.offsetHeight;
+    const update = () => pinned.toggleAttribute("data-tall", height > window.innerHeight * 0.45);
+    const observer = new ResizeObserver((entries) => {
+      const box = entries[0]?.borderBoxSize?.[0];
+      height = box ? box.blockSize : pinned.offsetHeight;
+      update();
+    });
+    observer.observe(pinned);
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        observer.disconnect();
+        window.removeEventListener("resize", update);
+      },
+      { once: true },
+    );
+  }
+
+  function activateApi() {
+    mountPinned();
+    void import("../scripts/playground").then(({ mountPlaygrounds }) => mountPlaygrounds());
+  }
+
+  function mountTabs() {
+    const tabs = document.querySelector("[data-doc-tabs]");
+    if (!tabs || tabs.hasAttribute("data-doc-bound")) return;
+    tabs.setAttribute("data-doc-bound", "");
+    syncOutline(tabs);
+    if ((tabs.getAttribute("value") || "overview") === "api") activateApi();
+    tabs.addEventListener("change", (event) => {
+      if (event.target !== tabs) return;
+      const detail = (event as CustomEvent<{ value?: string }>).detail;
+      if (detail?.value) tabs.setAttribute("value", detail.value);
+      if (detail?.value === "api") activateApi();
+      requestAnimationFrame(() => syncOutline(tabs));
+    });
+  }
+
+  mountTabs();
+  document.addEventListener("astro:page-load", mountTabs);
+</script>
+
+<style>
+  .doc-title {
+    row-gap: var(--fp-space-xs);
+  }
+
+  .doc-version {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--fp-space-xs);
+    margin: 0;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  .doc-title :global([slot="title"]) {
+    font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+    font-weight: var(--fp-weight-bold);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .doc-title :global([slot="description"]) {
+    padding-inline-end: max(0px, 100% - 62ch);
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--fp-text-muted);
+  }
+
+  .doc-tabs {
+    margin-block-start: var(--fp-space-m);
+  }
+
+  .doc-panel {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block-start: var(--fp-space-s);
+  }
+
+  .doc-panel :global(fp-table),
+  .doc-panel :global(fp-code) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .doc-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fp-space-s);
+    min-block-size: 12rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block-end: var(--fp-space-xl);
+  }
+
+  .doc-hero[data-layout="stack"],
+  .doc-stage[data-layout="stack"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-content: stretch;
+    min-block-size: 0;
+  }
+
+  .doc-panel > :global(h2) {
+    margin-block: var(--fp-space-2xl) var(--fp-space-xs);
+    font-size: var(--fp-fsize-1);
+    font-weight: var(--fp-weight-semibold);
+    letter-spacing: -0.015em;
+  }
+
+  .doc-panel > :global(h2.doc-hidden-title) {
+    block-size: 1px;
+    margin-block: calc(var(--fp-space-2xl) - 1px) 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .doc-panel > :global(h3:not(.api-list-heading)) {
+    margin-block: var(--fp-space-l) var(--fp-space-2xs);
+    font-size: var(--fp-fsize-0);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  .doc-panel > :global(h2 + h3:not(.api-list-heading)) {
+    margin-block-start: var(--fp-space-s);
+  }
+
+  .doc-panel > :global(:is(p, ul, ol):not([class])) {
+    max-inline-size: 68ch;
+    margin-block: 0 var(--fp-space-s);
+  }
+
+  .doc-panel :global(.doc-label) {
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  .doc-pinned {
+    position: sticky;
+    inset-block-start: var(--top);
+    z-index: 5;
+    display: grid;
+    gap: var(--fp-space-s);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block: calc(-1 * var(--fp-space-s)) var(--fp-space-xl);
+    padding-block: var(--fp-space-s) var(--fp-space-2xs);
+    background: var(--page);
+    border-block-end: 1px solid var(--fp-border-subtle);
+  }
+
+  .doc-pinned[data-tall] {
+    position: static;
+  }
+
+  .doc-pinned-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fp-space-s);
+    min-inline-size: 0;
+  }
+
+  .doc-pinned-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fp-space-2xs);
+  }
+
+  .doc-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fp-space-s);
+    min-block-size: 6rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Skeleton"
+  lede="Holds the shape of content that is on its way."
+  hero={`<fp-skeleton type="card" shimmer label="Loading pillar"></fp-skeleton>
+<fp-skeleton type="tile" shimmer></fp-skeleton>
+<fp-skeleton type="avatar-row" shimmer></fp-skeleton>`}
+  preview={`<fp-skeleton type="avatar-row" label="Loading pillar" data-playground-target></fp-skeleton>`}
+  api={[{ tag: "fp-skeleton", omit: ["text"] }]}
+  rules={[
+    {
+      good: {
+        html: `<fp-skeleton type="avatar-row"></fp-skeleton><fp-skeleton type="avatar-row"></fp-skeleton>`,
+        text: "Match the shape of a list that is coming.",
+      },
+      bad: {
+        html: `<fp-skeleton type="card"></fp-skeleton>`,
+        text: "Hold a list with the shape of a card.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-empty size="s" icon="magnifying-glass" heading="No results"></fp-empty>`,
+        text: "Say so when there is nothing to show.",
+      },
+      bad: {
+        html: `<fp-skeleton type="text"></fp-skeleton><span>No results</span>`,
+        text: "Keep a skeleton up when nothing is coming.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Skeleton</strong> when you know the shape of the content that is loading. When you
+      do not, use <a href="/components/spinner">Spinner</a>. When there is nothing to load, use{" "}
+      <a href="/components/empty">Empty</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="shapes">Shapes</h3>
+  <Demo
+    html={`<fp-skeleton type="line" label="Loading"></fp-skeleton>
+<fp-skeleton type="text"></fp-skeleton>
+<fp-skeleton type="avatar-row"></fp-skeleton>
+<fp-skeleton type="tile"></fp-skeleton>
+<fp-skeleton type="card"></fp-skeleton>
+<fp-skeleton type="table-row"></fp-skeleton>`}
+  />
+
+  <h3 id="shimmer">Shimmer</h3>
+  <Demo
+    html={`<fp-skeleton type="text" shimmer></fp-skeleton>
+<fp-skeleton type="card" shimmer></fp-skeleton>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Give one skeleton in a loading region a <code>label</code>. It becomes a status message.
+      </li>
+      <li>Skeletons without a label are hidden from assistive technology.</li>
+      <li>The shimmer stops under reduced motion.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

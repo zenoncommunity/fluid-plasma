@@ -1,0 +1,107 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const anatomy: [string, string, string][] = [
+  [
+    "fp-button-group",
+    "Group",
+    "Sets the group role and name, the direction, and whether the buttons are joined.",
+  ],
+  ["fp-button", "Segment", "A text action. It keeps its own events and states."],
+  ["fp-icon-button", "Segment", "An icon action, such as the caret that opens more ways to send."],
+];
+---
+
+<ComponentDoc
+  title="Button group"
+  lede="Related actions that read as one control."
+  hero={`<fp-button-group label="Send options">
+  <fp-button>Send</fp-button>
+  <fp-icon-button icon="caret-down" label="More ways to send"></fp-icon-button>
+</fp-button-group>
+<fp-button-group variant="dispersed" label="Wallet">
+  <fp-icon-button variant="secondary" icon="copy" label="Copy address"></fp-icon-button>
+  <fp-icon-button variant="secondary" icon="pencil-simple" label="Rename wallet"></fp-icon-button>
+</fp-button-group>`}
+  preview={`<fp-button-group label="Range" data-playground-target>
+  <fp-button>Day</fp-button>
+  <fp-button>Week</fp-button>
+  <fp-button>Month</fp-button>
+</fp-button-group>`}
+  api={[{ tag: "fp-button-group", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-button-group label="Wallet"><fp-button>Copy</fp-button><fp-button>Rename</fp-button></fp-button-group><fp-button variant="destructive">Delete</fp-button>`,
+        text: "Keep a risky action apart from the group.",
+      },
+      bad: {
+        html: `<fp-button-group label="Wallet"><fp-button>Copy</fp-button><fp-button>Rename</fp-button><fp-button>Delete</fp-button></fp-button-group>`,
+        text: "Join a risky action to safe ones. A slip costs too much.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-button-group label="Range"><fp-button>Day</fp-button><fp-button>Week</fp-button><fp-button>Month</fp-button></fp-button-group>`,
+        text: "Keep labels short and alike.",
+      },
+      bad: {
+        html: `<fp-button-group label="Range"><fp-button>Today only</fp-button><fp-button>The past week</fp-button><fp-button>Month</fp-button></fp-button-group>`,
+        text: "Mix long and short labels.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Button group</strong> for actions that work on the same thing. To keep a choice
+      selected, use <a href="/components/toggle-group">Toggle group</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="attached">Attached</h3>
+  <Demo
+    layout="center"
+    html={`<fp-button-group label="Range">
+  <fp-button>Day</fp-button>
+  <fp-button>Week</fp-button>
+  <fp-button>Month</fp-button>
+</fp-button-group>
+<fp-button-group label="Send options">
+  <fp-button>Send</fp-button>
+  <fp-icon-button icon="caret-down" label="More ways to send"></fp-icon-button>
+</fp-button-group>`}
+  />
+
+  <h3 id="dispersed">Dispersed</h3>
+  <Demo
+    layout="center"
+    html={`<fp-button-group variant="dispersed" label="Wallet">
+  <fp-icon-button variant="secondary" icon="copy" label="Copy"></fp-icon-button>
+  <fp-icon-button variant="secondary" icon="pencil-simple" label="Rename"></fp-icon-button>
+</fp-button-group>`}
+  />
+
+  <h3 id="vertical">Vertical</h3>
+  <Demo
+    layout="center"
+    html={`<fp-button-group orientation="vertical" label="Zoom">
+  <fp-icon-button icon="plus" label="Zoom in"></fp-icon-button>
+  <fp-icon-button icon="minus" label="Zoom out"></fp-icon-button>
+</fp-button-group>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The element has <code>role="group"</code> and takes its name from <code>label</code>.
+      </li>
+      <li>
+        With <code>aria-labelledby</code>, that name is used instead.
+      </li>
+      <li>Each button keeps its own place in the tab order.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

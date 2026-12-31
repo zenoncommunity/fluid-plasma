@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>11 bridge / outline</title>
+  <g id="_11-bridge-outline" data-name="11-bridge-outline">
+    <path d="M24 168 L232 168 M88 48 L88 216 M168 48 L168 216" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 128 C56 112 77.333 85.333 88 48 C96 144 160 144 168 48 C178.667 85.333 200 112 232 128" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

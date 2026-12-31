@@ -1,0 +1,84 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const receive = `<fp-button slot="action" size="s">Receive</fp-button>`;
+---
+
+<ComponentDoc
+  title="Empty"
+  lede="Says why a region has nothing in it and what to do next."
+  hero={`<fp-empty size="l" icon="zenon-syrius" heading="No transactions yet" description="Receive ZNN to get started.">${receive}</fp-empty>`}
+  preview={`<fp-empty heading="No transactions yet" description="Receive ZNN to get started." data-playground-target>${receive}</fp-empty>`}
+  api={[
+    {
+      tag: "fp-empty",
+      omit: ["text"],
+      options: { icon: ["cube", "magnifying-glass", "zenon-syrius", "folder"] },
+    },
+  ]}
+  anatomy={[
+    ["glyph", "Icon", "Set by icon. Decorative."],
+    ["heading", "Title", "What is missing."],
+    ["description", "Detail", "How to get something here."],
+    ["command", "Copy control", "A command that produces the first item."],
+    ["action", "Slot", 'One button placed with slot="action".'],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-empty size="s" icon="magnifying-glass" heading="No pillars match"></fp-empty>`,
+        text: "Name what is missing.",
+      },
+      bad: {
+        html: `<fp-empty size="s" icon="magnifying-glass" heading="Nothing here"></fp-empty>`,
+        text: "Leave the reader to guess what is missing.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-empty heading="No delegation yet" description="Pick a pillar to earn rewards."><fp-button slot="action" size="s">View pillars</fp-button></fp-empty>`,
+        text: "Offer the next step.",
+      },
+      bad: {
+        html: `<fp-empty heading="No delegation yet"></fp-empty>`,
+        text: "Stop at a dead end.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Empty</strong> when a region has loaded and holds nothing. While content is still
+      on its way, use <a href="/components/skeleton">Skeleton</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="cases">Cases</h3>
+  <p>
+    Offer a button in <code>slot="action"</code>, or a <code>command</code> to copy. Use the{" "}
+    <code>magnifying-glass</code> icon for a search with no results.
+  </p>
+  <Demo
+    html={`<fp-empty heading="No transactions yet" description="Receive ZNN to get started."></fp-empty>
+<fp-empty icon="magnifying-glass" heading="No results" description="Try an address or a hash."></fp-empty>
+<fp-empty heading="No transactions yet" description="Receive ZNN to get started.">${receive}</fp-empty>
+<fp-empty heading="No transactions yet" description="Receive ZNN to get started." command="znn-cli receive"></fp-empty>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    Size <code>s</code> shows the icon, heading and action.
+  </p>
+  <Demo
+    html={`<fp-empty size="s" heading="No transactions yet"></fp-empty>
+<fp-empty size="l" heading="No transactions yet" description="Receive ZNN to get started."></fp-empty>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The icon is hidden from assistive technology.</li>
+      <li>The heading is plain text, not a document heading.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

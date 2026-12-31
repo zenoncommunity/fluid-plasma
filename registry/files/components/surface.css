@@ -1,0 +1,69 @@
+/*
+  design/fluid-plasma.figcraft: "10.03 Surface". Orbit -1 to 3 with 20px of
+  padding and a 24px squircle, or the ink fill. No borders.
+*/
+@scope (fp-surface) {
+  :scope {
+    display: block;
+    padding: 1.25rem;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    outline: 1px solid transparent;
+    background: var(--fp-orbit-1);
+    box-shadow: var(--fp-shadow-1);
+    color: var(--fp-text-default);
+  }
+
+  :scope[radius="s"] {
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+  }
+  :scope[radius="m"] {
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+  }
+  :scope[radius="xl"] {
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope[orbit="-1"] {
+    background: var(--fp-orbit--1);
+    box-shadow: var(--fp-shadow-0);
+  }
+  :scope[orbit="0"] {
+    background: var(--fp-orbit-0);
+    box-shadow: var(--fp-shadow-0);
+  }
+  :scope[orbit="2"] {
+    background: var(--fp-orbit-2);
+    box-shadow: var(--fp-shadow-2);
+  }
+  :scope[orbit="3"] {
+    background: var(--fp-orbit-3);
+    box-shadow: var(--fp-shadow-3);
+  }
+
+  :scope[surface="ink"] {
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+  }
+}
+
+@scope (fp-surface) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope {
+      transition:
+        transform 220ms var(--fp-motion-ease-snap),
+        background-color 220ms ease,
+        box-shadow 220ms var(--fp-motion-ease-snap);
+    }
+
+    :scope:active {
+      transform: scale(0.99);
+      transition-duration: 160ms;
+    }
+  }
+}

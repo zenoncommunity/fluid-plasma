@@ -1,0 +1,93 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Timer"
+  lede="Counts time up or down while work runs."
+  hero={`<span>Generating proof of work</span>
+<fp-timer start="42" size="l" label="Proof of work"></fp-timer>`}
+  preview={`<fp-timer start="42" label="Proof of work" data-playground-target></fp-timer>`}
+  api={[{ tag: "fp-timer", omit: ["text"], options: { size: ["s", "m", "l"] } }]}
+  rules={[
+    {
+      good: {
+        html: `<span>Generating proof</span><fp-timer start="12" size="s"></fp-timer>`,
+        text: "Name the work the timer measures.",
+      },
+      bad: {
+        html: `<fp-timer start="12" size="s"></fp-timer>`,
+        text: "Show a count with no subject.",
+      },
+    },
+    {
+      good: {
+        html: `<span>Lock ends</span><fp-timestamp value="2027-01-03T09:00:00Z" format="date"></fp-timestamp>`,
+        text: "Show the date when the end is days away.",
+      },
+      bad: {
+        html: `<span>Lock ends in</span><fp-timer duration="604800" size="s"></fp-timer>`,
+        text: "Count days down in hours and seconds.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Timer</strong> while a task is running. For a moment in the past or future, use a{" "}
+      <a href="/components/timestamp">Timestamp</a>. When progress can be measured, use a{" "}
+      <a href="/components/progress-bar">Progress bar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">States</h3>
+  <Demo
+    html={`<fp-timer start="42"></fp-timer>
+<fp-timer start="42" paused></fp-timer>
+<fp-timer start="68" done></fp-timer>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    html={`<fp-timer size="s"></fp-timer>
+<fp-timer size="m"></fp-timer>
+<fp-timer size="l"></fp-timer>`}
+  />
+
+  <h3 id="controls">Countdown and controls</h3>
+  <p>
+    <code>duration</code> counts down. Call <code>pause()</code>, <code>resume()</code> or{" "}
+    <code>reset()</code> to control it.
+  </p>
+  <Demo
+    html={`<fp-timer id="countdown" duration="90" size="l" label="Time left"></fp-timer>
+<fp-button variant="secondary" data-timer="pause">Pause</fp-button>
+<fp-button variant="secondary" data-timer="resume">Resume</fp-button>
+<fp-button variant="ghost" data-timer="reset">Reset</fp-button>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The element has <code>role="timer"</code>.
+      </li>
+      <li>
+        Its name is the <code>label</code> and the state: running, paused or done.
+      </li>
+      <li>The spinner and the icon are hidden from screen readers.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  import type { FpTimer } from "@znn/fp";
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest<HTMLElement>("[data-timer]");
+    const timer = document.querySelector<FpTimer>("#countdown");
+    if (!button || !timer) return;
+    const action = button.dataset.timer as "pause" | "resume" | "reset";
+    timer[action]();
+  });
+</script>

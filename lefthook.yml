@@ -1,0 +1,16 @@
+pre-commit:
+  parallel: false
+  commands:
+    oxlint:
+      glob: "*.{js,ts,mjs,cjs,jsx,tsx,astro}"
+      run: bunx oxlint --no-error-on-unmatched-pattern --fix {staged_files}
+      stage_fixed: true
+    oxfmt:
+      glob: "*.{js,ts,mjs,cjs,jsx,tsx,astro,json,jsonc,css,html,yml,yaml}"
+      run: bunx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+pre-push:
+  commands:
+    check:
+      run: bun run check && bun run test:unit

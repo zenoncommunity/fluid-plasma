@@ -1,0 +1,119 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const accounts = `  <fp-tree-item label="Accounts" expanded>
+    <fp-tree-item label="Savings" selected></fp-tree-item>
+    <fp-tree-item label="Pillars" expanded>
+      <fp-tree-item label="12N11"></fp-tree-item>
+      <fp-tree-item label="0x3639.com" disabled></fp-tree-item>
+    </fp-tree-item>
+  </fp-tree-item>
+  <fp-tree-item label="Contacts">
+    <fp-tree-item label="Ada"></fp-tree-item>
+  </fp-tree-item>`;
+
+const box = (content: string) => `<div style="inline-size: 16rem; max-inline-size: 100%">
+${content}
+</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["fp-tree-item", "Node", "One row. Nest items inside it to make a branch."],
+  ["Caret", "Toggle", "Opens and closes a branch."],
+  ["Row icon", "Kind", "A folder on branches and a file on leaves, unless icon is set."],
+];
+---
+
+<ComponentDoc
+  title="Tree list"
+  lede="Browses nested things, one branch at a time."
+  hero={box(`<fp-tree-list label="Accounts">
+${accounts}
+</fp-tree-list>`)}
+  preview={box(`<fp-tree-list data-playground-target label="Accounts">
+  <fp-tree-item data-playground-target label="Pillars" expanded>
+    <fp-tree-item label="12N11"></fp-tree-item>
+    <fp-tree-item label="0x3639.com"></fp-tree-item>
+  </fp-tree-item>
+</fp-tree-list>`)}
+  api={[
+    { tag: "fp-tree-list", omit: ["text"] },
+    {
+      tag: "fp-tree-item",
+      omit: ["text"],
+      note: "These controls edit the Pillars branch in the preview.",
+      options: { icon: ["none", "user", "zenon-syrius", "cube"] },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(
+          `<fp-tree-list label="Nested accounts"><fp-tree-item label="Accounts" expanded><fp-tree-item label="Savings"></fp-tree-item><fp-tree-item label="Pillars"></fp-tree-item></fp-tree-item></fp-tree-list>`,
+        ),
+        text: "Use it for things that really nest.",
+      },
+      bad: {
+        html: box(
+          `<fp-tree-list label="Flat accounts"><fp-tree-item label="12N11"></fp-tree-item><fp-tree-item label="0x3639.com"></fp-tree-item><fp-tree-item label="edgepillar.com"></fp-tree-item></fp-tree-list>`,
+        ),
+        text: "Use a tree for a flat set.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `<fp-tree-list label="Named wallets"><fp-tree-item label="Wallets" expanded><fp-tree-item label="Savings" icon="zenon-syrius"></fp-tree-item><fp-tree-item label="Trading" icon="zenon-syrius"></fp-tree-item></fp-tree-item></fp-tree-list>`,
+        ),
+        text: "Give items of one kind the same icon.",
+      },
+      bad: {
+        html: box(
+          `<fp-tree-list label="Decorated wallets"><fp-tree-item label="Wallets" expanded><fp-tree-item label="Savings" icon="star"></fp-tree-item><fp-tree-item label="Trading" icon="rocket-launch"></fp-tree-item></fp-tree-item></fp-tree-list>`,
+        ),
+        text: "Decorate each item with its own icon.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Tree list</strong> when things hold other things, such as folders of accounts. For
+      a flat set, use <a href="/components/list">List</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="tree">Tree</h3>
+  <p>
+    Selecting a row fires <code>tree-select</code>. Opening or closing a branch fires{" "}
+    <code>tree-toggle</code>.
+  </p>
+  <Demo
+    html={box(`<fp-tree-list label="Accounts tree">
+${accounts}
+</fp-tree-list>`)}
+  />
+
+  <h3 id="loading">Loading</h3>
+  <p>
+    <code>loading</code> shows placeholders in an open branch while its children arrive.
+  </p>
+  <Demo
+    html={box(`<fp-tree-list label="Loading accounts">
+  <fp-tree-item label="Accounts" expanded loading></fp-tree-item>
+</fp-tree-list>`)}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>One row takes Tab. Up, Down, Home and End move between visible rows.</li>
+      <li>Right opens a branch or steps into it. Left closes it or steps out.</li>
+      <li>Enter selects and opens or closes. Space selects.</li>
+      <li>
+        Rows are tree items that report level, selection, expansion and <code>aria-busy</code> while
+        loading.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

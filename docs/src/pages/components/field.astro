@@ -1,0 +1,149 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const pillarName = (id: string, label: string, extra = "") =>
+  `<fp-field>
+  <label for="${id}">${label}</label>
+  <input id="${id}" value="12N11" />${extra}
+</fp-field>`;
+
+const weight = (id: string, message: string) =>
+  `<fp-field>
+  <label for="${id}">Weight</label>
+  <input id="${id}" value="abc" aria-invalid="true" aria-describedby="${id}-error" />
+  <span id="${id}-error" slot="error">${message}</span>
+</fp-field>`;
+
+const hero = column(
+  pillarName(
+    "hero-field-name",
+    "Pillar name",
+    `\n  <span slot="help">Shown in the pillar list.</span>`,
+  ),
+);
+
+const rules = [
+  {
+    good: {
+      html: fill(pillarName("rule-field-name-do", "Pillar name")),
+      text: "Give every control a visible label.",
+    },
+    bad: {
+      html: fill(
+        `<fp-field hide-label><label for="rule-field-name-dont">Pillar name</label><input id="rule-field-name-dont" value="12N11" /></fp-field>`,
+      ),
+      text: "Hide a label that people need.",
+    },
+  },
+  {
+    good: {
+      html: fill(weight("rule-field-weight-do", "Enter a number from 0 to 100.")),
+      text: "Say how to fix the value.",
+    },
+    bad: {
+      html: fill(weight("rule-field-weight-dont", "Error.")),
+      text: "Report an error without saying what fits.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["label or fp-label", "Label", "Names the control. You connect it to the control."],
+  ["control", "Any control or group", "Native controls get the ink field style."],
+  ['slot="help"', "Help text", "A short hint under the control."],
+  ['slot="error"', "Error text", "Turns a native control red."],
+];
+---
+
+<ComponentDoc
+  title="Field"
+  lede="Lines up a label, a control and its message."
+  hero={hero}
+  heroLayout="stack"
+  preview={`<fp-field data-playground-target>
+  <label for="play-field-name">Pillar name</label>
+  <input id="play-field-name" value="12N11" />
+  <span slot="help">Shown in the pillar list.</span>
+</fp-field>`}
+  previewLayout="stack"
+  api={[{ tag: "fp-field", omit: ["text"] }]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Field</strong> around controls that have no label of their own, such as native
+      inputs or a group of checkboxes. <a href="/components/input">Input</a>,{" "}
+      <a href="/components/textarea">Textarea</a>, <a href="/components/search-box">Search box</a>{" "}
+      and <a href="/components/select">Select</a> already include a label, help and error text.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>Field only lays out its children and styles native controls.</p>
+  </Fragment>
+
+  <h3 id="select">With a select</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-field>
+  <fp-label>Network</fp-label>
+  <fp-select placeholder="Choose a network" aria-label="Network">
+    <fp-option value="main">Mainnet</fp-option>
+    <fp-option value="test">Testnet</fp-option>
+  </fp-select>
+  <span slot="help">You can switch later in settings.</span>
+</fp-field>`}
+  />
+
+  <h3 id="group">With a group of checkboxes</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-field>
+  <fp-label>Notify me about</fp-label>
+  <fp-checkbox checked>Rewards</fp-checkbox>
+  <fp-checkbox>Delegation changes</fp-checkbox>
+  <span slot="error">Pick at least one.</span>
+</fp-field>`}
+  />
+
+  <h3 id="native">With a native control</h3>
+  <p>
+    Native inputs, textareas and selects get the same ink style as fp-input. <code>optional</code>{" "}
+    marks the field and <code>hide-label</code> hides the label on screen.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-field optional>
+  <label for="demo-field-name">Pillar name</label>
+  <input id="demo-field-name" value="12N11" />
+  <span slot="help">Shown in the pillar list.</span>
+</fp-field>
+<fp-field>
+  <label for="demo-field-weight">Weight</label>
+  <input id="demo-field-weight" value="abc" aria-invalid="true" aria-describedby="demo-field-error" />
+  <span id="demo-field-error" slot="error">Enter a number.</span>
+</fp-field>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Field does not connect anything. Use <code>for</code> on the label and{" "}
+        <code>aria-describedby</code> and <code>aria-invalid</code> on the control.
+      </li>
+      <li>
+        A custom control such as fp-select needs its own <code>label</code> or{" "}
+        <code>aria-label</code>.
+      </li>
+      <li>
+        Field adds no group role. Use a <code>fieldset</code> when screen readers need the group
+        name.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,74 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Freshness line"
+  lede="Says how current the numbers on screen are."
+  hero={`<fp-freshness-line message="Updated 4 seconds ago"></fp-freshness-line>
+<fp-freshness-line state="stale" message="Updated 6 minutes ago"></fp-freshness-line>
+<fp-freshness-line state="offline"></fp-freshness-line>`}
+  preview={`<fp-freshness-line message="Updated 4 seconds ago" data-playground-target></fp-freshness-line>`}
+  api={[{ tag: "fp-freshness-line", omit: ["text"] }]}
+  anatomy={[
+    ["droplet", "Indicator", "Moving drop for fresh and refreshing data."],
+    ["glyph", "Icon", "Warning or error icon for stale and offline data."],
+    ["message", "Status text", "Your message, or a default for the state."],
+    ["action", "Button", "Refresh when stale, Retry when offline."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-freshness-line state="stale" message="Updated 6 minutes ago"></fp-freshness-line>`,
+        text: "Mark old data as stale.",
+      },
+      bad: {
+        html: `<fp-freshness-line state="fresh" message="Updated 6 minutes ago"></fp-freshness-line>`,
+        text: "Show old data as fresh.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-freshness-line state="stale" message="Updated 6 minutes ago"></fp-freshness-line>`,
+        text: "Give the age of old data.",
+      },
+      bad: {
+        html: `<fp-freshness-line state="stale" message="Data may be old"></fp-freshness-line>`,
+        text: "Leave the age to guesswork.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Freshness line</strong> next to balances, charts and lists that update on their
+      own. For a wait with no data on screen, use <a href="/components/spinner">Spinner</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">States</h3>
+  <p>
+    Without a <code>message</code>, each state shows its own words.
+  </p>
+  <Demo
+    html={`<fp-freshness-line message="Updated 4 seconds ago"></fp-freshness-line>
+<fp-freshness-line state="refreshing"></fp-freshness-line>
+<fp-freshness-line state="stale" message="Updated 6 minutes ago"></fp-freshness-line>
+<fp-freshness-line state="offline"></fp-freshness-line>`}
+  />
+
+  <h3 id="behavior">Behavior</h3>
+  <p>
+    Refresh and Retry fire <code>freshness-refresh</code>. Fetch the data, then set{" "}
+    <code>state</code>.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The message is a status region, so a new message is announced.</li>
+      <li>The indicator and icon are hidden from assistive technology.</li>
+      <li>Refresh and Retry are native buttons.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

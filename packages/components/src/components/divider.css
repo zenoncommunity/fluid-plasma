@@ -1,0 +1,61 @@
+/*
+  design/fluid-plasma.figcraft: "07.04 Divider". A 1px line, or a 12px
+  semibold label with 10px on each side.
+*/
+@scope (fp-divider) {
+  :scope {
+    --_line: var(--fp-divider-line, var(--fp-border-subtle));
+
+    display: flex;
+    align-items: center;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :scope[surface="ink"] {
+    --_line: var(--fp-ink-line);
+
+    color: var(--fp-ink-text);
+  }
+
+  :scope::before,
+  :scope::after {
+    content: "";
+    flex: 1;
+    block-size: 1px;
+    background: var(--_line);
+  }
+
+  :scope:not([data-label])::after {
+    display: none;
+  }
+
+  :scope[data-label] {
+    gap: 0.625rem;
+    text-align: center;
+  }
+
+  :scope[data-label][align="start"]::before {
+    display: none;
+  }
+
+  :scope[orientation="vertical"] {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-inline-size: 1px;
+    min-block-size: 1.5rem;
+  }
+
+  :scope[orientation="vertical"]::before,
+  :scope[orientation="vertical"]::after {
+    inline-size: 1px;
+    block-size: auto;
+  }
+}
+
+fp-sidebar:not([surface="page"]) fp-divider {
+  --fp-divider-line: var(--fp-ink-line);
+}

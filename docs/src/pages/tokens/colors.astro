@@ -1,0 +1,741 @@
+---
+import {
+  brandMarks,
+  brandSvg,
+  networkOfMomentumWordmark,
+  nomWordmark,
+  qsrLogomark,
+  zenonLogomark,
+  zenonWordmark,
+} from "@znn/fp-icons/brand";
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const steps = Array.from({ length: 12 }, (_, i) => String(i + 1));
+const ramps = [
+  { name: "Zen green", note: "ZNN", prefix: "zen" },
+  { name: "Quasar blue", note: "QSR", prefix: "quasar" },
+  { name: "Plasma pink", note: "Third accent", prefix: "plasma" },
+  { name: "Red", note: "Errors", prefix: "red" },
+  { name: "Amber", note: "Warnings", prefix: "amber" },
+];
+
+const accents = [
+  { name: "Accent", base: "--fp-accent", extra: ["strong"] },
+  { name: "Second accent", base: "--fp-accent-secondary", extra: [] },
+  { name: "Third accent", base: "--fp-accent-tertiary", extra: [] },
+].map(({ name, base, extra }) => ({
+  name,
+  tokens: [`${base}-tint`, base, `${base}-brand`, ...extra.map((part) => `${base}-${part}`)],
+  labels: ["tint", "", "brand", ...extra],
+}));
+
+const inkScales = [
+  {
+    name: "Ink bodies",
+    tokens: ["ink", "ink-hover", "ink-raised", "ink-line", "ink-rim"],
+    labels: ["body", "hover", "raised", "line", "rim"],
+  },
+  {
+    name: "Ink text",
+    tokens: ["ink-text", "ink-text-raised", "ink-text-strong", "white"],
+    labels: ["text", "raised", "strong", "white"],
+  },
+  {
+    name: "Ink status",
+    tokens: ["ink-info", "ink-success", "ink-warning", "ink-error"],
+    labels: ["info", "success", "warning", "error"],
+  },
+].map((scale) => ({ ...scale, tokens: scale.tokens.map((token) => `--fp-${token}`) }));
+
+const halos = [
+  { name: "Focus on ink", tone: "focus-ink", token: "--fp-focus-edge" },
+  { name: "Focus on the page", tone: "focus-page", token: "--fp-focus-ring" },
+  { name: "Error on ink", tone: "error-ink", token: "--fp-error-edge" },
+  { name: "Error on the page", tone: "error-page", token: "--fp-status-error" },
+];
+
+const paints = new Map([
+  [zenonLogomark, "--fp-accent-brand"],
+  [qsrLogomark, "--fp-accent-secondary-brand"],
+  [zenonWordmark, "--fp-text-default"],
+  [networkOfMomentumWordmark, "--fp-text-default"],
+  [nomWordmark, "--fp-text-default"],
+]);
+const marks = brandMarks.map((mark) => ({
+  name: mark.title,
+  wide: mark.width > mark.height,
+  svg: brandSvg(mark, { label: mark.title }),
+  paint: paints.get(mark),
+}));
+
+const ramps12 = [{ name: "Silica", note: "Neutral", prefix: "silica" }, ...ramps];
+const statuses = ["info", "success", "warning", "error"].map((status) => ({
+  name: status[0].toUpperCase() + status.slice(1),
+  tokens: [`--fp-status-${status}-tint`, `--fp-status-${status}`, `--fp-status-${status}-on-tint`],
+  labels: ["tint", "solid", "text"],
+}));
+const surfaces = ["-1", "0", "1", "2", "3"].map((level) => ({
+  level,
+  token: `--fp-orbit-${level}`,
+}));
+const heroes = [
+  { name: "Zen green", token: "--fp-accent-brand" },
+  { name: "Quasar blue", token: "--fp-accent-secondary-brand" },
+  { name: "Plasma pink", token: "--fp-accent-tertiary-brand" },
+  { name: "Neutral", token: "--fp-silica-3" },
+];
+
+const roles = [
+  {
+    id: "backgrounds",
+    title: "Backgrounds",
+    body: "Pages, and a quiet split such as a sidebar.",
+    steps: [
+      [1, "Page"],
+      [2, "Subtle"],
+    ],
+  },
+  {
+    id: "components",
+    title: "Components",
+    body: "Controls and list rows.",
+    steps: [
+      [3, "Default"],
+      [4, "Hover"],
+      [5, "Active"],
+    ],
+  },
+  {
+    id: "borders",
+    title: "Borders",
+    body: "Separators and control edges.",
+    steps: [
+      [6, "Subtle"],
+      [7, "Default"],
+      [8, "Strong"],
+    ],
+  },
+  {
+    id: "solids",
+    title: "Solids",
+    body: "High-contrast fills.",
+    steps: [
+      [9, "Solid"],
+      [10, "Hover"],
+    ],
+  },
+  {
+    id: "text",
+    title: "Text",
+    body: "Text and icons on steps 1 to 5.",
+    steps: [
+      [11, "Secondary"],
+      [12, "Primary"],
+    ],
+  },
+];
+---
+
+<DocLayout
+  title="Color"
+  heading="Color"
+  lede="Click a swatch to copy its token."
+  description="Accents, ramps, surfaces, status, ink, halos and brand marks."
+>
+  <h2 id="accents">Accents</h2>
+  <ul class="heroes">
+    {heroes.map((hero) => (
+      <li>
+        <button
+          type="button"
+          class:list={["swatch", "hero", hero.name === "Neutral" && "hero--neutral"]}
+          style={`background: var(${hero.token})`}
+          data-token={hero.token}
+          title={hero.token}
+        >
+          <span class="hero-name">{hero.name}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <div class="board">
+    {accents.map((scale) => (
+      <div class="board-row">
+        <span class="board-label">
+          <strong>{scale.name}</strong>
+        </span>
+        <ul class="strip" style={`--count: ${scale.tokens.length}`}>
+          {scale.tokens.map((token, i) => (
+            <li>
+              <button
+                type="button"
+                class="swatch"
+                style={`background: var(${token})`}
+                data-token={token}
+                title={token}
+                aria-label={`Copy ${token}`}
+              />
+              <span class="swatch-label">{scale.labels[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="ramps">Ramps</h2>
+  <p>Silica follows the color mode. The other ramps hold one value in both.</p>
+  <div class="board">
+    {ramps12.map((ramp) => (
+      <div class="board-row">
+        <span class="board-label">
+          <strong>{ramp.name}</strong>
+          <span>{ramp.note}</span>
+        </span>
+        <div class="ramp">
+          <ul class="strip" style="--count: 12">
+            {steps.map((step) => (
+              <li>
+                <button
+                  type="button"
+                  class="swatch"
+                  style={`background: var(--fp-${ramp.prefix}-${step})`}
+                  data-token={`--fp-${ramp.prefix}-${step}`}
+                  title={`--fp-${ramp.prefix}-${step}`}
+                  aria-label={`Copy --fp-${ramp.prefix}-${step}`}
+                />
+              </li>
+            ))}
+          </ul>
+          <ol class="ramp-steps" aria-hidden="true">
+            {steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="surfaces">Surfaces</h2>
+  <p>Five orbit levels, from the inset well to the overlay.</p>
+  <div class="board">
+    {["light", "dark"].map((scheme) => (
+      <div class="board-row">
+        <span class="board-label">
+          <strong>{scheme === "light" ? "Light" : "Dark"}</strong>
+        </span>
+        <ul class="orbits" style={`color-scheme: ${scheme}`}>
+          {surfaces.map((surface) => (
+            <li>
+              <button
+                type="button"
+                class="swatch orbit"
+                style={`background: var(${surface.token})`}
+                data-token={surface.token}
+                title={surface.token}
+                aria-label={`Copy ${surface.token}`}
+              >
+                <span aria-hidden="true">{surface.level}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="silica">Silica</h2>
+  <div class="board">
+    {roles.map((role) => (
+      <div class="board-row">
+        <span class="board-label">
+          <h3 id={role.id}>{role.title}</h3>
+          <span>{role.body}</span>
+        </span>
+        <ul class="steps">
+          {role.steps.map(([step, use]) => (
+            <li>
+              <button
+                type="button"
+                class="swatch swatch--large"
+                style={`background: var(--fp-silica-${step})`}
+                data-token={`--fp-silica-${step}`}
+                title={`--fp-silica-${step}`}
+                aria-label={`Copy --fp-silica-${step}`}
+              />
+              <strong>{step}</strong>
+              <span>{use}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="status">Status</h2>
+  <p>A tint for backgrounds, a solid for icons and fills, and a text color for the tint.</p>
+  <div class="board">
+    {statuses.map((scale) => (
+      <div class="board-row">
+        <span class="board-label">
+          <strong>{scale.name}</strong>
+        </span>
+        <ul class="strip" style={`--count: ${scale.tokens.length}`}>
+          {scale.tokens.map((token, i) => (
+            <li>
+              <button
+                type="button"
+                class="swatch"
+                style={`background: var(${token})`}
+                data-token={token}
+                title={token}
+                aria-label={`Copy ${token}`}
+              />
+              <span class="swatch-label">{scale.labels[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="ink">Ink</h2>
+  <p>Ink bodies look the same in both modes and have no border.</p>
+  <div class="board">
+    {inkScales.map((scale) => (
+      <div class="board-row">
+        <span class="board-label">
+          <strong>{scale.name}</strong>
+        </span>
+        <ul class="strip" style={`--count: ${scale.tokens.length}`}>
+          {scale.tokens.map((token, i) => (
+            <li>
+              <button
+                type="button"
+                class="swatch"
+                style={`background: var(${token})`}
+                data-token={token}
+                title={token}
+                aria-label={`Copy ${token}`}
+              />
+              <span class="swatch-label">{scale.labels[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="ink-specimen">
+    <strong>Ink body</strong>
+    <span>Secondary text on ink</span>
+    <span class="ink-row">A raised row</span>
+  </div>
+
+  <h2 id="halo">Focus and error halo</h2>
+  <p>
+    A <code>--fp-focus-ring-width</code> edge and a <code>--fp-focus-halo-width</code> band. The
+    control keeps its size.
+  </p>
+  <ul class="halos">
+    {halos.map((halo) => (
+      <li>
+        <span class={`halo halo--${halo.tone}`}>{halo.name}</span>
+        <code>{halo.token}</code>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="brand">Brand marks</h2>
+  <p>
+    Copy with <code>fp add brand</code> and import from <code>./components/brand/index.ts</code>.
+  </p>
+  <ul class="marks">
+    {marks.map((mark) => (
+      <li class={mark.wide ? "mark mark--wide" : "mark"}>
+        <span class="mark-stage" style={`color: var(${mark.paint})`} set:html={mark.svg} />
+        <span>{mark.name}</span>
+      </li>
+    ))}
+  </ul>
+  <fp-tooltip id="swatch-copy-tip" trigger="manual" placement="top" content="Copied">
+    <span class="copy-anchor" aria-hidden="true"></span>
+  </fp-tooltip>
+</DocLayout>
+
+<style>
+  .board {
+    margin-block: var(--fp-space-m) var(--fp-space-xl);
+  }
+
+  .board-row {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--fp-space-s-m);
+    padding-block: var(--fp-space-s);
+    border-block-start: var(--fp-border-width) solid var(--fp-border-subtle);
+  }
+
+  .board-label {
+    display: grid;
+    gap: var(--fp-space-3xs);
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.5;
+  }
+
+  .board-label :is(strong, h3) {
+    margin: 0;
+    color: var(--fp-text-strong);
+    font-family: var(--fp-font-heading);
+    font-size: var(--fp-fsize-0);
+    font-weight: var(--fp-weight-semibold);
+    scroll-margin-block-start: var(--top);
+  }
+
+  .heroes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--fp-space-2xs);
+    margin-block: var(--fp-space-m) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .heroes li {
+    padding: 0;
+  }
+
+  .swatch.hero {
+    display: flex;
+    align-items: flex-end;
+    block-size: 15rem;
+    padding: var(--fp-space-s);
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-button-on-accent);
+  }
+
+  .swatch.hero--neutral {
+    color: var(--fp-text-strong);
+  }
+
+  .hero-name {
+    font-family: var(--fp-font-heading);
+    font-size: var(--fp-fsize-1);
+    font-weight: var(--fp-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  .ramp {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .strip,
+  .ramp-steps,
+  .orbits {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .strip li,
+  .ramp-steps li,
+  .orbits li {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .strip .swatch {
+    border-radius: 0;
+  }
+
+  .strip li:first-child .swatch {
+    border-start-start-radius: var(--fp-radius-m);
+    border-end-start-radius: var(--fp-radius-m);
+  }
+
+  .strip li:last-child .swatch {
+    border-start-end-radius: var(--fp-radius-m);
+    border-end-end-radius: var(--fp-radius-m);
+  }
+
+  .ramp-steps {
+    --count: 12;
+
+    margin-block-start: var(--fp-space-3xs);
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+    text-align: center;
+  }
+
+  .orbits {
+    gap: var(--fp-space-2xs);
+  }
+
+  .swatch.orbit {
+    display: flex;
+    align-items: flex-end;
+    block-size: 5rem;
+    padding: var(--fp-space-2xs);
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    box-shadow: var(--fp-shadow-1);
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+  }
+
+  .swatch {
+    display: block;
+    inline-size: 100%;
+    block-size: 2.5rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    cursor: copy;
+  }
+
+  .swatch:hover {
+    scale: 1.06;
+  }
+
+  .swatch-label {
+    display: block;
+    overflow: hidden;
+    margin-block-start: var(--fp-space-3xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+    color: var(--fp-text-muted);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--fp-space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: grid;
+    gap: var(--fp-space-3xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  .steps span {
+    color: var(--fp-text-muted);
+  }
+
+  .swatch:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  .strip .swatch:focus-visible {
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  .swatch--large {
+    block-size: 5.5rem;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    margin-block-end: var(--fp-space-3xs);
+  }
+
+  .ink-specimen {
+    display: grid;
+    gap: var(--fp-space-3xs);
+    margin-block-end: var(--fp-space-xl);
+    padding: var(--fp-space-m);
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    box-shadow: var(--fp-top-light);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text);
+  }
+
+  .ink-specimen strong {
+    color: var(--fp-ink-text-strong);
+  }
+
+  .ink-row {
+    padding: var(--fp-space-2xs) var(--fp-space-xs);
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-raised);
+    color: var(--fp-ink-text-raised);
+  }
+
+  .halos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--fp-space-m);
+    margin-block: var(--fp-space-m) var(--fp-space-xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .halos li {
+    display: grid;
+    gap: var(--fp-space-2xs);
+    padding: 0;
+    text-align: center;
+  }
+
+  .halo {
+    --edge: var(--fp-focus-edge);
+    --band: var(--fp-accent-brand);
+
+    display: grid;
+    min-block-size: var(--fp-control-height-l);
+    place-items: center;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    box-shadow:
+      0 0 0 var(--fp-focus-ring-width) var(--edge),
+      0 0 0 calc(var(--fp-focus-ring-width) + var(--fp-focus-halo-width))
+        color-mix(in srgb, var(--band) calc(var(--fp-focus-halo-opacity) * 100%), transparent);
+  }
+
+  .halo--error-ink {
+    --edge: var(--fp-error-edge);
+    --band: var(--fp-ink-error);
+  }
+
+  .halo--focus-page,
+  .halo--error-page {
+    background: transparent;
+    color: var(--fp-text-default);
+  }
+
+  .halo--focus-page {
+    --edge: color-mix(
+      in srgb,
+      var(--fp-focus-ring) calc(var(--fp-focus-ring-opacity) * 100%),
+      transparent
+    );
+    --band: var(--fp-focus-ring);
+  }
+
+  .halo--error-page {
+    --edge: var(--fp-status-error);
+    --band: var(--fp-status-error);
+  }
+
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--fp-space-l) var(--fp-space-m);
+    margin-block: var(--fp-space-m) var(--fp-space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .mark {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--fp-space-2xs);
+    padding: 0;
+    font-size: 0.9375rem;
+    color: var(--fp-text-muted);
+  }
+
+  .mark--wide {
+    grid-column: 1 / -1;
+  }
+
+  .mark-stage {
+    display: grid;
+    min-block-size: 7rem;
+    place-content: center start;
+    padding-block: var(--fp-space-s);
+  }
+
+  .mark-stage :global(svg) {
+    inline-size: auto;
+    block-size: 5rem;
+    max-inline-size: 100%;
+  }
+
+  .mark--wide .mark-stage :global(svg) {
+    block-size: 2rem;
+  }
+
+  .copy-anchor {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+  }
+
+  @media (width < 40rem) {
+    .board-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--fp-space-2xs);
+    }
+
+    .hero-name {
+      font-size: var(--fp-fsize-0);
+    }
+  }
+</style>
+
+<script>
+  let copyTimer = 0;
+
+  document.addEventListener("astro:before-swap", () => {
+    window.clearTimeout(copyTimer);
+    copyTimer = 0;
+  });
+
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const swatch = event.target.closest<HTMLButtonElement>("button[data-token]");
+    if (!swatch) return;
+    const token = swatch.dataset.token ?? "";
+    let label = `Copied ${token}`;
+    try {
+      await navigator.clipboard.writeText(`var(${token})`);
+    } catch {
+      label = "Couldn't copy";
+    }
+    const tip = document.querySelector<HTMLElement & { content: string; open: boolean }>(
+      "#swatch-copy-tip",
+    );
+    const anchor = tip?.querySelector<HTMLElement>(".copy-anchor");
+    if (tip && anchor && swatch.isConnected) {
+      const rect = swatch.getBoundingClientRect();
+      anchor.style.left = `${rect.left}px`;
+      anchor.style.top = `${rect.top}px`;
+      anchor.style.width = `${rect.width}px`;
+      anchor.style.height = `${rect.height}px`;
+      tip.open = false;
+      tip.content = label;
+      tip.open = true;
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        tip.open = false;
+      }, 1400);
+    }
+  });
+</script>

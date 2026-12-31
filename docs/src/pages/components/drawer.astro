@@ -1,0 +1,140 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Openers from "../../components/Openers.astro";
+
+const details = `  <fp-key-value-list>
+    <fp-key-value-row><span slot="key">Amount</span><span>${tokenAmount("120")}</span></fp-key-value-row>
+    <fp-key-value-row><span slot="key">From</span><span>z1qzal6…xp4s</span></fp-key-value-row>
+    <fp-key-value-row><span slot="key">To</span><span>z1qpq8d…m3ke</span></fp-key-value-row>
+  </fp-key-value-list>`;
+const drawer = (attributes: string, body = details) =>
+  `<fp-drawer ${attributes}>
+${body}
+</fp-drawer>`;
+const short = `style="--fp-drawer-block-size: calc(var(--fp-space-2xl) * 4)"`;
+
+const anatomy: [string, string, string][] = [
+  ["Heading", "Title", "Names the drawer. Set with heading."],
+  ["Close", "Dismiss", "Hidden when inline."],
+  ["(default)", "Body", "The details or settings."],
+  ["Empty note", "No content", "Shows message when the body is empty."],
+  ["slot=actions", "Buttons", "Pinned to the bottom."],
+];
+---
+
+<ComponentDoc
+  title="Drawer"
+  lede="Details or settings in a sheet from the side."
+  hero={drawer(
+    `inline heading="Transaction"`,
+    `${details}
+  <fp-button slot="actions" variant="nested">Copy hash</fp-button>`,
+  )}
+  preview={`<fp-button data-open="playground-drawer">Open drawer</fp-button>
+${drawer(`id="playground-drawer" inline heading="Transaction" data-playground-target`)}`}
+  api={[{ tag: "fp-drawer", omit: ["text"], note: "Turn inline off to try open and side." }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: drawer(`inline heading="Transaction" ${short}`),
+        text: "Show details of an item from the list behind it.",
+      },
+      bad: {
+        html: drawer(`inline heading="Delete wallet" ${short}`, "  <p>Delete this wallet?</p>"),
+        text: "Confirm an action in a drawer. A dialog does that.",
+      },
+    },
+    {
+      good: {
+        html: drawer(`inline heading="Transaction" ${short}`),
+        text: "Name what the drawer shows.",
+      },
+      bad: {
+        html: drawer(`inline heading="Details" ${short}`),
+        text: "Use a heading that could mean anything.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Drawer</strong> to show details or settings while the page stays in view. For a
+      decision, use <a href="/components/dialog">Dialog</a>. On narrow screens, use{" "}
+      <a href="/components/bottom-sheet">Bottom sheet</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="sides">Sides</h3>
+  <p>Drag the drawer back towards its edge to dismiss it. A quick flick is enough.</p>
+  <Demo
+    html={`<fp-button variant="secondary" data-open="docs-drawer-left">Open left</fp-button>
+<fp-button data-open="docs-drawer-right">Open right</fp-button>
+${drawer(`id="docs-drawer-left" side="left" heading="Transaction"`)}
+${drawer(
+  `id="docs-drawer-right" heading="Transaction"`,
+  `${details}
+  <fp-button slot="actions" variant="nested">Copy hash</fp-button>`,
+)}`}
+  />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-drawer inline loading heading="Transaction">
+</fp-drawer>
+<fp-drawer inline heading="Transaction" message="Pick a transaction to see it here">
+</fp-drawer>`}
+  />
+  <Openers />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The drawer is a native dialog named by <code>heading</code>.
+      </li>
+      <li>Focus moves to the close button on open and returns to the opener on close.</li>
+      <li>Escape, the scrim, the close button and a swipe ask to close it.</li>
+      <li>While loading, the placeholder lines announce Loading.</li>
+      <li>With reduced motion it appears and leaves at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  [data-playground-stage] > [data-open]:has(+ [inline]) {
+    display: none;
+  }
+</style>
+
+<style is:global>
+  [data-playground-stage] fp-drawer {
+    --fp-drawer-block-size: calc(var(--fp-space-2xl) * 4);
+  }
+</style>
+
+<script>
+  function mountDrawerPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const host = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-drawer");
+    const body = host?.querySelector<HTMLElement>('[data-fp-part="body"]');
+    if (!root || !body || root.hasAttribute("data-body-bound")) return;
+    root.setAttribute("data-body-bound", "");
+    const content = [...body.childNodes];
+    const restore = () => {
+      if (!body.childNodes.length) body.append(...content);
+    };
+    root.addEventListener("playground-change", (event) => {
+      const { name, value } = (event as CustomEvent).detail;
+      if (name !== "message") return;
+      if (value) body.replaceChildren();
+      else restore();
+    });
+    root.addEventListener("playground-reset", restore);
+  }
+
+  mountDrawerPlayground();
+  document.addEventListener("astro:page-load", mountDrawerPlayground);
+</script>

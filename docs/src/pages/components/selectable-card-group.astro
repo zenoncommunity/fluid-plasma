@@ -1,0 +1,113 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const fill = "inline-size:100%";
+
+const anatomy: [string, string, string][] = [
+  [
+    "fp-selectable-card-group",
+    "Group",
+    "Names the question and sets name and type for every card.",
+  ],
+  ["Legend", "Question", "Shows the label above the cards."],
+  ["fp-choice-card", "Option", "One radio or checkbox."],
+  ["Message", "Help or error", "Sits under the cards and describes the group."],
+];
+
+const sources = `<fp-choice-card value="fuse" heading="Fuse QSR" description="Send without fees"></fp-choice-card>
+  <fp-choice-card value="pow" heading="Proof of work" description="Takes a while"></fp-choice-card>`;
+---
+
+<ComponentDoc
+  title="Selectable card group"
+  lede="Choice cards under one question."
+  item="choice-card"
+  hero={`<fp-selectable-card-group label="How should this transaction get plasma?" name="cards-hero" layout="row">
+  <fp-choice-card value="fuse" heading="Fuse QSR" description="Send without fees" checked></fp-choice-card>
+  <fp-choice-card value="pow" heading="Proof of work" description="Takes a while"></fp-choice-card>
+</fp-selectable-card-group>`}
+  heroLayout="stack"
+  preview={`<fp-selectable-card-group label="Plasma source" name="cards-preview" data-playground-target>
+  <fp-choice-card value="fuse" description="Send without fees" data-playground-target>Fuse QSR</fp-choice-card>
+  <fp-choice-card value="pow" heading="Proof of work" description="Takes a while"></fp-choice-card>
+</fp-selectable-card-group>`}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-selectable-card-group", omit: ["text"] },
+    { tag: "fp-choice-card", note: "These controls edit the first card in the preview." },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-selectable-card-group style="${fill}" label="Plasma source" name="cards-rule-do"><fp-choice-card heading="Fuse QSR" checked></fp-choice-card><fp-choice-card heading="Proof of work"></fp-choice-card></fp-selectable-card-group>`,
+        text: "Name the question above the cards.",
+      },
+      bad: {
+        html: `<fp-selectable-card-group style="${fill}" name="cards-rule-dont"><fp-choice-card heading="Fuse QSR" checked></fp-choice-card><fp-choice-card heading="Proof of work"></fp-choice-card></fp-selectable-card-group>`,
+        text: "Show answers without their question.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-selectable-card-group style="${fill}" label="Plasma source" name="cards-rule-one"><fp-choice-card heading="Fuse QSR" checked></fp-choice-card><fp-choice-card heading="Proof of work"></fp-choice-card></fp-selectable-card-group>`,
+        text: "Use radio cards when only one can be true.",
+      },
+      bad: {
+        html: `<fp-selectable-card-group style="${fill}" label="Plasma source" name="cards-rule-many" type="checkbox"><fp-choice-card heading="Fuse QSR" checked></fp-choice-card><fp-choice-card heading="Proof of work" checked></fp-choice-card></fp-selectable-card-group>`,
+        text: "Let people check two answers that exclude each other.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Selectable card group</strong> when one question has a few options that need
+      detail. For short labels, use a <a href="/components/radio">Radio</a> group.
+    </p>
+  </Fragment>
+
+  <h3 id="row">Row</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-selectable-card-group label="Plasma source" name="plasma" layout="row">
+  ${sources}
+</fp-selectable-card-group>`}
+  />
+
+  <h3 id="column">Column, several</h3>
+  <p>
+    With <code>type="checkbox"</code>, <code>required</code> asks for at least one card.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-selectable-card-group label="Notify me about" name="notify" type="checkbox">
+  <fp-choice-card value="rewards" heading="Rewards" checked></fp-choice-card>
+  <fp-choice-card value="votes" heading="Votes"></fp-choice-card>
+  <fp-choice-card value="transactions" heading="Transactions"></fp-choice-card>
+</fp-selectable-card-group>`}
+  />
+
+  <h3 id="error">Error</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-selectable-card-group label="Plasma source" name="plasma-error" error="Choose a source">
+  ${sources}
+</fp-selectable-card-group>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        A radio group has <code>role="radiogroup"</code>. A checkbox group has{" "}
+        <code>role="group"</code>. Both take their name from <code>label</code>.
+      </li>
+      <li>The help or error text describes the group.</li>
+      <li>
+        In a checkbox group, Tab reaches one card. Arrow keys, Home and End move between cards.
+      </li>
+      <li>In a radio group, the browser handles arrow keys.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

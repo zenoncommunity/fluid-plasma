@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>39 text-field / outline</title>
+  <g id="_39-text-field-outline" data-name="39-text-field-outline">
+    <path d="M76 64 L40 64 C31 64 24 71 24 80 L24 176 C24 185 31 192 40 192 L76 192" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M156 64 L216 64 C225 64 232 71 232 80 L232 176 C232 185 225 192 216 192 L156 192" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="116" y1="32" x2="116" y2="224" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="94" y1="32" x2="138" y2="32" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="94" y1="224" x2="138" y2="224" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

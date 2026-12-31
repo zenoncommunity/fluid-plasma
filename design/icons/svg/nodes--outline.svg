@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>13 nodes / outline</title>
+  <g id="_13-nodes-outline" data-name="13-nodes-outline">
+    <path d="M64 80 L104 104 L104 152 L64 176 L24 152 L24 104 Z M24 104 L64 128 L104 104 M64 128 L64 176" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M184 16 L224 40 L224 88 L184 112 L144 88 L144 40 Z M144 40 L184 64 L224 40 M184 64 L184 112" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M184 144 L224 168 L224 216 L184 240 L144 216 L144 168 Z M144 168 L184 192 L224 168 M184 192 L184 240" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 104 L144 88 M104 152 L144 168 M184 112 L184 144" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

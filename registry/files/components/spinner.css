@@ -1,0 +1,50 @@
+@scope (fp-spinner) {
+  :scope {
+    --_size: 1.5rem;
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    color: var(--fp-text-default);
+    vertical-align: middle;
+  }
+
+  :scope[tone="current"] {
+    color: inherit;
+  }
+
+  :scope[size="s"] {
+    --_size: 1rem;
+  }
+
+  :scope[size="l"] {
+    --_size: 2.5rem;
+  }
+
+  :scope[size="xl"] {
+    --_size: 4.5rem;
+  }
+
+  :scope:not([hydrated])::before {
+    content: "";
+    inline-size: 76%;
+    block-size: 76%;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-accent-brand);
+  }
+
+  :scope[tone="on-accent"]:not([hydrated])::before {
+    background: var(--fp-button-on-accent);
+  }
+
+  :scope[tone="current"]:not([hydrated])::before {
+    background: currentColor;
+  }
+
+  canvas {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

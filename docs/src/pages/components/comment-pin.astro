@@ -1,0 +1,95 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const note = `<span>Check this address before sending.</span>`;
+
+const beside = (subject: string, pins: string) =>
+  `<span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)">${subject} ${pins}</span>`;
+
+const pin = (attributes: string) => `<fp-comment-pin ${attributes}>${note}</fp-comment-pin>`;
+
+const anatomy: [string, string, string][] = [
+  ["Pin", "Trigger", "Shows a plus, a count or a check."],
+  ["Thread", "Panel", "The author and the comment, beside the pin."],
+  ["Reply field", "Input", "Enter sends a reply."],
+];
+---
+
+<ComponentDoc
+  title="Comment pin"
+  lede="Anchors a discussion to the thing it is about."
+  hero={`${beside("z1qzal6…xp4s", pin(`count="2" author="Carol" unread`))}
+${beside("5 000 ZNN", pin(`count="1" author="Alex"`))}
+${beside("12N11", pin(`count="3" author="Carol" resolved`))}`}
+  preview={beside(
+    "z1qzal6…xp4s",
+    `<fp-comment-pin data-playground-target count="2" author="Carol">${note}</fp-comment-pin>`,
+  )}
+  api={[
+    {
+      tag: "fp-comment-pin",
+      omit: ["text"],
+      options: {
+        heading: ["none", "Address check"],
+        placement: ["bottom", "top", "right", "left"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: beside("z1qzal6…xp4s", `<fp-comment-pin count="3" author="Carol"></fp-comment-pin>`),
+        text: "Keep one thread on the thing being discussed.",
+      },
+      bad: {
+        html: beside(
+          "z1qzal6…xp4s",
+          `<fp-comment-pin count="1"></fp-comment-pin><fp-comment-pin count="1"></fp-comment-pin><fp-comment-pin count="1"></fp-comment-pin>`,
+        ),
+        text: "Stack several pins on one item.",
+      },
+    },
+    {
+      good: {
+        html: beside("Address confirmed", `<fp-comment-pin count="2" resolved></fp-comment-pin>`),
+        text: "Mark a settled thread as resolved.",
+      },
+      bad: {
+        html: beside("Address confirmed", `<fp-comment-pin count="2" unread></fp-comment-pin>`),
+        text: "Leave a settled thread asking for attention.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Comment pin</strong> when people discuss one exact thing on the page. For other
+      details behind a trigger, use <a href="/components/popover">Popover</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">States</h3>
+  <p>A pin with no count starts a comment.</p>
+  <Demo
+    html={`<fp-comment-pin></fp-comment-pin>
+${pin(`count="2" author="Carol"`)}
+${pin(`count="2" author="Carol" unread`)}
+${pin(`count="2" author="Carol" resolved`)}`}
+  />
+
+  <h3 id="replies">Replies</h3>
+  <p>
+    Enter fires <code>reply</code> with the text. Add the reply to the thread and raise{" "}
+    <code>count</code>. Cancel the event to keep the text.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The pin names the count, the author and whether the thread is unread or resolved.</li>
+      <li>The thread is a dialog. Opening it with the keyboard moves focus to the reply field.</li>
+      <li>Escape and an outside press close it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

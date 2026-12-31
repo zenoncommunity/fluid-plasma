@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>47 database / outline</title>
+  <g id="_47-database-outline" data-name="47-database-outline">
+    <path d="M224 64 C224 83.88 181.02 100 128 100 C74.98 100 32 83.88 32 64 C32 44.12 74.98 28 128 28 C181.02 28 224 44.12 224 64 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 64 L32 192 C32 212 75 228 128 228 C181 228 224 212 224 192 L224 64" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 128 C32 148 75 164 128 164 C181 164 224 148 224 128" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

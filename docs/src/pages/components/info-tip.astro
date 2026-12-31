@@ -1,0 +1,78 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const note = (body: string) =>
+  `<fp-surface surface="ink" radius="m" style="max-inline-size: 16rem">${body}</fp-surface>`;
+const fee = (value: string, body: string) =>
+  `<span>Fee ${value}<fp-info-tip label="About fees">${body}</fp-info-tip></span>`;
+---
+
+<ComponentDoc
+  title="Info tip"
+  lede="A short note behind a small information button."
+  hero={`<div style="padding-block-end: calc(var(--fp-space-2xl) * 2)"><span>Plasma <fp-info-tip label="About plasma" open>Plasma pays for transactions.</fp-info-tip></span></div>`}
+  preview={`<span>Plasma <fp-info-tip label="About plasma" data-playground-target>Plasma pays for transactions.</fp-info-tip></span>`}
+  api={[
+    {
+      tag: "fp-info-tip",
+      omit: ["text"],
+      options: { placement: ["bottom", "top", "right", "left"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: note("Plasma pays for transactions."),
+        text: "Explain one term in a sentence.",
+      },
+      bad: {
+        html: note(
+          "Plasma pays for transactions. You can fuse QSR or wait for proof of work. Fused QSR returns after ten hours. Amounts differ by action.",
+        ),
+        text: "Put a whole manual in it.",
+      },
+    },
+    {
+      good: {
+        html: fee("0.1 ZNN ", "Fees go to the node that relays the transfer."),
+        text: "Keep the value on the page and explain it in the note.",
+      },
+      bad: {
+        html: fee("", "The fee is 0.1 ZNN."),
+        text: "Hide a value the reader needs.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Info tip</strong> to explain a term next to its label. To name a control that
+      already exists, use <a href="/components/tooltip">Tooltip</a>. For a panel the reader opens to
+      act in, use <a href="/components/popover">Popover</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>m</code> is a 28px button and <code>s</code> is 22px. The note can hold a sentence and at
+    most one link.
+  </p>
+  <Demo
+    layout="center"
+    html={`<span>Plasma <fp-info-tip label="About plasma">Plasma pays for transactions.<a href="#sizes">How fusing works</a></fp-info-tip></span>
+<span>Momentum <fp-info-tip size="s" label="About momentums">A momentum puts account blocks in order.</fp-info-tip></span>
+<fp-info-tip label="Unavailable note" disabled>Unavailable</fp-info-tip>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> names the button. The note is also the button's description.
+      </li>
+      <li>The note opens on hover, keyboard focus and tap. Escape closes it.</li>
+      <li>A click outside closes it.</li>
+      <li>With reduced motion the liquid drop is drawn still.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

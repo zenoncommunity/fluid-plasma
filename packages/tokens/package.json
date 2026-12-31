@@ -1,0 +1,11 @@
+{
+  "name": "@znn/fp-tokens",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Fluid Plasma fluid type and space tokens",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./fluid-tokens.css": "./fluid-tokens.css"
+  }
+}

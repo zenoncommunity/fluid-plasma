@@ -1,0 +1,127 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const series = JSON.stringify([
+  { key: "znn", label: "ZNN" },
+  { key: "qsr", label: "QSR" },
+]);
+const amounts: [string, number, number][] = [
+  ["January", 310, 2100],
+  ["February", 420, 2600],
+  ["March", 505, 3900],
+  ["April", 480, 3700],
+  ["May", 640, 5200],
+  ["June", 720, 5900],
+  ["July", 905, 7100],
+  ["August", 1204, 8410],
+  ["September", 1150, 8200],
+  ["October", 1320, 9100],
+  ["November", 1480, 9900],
+  ["December", 1610, 10800],
+];
+const months = JSON.stringify(amounts.map(([label, znn, qsr]) => ({ label, znn, qsr })));
+const single = `series='[{"key":"znn","label":"ZNN"}]'`;
+const chart = (attributes: string) =>
+  `<fp-time-series-chart label="Balance, 12 months"${attributes} series='${series}' data='${months}'></fp-time-series-chart>`;
+const trend = JSON.stringify([
+  { label: "May", znn: 640 },
+  { label: "June", znn: 720 },
+  { label: "July", znn: 905 },
+]);
+const groups = JSON.stringify([
+  { label: "12N11", znn: 640 },
+  { label: "0x3639.com", znn: 120 },
+  { label: "edgepillar.com", znn: 505 },
+]);
+const bars = JSON.stringify([
+  { label: "12N11", value: 640 },
+  { label: "0x3639.com", value: 120 },
+  { label: "edgepillar.com", value: 505 },
+]);
+const small = (html: string) => `<div style="inline-size: 17rem">${html}</div>`;
+---
+
+<ComponentDoc
+  title="Time series chart"
+  lede="Follows values over time."
+  hero={chart(` incomplete="2"`)}
+  preview={chart(" data-playground-target")}
+  api={[{ tag: "fp-time-series-chart", omit: ["text"] }]}
+  anatomy={[
+    ["title", "Name", "What is measured, from label."],
+    ["plot", "Lines", "One line for each series. Read as a slider."],
+    ["bubble", "Reading", "The moment being read and every series value."],
+    ["legend", "Key", "Names each series."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: small(
+          `<fp-time-series-chart label="ZNN balance" ${single} data='${trend}'></fp-time-series-chart>`,
+        ),
+        text: "Name what is measured.",
+      },
+      bad: {
+        html: small(
+          `<fp-time-series-chart label="Values" ${single} data='${trend}'></fp-time-series-chart>`,
+        ),
+        text: "Use a title that could mean anything.",
+      },
+    },
+    {
+      good: {
+        html: small(`<fp-bar-chart label="Stake by pillar" data='${bars}'></fp-bar-chart>`),
+        text: "Compare unrelated categories with bars.",
+      },
+      bad: {
+        html: small(
+          `<fp-time-series-chart label="Stake by pillar" ${single} data='${groups}'></fp-time-series-chart>`,
+        ),
+        text: "Join unrelated categories with a line.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Time series chart</strong> for values that change over time. To compare amounts by
+      category, use <a href="/components/bar-chart">Bar chart</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="default">Default</h3>
+  <Demo layout="stack" html={chart("")} />
+
+  <h3 id="incomplete">Incomplete</h3>
+  <p>
+    The last <code>incomplete</code> steps are dashed to show they are still settling.
+  </p>
+  <Demo layout="stack" html={chart(` incomplete="2"`)} />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    html={`<fp-time-series-chart label="Balance, 12 months" ${single} loading></fp-time-series-chart>
+<fp-time-series-chart label="Balance, 12 months" ${single}></fp-time-series-chart>`}
+  />
+
+  <h3 id="data">Data</h3>
+  <p>
+    Set <code>series</code> to up to three <code>{"{ key, label }"}</code> entries and{" "}
+    <code>data</code> to points with a <code>label</code> and one number per key. All series share
+    one scale from zero.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The chart is a figure named by <code>label</code>.
+      </li>
+      <li>
+        The plot is one slider. Arrow keys, Home and End move through time and announce every
+        series. Escape clears the reading.
+      </li>
+      <li>The loading and empty messages are status messages.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

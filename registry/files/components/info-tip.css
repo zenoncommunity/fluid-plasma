@@ -1,0 +1,62 @@
+/**
+ * design/fluid-plasma.figcraft: "08.02 Info tip". A 28px or 22px round button
+ * that turns ink when hovered or open, over a 240px note with a 14px radius.
+ */
+@scope (fp-info-tip) {
+  :scope {
+    --fp-popover-inline-size: 15rem;
+    --fp-popover-radius: 14px;
+    vertical-align: middle;
+  }
+
+  [data-fp-part="panel"] {
+    padding: 0.625rem 0.75rem;
+  }
+
+  [data-fp-part="body"] {
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="body"] a {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--fp-ink-text);
+  }
+
+  [data-fp-part="trigger"] {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: transparent;
+    color: var(--fp-text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  :scope[size="s"] [data-fp-part="trigger"] {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    font-size: 0.8125rem;
+  }
+
+  [data-fp-part="trigger"]:hover,
+  :scope[open] [data-fp-part="trigger"] {
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="trigger"]:disabled {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: default;
+  }
+}

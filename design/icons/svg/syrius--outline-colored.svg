@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M0 128 L256 128 L256 256 L0 256 Z" />
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path d="M0 0 L256 0 L256 128 L0 128 Z" />
+    </clipPath>
+  </defs>
+  <title>20 syrius / outline colored</title>
+  <g id="_20-syrius-outline-colored" data-name="20-syrius-outline-colored">
+    <g clip-path="url(#clip-path-1)">
+      <polygon points="128,24 188,58.7 128,93.3 128,128 188,162.7 188,197.3 128,232 68,197.3 128,162.7 128,128 68,93.3 68,58.7" fill="none" stroke="#4c9cff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g clip-path="url(#clip-path-2)">
+      <polygon points="128,24 188,58.7 128,93.3 128,128 188,162.7 188,197.3 128,232 68,197.3 128,162.7 128,128 68,93.3 68,58.7" fill="none" stroke="#73eb48" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  </svg>

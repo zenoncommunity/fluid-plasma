@@ -1,0 +1,133 @@
+/*
+  design/fluid-plasma.figcraft: "11.09 Avatar". Round ink with the curved top
+  light; 36, 45 and 81px at s, m and l.
+*/
+@scope (fp-avatar) {
+  :scope {
+    --_size: var(--fp-control-height-s);
+    --_tone: var(--fp-ink-text-strong);
+    --_halo: 0 0 0 0 transparent;
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    overflow: hidden;
+    border-radius: var(--fp-radius-pill);
+    outline: 1px solid transparent;
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light), var(--_halo);
+    color: var(--_tone);
+    font-family: var(--fp-font-label);
+    font-size: calc(var(--_size) * 0.36);
+    font-weight: var(--fp-weight-regular);
+    line-height: 1;
+    text-transform: uppercase;
+    vertical-align: middle;
+    user-select: none;
+    transition:
+      transform 160ms var(--fp-motion-ease-out),
+      box-shadow 180ms var(--fp-motion-ease-out);
+  }
+
+  :scope > :is(img, span) {
+    transition:
+      opacity 180ms var(--fp-motion-ease-out),
+      filter 180ms var(--fp-motion-ease-out);
+  }
+
+  @starting-style {
+    :scope > :is(img, span) {
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover > :scope {
+      transform: scale(1.03);
+    }
+  }
+
+  :is(a, button) > :scope:active {
+    transform: scale(0.97);
+    transition-duration: var(--fp-motion-fast);
+  }
+
+  :scope[size="xs"] {
+    --_size: calc(var(--fp-control-height-s) * 0.55);
+  }
+
+  :scope[size="s"] {
+    --_size: calc(var(--fp-control-height-s) * 0.8);
+  }
+
+  :scope[size="l"] {
+    --_size: calc(var(--fp-control-height-l) * 1.5);
+  }
+
+  :scope[size="xl"] {
+    --_size: calc(var(--fp-control-height-l) * 2);
+  }
+
+  :scope[tone="zen"] {
+    --_tone: var(--fp-accent-brand);
+  }
+
+  :scope[tone="quasar"] {
+    --_tone: var(--fp-accent-secondary-brand);
+  }
+
+  :scope[tone="plasma"] {
+    --_tone: var(--fp-accent-tertiary-brand);
+  }
+
+  :scope:has(img),
+  :scope:has([data-kind="icon"]) {
+    background: var(--fp-ink-line);
+  }
+
+  :scope[loading] {
+    background: var(--fp-button-disabled);
+    box-shadow: var(--_halo);
+  }
+
+  :scope:focus-visible,
+  :is(a, button):focus-visible > :scope {
+    --_halo: var(--fp-halo-ink-focus);
+
+    outline-width: 2px;
+  }
+
+  :scope:not([hydrated])[initials]::before {
+    content: attr(initials);
+  }
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  [data-kind="icon"] {
+    display: grid;
+    place-items: center;
+    font-size: calc(var(--_size) * 0.42);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      transition: box-shadow 180ms var(--fp-motion-ease-out);
+    }
+
+    :scope > :is(img, span) {
+      transition: opacity 160ms var(--fp-motion-ease-out);
+    }
+
+    :is(a, button) > :scope:active,
+    :is(a, button):hover > :scope {
+      transform: none;
+    }
+  }
+}

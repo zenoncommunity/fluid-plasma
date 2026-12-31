@@ -1,0 +1,9 @@
+@layer fp.reset, fp.tokens, fp.base, fp.components, fp.utilities;
+
+@import "@znn/fp-css/reset.css";
+@import "@znn/fp-tokens/fluid-tokens.css" layer(fp.tokens);
+@import "@znn/fp-css/theme-plasma.css" layer(fp.tokens);
+@import "@znn/fp-css/layout.css";
+@import "@znn/fp-css/surfaces.css";
+@import "@znn/fp-fonts/fonts.css";
+@import "./components.css" layer(fp.components);

@@ -1,0 +1,93 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const field = "inline-size:14rem;max-inline-size:100%";
+
+const anatomy: [string, string, string][] = [
+  ["Label", "Name", "Names the field."],
+  ["Field", "Entry", "A text input with a clock and a clear button."],
+  ["List", "Times", "Pours from the field. One time for each step."],
+  ["Message", "Help or error", "Sits under the field."],
+];
+---
+
+<ComponentDoc
+  title="Time input"
+  lede="Type a time or pick one from a list."
+  hero={`<fp-time-input style="${field}" label="Reward payout at" value="14:30"></fp-time-input>`}
+  preview={`<fp-time-input style="${field}" label="Payout time" value="14:30" data-playground-target></fp-time-input>`}
+  api={[
+    {
+      tag: "fp-time-input",
+      omit: ["text"],
+      options: {
+        value: ["14:30", "09:00"],
+        step: ["15", "30", "60"],
+        min: ["none", "16:00"],
+        max: ["none", "12:00"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-input style="${field}" label="Lock duration" value="36" trailing="hours"></fp-input>`,
+        text: "Use a number with a unit for a length of time.",
+      },
+      bad: {
+        html: `<fp-time-input style="${field}" label="Lock duration" value="36:00"></fp-time-input>`,
+        text: "Use a time of day for a length of time.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-time-input style="${field}" label="Payout time (UTC)" value="14:30"></fp-time-input>`,
+        text: "Say which time zone you mean.",
+      },
+      bad: {
+        html: `<fp-time-input style="${field}" label="Payout time" value="14:30"></fp-time-input>`,
+        text: "Leave the time zone to a guess.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Time input</strong> for a time of day. For a length of time, use a{" "}
+      <a href="/components/number-input">Number input</a>. When the day matters too, use a{" "}
+      <a href="/components/date-time-input">Date time input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    The value is always on a 24 hour clock, even with <code>hour12</code>. <code>min</code> and{" "}
+    <code>max</code> limit the list to the times you accept.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-time-input label="Time" value="14:30"></fp-time-input>
+<fp-time-input label="Time, 12 hour" value="14:30" hour12 step="15"></fp-time-input>
+<fp-time-input label="Opens at" value="09:00" min="08:00" max="12:00"></fp-time-input>`}
+  />
+
+  <h3 id="states">Error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-time-input label="Time" error="Use 24 hour time"></fp-time-input>
+<fp-time-input label="Time" value="14:30" disabled></fp-time-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The input is a combobox with a list of times.</li>
+      <li>Arrow Up and Arrow Down step the hour or the minute under the caret.</li>
+      <li>Alt with Arrow Down opens the list. Arrows move, Enter picks and Escape closes.</li>
+      <li>
+        A time that cannot be read, or is out of range, sets <code>aria-invalid</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

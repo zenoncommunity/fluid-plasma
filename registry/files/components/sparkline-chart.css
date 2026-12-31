@@ -1,0 +1,23 @@
+@scope (fp-sparkline-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-bar {
+    fill: var(--_bar);
+  }
+
+  .ct-end {
+    transition: opacity var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  .ct-plot[data-reading] .ct-end {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-end {
+      transition: none;
+    }
+  }
+}

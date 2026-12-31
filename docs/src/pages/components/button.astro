@@ -1,0 +1,146 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Button"
+  lede="Starts an action or submits a form."
+  hero={`<fp-button size="l">Stake</fp-button>
+<fp-button variant="secondary" size="l">View pillar</fp-button>
+<fp-button variant="outline" size="l" icon="plus">New address</fp-button>`}
+  preview={`<fp-button data-playground-target>Stake</fp-button>`}
+  api={[
+    {
+      tag: "fp-button",
+      options: {
+        icon: ["none", "plus", "copy"],
+        trailing: ["none", "caret-right", "caret-down"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-button>Delegate</fp-button>`,
+        text: "Start the label with a verb that names the result.",
+      },
+      bad: { html: `<fp-button>OK</fp-button>`, text: "Use a vague label such as OK or Submit." },
+    },
+    {
+      good: {
+        html: `<fp-button>Stake</fp-button><fp-button variant="secondary">View pillar</fp-button>`,
+        text: "Keep one primary button in a view.",
+      },
+      bad: {
+        html: `<fp-button>Stake</fp-button><fp-button>View pillar</fp-button>`,
+        text: "Make every button primary. Nothing stands out.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Button</strong> when a press changes something: send, stake, save. It renders a
+      native button, so forms and keyboards work without extra code. For an icon without text, use{" "}
+      <a href="/components/icon-button">Icon button</a>. For navigation inside a sentence, use{" "}
+      <a href="/components/link">Link</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="variants">Variants</h3>
+  <p>
+    Use <code>primary</code> for the one action that matters most in a view and
+    <code>secondary</code>, the ink pill, for alternatives. <code>destructive</code> is for actions
+    that delete or revoke. <code>outline</code> and <code>ghost</code> are quiet actions on the
+    page.
+  </p>
+  <Demo
+    html={`<fp-button>Stake</fp-button>
+<fp-button variant="secondary">View pillar</fp-button>
+<fp-button variant="destructive">Revoke</fp-button>
+<fp-button variant="outline">Cancel</fp-button>
+<fp-button variant="ghost">Skip</fp-button>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>s</code> is 32px tall. <code>m</code>, <code>l</code> and <code>xl</code> are 40px, 48px
+    and 56px at the smallest viewport and grow with the fluid type scale.
+  </p>
+  <Demo
+    html={`<fp-button size="s">Small</fp-button>
+<fp-button>Medium</fp-button>
+<fp-button size="l">Large</fp-button>
+<fp-button size="xl">Extra large</fp-button>`}
+  />
+
+  <h3 id="nested">Nested</h3>
+  <p>
+    A button inside another ink component is a squircle, not a pill: use
+    <code>variant="nested"</code>.
+  </p>
+  <Demo
+    html={`<div class="fp-ink-surface fp-squircle-l" style="display:flex;gap:0.5rem;padding:0.5rem">
+  <fp-button variant="nested">Details</fp-button>
+  <fp-button variant="nested" icon="copy">Copy</fp-button>
+</div>`}
+  />
+
+  <h3 id="icons">Icons</h3>
+  <p>
+    <code>icon</code> places an icon before the text and <code>trailing</code> after it. For an icon
+    without text, use <a href="/components/icon-button">Icon button</a>.
+  </p>
+  <Demo
+    html={`<fp-button icon="plus">New address</fp-button>
+<fp-button variant="secondary" trailing="caret-right">Continue</fp-button>`}
+  />
+
+  <h3 id="links">As a link</h3>
+  <p>
+    With <code>href</code> the button renders a link. Use it when the result is navigation.
+  </p>
+  <Demo
+    html={`<fp-button href="/components/icon-button" trailing="caret-right">Icon buttons</fp-button>`}
+  />
+
+  <h3 id="states">Loading and disabled</h3>
+  <p>
+    <code>loading</code> keeps the button's width, shows the moon spinner and blocks clicks. Prefer
+    it over <code>disabled</code> while a request is in flight, so the action doesn't appear to
+    vanish.
+  </p>
+  <Demo
+    html={`<fp-button loading>Sending</fp-button>
+<fp-button variant="secondary" loading>Sending</fp-button>
+<fp-button variant="outline" loading>Sending</fp-button>
+<fp-button disabled>Unavailable</fp-button>`}
+  />
+
+  <h3 id="forms">In a form</h3>
+  <p>
+    Set <code>type="submit"</code> or <code>type="reset"</code>. The inner native button takes part
+    in the form directly, including <code>name</code> and <code>value</code>.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<form class="demo-form" onsubmit="event.preventDefault()">
+  <fp-input label="Amount" name="amount" trailing="ZNN" required></fp-input>
+  <fp-button type="submit">Send</fp-button>
+</form>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The text is the accessible name. <code>aria-label</code> and <code>aria-labelledby</code>{" "}
+        are forwarded to the native control.
+      </li>
+      <li>Space and Enter activate it; focus shows a halo.</li>
+      <li>
+        While loading, the button sets <code>aria-busy</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

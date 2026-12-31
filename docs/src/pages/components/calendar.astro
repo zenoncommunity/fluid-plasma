@@ -1,0 +1,93 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const anatomy: [string, string, string][] = [
+  ["Header", "Month", "Names the month and holds the previous and next buttons."],
+  ["Weekdays", "Columns", "Monday to Sunday."],
+  ["fp-calendar-day", "Day", "Shows today, the pick, the range and days out of reach."],
+];
+---
+
+<ComponentDoc
+  title="Calendar"
+  lede="A month grid for picking a day or a range."
+  hero={`<fp-calendar mode="range" value="2026-12-08/2026-12-17"></fp-calendar>`}
+  preview={`<fp-calendar-day date="2026-12-14" data-playground-target></fp-calendar-day>
+<fp-calendar value="2026-12-14" data-playground-target></fp-calendar>`}
+  api={[
+    {
+      tag: "fp-calendar",
+      omit: ["text"],
+      options: {
+        mode: ["single", "range"],
+        value: ["2026-12-14", "2026-12-22", "2026-12-08/2026-12-17"],
+        month: ["none", "2026-11", "2027-01"],
+        min: ["none", "2026-12-10"],
+        max: ["none", "2026-12-18"],
+        today: ["none", "2026-12-17"],
+      },
+    },
+    {
+      tag: "fp-calendar-day",
+      omit: ["text"],
+      options: {
+        date: ["2026-12-14", "2026-12-25"],
+        range: ["none", "start", "middle", "end"],
+      },
+      note: "These controls edit the single day above the calendar in the preview.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-calendar value="2026-12-14" min="2026-12-07" max="2026-12-24"></fp-calendar>`,
+        text: "Block the days you will not accept.",
+      },
+      bad: {
+        html: `<fp-calendar value="2026-12-14"></fp-calendar>`,
+        text: "Let people pick a day and then reject it.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-input label="Birth date" placeholder="DD/MM/YYYY"></fp-input>`,
+        text: "Let people type a date far from today.",
+      },
+      bad: {
+        html: `<fp-calendar month="1990-06"></fp-calendar>`,
+        text: "Ask for a birth date by paging through months.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Calendar</strong> when the month should stay on screen. In a form, use a{" "}
+      <a href="/components/date-picker">Date picker</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="single">Single day</h3>
+  <Demo html={`<fp-calendar value="2026-12-14" max="2026-12-28"></fp-calendar>`} />
+
+  <h3 id="range">Range</h3>
+  <p>Pick one end, then the other, in either order. The value reads as start and end dates.</p>
+  <Demo html={`<fp-calendar mode="range" value="2026-12-08/2026-12-17"></fp-calendar>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Arrow keys move by day and week. Page Up and Page Down change the month, or the year with
+        Shift. Home and End jump to the ends of the week. Enter or Space picks.
+      </li>
+      <li>Every day is a button named by its full date.</li>
+      <li>
+        Today has <code>aria-current="date"</code>. Days out of reach have{" "}
+        <code>aria-disabled</code>.
+      </li>
+      <li>The month name is announced when it changes.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

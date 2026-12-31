@@ -1,0 +1,140 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const statuses = (appearance: string) =>
+  ["Neutral", "Info", "Success", "Warning", "Error"]
+    .map(
+      (name) =>
+        `<fp-badge status="${name.toLowerCase()}" appearance="${appearance}">${name}</fp-badge>`,
+    )
+    .join("\n");
+
+const chips: [type: string, text: string][] = [
+  ["address", "z1qzal…4dkp"],
+  ["contract", "z1qxem…5h3f"],
+  ["pillar", "12N11"],
+  ["token", "MX"],
+  ["hash", "a1b2…9f0c"],
+  ["momentum", "9,012,455"],
+  ["transaction", "7c3e…b41a"],
+  ["checking", "Checking"],
+  ["invalid", "Invalid"],
+  ["znn", "120 ZNN"],
+  ["qsr", "1,500 QSR"],
+  ["plasma", "84,000"],
+  ["bridge", "Bridge"],
+  ["accelerator-z", "Accelerator-Z"],
+  ["sentinel", "Sentinel"],
+  ["stake", "Stake"],
+  ["swap", "Swap"],
+  ["htlc", "HTLC"],
+  ["liquidity", "Liquidity"],
+  ["spork", "Spork"],
+  ["token-contract", "Token contract"],
+  ["sentry", "Sentry"],
+];
+---
+
+<ComponentDoc
+  title="Badge"
+  lede="A short status or count that labels something nearby."
+  hero={`<fp-badge status="success" icon="check-circle">Synced</fp-badge>
+<fp-badge status="warning" icon="clock">Pending</fp-badge>
+<fp-badge status="error">Offline</fp-badge>
+<fp-badge status="info" appearance="solid">Beta</fp-badge>
+<fp-badge appearance="outline">Epoch 412</fp-badge>`}
+  preview={`<fp-badge status="success" data-playground-target>Synced</fp-badge>`}
+  api={[
+    {
+      tag: "fp-badge",
+      omit: ["text"],
+      options: {
+        icon: ["none", "check-circle", "clock", "warning"],
+        chip: ["none", ...chips.map(([type]) => type)],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<span>Toker</span><fp-badge status="error">Offline</fp-badge>`,
+        text: "Say the status in one or two words.",
+      },
+      bad: {
+        html: `<span>Toker</span><fp-badge status="error">Not answering since the last epoch</fp-badge>`,
+        text: "Fit a sentence into a badge.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-badge status="success">Synced</fp-badge><fp-badge status="error">Offline</fp-badge>`,
+        text: "Let the word carry the status.",
+      },
+      bad: {
+        html: `<fp-badge status="success">Node</fp-badge><fp-badge status="error">Node</fp-badge>`,
+        text: "Rely on colour alone to tell states apart.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Badge</strong> for a short status or count next to the thing it describes. For a
+      message about the whole page or region, use <a href="/components/banner">Banner</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="status">Status</h3>
+  <Demo
+    html={`<fp-badge>Epoch 412</fp-badge>
+<fp-badge status="info">Beta</fp-badge>
+<fp-badge status="success">Synced</fp-badge>
+<fp-badge status="warning">Syncing</fp-badge>
+<fp-badge status="error">Offline</fp-badge>`}
+  />
+
+  <h3 id="appearance">Appearance</h3>
+  <p>
+    <code>tint</code> is the default. Use <code>solid</code> sparingly for states that need
+    attention and <code>outline</code> for metadata.
+  </p>
+  <Demo html={statuses("tint")} />
+  <Demo html={statuses("solid")} />
+  <Demo html={statuses("outline")} />
+
+  <h3 id="icon">Icon and link</h3>
+  <p>
+    <code>icon</code> adds an icon before the text. <code>href</code> turns the badge into a link.
+  </p>
+  <Demo
+    html={`<fp-badge icon="check-circle" status="success">Verified</fp-badge>
+<fp-badge icon="clock" appearance="outline">Pending</fp-badge>
+<fp-badge href="/changelog" status="info">Changelog</fp-badge>`}
+  />
+
+  <h3 id="chips">Chips</h3>
+  <p>
+    <code>chip</code> names a thing on the Network of Momentum, such as an address or a pillar. The
+    text stays yours. Checking and sentry have a dashed edge. Chips keep their dark colors in light
+    mode.
+  </p>
+  <p>
+    Import <code>@znn/fp/chips</code> once to load the marks. With the fp CLI, add{" "}
+    <code>badge-chips</code>.
+  </p>
+  <Demo
+    html={chips.map(([type, text]) => `<fp-badge chip="${type}">${text}</fp-badge>`).join("\n")}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>A chip's mark is named by its type when the text does not say it, such as "Address".</li>
+      <li>A badge is plain text. The word should say the status, not only the colour.</li>
+      <li>
+        With <code>href</code> it is a native link and shows a halo on focus.
+      </li>
+      <li>A badge does not announce changes. Update a live region when a change must be heard.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

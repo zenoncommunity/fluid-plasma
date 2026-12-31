@@ -1,0 +1,60 @@
+<a class="teaser" href="/charts" tabindex="-1" aria-hidden="true" inert>
+  <fp-liquid-line-chart data-charts-teaser effect="comet" height="150"></fp-liquid-line-chart>
+</a>
+
+<script>
+  import type { FpLiquidLineChart } from "@znn/fp";
+  import { QSR, ZNN } from "../data/charts/amount.ts";
+  import { dailyData } from "../data/charts/data.ts";
+
+  const series = [
+    { key: "znn", label: "ZNN", tone: "znn" as const, token: ZNN },
+    { key: "qsr", label: "QSR", tone: "qsr" as const, token: QSR },
+  ].map(({ token, ...item }) => ({
+    ...item,
+    rows: dailyData.rows
+      .filter((row) => row.tokenStandard === token)
+      .map((row) => ({ utcDay: row.utcDay, count: row.transactionCount })),
+  }));
+
+  let cleanup: (() => void) | null = null;
+
+  const mount = async () => {
+    cleanup?.();
+    cleanup = null;
+    const host = document.querySelector<FpLiquidLineChart>("[data-charts-teaser]");
+    if (!host) return;
+    await customElements.whenDefined("fp-liquid-line-chart");
+    if (!host.isConnected) return;
+    host.interactive = false;
+    host.formatAxis = () => "";
+    host.data = series;
+    const replay = () => host.replay();
+    const tile = host.closest(".showcase-tile");
+    tile?.addEventListener("pointerenter", replay);
+    cleanup = () => {
+      tile?.removeEventListener("pointerenter", replay);
+    };
+  };
+
+  document.addEventListener("astro:page-load", () => {
+    void mount();
+  });
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>
+
+<style is:global>
+  .teaser {
+    display: block;
+    inline-size: 100%;
+    pointer-events: none;
+  }
+
+  .teaser fp-liquid-line-chart > :not(.ct-stage),
+  .teaser fp-liquid-line-chart :is(text, .ct-grid) {
+    display: none;
+  }
+</style>

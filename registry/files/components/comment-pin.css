@@ -1,0 +1,122 @@
+/** design/fluid-plasma.figcraft: "13.06 Comment pin". A 32px pin and a 260px thread. */
+@scope (fp-comment-pin) {
+  :scope {
+    --fp-popover-radius: 1.375rem;
+  }
+
+  [data-fp-part="pin"] {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font: 400 var(--fp-ui-fsize-caption) / 1 var(--fp-font-code);
+    cursor: pointer;
+  }
+
+  [data-fp-part="pin"]:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  :scope[unread] [data-fp-part="pin"],
+  :scope[open] [data-fp-part="pin"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  :scope[resolved] [data-fp-part="glyph"] {
+    color: var(--fp-ink-success);
+  }
+
+  :scope[resolved][open] [data-fp-part="glyph"] {
+    color: inherit;
+  }
+
+  [data-fp-part="pin"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="panel"] {
+    gap: 0.5rem;
+    padding: 0.875rem;
+  }
+
+  [data-fp-part="pointer"] {
+    display: none;
+  }
+
+  [data-fp-part="reply"] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 2.125rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.75rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+    caret-color: var(--fp-accent-brand);
+    caret-shape: block;
+    font: 450 var(--fp-ui-fsize-small) / 1 var(--fp-font-body);
+  }
+
+  [data-fp-part="reply"]::placeholder {
+    color: var(--fp-ink-text);
+  }
+
+  [data-fp-part="reply"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+}
+
+@scope (fp-comment-pin) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="pin"] {
+      transition:
+        background-color 140ms var(--fp-motion-ease-snap),
+        color 140ms var(--fp-motion-ease-snap),
+        box-shadow 140ms var(--fp-motion-ease-snap),
+        transform 140ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="pin"]:active {
+      transform: scale(0.94);
+    }
+
+    :scope [data-fp-part="reply"] {
+      transition: box-shadow 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="layer"][data-shown] > [data-fp-part="panel"] {
+      transform-origin: left center;
+      animation: fp-pin-pop 180ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="layer"][data-shown][data-side="top"] > [data-fp-part="panel"] {
+      transform-origin: bottom center;
+    }
+
+    :scope [data-fp-part="layer"][data-shown][data-side="bottom"] > [data-fp-part="panel"] {
+      transform-origin: top center;
+    }
+
+    :scope [data-fp-part="layer"][data-shown][data-side="left"] > [data-fp-part="panel"] {
+      transform-origin: right center;
+    }
+  }
+}
+
+@keyframes fp-pin-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}

@@ -1,0 +1,227 @@
+/*
+  design/fluid-plasma.figcraft: "10.02 Card". A borderless ink squircle with
+  the curved top light, 24px of padding and flush media.
+*/
+@scope (fp-card) {
+  :scope {
+    --_pad: 1.5rem;
+    --_halo: 0 0 0 0 transparent;
+    --_light: var(--fp-top-light);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    position: relative;
+    padding: var(--_pad);
+    overflow: clip;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+    outline: 1px solid transparent;
+    background: var(--fp-ink);
+    box-shadow: var(--_light), var(--_halo);
+    color: var(--fp-ink-text);
+    color-scheme: dark;
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-field);
+  }
+
+  :scope[surface="orbit"] {
+    --_light: var(--fp-shadow-1);
+
+    background: var(--fp-orbit-1);
+    color: var(--fp-text-default);
+    color-scheme: inherit;
+  }
+
+  :scope > [slot="media"] {
+    order: -1;
+    position: relative;
+    margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--fp-radius-xl) var(--fp-radius-xl) 0 0;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  :scope[surface="orbit"] > [slot="media"] {
+    background: var(--fp-orbit-2);
+  }
+
+  :scope > [slot="media"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: var(--_light);
+    pointer-events: none;
+  }
+
+  :scope > [slot="media"] :is(img, video),
+  :scope > :is(img, video)[slot="media"] {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  :scope > :is(p, h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  :scope > [slot="header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--fp-font-heading);
+    font-size: 1.25rem;
+    font-weight: var(--fp-weight-regular);
+    line-height: 1.3;
+    text-wrap: balance;
+    color: var(--fp-ink-text-strong);
+  }
+
+  :scope[surface="orbit"] > [slot="header"] {
+    color: var(--fp-text-strong);
+  }
+
+  :scope > [slot="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+  }
+
+  :scope[selected] {
+    --_halo: var(--fp-halo-ink-focus);
+
+    outline-width: 2px;
+  }
+
+  :scope[selected]:not(:has(> [slot="header"]))::after,
+  :scope[selected] > [slot="header"]::after {
+    content: "\2713" / "Selected";
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  :scope[selected]:not(:has(> [slot="header"]))::after {
+    position: absolute;
+    inset-block-start: var(--_pad);
+    inset-inline-end: var(--_pad);
+  }
+
+  :scope[interactive] {
+    transition:
+      translate var(--fp-motion-base) var(--fp-motion-ease-out),
+      background-color var(--fp-motion-base) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :scope[interactive]:hover {
+    background: var(--fp-ink-hover);
+    box-shadow: var(--_light), var(--_halo), var(--fp-shadow-3);
+  }
+
+  :scope[interactive][surface="orbit"]:hover {
+    background: var(--fp-orbit-2);
+  }
+
+  :scope[interactive]:has(a:focus-visible) {
+    --_halo: var(--fp-halo-ink-focus);
+
+    outline-width: 2px;
+  }
+
+  :scope[interactive][surface="orbit"]:has(a:focus-visible) {
+    --_halo: var(--fp-halo-page-focus);
+  }
+
+  :scope[interactive][selected]:has(a:focus-visible) {
+    outline: 2px solid var(--fp-focus-ring);
+    outline-offset: 0.5rem;
+  }
+
+  :scope[interactive] a:only-of-type::after,
+  :scope[interactive] a[data-primary]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  :scope[interactive] a:focus-visible {
+    outline: none;
+  }
+
+  :scope[loading] > :not(.bones, [slot="media"]),
+  :scope[loading] > [slot="media"] > * {
+    display: none;
+  }
+
+  :scope[loading] > :is(img, video)[slot="media"] {
+    visibility: hidden;
+  }
+
+  .bones {
+    display: grid;
+    justify-items: start;
+    gap: 0.625rem;
+  }
+
+  .bones i {
+    display: block;
+    inline-size: 12.5rem;
+    max-inline-size: 100%;
+    block-size: 0.875rem;
+    border-radius: calc(var(--fp-radius-s) * 0.6);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  :scope[surface="orbit"] .bones i {
+    background: var(--fp-border-subtle);
+  }
+
+  .bones i:nth-child(1) {
+    inline-size: 6.875rem;
+    block-size: 1.25rem;
+  }
+
+  .bones i:nth-child(3) {
+    inline-size: 10rem;
+  }
+
+  .bones i:nth-child(4) {
+    inline-size: 4.5rem;
+    block-size: 1.9375rem;
+    margin-block-start: 0.375rem;
+    border-radius: calc(var(--fp-radius-s) * 1.5);
+  }
+}
+
+@scope (fp-card) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope[interactive] {
+      transition:
+        transform 220ms var(--fp-motion-ease-snap),
+        background-color 220ms ease,
+        box-shadow 220ms var(--fp-motion-ease-snap);
+    }
+
+    :scope[interactive]:active {
+      transform: scale(0.99);
+      transition-duration: 160ms;
+    }
+  }
+}

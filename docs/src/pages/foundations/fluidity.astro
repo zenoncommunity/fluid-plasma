@@ -1,0 +1,287 @@
+---
+import FluidViewport from "../../components/FluidViewport.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+import "../../styles/fluid-lab.css";
+
+const roles = [
+  ["Title", "--fp-fsize-1-2"],
+  ["Body", "--fp-fsize-0"],
+  ["Caption", "--fp-fsize--1"],
+  ["Padding", "--fp-space-l-xl"],
+  ["Gap", "--fp-space-s-m"],
+];
+---
+
+<DocLayout
+  title="Fluidity"
+  heading="Fluidity"
+  lede="Type and space scale smoothly with the viewport, and surfaces in Fluid Plasma stretch, merge and settle between states."
+  description="Interactive showcase of Fluid Plasma: fluid type and space, and liquid motion for action buttons, loaders, popovers, card stacks, progress tracks and filter chips."
+>
+  <div>
+    <h2 id="type-and-space">Type and space</h2>
+    <p>
+      Type and space tokens at work, with a square marking the padding and another the gap. Drag the
+      slider to see it at any viewport width. The full tables are on{" "}
+      <a href="/tokens/typography">Typography</a> and <a href="/tokens/spacing">Spacing</a>.
+    </p>
+    <FluidViewport />
+    <div data-fluid-reserve>
+      <div class="fs-draft" data-fs-draft-specimen>
+        <div class="fs-specimen" data-fluid-scope>
+          <div class="fs-specimen-body">
+            <p class="fs-specimen-title">Pillars and sentinels</p>
+            <p class="fs-specimen-text">Delegate ZNN to a pillar and follow its rewards.</p>
+            <p class="fs-specimen-caption">Updated 2 minutes ago</p>
+          </div>
+        </div>
+        <svg class="fs-draft-svg" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <ul class="fs-roles">
+      {roles.map(([role, token]) => (
+        <li>
+          <span>{role}</span>
+          <fp-copy-text value={token} display={token} label={`Copy ${token}`} />
+          <span class="fs-now">
+            <span class="fs-delta" data-fs-delta={token} aria-hidden="true" />
+            <span class="fs-num">
+              <span data-fluid-value={token} />
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <h2 id="liquid-button">Action button</h2>
+  <p>Confirmation stays inside the control instead of jumping to a distant toast.</p>
+  <div class="flab-stage">
+    <div class="flab-button-host" data-flab-button>
+      <button type="button">Send</button>
+    </div>
+    <div class="flab-actions">
+      <fp-button size="s" variant="secondary" data-flab-btn="press">
+        {" "}
+        Press{" "}
+      </fp-button>
+      <fp-button size="s" variant="secondary" data-flab-btn="done">
+        {" "}
+        Done{" "}
+      </fp-button>
+      <fp-button size="s" variant="secondary" data-flab-btn="reset">
+        {" "}
+        Reset{" "}
+      </fp-button>
+    </div>
+  </div>
+
+  <h2 id="blob-loaders">Loaders</h2>
+  <p>Three organic rhythms tuned for network sync, signing, and background work.</p>
+  <div class="flab-spinners">
+    <div class="flab-spinner-cell">
+      <fp-spinner variant="droplet" size="xl" tone="accent" label="Droplet"></fp-spinner>
+      <code>droplet</code>
+    </div>
+    <div class="flab-spinner-cell">
+      <fp-spinner variant="pair" size="xl" tone="accent" label="Pair"></fp-spinner>
+      <code>pair</code>
+    </div>
+    <div class="flab-spinner-cell flab-tone-quasar">
+      <fp-spinner variant="moon" size="xl" tone="current" label="Moon"></fp-spinner>
+      <code>moon</code>
+    </div>
+    <div class="flab-spinner-cell flab-tone-plasma">
+      <fp-spinner variant="droplet" size="xl" tone="current" label="Plasma droplet"></fp-spinner>
+      <code>plasma</code>
+    </div>
+  </div>
+
+  <h2 id="drop-popover">Popovers</h2>
+  <p>Anchored surfaces stay tied to the control that opened them.</p>
+  <div class="flab-stage">
+    <div class="flab-popover-host" data-flab-popover>
+      <button type="button" class="flab-popover-trigger">
+        Plasma
+      </button>
+      <div class="flab-popover-panel">
+        <strong>Plasma is low</strong>
+        <span>Fuse QSR to keep transactions feeless across the network.</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="card-stack">Card stack</h2>
+  <p>Pull a card free to inspect it without losing your place in the stack.</p>
+  <div class="flab-stage">
+    <div class="flab-stack" data-flab-stack>
+      <article class="flab-card" data-fp-card>
+        <span class="flab-card-tag">ZNN</span>
+        <strong>1,420.00</strong>
+        <span>Delegated to Pillar</span>
+      </article>
+      <article class="flab-card" data-fp-card>
+        <span class="flab-card-tag flab-card-tag--quasar">QSR</span>
+        <strong>8,640.00</strong>
+        <span>Fused for Plasma</span>
+      </article>
+      <article class="flab-card" data-fp-card>
+        <span class="flab-card-tag flab-card-tag--plasma">NoM</span>
+        <strong>#9,412,801</strong>
+        <span>Synced momentum</span>
+      </article>
+    </div>
+  </div>
+
+  <h2 id="liquid-progress">Progress</h2>
+  <p>Long-running work reads like a live stream instead of a frozen bar.</p>
+  <div class="flab-stage flab-stage--col">
+    <fp-progress-bar
+      data-flab-progress="channel"
+      variant="channel"
+      label="Syncing momentums"
+      value="64"
+    ></fp-progress-bar>
+    <fp-progress-bar
+      data-flab-progress="feed"
+      variant="feed"
+      label="Verifying proofs"
+      value="42"
+    ></fp-progress-bar>
+    <div class="flab-actions">
+      <fp-button size="s" variant="secondary" data-flab-prog="start">
+        {" "}
+        Start{" "}
+      </fp-button>
+      <fp-button size="s" variant="secondary" data-flab-prog="running">
+        {" "}
+        Running{" "}
+      </fp-button>
+      <fp-button size="s" variant="secondary" data-flab-prog="complete">
+        {" "}
+        Complete{" "}
+      </fp-button>
+      <fp-button size="s" variant="secondary" data-flab-prog="indeterminate">
+        Indeterminate
+      </fp-button>
+    </div>
+  </div>
+
+  <h2 id="chip-necks">Filter chips</h2>
+  <p>Adjacent filters fuse into one selection so active state reads at a glance.</p>
+  <div class="flab-stage">
+    <div class="flab-chips" data-flab-chips></div>
+  </div>
+</DocLayout>
+
+<script>
+  import { mountCardStack } from "../../../../packages/components/src/runtime/motion/card-stack.ts";
+  import { mountDropPopover } from "../../../../packages/components/src/runtime/motion/drop-popover.ts";
+  import { mountLiquidButton } from "../../../../packages/components/src/runtime/motion/liquid-button.ts";
+  import { mountLiquidChips } from "../../../../packages/components/src/runtime/motion/liquid-neck.ts";
+
+  const disposers: (() => void)[] = [];
+
+  function cleanup() {
+    for (const dispose of disposers.splice(0)) dispose();
+  }
+
+  function mountLab() {
+    cleanup();
+
+    const buttonHost = document.querySelector<HTMLElement>("[data-flab-button]");
+    if (buttonHost) {
+      let autoTimer = 0;
+      const handle = mountLiquidButton(buttonHost, {
+        onPress: () => {
+          window.clearTimeout(autoTimer);
+          autoTimer = window.setTimeout(() => handle.done(), 1400);
+        },
+      });
+      disposers.push(() => {
+        window.clearTimeout(autoTimer);
+        handle.dispose();
+      });
+
+      const onAction = (event: Event) => {
+        const target = (event.target as Element).closest<HTMLElement>("[data-flab-btn]");
+        if (!target) return;
+        window.clearTimeout(autoTimer);
+        const cmd = target.dataset.flabBtn;
+        if (cmd === "press") handle.press();
+        else if (cmd === "done") handle.done();
+        else if (cmd === "reset") handle.reset();
+      };
+      document.addEventListener("click", onAction);
+      disposers.push(() => document.removeEventListener("click", onAction));
+    }
+
+    const popoverHost = document.querySelector<HTMLElement>("[data-flab-popover]");
+    if (popoverHost) {
+      const trigger = popoverHost.querySelector<HTMLButtonElement>(".flab-popover-trigger");
+      const panel = popoverHost.querySelector<HTMLElement>(".flab-popover-panel");
+      if (trigger && panel) {
+        const handle = mountDropPopover(trigger, panel, { variant: "fall", corner: 20 });
+        disposers.push(() => handle.dispose());
+      }
+    }
+
+    const stackHost = document.querySelector<HTMLElement>("[data-flab-stack]");
+    if (stackHost) {
+      const handle = mountCardStack(stackHost);
+      disposers.push(() => handle.dispose());
+    }
+
+    const chipsHost = document.querySelector<HTMLElement>("[data-flab-chips]");
+    if (chipsHost) {
+      const handle = mountLiquidChips(chipsHost, {
+        items: [
+          { name: "Transfers", count: 9 },
+          { name: "Staking", count: 7 },
+          { name: "Plasma", count: 5 },
+        ],
+        total: 24,
+      });
+      disposers.push(() => handle.dispose());
+    }
+
+    const bars = [...document.querySelectorAll<HTMLElement>("[data-flab-progress]")];
+    if (bars.length) {
+      let progTimer = 0;
+      const stopProg = () => {
+        window.clearInterval(progTimer);
+        progTimer = 0;
+      };
+      disposers.push(stopProg);
+
+      const onProg = (event: Event) => {
+        const target = (event.target as Element).closest<HTMLElement>("[data-flab-prog]");
+        if (!target) return;
+        const mode = target.dataset.flabProg;
+        stopProg();
+        for (const bar of bars) bar.removeAttribute("status");
+        if (mode === "indeterminate") {
+          for (const bar of bars) bar.setAttribute("indeterminate", "");
+          return;
+        }
+        for (const bar of bars) bar.removeAttribute("indeterminate");
+        if (mode === "start" || mode === "complete") {
+          const val = mode === "complete" ? "100" : "0";
+          for (const bar of bars) bar.setAttribute("value", val);
+          return;
+        }
+        let current = 8;
+        for (const bar of bars) bar.setAttribute("value", String(current));
+        progTimer = window.setInterval(() => {
+          current = Math.min(100, current + 7);
+          for (const bar of bars) bar.setAttribute("value", String(current));
+          if (current >= 100) stopProg();
+        }, 220);
+      };
+      document.addEventListener("click", onProg);
+      disposers.push(() => document.removeEventListener("click", onProg));
+    }
+  }
+
+  document.addEventListener("astro:before-swap", cleanup);
+  document.addEventListener("astro:page-load", mountLab);
+</script>

@@ -1,0 +1,101 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const card = `  <span style="display: flex; align-items: center; gap: var(--fp-space-2xs)"><fp-avatar label="12N11"></fp-avatar><span><strong>12N11</strong><br />z1qzal6…xp4s</span></span>
+  <span style="display: flex; justify-content: space-between">Balance <strong>${tokenAmount("340")}</strong></span>
+  <span style="display: flex; justify-content: flex-end"><fp-button variant="nested" size="s">Copy</fp-button></span>`;
+const hoverCard = (attributes: string, anchor: string) => `<fp-hover-card${attributes}>
+  <a slot="trigger" href="#${anchor}">z1qzal6…xp4s</a>
+${card}
+</fp-hover-card>`;
+const preview = (body: string) =>
+  `<fp-surface surface="ink" radius="m" style="max-inline-size: 16rem"><strong>12N11</strong><br />${body}</fp-surface>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot=trigger", "Link or word", "What the card describes."],
+  ["Heading", "Title", "Optional. Set with heading. Comes with a close button."],
+  ["(default)", "Card content", "A short preview of the destination."],
+  ["Placeholder", "Loading", "Three lines that stand in while loading is set."],
+];
+---
+
+<ComponentDoc
+  title="Hover card"
+  lede="A preview of what a link points to."
+  hero={`<div style="padding-block-end: calc(var(--fp-space-2xl) * 3)">${hoverCard(" open", "usage")}</div>`}
+  preview={hoverCard(" data-playground-target", "usage")}
+  api={[
+    {
+      tag: "fp-hover-card",
+      omit: ["text"],
+      options: { placement: ["bottom", "top", "right", "left"] },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: preview(`Balance ${tokenAmount("340")}`),
+        text: "Preview what the destination page already shows.",
+      },
+      bad: {
+        html: preview("Sending to this pillar cannot be undone."),
+        text: "Put a warning there. Some readers never open it.",
+      },
+    },
+    {
+      good: {
+        html: preview(`Balance ${tokenAmount("340")}<br />Weight 18.4%`),
+        text: "Keep it to a few facts.",
+      },
+      bad: {
+        html: preview(
+          `Balance ${tokenAmount("340")}<br />Weight 18.4%<br />Produced 8,912 momentums since it joined the network, with rewards shared with delegators every epoch and a record of past changes.`,
+        ),
+        text: "Copy the whole page into the card.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Hover card</strong> to preview an account, pillar or token behind a link. For a
+      panel the reader opens with a click, use <a href="/components/popover">Popover</a>. For a few
+      words, use <a href="/components/tooltip">Tooltip</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="placement">Placement</h3>
+  <Demo
+    layout="center"
+    html={`${hoverCard("", "placement")}\n${hoverCard(` placement="top"`, "placement")}`}
+  />
+
+  <h3 id="loading">Loading</h3>
+  <p>
+    Set <code>loading</code> while you fetch the content. The card shows placeholder lines.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-hover-card loading>
+  <a slot="trigger" href="#loading">z1qpq8d…m3ke</a>
+</fp-hover-card>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The card opens after the pointer rests or when the link takes keyboard focus. It stays while
+        the pointer moves into it.
+      </li>
+      <li>Escape closes it. Focus does not move into it on its own.</li>
+      <li>
+        While loading it sets <code>aria-busy</code> and announces Loading.
+      </li>
+      <li>On touch, a tap on a link follows the link. Do not put essential facts in the card.</li>
+      <li>With reduced motion the liquid drop is drawn still.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

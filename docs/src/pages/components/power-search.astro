@@ -1,0 +1,154 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const type = { key: "type", label: "Type", options: ["Send", "Receive"] };
+const amount = {
+  key: "amount",
+  label: "Amount",
+  type: "number",
+  operators: ["is", "over", "under"],
+};
+const fields = JSON.stringify([
+  type,
+  { key: "token", label: "Token", options: ["ZNN", "QSR"] },
+  amount,
+  { key: "address", label: "Address" },
+]);
+const shortFields = JSON.stringify([type, amount]);
+const value = JSON.stringify([
+  { field: "type", operator: "is", value: "Send" },
+  { field: "amount", operator: "over", value: "100" },
+]);
+const base = `placeholder="Filter transactions" fields='${fields}'`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-power-search fields='${shortFields}' value='[{"field":"amount","operator":"over","value":"100"}]'></fp-power-search>`,
+      ),
+      text: "Label fields with words people know.",
+    },
+    bad: {
+      html: fill(
+        `<fp-power-search fields='[{"key":"amount","label":"amt_znn"}]' value='[{"field":"amount","operator":"over","value":"100"}]'></fp-power-search>`,
+      ),
+      text: "Show internal field names.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-search-box placeholder="Search help" value="plasma"></fp-search-box>`),
+      text: "Use a search box for plain text.",
+    },
+    bad: {
+      html: fill(
+        `<fp-power-search placeholder="Search help" fields='[{"key":"text","label":"Text"}]' value='[{"field":"text","operator":"is","value":"plasma"}]'></fp-power-search>`,
+      ),
+      text: "Turn plain text search into filters.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["search field", "Entry", "Finds a field to filter by."],
+  ["field list", "Suggestions", "One entry per field."],
+  ["editor", "Comparison and value", "Has Apply and Cancel."],
+  ["fp-token", "Applied filter", "Press to edit. The component creates them."],
+  ["clear button", "Action", "Removes every filter."],
+];
+---
+
+<ComponentDoc
+  title="Power search"
+  lede="Builds a search out of exact filters."
+  hero={column(`<fp-power-search label="Transactions" ${base} value='${value}'></fp-power-search>`)}
+  heroLayout="stack"
+  preview={`<fp-power-search data-playground-target label="Transactions" placeholder="Filter transactions" fields='${shortFields}' value='${value}'></fp-power-search>
+<div><fp-token data-playground-target removable>Type is Send</fp-token></div>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-power-search",
+      omit: ["text"],
+      options: {
+        value: ["[]", value],
+        fields: [shortFields, `[{"key":"address","label":"Address"}]`],
+      },
+      note: "These controls edit the search.",
+    },
+    {
+      tag: "fp-token",
+      omit: ["text"],
+      options: {
+        tone: ["neutral", "zen", "quasar"],
+        size: ["s", "m"],
+        icon: ["none", "zenon-syrius", "user", "zenon-explore"],
+      },
+      note: "These controls edit the separate token, not the ones inside the search.",
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Power search</strong> when people filter a large list by exact fields, such as
+      transactions. For plain text use <a href="/components/search-box">Search box</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      <code>fields</code> sets what can be filtered. Each applied filter becomes a{" "}
+      <a href="/components/token">Token</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>The value is a JSON array of filters.</p>
+  <Demo layout="stack" html={`<fp-power-search ${base} value='${value}'></fp-power-search>`} />
+
+  <h3 id="keyboard">Keyboard</h3>
+  <p>
+    Arrow keys move through fields and Enter picks one. Enter applies the filter and Escape cancels.
+    Press a token to edit it. On an empty search, Backspace marks the last filter and a second press
+    removes it.
+  </p>
+
+  <h3 id="states">Empty and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-power-search ${base}></fp-power-search>
+<fp-power-search ${base} value='${value}' disabled></fp-power-search>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The search field is a combobox. Without a <code>label</code>, the placeholder is its name.
+      </li>
+      <li>The editor is a group named after the field. Each of its controls has a name.</li>
+      <li>Each token has a button to edit it and a button to remove it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountSearchPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
+    const token = stage?.querySelector<HTMLElement>(":scope > div > fp-token");
+    const holder = token?.parentElement;
+    if (!root || !holder || !token || root.hasAttribute("data-search-bound")) return;
+    root.setAttribute("data-search-bound", "");
+    root.addEventListener("playground-reset", () => holder.append(token));
+  }
+
+  mountSearchPlayground();
+  document.addEventListener("astro:page-load", mountSearchPlayground);
+</script>

@@ -1,0 +1,39 @@
+@scope (fp-liquid-line-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-blobline {
+    pointer-events: none;
+  }
+
+  .ct-blobline-halos {
+    opacity: 0.24;
+  }
+
+  .ct-blobline[data-focus] .ct-glow {
+    opacity: 0;
+  }
+
+  .ct-blobline-table summary {
+    min-block-size: 2rem;
+    align-content: center;
+    color: var(--fp-text-muted);
+    cursor: pointer;
+  }
+
+  .ct-blobline-rows {
+    max-block-size: 16rem;
+    overflow: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ct-blobline-window {
+      transition: x var(--fp-motion-base) var(--fp-motion-ease-out);
+    }
+
+    .ct-blobline .ct-glow {
+      transition: opacity var(--fp-motion-base) var(--fp-motion-ease-out);
+    }
+  }
+}

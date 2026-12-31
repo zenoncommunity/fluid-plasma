@@ -1,0 +1,183 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const stake = `<fp-code language="ts" numbered>
+export function stake(amount: number) {
+  return client.send("stake.deposit", { amount });
+}
+</fp-code>`;
+const preview = `<fp-code language="ts" rows="4" data-playground-target>
+const client = connect("wss://node.example");
+const summary = "This line is written long on purpose, so you can see how wrapping differs from scrolling.";
+const height = await client.ledger.getFrontierMomentum();
+const account = await client.ledger.getAccountInfoByAddress(address);
+client.close();
+console.log(height, account, summary);
+</fp-code>`;
+const sh = (code: string, attributes = "") =>
+  `<fp-code language="sh" nocopy${attributes}>${code}</fp-code>`;
+---
+
+<ComponentDoc
+  title="Code"
+  lede="A block or inline piece of code with syntax highlighting."
+  hero={stake}
+  heroLayout="stack"
+  preview={preview}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-code",
+      options: { language: ["html", "css", "js", "ts", "sh", "json"] },
+    },
+  ]}
+  anatomy={[
+    ["gutter", "Line numbers", "Shown with numbered."],
+    ["scroller", "Code", "Your text, as one real text node."],
+    ["copy", "Button", "Copies the code. Hidden by nocopy."],
+    ["more", "Button", "Shows the rest of a long block."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: sh(`fp init
+fp add button`),
+        text: "Keep snippets runnable as shown.",
+      },
+      bad: {
+        html: sh(`fp init
+...
+fp add button`),
+        text: "Cut lines out, so the snippet no longer pastes.",
+      },
+    },
+    {
+      good: {
+        html: sh(`export API_KEY="$ZNN_API_KEY"`, ` type="single"`),
+        text: "Read secrets from the environment.",
+      },
+      bad: {
+        html: sh(`export API_KEY="9f3c1a7e5b2d"`, ` type="single"`),
+        text: "Paste a secret, even a fake one.",
+      },
+    },
+    {
+      good: {
+        html: `<span>Run <fp-code type="inline" language="sh">fp init</fp-code> once per project.</span>`,
+        text: "Use inline code inside a sentence.",
+      },
+      bad: {
+        html: `<span>Run</span>${sh("fp init")}<span>once per project.</span>`,
+        text: "Break a sentence with a block.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Code</strong> for commands, snippets and short mentions of code. To compare two
+      versions of a file, use <a href="/components/code-diff">Code diff</a>. For keys to press, use{" "}
+      <a href="/components/kbd">Kbd</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    Write the code inside the element, the way you would inside a <code>&lt;pre&gt;</code>. Common
+    indentation is removed. Add <code>numbered</code> for line numbers.
+  </p>
+  <Demo html={stake} />
+
+  <h3 id="languages">Languages</h3>
+  <p>
+    <code>language</code> accepts <code>html</code>, <code>css</code>, <code>js</code>,{" "}
+    <code>ts</code>, <code>sh</code> or <code>json</code>. Anything else renders as plain text.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-code type="single" language="sh">fp add button input</fp-code>
+<fp-code type="single" language="css">.panel { background: var(--fp-ink); }</fp-code>
+<fp-code type="single" language="json">{ "name": "@znn/fp", "private": true }</fp-code>`}
+  />
+
+  <h3 id="single-and-inline">Single line and inline</h3>
+  <p>
+    <code>type="single"</code> is one scrolling line, for a command or a URL.
+  </p>
+  <Demo
+    html={`<fp-code type="single" language="sh">npm install --save-exact @elenajs/core prismjs</fp-code>`}
+  />
+  <p>
+    <code>type="inline"</code> drops the frame and copy button, for a short mention such as{" "}
+    <fp-code type="inline" language="sh">
+      {" "}
+      fp add code{" "}
+    </fp-code>
+    .
+  </p>
+
+  <h3 id="numbered-and-wrap">Wrapping</h3>
+  <p>
+    <code>wrap</code> breaks long lines instead of scrolling. It suits URLs and long strings, and is
+    worse for code where indentation matters.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-code language="sh">fp add button</fp-code>
+<fp-code language="ts" wrap>const message = "This line is written long on purpose so you can see it wrap instead of scrolling off the right edge.";</fp-code>`}
+  />
+
+  <h3 id="collapsing">Collapsing long snippets</h3>
+  <p>
+    Past <code>rows</code> lines (15 by default), multi-line code collapses behind a "Show more"
+    button. Set <code>rows="0"</code> to never collapse.
+  </p>
+  <Demo
+    html={`<fp-code language="ts" numbered>
+export const HIGHLIGHT_GROUPS = [
+  "comment",
+  "punctuation",
+  "tag",
+  "attribute",
+  "string",
+  "keyword",
+  "function",
+  "value",
+  "property",
+] as const;
+
+export type HighlightGroup = (typeof HIGHLIGHT_GROUPS)[number];
+
+function groupOf(token) {
+  return GROUP_BY_TYPE[token.type];
+}
+</fp-code>`}
+  />
+
+  <h3 id="copy">Copy</h3>
+  <p>
+    Block and single line code get a copy button unless you set <code>nocopy</code>. It copies the
+    code and fires <code>code-copy</code>.
+  </p>
+  <Demo html={sh(`echo "no copy button here"`)} />
+
+  <h3 id="how-it-highlights">How it highlights</h3>
+  <p>
+    Highlighting uses the{" "}
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API">
+      CSS Custom Highlight API
+    </a>
+    , so the code stays one plain text node with no spans added. It loads when the element becomes
+    visible. Browsers without the API show plain code with its indentation kept.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Code is one real text node, so it is read and selected as written.</li>
+      <li>A long line can be scrolled with the keyboard. The scroll area takes focus.</li>
+      <li>Line numbers are hidden from assistive technology.</li>
+      <li>After a copy, a status region announces "Copied" or "Couldn't copy".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

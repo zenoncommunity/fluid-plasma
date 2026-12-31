@@ -1,0 +1,115 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const anatomy: [string, string, string][] = [
+  [
+    "fp-radio-group",
+    "Group",
+    "Shows the group name and message. Copies name and disabled to every radio.",
+  ],
+  ["fp-radio", "Option", "One native radio with its label."],
+  ["Message", "Help or error", "Sits under the options and describes the group."],
+];
+---
+
+<ComponentDoc
+  title="Radio"
+  lede="Picks exactly one option from a small set."
+  hero={`<fp-radio-group label="Network" name="radio-hero" help="Plasma covers the fee on Mainnet.">
+  <fp-radio value="main" checked>Mainnet</fp-radio>
+  <fp-radio value="test">Testnet</fp-radio>
+  <fp-radio value="local">Local node</fp-radio>
+</fp-radio-group>`}
+  preview={`<fp-radio name="radio-preview" value="main" data-playground-target>Mainnet</fp-radio>
+<fp-radio name="radio-preview" value="test">Testnet</fp-radio>`}
+  api={[{ tag: "fp-radio", note: "These controls edit the first radio in the preview." }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-switch checked>Reward alerts</fp-switch>`,
+        text: "Use a switch for on or off.",
+      },
+      bad: {
+        html: `<fp-radio name="radio-rule-single" checked>Reward alerts</fp-radio>`,
+        text: "Use one radio alone. It cannot be turned off.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-radio-group label="Network" name="radio-rule-do"><fp-radio value="main" checked>Mainnet</fp-radio><fp-radio value="test">Testnet</fp-radio></fp-radio-group>`,
+        text: "Start with the safe option picked.",
+      },
+      bad: {
+        html: `<fp-radio-group label="Network" name="radio-rule-dont"><fp-radio value="main">Mainnet</fp-radio><fp-radio value="test">Testnet</fp-radio></fp-radio-group>`,
+        text: "Leave every option empty when there is a safe default.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Radio</strong> for two to five options that people should compare at a glance. For
+      longer lists, use a <a href="/components/select">Select</a>. To pick several, use a{" "}
+      <a href="/components/checkbox">Checkbox</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="group">Group</h3>
+  <p>
+    Wrap radios in <code>fp-radio-group</code> to give the set a name with <code>label</code>. Its{" "}
+    <code>name</code> is copied to every radio inside.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-radio-group label="Network" name="network">
+  <fp-radio value="main" checked>Mainnet</fp-radio>
+  <fp-radio value="test">Testnet</fp-radio>
+  <fp-radio value="local" disabled>Local node (offline)</fp-radio>
+</fp-radio-group>`}
+  />
+
+  <h3 id="horizontal">Horizontal</h3>
+  <Demo
+    html={`<fp-radio-group label="Period" name="period" orientation="horizontal">
+  <fp-radio value="day" checked>Day</fp-radio>
+  <fp-radio value="week">Week</fp-radio>
+  <fp-radio value="month">Month</fp-radio>
+</fp-radio-group>`}
+  />
+
+  <h3 id="states">Help, error and disabled</h3>
+  <p>
+    <code>help</code> and <code>error</code> sit under the options. <code>disabled</code> on the
+    group disables every radio inside.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-radio-group label="Fee" name="fee" help="Plasma covers the fee on Mainnet.">
+  <fp-radio value="plasma" checked>Plasma</fp-radio>
+  <fp-radio value="pow">Proof of work</fp-radio>
+</fp-radio-group>
+<fp-radio-group label="Speed" name="speed" error="Pick a speed.">
+  <fp-radio value="normal">Normal</fp-radio>
+  <fp-radio value="fast">Fast</fp-radio>
+</fp-radio-group>
+<fp-radio-group label="Node" name="node" disabled>
+  <fp-radio value="public" checked>Public</fp-radio>
+  <fp-radio value="own">Own node</fp-radio>
+</fp-radio-group>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Radios with the same name form a group. The browser handles arrow keys and picks one.</li>
+      <li>
+        <code>fp-radio-group</code> has the radio group role and takes its name from{" "}
+        <code>label</code>.
+      </li>
+      <li>
+        Without text, set <code>aria-label</code> on the radio.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

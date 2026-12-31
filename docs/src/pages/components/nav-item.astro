@@ -1,0 +1,68 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Nav item"
+  lede="One destination in a navigation bar."
+  hero={`<fp-nav-item href="#usage" current>Explorer</fp-nav-item>
+<fp-nav-item href="#usage">Wallet</fp-nav-item>
+<fp-nav-item href="#usage">Pillars</fp-nav-item>
+<fp-nav-item expandable>Network</fp-nav-item>`}
+  preview={`<fp-nav-item data-playground-target expandable>Network</fp-nav-item>`}
+  api={[{ tag: "fp-nav-item", options: { href: ["none", "#fp-nav-item"] } }]}
+  rules={[
+    {
+      good: {
+        html: `<fp-nav-item href="#usage">Explorer</fp-nav-item><fp-nav-item href="#usage">Wallet</fp-nav-item>`,
+        text: "Name the destination in a word or two.",
+      },
+      bad: {
+        html: `<fp-nav-item href="#usage">Click here to explore the network</fp-nav-item>`,
+        text: "Write a sentence as a destination.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-nav-item href="#usage" current>Explorer</fp-nav-item><fp-nav-item href="#usage">Wallet</fp-nav-item>`,
+        text: "Mark only the section in front of the reader.",
+      },
+      bad: {
+        html: `<fp-nav-item href="#usage" current>Explorer</fp-nav-item><fp-nav-item href="#usage" current>Wallet</fp-nav-item>`,
+        text: "Mark two sections as current.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Nav item</strong> for the destinations of a top bar such as{" "}
+      <a href="/components/mega-menu">Mega menu</a>. In a side panel, use{" "}
+      <a href="/components/sidebar">Sidebar</a> items.
+    </p>
+  </Fragment>
+
+  <h3 id="states">Current and menu items</h3>
+  <p>
+    <code>expandable</code> makes the item a button with a chevron. It ignores <code>href</code>.{" "}
+    <code>open</code> turns the chevron up.
+  </p>
+  <Demo
+    html={`<fp-nav-item href="#states">Explorer</fp-nav-item>
+<fp-nav-item href="#states" current>Wallet</fp-nav-item>
+<fp-nav-item expandable>Network</fp-nav-item>
+<fp-nav-item expandable open>Build</fp-nav-item>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The current item carries <code>aria-current="page"</code>.
+      </li>
+      <li>
+        An <code>expandable</code> item is a button that reports <code>aria-expanded</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

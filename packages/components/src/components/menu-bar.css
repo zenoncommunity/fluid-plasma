@@ -1,0 +1,112 @@
+/**
+ * design/fluid-plasma.figcraft: "06.09 Menu bar item" and "06.10 Menu bar and
+ * toolbar". An ink bar with a 14px radius and 4px inset around 36 by 32px
+ * items, 40px tall when horizontal and 44px wide when vertical.
+ */
+@scope (fp-menu-bar) {
+  :scope {
+    --fp-menu-bar-icon: 1.25rem;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 0.875rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+  }
+
+  :scope[orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  :scope > hr {
+    flex: none;
+    inline-size: 1px;
+    block-size: 1.25rem;
+    margin: 0 0.125rem;
+    border: 0;
+    background: var(--fp-ink-line);
+  }
+
+  :scope[orientation="vertical"] > hr {
+    inline-size: 1.25rem;
+    block-size: 1px;
+    margin: 0.125rem 0;
+  }
+}
+
+@scope (fp-menu-bar-item) {
+  :scope {
+    display: inline-flex;
+    flex: none;
+  }
+
+  :is(a, button) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: var(--fp-ui-control-height);
+    padding: 0;
+    border: 0;
+    border-radius: 0.625rem;
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-ink-text-strong);
+    font-size: var(--fp-menu-bar-icon, 1rem);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :is(a, button):hover {
+    background: var(--fp-ink-line);
+  }
+
+  :is(a, button):is([aria-current="page"], [aria-pressed="true"]) {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  button:disabled,
+  a[aria-disabled="true"] {
+    background: transparent;
+    color: var(--fp-ink-text);
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(a, button) {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-menu-bar-item) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope :is(a, button) {
+      transition:
+        background-color 140ms var(--fp-motion-ease-snap),
+        color 140ms var(--fp-motion-ease-snap),
+        box-shadow 140ms var(--fp-motion-ease-snap),
+        transform 140ms var(--fp-motion-ease-snap);
+    }
+
+    :scope :is(a, button):active:not(:disabled, [aria-disabled="true"]) {
+      transform: scale(0.94);
+    }
+  }
+}

@@ -1,0 +1,159 @@
+/**
+ * design/fluid-plasma.figcraft: "12.10 Mobile list row". A 64px ink row with a
+ * 20px radius, a 36px glyph tile and two text columns.
+ */
+@scope (fp-mobile-list-row) {
+  :scope {
+    display: block;
+    inline-size: 22.5rem;
+    max-inline-size: 100%;
+    font-family: var(--fp-font-body);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 4rem;
+    margin: 0;
+    padding-inline: 0.75rem 0.875rem;
+    border: 0;
+    border-radius: 1.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :is(button, a)[data-fp-part="control"] {
+    cursor: pointer;
+  }
+
+  :is(button, a)[data-fp-part="control"]:active {
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="control"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="glyph"],
+  [data-fp-part="tile"] {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.75rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    box-shadow: var(--fp-top-light);
+    font-size: 1rem;
+  }
+
+  :scope[type="received"] [data-fp-part="glyph"] {
+    color: var(--fp-accent-brand);
+  }
+
+  :scope[type="pending"] [data-fp-part="glyph"] {
+    background: transparent;
+    box-shadow: none;
+    color: var(--fp-ink-warning);
+  }
+
+  :scope[type="pending"] [data-fp-part="blob"] {
+    scale: 1.15;
+  }
+
+  :scope[type="failed"] [data-fp-part="glyph"] {
+    color: var(--fp-ink-error);
+  }
+
+  [data-fp-part="words"],
+  [data-fp-part="figures"] {
+    display: grid;
+    gap: 0.1875rem;
+    min-inline-size: 0;
+  }
+
+  [data-fp-part="figures"] {
+    justify-items: end;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  [data-fp-part="title"] {
+    font-size: var(--fp-ui-fsize-field);
+  }
+
+  [data-fp-part="address"] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  [data-fp-part="address"],
+  [data-fp-part="age"] {
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="address"],
+  [data-fp-part="amount"] {
+    font-family: var(--fp-font-code);
+  }
+
+  [data-fp-part="amount"] {
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  :scope[type="failed"] [data-fp-part="amount"] {
+    color: var(--fp-ink-error);
+  }
+
+  [data-fp-part="control"]:active :is([data-fp-part="address"], [data-fp-part="age"]) {
+    color: var(--fp-ink-text-raised);
+  }
+
+  [data-fp-part="lines"] {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="lines"]::before,
+  [data-fp-part="lines"]::after,
+  [data-fp-part="figure"] {
+    content: "";
+    display: block;
+    inline-size: 5.625rem;
+    block-size: 0.75rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="lines"]::after {
+    inline-size: 8.125rem;
+    block-size: 0.625rem;
+  }
+
+  [data-fp-part="figure"] {
+    margin-inline-start: auto;
+    inline-size: 4.375rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="control"] {
+      transition: none;
+    }
+  }
+}

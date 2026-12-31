@@ -1,0 +1,83 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const row = (tone: string) =>
+  ["s", "m", "l"]
+    .map((size) => `<fp-nav-icon icon="zenon-syrius" tone="${tone}" size="${size}"></fp-nav-icon>`)
+    .join("\n  ");
+
+const named = (icon: string, tone: string, name: string) =>
+  `<span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)"><fp-nav-icon icon="${icon}" tone="${tone}"></fp-nav-icon>${name}</span>`;
+---
+
+<ComponentDoc
+  title="Nav icon"
+  lede="A round icon tile that marks a destination."
+  hero={`${named("zenon-syrius", "zen", "Wallet")}
+${named("cube", "quasar", "Momentums")}
+${named("shield-check", "ink", "Pillars")}`}
+  preview={`<fp-nav-icon data-playground-target icon="zenon-syrius" label="Wallet"></fp-nav-icon>`}
+  api={[
+    {
+      tag: "fp-nav-icon",
+      omit: ["text"],
+      options: { icon: ["zenon-syrius", "cube", "shield-check", "zenon-settings"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${named("lightning", "zen", "Plasma")} ${named("zenon-pillar", "zen", "Delegation")}`,
+        text: "Put the name of the destination beside the tile.",
+      },
+      bad: {
+        html: `<fp-nav-icon icon="lightning"></fp-nav-icon> <fp-nav-icon icon="zenon-pillar"></fp-nav-icon>`,
+        text: "Show tiles alone and leave the reader to guess.",
+      },
+    },
+    {
+      good: {
+        html: `${named("zenon-syrius", "zen", "Wallet")} ${named("cube", "zen", "Momentums")}`,
+        text: "Keep one size across a set.",
+      },
+      bad: {
+        html: `<span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)"><fp-nav-icon icon="zenon-syrius" size="l"></fp-nav-icon>Wallet</span> <span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)"><fp-nav-icon icon="cube" size="s"></fp-nav-icon>Momentums</span>`,
+        text: "Mix sizes so one destination seems more important.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Nav icon</strong> beside the name of a destination in menus and lists. For a tile
+      that can be pressed, use <a href="/components/icon-button">Icon button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="tones">Tones and sizes</h3>
+  <p>
+    <code>tone</code> is <code>zen</code>, <code>quasar</code> or <code>ink</code>. <code>s</code>{" "}
+    is 28px, <code>m</code> 36px and <code>l</code> 44px.
+  </p>
+  <Demo
+    html={`<div class="fp-cluster">
+  ${row("zen")}
+</div>
+<div class="fp-cluster">
+  ${row("quasar")}
+</div>
+<div class="fp-cluster">
+  ${row("ink")}
+</div>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Without a label the tile is decoration and hidden from assistive technology.</li>
+      <li>
+        With <code>label</code> it is an image with that name. Set one when the tile stands alone.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

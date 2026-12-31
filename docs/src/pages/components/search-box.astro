@@ -1,0 +1,114 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-search-box placeholder="Search pillars"></fp-search-box>`),
+      text: "Say what gets searched.",
+    },
+    bad: {
+      html: fill(`<fp-search-box placeholder="Type here…"></fp-search-box>`),
+      text: "Leave people to guess the scope.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-search-box label="Tokens" value="XYZ" no-results></fp-search-box>`),
+      text: "Say when nothing matched.",
+    },
+    bad: {
+      html: fill(`<fp-search-box label="Tokens" value="XYZ"></fp-search-box>`),
+      text: "Leave an empty result unexplained.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Search box"
+  lede="Searches with one typed query."
+  hero={column(
+    `<fp-search-box size="l" placeholder="Search pillars, addresses and tokens"></fp-search-box>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-search-box data-playground-target label="Pillars" value="12N11"></fp-search-box>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-search-box",
+      omit: ["text", "leading", "trailing"],
+      options: {
+        type: ["search", "text", "email"],
+        autocomplete: ["none", "off", "email"],
+        inputmode: ["none", "search", "numeric"],
+      },
+    },
+  ]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Search box</strong> to find things by name or text. It has a magnifier and a clear
+      button. To filter by exact fields use <a href="/components/power-search">Power search</a>. To
+      pick one value from a list use <a href="/components/combobox">Combobox</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    Without a <code>label</code>, the placeholder is the accessible name, so keep it short and
+    specific. "Search pillars" beats "Search…".
+  </p>
+  <Demo layout="stack" html={`<fp-search-box placeholder="Search pillars"></fp-search-box>`} />
+
+  <h3 id="value">With a query</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-search-box placeholder="Search tokens" value="QSR"></fp-search-box>`}
+  />
+
+  <h3 id="events">Events</h3>
+  <p>
+    <code>input</code> fires on every keystroke for live filtering. <code>search</code> fires on
+    Enter and when the clear button empties the field. Use it for requests you do not want to send
+    per keystroke.
+  </p>
+
+  <h3 id="loading">Loading and no results</h3>
+  <p>
+    Set <code>loading</code> while results are on the way. Add <code>no-results</code> when the
+    query matched nothing.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-search-box label="Pillars" value="12N" loading></fp-search-box>
+<fp-search-box label="Tokens" value="XYZ" no-results></fp-search-box>`}
+  />
+
+  <h3 id="states">Error, disabled and sizes</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-search-box label="Address" value="z1" error="Enter a full address."></fp-search-box>
+<fp-search-box label="Momentums" disabled></fp-search-box>
+<fp-search-box placeholder="Small" size="s"></fp-search-box>
+<fp-search-box placeholder="Large" size="l"></fp-search-box>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The name comes from <code>label</code>, then <code>aria-label</code>, then the placeholder.
+      </li>
+      <li>Enter runs the search. The clear button is named "Clear search" and returns focus.</li>
+      <li>
+        While loading, the input sets <code>aria-busy</code>. "No results" is announced as a status.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

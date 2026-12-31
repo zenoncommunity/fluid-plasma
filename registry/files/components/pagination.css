@@ -1,0 +1,216 @@
+/**
+ * design/fluid-plasma.figcraft: "06.03 Page button" and "06.04 Pagination".
+ * 32px round controls on the page bed with 4px gaps, 13px summary and numbers.
+ * Astryx Pagination (@astryxdesign/core, Meta, MIT): the arrows around a row
+ * count, page count, dots or page numbers. Layout and behaviour only.
+ */
+@scope (fp-pagination) {
+  :scope {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-small);
+    color: var(--fp-text-muted);
+  }
+
+  [data-fp-part="controls"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+
+  [data-fp-part="controls"]:has(> fp-page-button[content="number"]) {
+    flex-wrap: wrap;
+  }
+
+  [data-fp-part="gap"] {
+    display: grid;
+    place-items: center;
+    min-inline-size: max(2rem, calc(var(--_digits, 1) * 1ch + 0.5rem));
+    block-size: 2rem;
+    font-family: var(--fp-font-code);
+    user-select: none;
+  }
+
+  [data-fp-part="summary"] {
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    block-size: 2rem;
+    padding-inline: 0.5rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  [data-fp-part="summary"] > *,
+  [data-fp-part="summary"]::after {
+    grid-area: 1 / 1;
+  }
+
+  [data-fp-part="summary"]::after {
+    content: attr(data-widest);
+    visibility: hidden;
+  }
+
+  [data-fp-part="text"] {
+    unicode-bidi: plaintext;
+  }
+
+  :scope[loading] [data-fp-part="text"] {
+    visibility: hidden;
+  }
+
+  fp-spinner {
+    color: var(--fp-text-default);
+  }
+
+  [data-fp-part="dots"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-inline-size: 0;
+  }
+
+  [data-fp-part="dot"] {
+    position: relative;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin: 0.75rem 0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fp-text-inactive);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  [data-fp-part="dot"]::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
+  [data-fp-part="dot"]:hover {
+    background: var(--fp-text-muted);
+  }
+
+  [data-fp-part="dot"][aria-checked="true"] {
+    background: var(--fp-accent-brand);
+  }
+
+  [data-fp-part="dot"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="dot"][aria-disabled="true"] {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  [data-fp-part="status"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-fp-part="marker"] {
+    z-index: -1;
+    fill: var(--fp-accent-brand);
+  }
+
+  :scope:has([data-fp-part="dots"]) [data-fp-part="marker"] {
+    z-index: 1;
+  }
+
+  :scope[data-liquid] fp-page-button[selected] button {
+    background: transparent;
+  }
+
+  :scope[data-liquid] [data-fp-part="dot"][aria-checked="true"] {
+    background: var(--fp-text-inactive);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :scope[data-liquid] fp-page-button[selected] button {
+      transition: color 120ms ease 160ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="dot"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-page-button) {
+  :scope {
+    display: inline-flex;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    min-inline-size: max(2rem, calc(var(--_digits, 1) * 1ch + 0.5rem));
+    block-size: 2rem;
+    margin: 0;
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: transparent;
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-small);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  button:hover {
+    background: var(--fp-accent-tint);
+  }
+
+  button:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  :scope[selected] button {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  button:disabled {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: default;
+  }
+
+  fp-icon {
+    font-size: 1rem;
+  }
+
+  :scope:dir(rtl) fp-icon {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+  }
+}

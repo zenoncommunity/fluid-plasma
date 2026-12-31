@@ -1,0 +1,29 @@
+@scope (fp-dot) {
+  :scope {
+    --_size: 0.75rem;
+
+    display: inline-grid;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    vertical-align: middle;
+  }
+
+  :scope[size="m"] {
+    --_size: 1rem;
+  }
+
+  :scope:not([hydrated])::before {
+    content: "";
+    inline-size: 76%;
+    block-size: 76%;
+    place-self: center;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-accent-brand);
+  }
+
+  canvas {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

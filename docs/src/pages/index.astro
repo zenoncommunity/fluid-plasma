@@ -1,0 +1,41 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+import { componentGroups } from "../data/nav.js";
+import { composites, specimens, wideSpecimens } from "../data/specimens.ts";
+
+import ChartsTeaser from "../components/ChartsTeaser.astro";
+import Openers from "../components/Openers.astro";
+import "../styles/landing.css";
+
+const components = componentGroups
+  .flatMap((group) => group.links)
+  .map((item) => ({ ...item, slug: item.path.split("/").at(-1)! }))
+  .filter((item) => !composites.has(item.slug));
+---
+
+<DocLayout title="Fluid Plasma" description="The design system for Zenon Network interfaces." wide>
+  <h1 class="showcase-title">Components</h1>
+  <ul class="showcase" aria-label="Components">
+    {components.map((item) => (
+      <>
+        {item.slug === "icon" && (
+          <li class="showcase-tile showcase-tile--wide">
+            <a class="showcase-link" href="/charts">
+              Charts
+            </a>
+            <div class="showcase-specimen">
+              <ChartsTeaser />
+            </div>
+          </li>
+        )}
+        <li class:list={["showcase-tile", wideSpecimens.has(item.slug) && "showcase-tile--wide"]}>
+          <a class="showcase-link" href={item.path}>
+            {item.label}
+          </a>
+          <div class="showcase-specimen" set:html={specimens[item.slug]} />
+        </li>
+      </>
+    ))}
+  </ul>
+  <Openers />
+</DocLayout>

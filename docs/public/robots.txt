@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fp.zenon.community/sitemap-index.xml
+# LLMs: https://fp.zenon.community/llms.txt

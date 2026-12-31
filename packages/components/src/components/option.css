@@ -1,0 +1,15 @@
+/*
+  design/fluid-plasma.figcraft: "05.01 Menu item". A selected row keeps the ink
+  fill and shows a 16px check at its end.
+*/
+@scope (fp-option) {
+  :scope[aria-selected="true"]::after {
+    content: "";
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-inline-start: auto;
+    background: currentColor;
+    clip-path: polygon(8% 54%, 20% 42%, 39% 61%, 81% 20%, 93% 32%, 39% 86%);
+  }
+}

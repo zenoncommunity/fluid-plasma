@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>19 spork / color</title>
+  <g id="_19-spork-color" data-name="19-spork-color">
+    <polygon points="59.651,30.521 94.802,50.831 59.651,71.14 24.5,50.831" fill="#c3c8cd" />
+    <polygon points="24.5,50.831 59.651,71.14 59.651,111.759 24.5,91.45" fill="#9aa0a6" />
+    <polygon points="59.651,71.14 94.802,50.831 94.802,91.45 59.651,111.759" fill="#5b6066" />
+    <polygon points="196.349,30.521 231.5,50.831 196.349,71.14 161.198,50.831" fill="#c3c8cd" />
+    <polygon points="161.198,50.831 196.349,71.14 196.349,111.759 161.198,91.45" fill="#9aa0a6" />
+    <polygon points="196.349,71.14 231.5,50.831 231.5,91.45 196.349,111.759" fill="#5b6066" />
+    <polygon points="128,144.176 163.151,164.485 128,184.795 92.849,164.485" fill="#c3c8cd" />
+    <polygon points="92.849,164.485 128,184.795 128,225.414 92.849,205.104" fill="#9aa0a6" />
+    <polygon points="128,184.795 163.151,164.485 163.151,205.104 128,225.414" fill="#5b6066" />
+    <line x1="77.226" y1="81.295" x2="128" y2="110.587" fill="none" stroke="#73eb48" stroke-width="11.717" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="178.774" y1="81.295" x2="128" y2="110.587" fill="none" stroke="#73eb48" stroke-width="11.717" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="128" y1="164.485" x2="128" y2="110.587" fill="none" stroke="#73eb48" stroke-width="11.717" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  </svg>

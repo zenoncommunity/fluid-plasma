@@ -1,0 +1,74 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const spans = (names: string[]) => names.map((name) => `<span>${name}</span>`).join("");
+const tags = spans(["ZNN", "QSR", "Plasma", "Pillar", "Sentinel"]);
+const warnings = spans(["Plasma is low", "Node is behind"]);
+const list = (attributes: string, body = tags) =>
+  `<fp-overflow-list${attributes}>${body}</fp-overflow-list>`;
+const small = (html: string) => `<div style="inline-size: 17rem">${html}</div>`;
+---
+
+<ComponentDoc
+  title="Overflow list"
+  lede="Keeps a set of tags on one line."
+  hero={small(list(` label="Tags"`))}
+  preview={small(list(` label="Tags" max="3" data-playground-target`))}
+  api={[{ tag: "fp-overflow-list", omit: ["text"] }]}
+  anatomy={[
+    ["(default)", "Slot", "The items, one element each."],
+    ["more", "Button", "Counts the folded items and opens the menu."],
+    ["menu", "Popover", "One button for each folded item."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: small(list(` label="Warnings"`, warnings)),
+        text: "Keep every warning in view.",
+      },
+      bad: {
+        html: small(list(` label="Warnings" max="1"`, warnings)),
+        text: "Fold away warnings the reader has to see.",
+      },
+    },
+    {
+      good: { html: small(list(` label="Tags" max="3"`)), text: "Use short values as items." },
+      bad: {
+        html: small(
+          list(
+            ` label="Notes"`,
+            spans(["Delegation started last epoch", "Rewards are collected by hand"]),
+          ),
+        ),
+        text: "Put sentences in the line.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Overflow list</strong> for short items of equal weight where space is tight. For a
+      single status, use <a href="/components/badge">Badge</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="fit">Fits the space</h3>
+  <Demo layout="stack" html={list(` label="Tags"`)} />
+
+  <h3 id="max">Fixed count</h3>
+  <p>
+    <code>max</code> caps the line even when more would fit.
+  </p>
+  <Demo layout="stack" html={list(` label="Tags" max="2"`)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The line is a group named by <code>label</code>.
+      </li>
+      <li>The button says how many items are folded away.</li>
+      <li>Arrow keys, Home and End move in its menu. Escape closes it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

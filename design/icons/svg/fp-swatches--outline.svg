@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>36 swatches / outline</title>
+  <g id="_36-swatches-outline" data-name="36-swatches-outline">
+    <path d="M24 192 L24 40 C24 31 31 24 40 24 L88 24 C97 24 104 31 104 40 L104 192 C104 214 86 232 64 232 C42 232 24 214 24 192 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 108 L182 63 C190 58 200 61 204 69 L228 110 C233 118 230 128 222 132 L85 226" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 232 L216 232 C225 232 232 225 232 216 L232 168 L170 168" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="64" y1="188" x2="64" y2="196" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

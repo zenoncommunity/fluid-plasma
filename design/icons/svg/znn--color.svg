@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M21.161 21.161 L234.839 21.161 L234.839 234.839 L21.161 234.839 Z" />
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path d="M21.161 21.161 L234.839 21.161 L234.839 234.839 L21.161 234.839 Z" />
+    </clipPath>
+    <clipPath id="clip-path-3">
+      <path d="M21.161 21.161 L234.839 21.161 L234.839 234.839 L21.161 234.839 Z" />
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <path d="M21.161 21.161 L234.839 21.161 L234.839 234.839 L21.161 234.839 Z" />
+    </clipPath>
+  </defs>
+  <title>21 znn / color</title>
+  <g id="_21-znn-color" data-name="21-znn-color">
+    <g>
+      <g clip-path="url(#clip-path-1)">
+        <circle cx="128" cy="134.677" r="96.823" fill="#2f8a1b" />
+      </g>
+      <g clip-path="url(#clip-path-2)">
+        <circle cx="128" cy="121.323" r="96.823" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-3)">
+        <path d="M39.524 107.968 C47.784 65.64 84.871 35.09 128 35.09 C171.129 35.09 208.216 65.64 216.476 107.968" fill="none" stroke="#d2ffc2" stroke-width="8.347" stroke-linecap="round" />
+      </g>
+      <g clip-path="url(#clip-path-4)">
+        <path d="M162.736 67.903 L93.244 67.903 L93.244 81.332 L138.794 81.332 L93.244 109.387 L93.244 111.253 L93.244 124.785 L93.244 174.742 L106.676 174.742 L106.676 139.809 L149.304 174.742 L162.736 174.742 L162.736 171.076 L162.736 109.353 L118.842 109.353 L162.736 81.332 Z M149.304 122.782 L149.304 157.908 L108.038 122.782 Z" fill="#06210a" fill-rule="evenodd" />
+      </g>
+    </g>
+  </g>
+  </svg>

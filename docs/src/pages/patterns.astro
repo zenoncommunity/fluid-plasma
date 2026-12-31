@@ -1,0 +1,412 @@
+---
+import { tokenAmount, tokenName } from "../lib/amount.ts";
+import { brandSvg, zenonWordmark } from "@znn/fp-icons/brand";
+import BlockPart from "../components/BlockPart.astro";
+import Openers from "../components/Openers.astro";
+import { bentoArt } from "../data/bento-art.js";
+import DocLayout from "../layouts/DocLayout.astro";
+import "../styles/blocks.css";
+
+const blocks = {
+  navigation: "Top bar and navigation",
+  "mobile-navigation": "Mobile navigation",
+  "app-sidebar": "App sidebar",
+  "command-palette": "Command palette",
+  explorer: "Explorer overview",
+  chat: "Live chat workspace",
+  operations: "API operations",
+  footer: "Site footer",
+};
+
+const wordmark = brandSvg(zenonWordmark, { label: "Zenon" });
+
+const row = (icon: string, title: string, note: string) => `
+      <a href="#navigation">
+        <fp-icon name="${icon}"></fp-icon><strong>${title}</strong><span>${note}</span>
+      </a>`;
+const explore = `${row("cube", "Momentums", "The latest from pillars")}${row(
+  "zenon-transaction",
+  "Transactions",
+  "Transfers as they land",
+)}${row("zenon-tokens", "Tokens", "Supply and holders")}`;
+const run = `${row("shield-check", "Pillars", "Delegate or run one")}${row(
+  "eye",
+  "Sentinels",
+  "Run one for rewards",
+)}${row("zenon-settings", "Node setup", "Start your own node")}`;
+const card = (tone: string, drawing: string, title: string, note: string) => `
+    <a slot="card" data-tone="${tone}" href="#navigation">
+      ${drawing}
+      <strong>${title}</strong>
+      <span>${note}</span>
+    </a>`;
+
+const sidebarRows = `
+  <p slot="heading">Wallet</p>
+  <fp-sidebar-item href="#app-sidebar" icon="zenon-overview" current>Overview</fp-sidebar-item>
+  <fp-sidebar-item href="#app-sidebar" icon="zenon-syrius" count="3">Addresses</fp-sidebar-item>
+  <fp-sidebar-item href="#app-sidebar" icon="paper-plane-tilt">Send</fp-sidebar-item>
+  <p slot="heading">Network</p>
+  <fp-sidebar-item href="#app-sidebar" icon="cube">Pillars</fp-sidebar-item>
+  <fp-sidebar-item icon="zenon-sentinel" disabled>Sentinels</fp-sidebar-item>`;
+
+const mobileRows = (open: boolean) => `
+  <span slot="brand">${wordmark}</span>
+  <fp-sidebar-item href="#mobile-navigation" icon="zenon-syrius" current>Wallet</fp-sidebar-item>
+  <details${open ? " open" : ""}>
+    <summary><fp-icon name="cube"></fp-icon>Explorer</summary>
+    <fp-sidebar-item href="#mobile-navigation">Momentums</fp-sidebar-item>
+    <fp-sidebar-item href="#mobile-navigation">Transactions</fp-sidebar-item>
+  </details>
+  <fp-sidebar-item href="#mobile-navigation" icon="shield-check">Pillars</fp-sidebar-item>
+  <fp-sidebar-item href="#mobile-navigation" icon="zenon-settings">Settings</fp-sidebar-item>
+  <fp-button slot="footer">Connect wallet</fp-button>`;
+
+const commands = `
+  <fp-menu-label>Pages</fp-menu-label>
+  <fp-menu-item icon="zenon-syrius">Wallet</fp-menu-item>
+  <fp-menu-item icon="shield-check" data-keywords="staking">Pillars</fp-menu-item>
+  <fp-menu-label>Actions</fp-menu-label>
+  <fp-menu-item icon="paper-plane-tilt" shortcut="S">Send ZNN</fp-menu-item>
+  <fp-menu-item icon="lightning" shortcut="F">Fuse plasma</fp-menu-item>`;
+
+const transactions = [
+  ["8f3a91c0…4e6a", "z1qzal6…xp4s", "120.00", "4 seconds"],
+  ["2b7d04ae…91fc", "z1qqjn4…m8ye", "1,500.00", "1 minute"],
+  ["c91f5a22…0d37", "z1qr4pm…t2ka", "8.25", "6 minutes"],
+  ["5ad8c013…77b2", "z1qpq8d…m3ke", "40.00", "11 minutes"],
+  ["e07b49d5…a1c9", "z1qzal6…xp4s", "310.00", "24 minutes"],
+  ["17c6fa80…5e2d", "z1qqjn4…m8ye", "2.50", "52 minutes"],
+];
+const pageSize = 3;
+
+const column = (title: string, links: string[]) => `
+  <nav slot="column" aria-label="${title}">
+    <p>${title}</p>
+${links.map((name) => `    <a href="#footer">${name}</a>`).join("\n")}
+  </nav>`;
+---
+
+<DocLayout
+  title="Patterns"
+  description="Full-width layouts and multi-component compositions."
+  heading="Patterns"
+  lede="Full-width layouts and multi-component compositions."
+  wide
+>
+  {Object.entries(blocks).map(([id, title]) => (
+    <section class="block" data-block={id} aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+
+      {id === "navigation" && (
+        <div class="block-stack">
+          <BlockPart uses={["header", "nav-item"]}>
+            <fp-header>
+              <a slot="brand" href="#navigation" set:html={wordmark} />
+              <nav slot="nav" aria-label="Product">
+                <fp-nav-item href="#navigation" current>
+                  Explorer
+                </fp-nav-item>
+                <fp-nav-item href="#navigation">Wallet</fp-nav-item>
+                <fp-nav-item href="#navigation">Developers</fp-nav-item>
+              </nav>
+              <div slot="actions">
+                <fp-icon-button
+                  variant="ghost"
+                  size="s"
+                  icon="magnifying-glass"
+                  label="Search"
+                  data-search-open
+                />
+                <fp-button size="s">Connect wallet</fp-button>
+              </div>
+            </fp-header>
+          </BlockPart>
+          <BlockPart uses={["mega-menu"]}>
+            <fp-mega-menu
+              inline
+              value="network"
+              label="Network menu"
+              set:html={`<span slot="brand">${wordmark}</span>
+  <fp-nav-item expandable data-value="network">Network</fp-nav-item>
+  <fp-nav-item href="#navigation">Wallet</fp-nav-item>
+  <div slot="panel" data-value="network">
+    <div slot="column"><h3>Explore</h3>${explore}</div>
+    <div slot="column"><h3>Run</h3>${run}</div>
+    <a slot="featured" href="#navigation">
+      <fp-icon name="rocket-launch"></fp-icon>
+      <strong>Run a node</strong>
+      <span>Keep your own ledger.</span>
+      <span data-action>Set up<fp-icon name="caret-right"></fp-icon></span>
+    </a>
+  </div>`}
+            />
+          </BlockPart>
+          <BlockPart uses={["mega-menu-bento"]}>
+            <fp-mega-menu-bento
+              inline
+              value="1"
+              layout="tall"
+              label="Developer menu"
+              set:html={`<fp-nav-item expandable>Build</fp-nav-item>
+  <fp-nav-item href="#navigation">Docs</fp-nav-item>
+  <div slot="panel">${card("zen", bentoArt.node.tall, "Run a node", "Keep your own ledger.")}
+    <div slot="column"><h3>Explore</h3>${explore}</div>${card(
+      "quasar",
+      bentoArt.momentums.tall,
+      "Momentums",
+      "The latest from pillars",
+    )}${card("raised", bentoArt.tokens.tall, "Tokens", "Supply and holders")}${card(
+      "plasma",
+      bentoArt.plasma.tall,
+      "Plasma",
+      "Fuse QSR to send",
+    )}
+  </div>`}
+            />
+          </BlockPart>
+        </div>
+      )}
+
+      {id === "mobile-navigation" && (
+        <BlockPart uses={["mobile-nav"]}>
+          <div class="block-row">
+            <fp-mobile-nav inline label="Wallet menu, in page" set:html={mobileRows(true)} />
+            <div class="block-aside">
+              <p>On a small screen the same rows open as a drawer.</p>
+              <fp-button variant="secondary" icon="list" data-open="blocks-mobile-nav">
+                Open menu
+              </fp-button>
+            </div>
+            <fp-mobile-nav
+              id="blocks-mobile-nav"
+              label="Wallet menu"
+              set:html={mobileRows(false)}
+            />
+          </div>
+        </BlockPart>
+      )}
+
+      {id === "app-sidebar" && (
+        <div class="block-row">
+          <BlockPart uses={["sidebar"]} class="block-part--sidebar">
+            <fp-sidebar label="Sample wallet" set:html={sidebarRows} />
+          </BlockPart>
+          <BlockPart uses={["sidebar"]} class="block-part--sidebar">
+            <fp-sidebar surface="page" label="Sample wallet, page colors" set:html={sidebarRows} />
+          </BlockPart>
+        </div>
+      )}
+
+      {id === "command-palette" && (
+        <BlockPart uses={["command-palette"]}>
+          <div class="block-row">
+            <fp-command-palette inline label="Sample commands" set:html={commands} />
+            <div class="block-aside">
+              <p>Press Ctrl K, or open the live palette over this site.</p>
+              <fp-button variant="secondary" icon="magnifying-glass" data-search-open>
+                Open command palette
+              </fp-button>
+            </div>
+          </div>
+        </BlockPart>
+      )}
+
+      {id === "explorer" && (
+        <div class="block-stack">
+          <BlockPart uses={["stat-tile"]}>
+            <div class="block-row">
+              <fp-stat-tile
+                label="Momentum height"
+                value="9120441"
+                trend="up"
+                change="2.4% today"
+              />
+              <fp-stat-tile label="Active pillars" value="97" trend="flat" change="No change" />
+              <fp-stat-tile label="Fused QSR" value="1,204,800" trend="down" change="1.1% today" />
+            </div>
+          </BlockPart>
+          <BlockPart uses={["freshness-line"]}>
+            <fp-freshness-line state="stale" message="Updated 6 minutes ago" />
+          </BlockPart>
+          <BlockPart uses={["table"]}>
+            <fp-table label="Latest transactions">
+              <fp-table-head-cell column="hash" mono>
+                Hash
+              </fp-table-head-cell>
+              <fp-table-head-cell column="from" tone="muted" mono>
+                From
+              </fp-table-head-cell>
+              <fp-table-head-cell column="amount" align="end" sortable>
+                Amount <Fragment set:html={tokenName("ZNN")} />
+              </fp-table-head-cell>
+              <fp-table-head-cell column="age" tone="muted" sortable sort="ascending">
+                Age
+              </fp-table-head-cell>
+              {transactions.map(([hash, from, amount, age], index) => (
+                <fp-table-row
+                  value={hash}
+                  data-amount={parseFloat(amount.replaceAll(",", ""))}
+                  data-age={index}
+                  hidden={index >= pageSize ? "" : undefined}
+                >
+                  <span>{hash}</span>
+                  <span>{from}</span>
+                  <span set:html={tokenAmount(amount, "ZNN", " bare")} />
+                  <span>{age}</span>
+                </fp-table-row>
+              ))}
+            </fp-table>
+          </BlockPart>
+          <BlockPart uses={["pagination"]}>
+            <fp-pagination total={transactions.length} size={pageSize} />
+          </BlockPart>
+        </div>
+      )}
+
+      {id === "chat" && (
+        <div class="block-stack block-chat">
+          <BlockPart
+            uses={["chat-message-list", "chat-message", "chat-tool-calls", "chat-system-message"]}
+          >
+            <fp-chat-message-list label="Wallet help">
+              <fp-chat-system-message type="divider">Today</fp-chat-system-message>
+              <fp-chat-message time="14:30">Why did my send take so long?</fp-chat-message>
+              <fp-chat-tool-calls heading="Read your balance">
+                <span>ledger.getAccountInfoByAddress</span>
+                <span>"znn": 340, "qsr": 1200</span>
+              </fp-chat-tool-calls>
+              <fp-chat-message from="assistant" time="14:30">
+                Your plasma was low. Fuse QSR to send sooner.
+              </fp-chat-message>
+            </fp-chat-message-list>
+          </BlockPart>
+          <BlockPart uses={["chat-composer"]}>
+            <fp-chat-composer placeholder="Ask about your wallet" />
+          </BlockPart>
+        </div>
+      )}
+
+      {id === "operations" && (
+        <div class="block-row">
+          <BlockPart uses={["operation-list"]} class="block-part--operations">
+            <fp-operation-list label="Node methods">
+              <span>Ledger</span>
+              <fp-operation
+                method="ledger.getFrontierMomentum"
+                summary="Latest momentum"
+                selected
+              />
+              <fp-operation
+                method="ledger.getAccountInfoByAddress"
+                summary="Balances of an address"
+              />
+              <span>Stats</span>
+              <fp-operation method="stats.syncInfo" summary="Sync state" />
+            </fp-operation-list>
+          </BlockPart>
+          <BlockPart uses={["key-value-list"]} class="block-part--detail">
+            <div class="block-aside">
+              <fp-key-value-list layout="stacked">
+                <fp-key-value-row
+                  data-detail="method"
+                  label="Method"
+                  value="ledger.getFrontierMomentum"
+                />
+                <fp-key-value-row data-detail="summary" label="Returns" value="Latest momentum" />
+              </fp-key-value-list>
+            </div>
+          </BlockPart>
+        </div>
+      )}
+
+      {id === "footer" && (
+        <BlockPart uses={["footer"]}>
+          <fp-footer
+            set:html={`${column("Network", ["Explorer", "Pillars", "Sentinels"])}${column("Build", [
+              "Documentation",
+              "SDKs",
+              "RPC",
+            ])}${column("Community", ["Forum", "GitHub", "Discord"])}
+  <p slot="brand">Network of Momentum</p>
+  <a slot="legal" href="#footer">Source on GitHub</a>`}
+          />
+        </BlockPart>
+      )}
+    </section>
+  ))}
+  <Openers />
+</DocLayout>
+
+<script>
+  import type { FpChatMessageList, FpFreshnessLine, FpPagination } from "@znn/fp";
+
+  const inBlock = (event: Event, name: string) =>
+    (event.target as Element).closest<HTMLElement>(`[data-block="${name}"]`);
+
+  const paginate = (block: HTMLElement) => {
+    const pager = block.querySelector<FpPagination>("fp-pagination")!;
+    const rows = block.querySelectorAll<HTMLElement>("fp-table-row");
+    rows.forEach((row, index) => {
+      row.hidden = index < (pager.page - 1) * pager.size || index >= pager.page * pager.size;
+    });
+  };
+
+  document.addEventListener("page-change", (event) => {
+    const block = inBlock(event, "explorer");
+    if (block) queueMicrotask(() => paginate(block));
+  });
+
+  document.addEventListener("table-sort", (event) => {
+    const block = inBlock(event, "explorer");
+    if (!block) return;
+    const { column, direction } = (event as CustomEvent<{ column: string; direction: string }>)
+      .detail;
+    const rows = [...block.querySelectorAll<HTMLElement>("fp-table-row")];
+    const sign = direction === "ascending" ? 1 : -1;
+    rows.sort((a, b) => sign * (Number(a.dataset[column]) - Number(b.dataset[column])));
+    for (const row of rows) row.parentElement!.append(row);
+    paginate(block);
+  });
+
+  const timers = new Set<number>();
+
+  document.addEventListener("astro:before-swap", () => {
+    for (const id of timers) window.clearTimeout(id);
+    timers.clear();
+  });
+
+  document.addEventListener("freshness-refresh", (event) => {
+    if (!inBlock(event, "explorer")) return;
+    const line = event.target as FpFreshnessLine;
+    line.state = "refreshing";
+    const id = window.setTimeout(() => {
+      timers.delete(id);
+      if (!line.isConnected) return;
+      line.state = "fresh";
+      line.message = "Updated just now";
+    }, 900);
+    timers.add(id);
+  });
+
+  document.addEventListener("send", (event) => {
+    const list = inBlock(event, "chat")?.querySelector<FpChatMessageList>("fp-chat-message-list");
+    if (!list) return;
+    const { message, from } = (event as CustomEvent<{ message: string; from: DOMRect }>).detail;
+    const bubble = document.createElement("fp-chat-message");
+    bubble.setAttribute("from", "me");
+    bubble.textContent = message;
+    list.add(bubble, from);
+  });
+
+  document.addEventListener("operation-select", (event) => {
+    const block = inBlock(event, "operations");
+    if (!block) return;
+    const picked = event.target as HTMLElement;
+    for (const name of ["method", "summary"]) {
+      block
+        .querySelector(`[data-detail="${name}"]`)
+        ?.setAttribute("value", picked.getAttribute(name) ?? "");
+    }
+  });
+</script>

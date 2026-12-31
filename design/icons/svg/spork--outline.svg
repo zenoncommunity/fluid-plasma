@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>19 spork / outline</title>
+  <g id="_19-spork-outline" data-name="19-spork-outline">
+    <path d="M64 16 L104 40 L104 88 L64 112 L24 88 L24 40 Z M24 40 L64 64 L104 40 M64 64 L64 112" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192 16 L232 40 L232 88 L192 112 L152 88 L152 40 Z M152 40 L192 64 L232 40 M192 64 L192 112" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 144 L168 168 L168 216 L128 240 L88 216 L88 168 Z M88 168 L128 192 L168 168 M128 192 L128 240" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 88 L128 112 L152 88 M128 112 L128 144" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

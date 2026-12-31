@@ -1,0 +1,111 @@
+/**
+ * design/fluid-plasma.figcraft: "10.04 Collapsible". An ink squircle with a
+ * 45px trigger; the content grows from a zero-height grid row.
+ */
+@scope (fp-collapsible) {
+  :scope {
+    display: block;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="trigger"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 2.8125rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: inherit;
+    font: 600 var(--fp-ui-fsize-label) / 1.3 var(--fp-font-body);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  [data-fp-part="trigger"]:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  [data-fp-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="trigger"]:disabled {
+    background: transparent;
+    color: var(--fp-ink-text);
+    cursor: not-allowed;
+  }
+
+  [data-fp-part="caret"] {
+    flex: none;
+    color: var(--fp-ink-text);
+    transition: rotate var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :scope[data-state="open"] [data-fp-part="caret"] {
+    rotate: 180deg;
+  }
+
+  [data-fp-part="region"] {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--fp-motion-slow) var(--fp-motion-ease-in-out),
+      visibility var(--fp-motion-slow);
+  }
+
+  :scope[data-state="open"] > [data-fp-part="region"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  [data-fp-part="clip"] {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  [data-fp-part="body"] {
+    padding: 0.25rem 1rem 1rem;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="region"],
+    [data-fp-part="caret"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-collapsible) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="caret"] {
+      transition: rotate 200ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="region"] {
+      transition:
+        grid-template-rows 220ms var(--fp-motion-ease-snap),
+        opacity 180ms var(--fp-motion-ease-snap),
+        visibility 220ms;
+    }
+
+    :scope [data-fp-part="body"] {
+      transition: opacity 200ms var(--fp-motion-ease-snap);
+    }
+  }
+}

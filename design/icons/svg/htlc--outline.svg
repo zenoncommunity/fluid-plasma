@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>18 htlc / outline</title>
+  <g id="_18-htlc-outline" data-name="18-htlc-outline">
+    <path d="M88 104 L88 64 C88 11 168 11 168 64 L168 104" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 104 L200 104 C208.837 104 216 111.163 216 120 L216 216 C216 224.837 208.837 232 200 232 L56 232 C47.163 232 40 224.837 40 216 L40 120 C40 111.163 47.163 104 56 104 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="128,136 128,168 160,184" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,126 @@
+/**
+ * design/fluid-plasma.figcraft: "10.01 Asset card". A 320px ink card with a
+ * 32px squircle, a 30px figure and a detail line that opens below. In a stack
+ * the outline is drawn once around all cards, so each card is bare.
+ */
+@scope (fp-asset-card, fp-asset-card-stack) {
+  :scope:is(fp-asset-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    inline-size: min(20rem, 100%);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-body);
+  }
+
+  :scope:is(fp-asset-card):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="heading"] {
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-label);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="figure"] {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="amount"] {
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-fp-part="symbol"] {
+    color: var(--fp-accent-brand);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  :scope[tone="quasar"] [data-fp-part="symbol"] {
+    color: var(--fp-accent-secondary-brand);
+  }
+
+  [data-fp-part="more"] {
+    display: grid;
+    grid-template-rows: 0fr;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-label);
+    opacity: 0;
+    transition:
+      grid-template-rows var(--fp-motion-slow) var(--fp-motion-ease-in-out),
+      opacity var(--fp-motion-slow);
+  }
+
+  [data-fp-part="detail"] {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  :scope:is(fp-asset-card):is([open], :hover, :focus-within) [data-fp-part="more"] {
+    grid-template-rows: 1fr;
+    padding-block-start: 0.25rem;
+    opacity: 1;
+  }
+
+  :scope:is(fp-asset-card-stack) {
+    display: block;
+    margin-inline: auto;
+  }
+
+  :scope:is(fp-asset-card-stack) > fp-asset-card {
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  :scope:is(fp-asset-card-stack) > fp-asset-card:focus-visible {
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  :scope:is(fp-asset-card-stack) > fp-asset-card > [data-fp-part="more"] {
+    grid-template-rows: 1fr;
+    padding-block-start: 0.25rem;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="more"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-asset-card) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope {
+      transition:
+        transform 220ms var(--fp-motion-ease-snap),
+        background-color 220ms ease,
+        box-shadow 220ms var(--fp-motion-ease-snap);
+    }
+
+    :scope:active {
+      transform: scale(0.99);
+      transition-duration: 160ms;
+    }
+
+    :scope [data-fp-part="more"] {
+      transition:
+        grid-template-rows 250ms var(--fp-motion-ease-snap),
+        opacity 250ms var(--fp-motion-ease-snap);
+    }
+  }
+}

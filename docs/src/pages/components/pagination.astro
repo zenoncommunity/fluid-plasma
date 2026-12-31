@@ -1,0 +1,131 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const anatomy: [string, string, string][] = [
+  ["fp-page-button", "Control", "A page number, or the previous or next arrow."],
+  ["Summary", "Indicator", "The rows or the page showing."],
+  ["Dots", "Indicator", "One dot for each page."],
+  ["Gap", "Ellipsis", "Stands for page numbers that are left out."],
+];
+
+const hero = `<div style="display:grid;justify-items:center;gap:var(--fp-space-s);inline-size:100%">
+  <fp-pagination variant="dots" total="80" page="3" label="Dot pages"></fp-pagination>
+  <fp-pagination variant="compact" total="240" page="3" label="Counted pages"></fp-pagination>
+  <fp-pagination variant="count" total="240" page="3" label="Momentum rows"></fp-pagination>
+  <fp-pagination total="240" page="3" label="Momentum pages"></fp-pagination>
+</div>`;
+---
+
+<ComponentDoc
+  title="Pagination"
+  lede="Moves through results one page at a time."
+  hero={hero}
+  previewLayout="stack"
+  preview={`<fp-pagination data-playground-target total="240" page="3"></fp-pagination>`}
+  api={[
+    { tag: "fp-pagination", omit: ["text"] },
+    {
+      tag: "fp-page-button",
+      omit: ["text"],
+      note: "The pagination creates these controls. You do not write them.",
+      reference: true,
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-pagination variant="count" total="240" page="3" label="Known total"></fp-pagination>`,
+        text: "Give the total when you know it.",
+      },
+      bad: {
+        html: `<fp-pagination variant="count" page="3" label="Missing total"></fp-pagination>`,
+        text: "Leave out a total that you have.",
+      },
+    },
+    {
+      good: {
+        html: `<p>6 transactions</p>`,
+        text: "Show results that fit on one screen as they are.",
+      },
+      bad: {
+        html: `<fp-pagination total="6" label="Single page"></fp-pagination>`,
+        text: "Page through results that fit on one screen.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-pagination variant="dots" total="40" page="2" label="Few pages"></fp-pagination>`,
+        text: "Use dots for a few pages.",
+      },
+      bad: {
+        html: `<fp-pagination variant="dots" total="160" page="2" label="Many pages"></fp-pagination>`,
+        text: "Use dots for many pages. Readers cannot count them.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Pagination</strong> under a long set of results such as a{" "}
+      <a href="/components/table">Table</a>. To move between views of one subject, use{" "}
+      <a href="/components/tabs">Tabs</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="pages">Page numbers</h3>
+  <p>
+    The default. Use it when readers jump to a page. A new page fires <code>page-change</code>.
+    Cancel it to keep the current page.
+  </p>
+  <Demo html={`<fp-pagination total="240" page="3"></fp-pagination>`} />
+
+  <h3 id="count">Row count</h3>
+  <p>
+    Set <code>variant="count"</code> to say which rows are showing. <code>controls="simple"</code>{" "}
+    does the same.
+  </p>
+  <Demo html={`<fp-pagination variant="count" total="240" page="3"></fp-pagination>`} />
+
+  <h3 id="compact">Page count</h3>
+  <p>
+    Set <code>variant="compact"</code> where space is tight.
+  </p>
+  <Demo html={`<fp-pagination variant="compact" total="240" page="3"></fp-pagination>`} />
+
+  <h3 id="dots">Dots</h3>
+  <p>
+    Set <code>variant="dots"</code> for slides and short walkthroughs.
+  </p>
+  <Demo html={`<fp-pagination variant="dots" total="60" page="2"></fp-pagination>`} />
+
+  <h3 id="states">Loading, empty and unknown totals</h3>
+  <p>
+    Leave out <code>total</code> when you do not know it, and set <code>end</code> on the last page.
+    Page numbers and dots then give way to the row count.
+  </p>
+  <Demo
+    html={`<fp-pagination variant="count" total="240" loading></fp-pagination>
+<fp-pagination total="0"></fp-pagination>
+<fp-pagination page="3"></fp-pagination>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The element is a navigation landmark named by <code>label</code>. Give each one on a page
+        its own name.
+      </li>
+      <li>
+        The current page number carries <code>aria-current="page"</code>.
+      </li>
+      <li>Every arrow, number and dot has a name.</li>
+      <li>A new page is announced.</li>
+      <li>The dots are a radio group. Arrow keys, Home and End choose a page.</li>
+      <li>
+        While loading, it sets <code>aria-busy</code> and holds every control.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

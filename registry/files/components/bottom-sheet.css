@@ -1,0 +1,250 @@
+/**
+ * design/fluid-plasma.figcraft: "08.07 Bottom sheet". An ink sheet with a 32px
+ * radius on top, a 40 by 4px grip, 20px side padding and a 45% ink scrim.
+ */
+@scope (fp-bottom-sheet) {
+  :scope {
+    display: contents;
+  }
+
+  [data-fp-part="dialog"] {
+    padding: 0;
+    overflow: clip;
+    border: 0;
+    background: transparent;
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-body);
+    text-align: start;
+  }
+
+  [data-fp-part="dialog"]:modal {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+  }
+
+  [data-fp-part="dialog"]::backdrop {
+    background: transparent;
+  }
+
+  [data-fp-part="scrim"] {
+    position: absolute;
+    inset: 0;
+    background: var(--fp-ink);
+    opacity: 0;
+  }
+
+  [data-fp-part="scrim"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="panel"] {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    block-size: calc(100% - 2.5rem);
+    inline-size: min(40rem, 100%);
+    margin-inline: auto;
+    padding: 0.625rem 1.25rem calc(1.5rem + var(--fp-sheet-offset, 0px));
+    border-radius: var(--fp-radius-xl) var(--fp-radius-xl) 0 0;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+  }
+
+  [data-fp-part="panel"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    block-size: 1rem;
+    background: var(--fp-ink);
+  }
+
+  :scope[snap="auto"] [data-fp-part="panel"] {
+    block-size: auto;
+    max-block-size: calc(100% - 2.5rem);
+  }
+
+  :scope[inline] [data-fp-part="dialog"] {
+    position: static;
+    inline-size: min(22.5rem, 100%);
+    margin: 0;
+  }
+
+  :scope[inline] [data-fp-part="panel"] {
+    position: static;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: none;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope[inline] [data-fp-part="panel"]::after {
+    display: none;
+  }
+
+  [data-fp-part="grip"] {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    align-self: center;
+    inline-size: 4rem;
+    block-size: 0.5rem;
+    margin: 0;
+    padding: 0.125rem 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  [data-fp-part="grip"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="grip"]::before {
+    content: "";
+    inline-size: 2.5rem;
+    block-size: 0.25rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink-line);
+    transform-origin: center;
+    transition: transform 160ms var(--fp-motion-ease-snap);
+  }
+
+  [data-fp-part="grip"]:hover::before,
+  [data-held] [data-fp-part="grip"]::before {
+    transform: scaleX(1.4);
+    background: var(--fp-ink-raised);
+  }
+
+  [data-fp-part="grip"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="head"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-block-size: 2rem;
+    touch-action: none;
+    user-select: none;
+  }
+
+  [data-fp-part="title"] {
+    margin: 0;
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-label);
+    font-size: 1.0625rem;
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  [data-fp-part="close"] {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-ink-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  [data-fp-part="close"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="close"]:hover {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="close"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="body"] {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  [data-fp-part="body"] > * {
+    flex: none;
+  }
+
+  [data-fp-part="body"] dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.625rem 0.5rem;
+    margin: 0;
+    line-height: 2;
+  }
+
+  [data-fp-part="body"] dt {
+    margin: 0;
+  }
+
+  [data-fp-part="body"] dd {
+    margin: 0;
+    color: var(--fp-ink-text-strong);
+    text-align: end;
+  }
+
+  [data-fp-part="body"] fp-menu {
+    --fp-menu-inline-size: 100%;
+    display: block;
+    margin-inline: -0.375rem;
+  }
+
+  [data-fp-part="body"] fp-menu [data-fp-part="panel"] {
+    box-shadow: none;
+  }
+
+  [data-fp-part="actions"] {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="actions"][hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="grip"]::before {
+      transition: none;
+    }
+  }
+}

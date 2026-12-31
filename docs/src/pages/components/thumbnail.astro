@@ -1,0 +1,116 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const svg = (body: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">${body}</svg>`)}`;
+const picture = "/hal/running.jpg";
+const receipt = svg(
+  `<rect width="96" height="96" fill="white"/><g font-family="monospace" font-size="9" fill="black"><text x="8" y="20">Sent</text><text x="8" y="40">120.00 ZNN</text><text x="8" y="56">z1qzal6…xp4s</text><text x="8" y="76">9,120,441</text></g>`,
+);
+const swatch = "data:image/gif;base64,R0lGODdhAQABAIAAADPMMwAAACwAAAAAAQABAAACAkQBADs=";
+const thumb = (attributes: string) => `<fp-thumbnail ${attributes}></fp-thumbnail>`;
+const named = (html: string, name: string) => `${html}<span>${name}</span>`;
+---
+
+<ComponentDoc
+  title="Thumbnail"
+  lede="A small preview that opens a picture or file."
+  hero={[
+    thumb(`size="l" label="Running bitcoin" src='${picture}'`),
+    thumb(`size="l" label="Payment receipt" src='${receipt}'`),
+    thumb(`size="l" label="wallet.png" removable`),
+  ].join("")}
+  preview={thumb(`size="l" label="wallet.png" data-playground-target`)}
+  api={[
+    {
+      tag: "fp-thumbnail",
+      omit: ["text"],
+      options: { size: ["s", "m", "l"], src: ["none", swatch] },
+    },
+  ]}
+  anatomy={[
+    ["open", "Button or link", "The preview itself. A link with href."],
+    ["image", "Picture", "From src. An icon stands in when it fails."],
+    ["remove", "Button", "Added by removable."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: thumb(`size="l" label="Payment receipt" src='${receipt}'`),
+        text: "Give a picture with words enough room.",
+      },
+      bad: {
+        html: thumb(`size="s" label="Payment receipt" src='${receipt}'`),
+        text: "Shrink a picture that must be read.",
+      },
+    },
+    {
+      good: {
+        html: named(thumb(`label="wallet.json"`), "wallet.json"),
+        text: "Name a file that has no picture.",
+      },
+      bad: { html: thumb(`label="wallet.json"`), text: "Leave a blank tile to speak for itself." },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Thumbnail</strong> for a small preview that opens something. To show the picture
+      at full size, open a <a href="/components/lightbox">Lightbox</a>. For a person, use{" "}
+      <a href="/components/avatar">Avatar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Sizes</h3>
+  <p>
+    40, 64 and 96 pixels. A press fires <code>open</code>.
+  </p>
+  <Demo
+    html={[
+      thumb(`size="s" label="wallet.png"`),
+      thumb(`label="wallet.png"`),
+      thumb(`size="l" label="wallet.png"`),
+    ].join("\n")}
+  />
+
+  <h3 id="states">Removable, loading and missing</h3>
+  <p>
+    Cancel the <code>remove</code> event to keep the thumbnail.
+  </p>
+  <Demo
+    html={[
+      thumb(`label="wallet.png" removable`),
+      thumb(`label="wallet.png" loading`),
+      thumb(`label="wallet.png" src="data:image/png;base64,missing"`),
+    ].join("\n")}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The preview is a button or link named by <code>label</code>. Label it with what it holds.
+      </li>
+      <li>A failed picture adds "preview unavailable" to the name.</li>
+      <li>
+        The remove button is named "Remove" followed by the <code>label</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function initThumbnailPage() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
+    const thumbnail = stage?.querySelector<HTMLElement>(":scope > fp-thumbnail");
+    if (!root || !stage || !thumbnail || root.hasAttribute("data-thumbnail-bound")) return;
+    root.setAttribute("data-thumbnail-bound", "");
+    root.addEventListener("playground-reset", () => {
+      if (!thumbnail.isConnected) stage.append(thumbnail);
+    });
+  }
+
+  initThumbnailPage();
+  document.addEventListener("astro:page-load", initThumbnailPage);
+</script>

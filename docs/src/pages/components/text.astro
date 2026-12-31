@@ -1,0 +1,100 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const stack = (body: string) => `<div style="display:grid;gap:var(--fp-space-3xs)">${body}</div>`;
+---
+
+<ComponentDoc
+  title="Text"
+  lede="Applies a type role, tone and weight without changing your markup."
+  hero={stack(`<fp-text size="caption" tone="muted">Delegation</fp-text>
+<fp-text size="heading">Network of Momentum</fp-text>
+<fp-text>Delegate to a pillar to share its rewards.</fp-text>
+<fp-text code tone="muted">z1qzal6…xp4s</fp-text>`)}
+  preview={`<div style="max-inline-size:18rem;min-inline-size:0"><fp-text data-playground-target>Delegate to a pillar to share its rewards every epoch.</fp-text></div>`}
+  api={[{ tag: "fp-text", omit: ["text"] }]}
+  rules={[
+    {
+      good: {
+        html: stack(
+          `<fp-text size="title">Pillar rewards</fp-text><fp-text size="caption" tone="muted">Updated every epoch</fp-text>`,
+        ),
+        text: "Pick the role that matches the job of the words.",
+      },
+      bad: {
+        html: stack(
+          `<fp-text size="title">Pillar rewards</fp-text><fp-text size="display">Updated every epoch</fp-text>`,
+        ),
+        text: "Use a display size for a supporting detail.",
+      },
+    },
+    {
+      good: {
+        html: stack(
+          `<fp-text tone="strong" size="title">${tokenAmount("120")}</fp-text><fp-text tone="muted">Available balance</fp-text>`,
+        ),
+        text: "Make the value the strongest line.",
+      },
+      bad: {
+        html: stack(
+          `<fp-text tone="muted" size="title">${tokenAmount("120")}</fp-text><fp-text tone="strong">Available balance</fp-text>`,
+        ),
+        text: "Mute the value the reader came for.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Text</strong> to give a short piece of interface text a type role. For articles
+      and other long HTML, use <a href="/components/prose">Prose</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="roles">Roles</h3>
+  <p>
+    Each <code>size</code> is a role from the fluid type scale. Links and code inside the element
+    stay as you wrote them.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-text size="display">Momentum</fp-text>
+<fp-text size="heading">Network of Momentum</fp-text>
+<fp-text size="title">Pillar rewards</fp-text>
+<fp-text>Delegate to a pillar to share its rewards.</fp-text>
+<fp-text size="caption">Updated every epoch</fp-text>`}
+  />
+
+  <h3 id="tone">Tone</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-text tone="strong">Strong: the most important value in a row</fp-text>
+<fp-text>Default: body copy</fp-text>
+<fp-text tone="muted">Muted: supporting details</fp-text>
+<fp-text tone="inactive">Inactive: unavailable options</fp-text>
+<fp-text tone="success">Success: delegation confirmed</fp-text>
+<fp-text tone="error">Error: not enough QSR</fp-text>`}
+  />
+
+  <h3 id="code">Code and truncation</h3>
+  <p>
+    <code>code</code> sets CodexMono for addresses and hashes. <code>clip</code> cuts the text to
+    one line.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-text code clip>z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz</fp-text>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Text styles never add structure.</li>
+      <li>
+        For a real heading, write <code>&lt;h2&gt;</code> around the text.
+        <code>size="heading"</code> alone is not announced as a heading.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

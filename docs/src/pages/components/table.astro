@@ -1,0 +1,326 @@
+---
+import { tokenAmount, type Native } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const heroColumns = `  <fp-table-head-cell column="hash" mono>Hash</fp-table-head-cell>
+  <fp-table-head-cell column="from" tone="muted" mono>From</fp-table-head-cell>
+  <fp-table-head-cell column="amount" width="13rem" align="end" mono sortable>Amount</fp-table-head-cell>
+  <fp-table-head-cell column="age" width="8rem" tone="muted" sortable sort="descending">Age</fp-table-head-cell>
+  <fp-table-head-cell column="status" width="7.5rem">Status</fp-table-head-cell>`;
+
+const demoColumns = `  <fp-table-head-cell column="hash" mono>Hash</fp-table-head-cell>
+  <fp-table-head-cell column="from" tone="muted" mono>From</fp-table-head-cell>
+  <fp-table-head-cell column="amount" width="13rem" align="end" mono sortable>Amount</fp-table-head-cell>
+  <fp-table-head-cell column="age" width="7rem" tone="muted" sortable sort="descending">Age</fp-table-head-cell>
+  <fp-table-head-cell column="status" width="7rem">Status</fp-table-head-cell>`;
+
+interface Tx {
+  value: string;
+  hash: string;
+  from: string;
+  amount: string;
+  symbol: Native;
+  amountNum: number;
+  age: string;
+  ageSec: number;
+  status: string;
+  statusTone: "success" | "warning" | "neutral";
+}
+
+const transactions: Tx[] = [
+  {
+    value: "tx1",
+    hash: "8f3a91c0…4e6a",
+    from: "z1qzal6…xp4s",
+    amount: "120.00",
+    symbol: "ZNN",
+    amountNum: 120,
+    age: "4 seconds",
+    ageSec: 4,
+    status: "Confirmed",
+    statusTone: "success",
+  },
+  {
+    value: "tx2",
+    hash: "2b7d04ae…91fc",
+    from: "z1qqjn4…m8ye",
+    amount: "1,500.00",
+    symbol: "QSR",
+    amountNum: 1500,
+    age: "1 minute",
+    ageSec: 60,
+    status: "Confirmed",
+    statusTone: "success",
+  },
+  {
+    value: "tx3",
+    hash: "c91f5a22…0d37",
+    from: "z1qr4pm…t2ka",
+    amount: "8.25",
+    symbol: "ZNN",
+    amountNum: 8.25,
+    age: "6 minutes",
+    ageSec: 360,
+    status: "Pending",
+    statusTone: "warning",
+  },
+  {
+    value: "tx4",
+    hash: "4d6c88e1…72ab",
+    from: "z1qx9vk…n5rh",
+    amount: "420.50",
+    symbol: "ZNN",
+    amountNum: 420.5,
+    age: "14 minutes",
+    ageSec: 840,
+    status: "Confirmed",
+    statusTone: "success",
+  },
+];
+
+const renderRow = (tx: Tx) =>
+  `  <fp-table-row value="${tx.value}" data-amount="${tx.amountNum}" data-age="${tx.ageSec}">
+    <a href="#${tx.value}">${tx.hash}</a>
+    <span>${tx.from}</span>
+    <span>${tokenAmount(tx.amount, tx.symbol, " mark")}</span>
+    <span>${tx.age}</span>
+    <fp-badge status="${tx.statusTone}">${tx.status}</fp-badge>
+  </fp-table-row>`;
+
+const heroRows = transactions.map(renderRow).join("\n");
+const demoRows = transactions.slice(0, 3).map(renderRow).join("\n");
+
+const heroTable = `<fp-table label="Recent transactions" selectable data-sortable-table>
+${heroColumns}
+${heroRows}
+</fp-table>`;
+
+const demoTable = (attributes: string, body = demoRows) =>
+  `<fp-table label="Transactions"${attributes}>
+${demoColumns}
+${body}
+</fp-table>`;
+
+const playgroundRows = transactions
+  .slice(0, 3)
+  .map((tx, index) =>
+    index === 0
+      ? renderRow(tx).replace("<fp-table-row", "<fp-table-row data-playground-target")
+      : renderRow(index === 1 ? { ...tx, from: "z1qqjn4vt8r5eyk0sh2pc7wd3l6ag9xuzf0m8ye" } : tx),
+  )
+  .join("\n");
+const playgroundTable = `<fp-table label="Transactions" data-playground-target data-sortable-table>
+${demoColumns.replace('<fp-table-head-cell column="amount"', '<fp-table-head-cell data-playground-target column="amount"')}
+${playgroundRows}
+</fp-table>`;
+
+const anatomy: [string, string, string][] = [
+  [
+    "fp-table",
+    "Root container",
+    "Manages column grid tracks, selection state, scrolling, and status regions.",
+  ],
+  [
+    "fp-table-head-cell",
+    "Column header",
+    "Defines header label, column key, width, alignment, tone, mono font, and sort state.",
+  ],
+  [
+    "fp-table-row",
+    "Data row",
+    "Wraps each child element into a grid cell aligned to its matching column.",
+  ],
+  [
+    "Sort control",
+    "Button part",
+    "Rendered inside sortable headers. Fires table-sort with column and next direction.",
+  ],
+  [
+    "Selection control",
+    "Checkbox part",
+    "Added to the head and every row when selectable is set. Supports select-all indeterminate state.",
+  ],
+  [
+    "Scroll region",
+    "Horizontal overflow",
+    'Becomes focusable with tabindex="0" when column tracks exceed the container width.',
+  ],
+  [
+    "Status regions",
+    "Loading, empty, error",
+    "Skeleton rows while loading, empty copy when zero rows exist, and an alert with Retry on error.",
+  ],
+];
+
+const doAlignTable = `<fp-table label="Balances"><fp-table-head-cell>Token</fp-table-head-cell><fp-table-head-cell align="end" mono>Balance</fp-table-head-cell><fp-table-row><span>ZNN</span><span>120.00</span></fp-table-row><fp-table-row><span>QSR</span><span>1,500.00</span></fp-table-row></fp-table>`;
+const dontAlignTable = `<fp-table label="Balances"><fp-table-head-cell>Token</fp-table-head-cell><fp-table-head-cell>Balance</fp-table-head-cell><fp-table-row><span>ZNN</span><span>120</span></fp-table-row><fp-table-row><span>QSR</span><span>1500.00</span></fp-table-row></fp-table>`;
+
+const doStatusTable = `<fp-table label="Validators"><fp-table-head-cell>Node</fp-table-head-cell><fp-table-head-cell width="7rem">Status</fp-table-head-cell><fp-table-row><span>12N11</span><fp-badge status="success">Active</fp-badge></fp-table-row><fp-table-row><span>0x3639.com</span><fp-badge status="warning">Syncing</fp-badge></fp-table-row></fp-table>`;
+const dontStatusTable = `<fp-table label="Validators"><fp-table-head-cell>Node</fp-table-head-cell><fp-table-head-cell width="12rem">Status</fp-table-head-cell><fp-table-row><span>12N11</span><span>Node is currently active and healthy</span></fp-table-row><fp-table-row><span>0x3639.com</span><span>Node is syncing recent momentums</span></fp-table-row></fp-table>`;
+
+const rules = [
+  {
+    good: {
+      html: doAlignTable,
+      text: "Align amounts to the end, with the same number of decimals.",
+    },
+    bad: {
+      html: dontAlignTable,
+      text: "Start-align amounts or mix decimals. The digits stop lining up.",
+    },
+  },
+  {
+    good: { html: doStatusTable, text: "Show status as a one-word badge." },
+    bad: { html: dontStatusTable, text: "Write a sentence. It gets cut off." },
+  },
+];
+---
+
+<ComponentDoc
+  title="Table"
+  lede="Compares records across the same set of columns."
+  hero={heroTable}
+  heroLayout="stack"
+  preview={playgroundTable}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-table", omit: ["text"], options: { hide: ["none", "from", "from age"] } },
+    {
+      tag: "fp-table-head-cell",
+      omit: ["text"],
+      note: "These controls edit the Amount column in the preview.",
+    },
+    {
+      tag: "fp-table-row",
+      omit: ["text"],
+      note: "These controls edit the first row in the preview.",
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Table</strong> when people compare multiple records across the same attributes,
+      such as transactions, validators, or API properties. Prefer <code>List</code> for compact
+      single-column navigation and <code>Card</code> for independent media-rich summaries.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      Columns declare their own track width, alignment, tone, and typography. Rows supply one child
+      per column in order.
+    </p>
+  </Fragment>
+
+  <h3>Sorting</h3>
+  <p>
+    A <code>sortable</code> header fires <code>table-sort</code> with <code>detail.column</code> and{" "}
+    <code>detail.direction</code>. Reorder the rows in response.
+  </p>
+  <Demo layout="stack" html={demoTable(" data-sortable-table")} />
+
+  <h3>Selection</h3>
+  <p>
+    Add <code>selectable</code> to render checkboxes and track selected row values through{" "}
+    <code>table-select</code>.
+  </p>
+  <Demo layout="stack" html={demoTable(" selectable")} />
+
+  <h3>Compact</h3>
+  <p>
+    Set <code>density="compact"</code> for denser operational views.
+  </p>
+  <Demo layout="stack" html={demoTable(` density="compact"`)} />
+
+  <h3>Hidden columns</h3>
+  <p>
+    Pass space-separated column keys to <code>hide</code> to conceal secondary columns on narrow
+    viewports.
+  </p>
+  <Demo layout="stack" html={demoTable(` hide="from age"`)} />
+
+  <h3>Loading, empty and error</h3>
+  <Demo layout="stack" html={demoTable(" loading", "")} />
+  <Demo layout="stack" html={demoTable(` empty="No transactions yet"`, "")} />
+  <Demo layout="stack" html={demoTable(` error="Could not load transactions"`, "")} />
+
+  <Fragment slot="accessibility">
+    <p>
+      Give every table a clear <code>label</code>. The active sorted header exposes{" "}
+      <code>aria-sort</code>, selection checkboxes announce each row value, error messages use{" "}
+      <code>role="alert"</code>, and horizontally overflowing tables become keyboard-focusable with{" "}
+      <code>tabindex="0"</code>.
+    </p>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function sortRows(table: Element, column: string, direction: string) {
+    const rows = [...table.querySelectorAll<HTMLElement>(":scope > fp-table-row")];
+    if (rows.length < 2) return;
+    const head = [...table.querySelectorAll("fp-table-head-cell")].find(
+      (cell) => cell.getAttribute("column") === column,
+    );
+    const key = head?.textContent?.trim().toLowerCase();
+    const multiplier = direction === "ascending" ? 1 : -1;
+    rows.sort((a, b) => {
+      if (key === "amount") {
+        return (Number(a.dataset.amount || 0) - Number(b.dataset.amount || 0)) * multiplier;
+      }
+      if (key === "age") {
+        return (Number(a.dataset.age || 0) - Number(b.dataset.age || 0)) * multiplier;
+      }
+      return (a.textContent ?? "").localeCompare(b.textContent ?? "") * multiplier;
+    });
+    for (const row of rows) table.append(row);
+  }
+
+  function bindSortableTables() {
+    for (const table of document.querySelectorAll("[data-sortable-table]")) {
+      if (table.hasAttribute("data-sort-bound")) continue;
+      table.setAttribute("data-sort-bound", "");
+      table.addEventListener("table-sort", (event) => {
+        const detail = (event as CustomEvent<{ column?: string; direction?: string }>).detail;
+        if (!detail?.column || !detail?.direction) return;
+        sortRows(table, detail.column, detail.direction);
+      });
+    }
+  }
+
+  function mountTablePlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const table = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-table");
+    if (!root || !table || root.hasAttribute("data-table-bound")) return;
+    root.setAttribute("data-table-bound", "");
+    const rows = [...table.querySelectorAll<HTMLElement>("fp-table-row")];
+    const showRows = () => table.append(...rows);
+
+    root.addEventListener("playground-change", (event) => {
+      const { target, name, value } = (
+        event as CustomEvent<{ target: HTMLElement; name: string; value: string | null }>
+      ).detail;
+      if (name === "empty") {
+        if (value) for (const row of rows) row.remove();
+        else if (!rows.some((row) => row.isConnected)) showRows();
+      }
+      if (name === "sort" && value) {
+        for (const head of table.querySelectorAll("fp-table-head-cell")) {
+          if (head !== target) head.removeAttribute("sort");
+        }
+        sortRows(table, target.getAttribute("column") ?? "", value);
+      }
+    });
+    root.addEventListener("playground-reset", showRows);
+    table.addEventListener("table-retry", () => table.removeAttribute("error"));
+  }
+
+  function initTablePage() {
+    bindSortableTables();
+    mountTablePlayground();
+  }
+
+  initTablePage();
+  document.addEventListener("astro:page-load", initTablePage);
+</script>

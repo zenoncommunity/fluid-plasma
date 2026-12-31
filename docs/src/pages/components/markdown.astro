@@ -1,0 +1,84 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const guide = `<fp-markdown value="# Run a node&#10;&#10;A node keeps **your own** copy of the ledger.&#10;&#10;1. Download the release&#10;2. Open the config&#10;3. Start the node&#10;&#10;~~~&#10;./znnd --ws&#10;~~~&#10;&#10;> Sync can take a while.&#10;&#10;[Read the full guide](/installation)"></fp-markdown>`;
+const note = `value="## Run a node&#10;&#10;A node keeps your own copy of the ledger."`;
+---
+
+<ComponentDoc
+  title="Markdown"
+  lede="Turns text from people and models into a readable page, without trusting it."
+  hero={guide}
+  heroLayout="stack"
+  preview={`<fp-markdown size="compact" value="**Plasma is low.** Fuse QSR to send sooner." data-playground-target></fp-markdown>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-markdown",
+      omit: ["text"],
+      options: { size: ["document", "compact"], speed: ["instant", "fast", "natural"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-text size="title">Node settings</fp-text>`,
+        text: "Write your own headings and labels as HTML.",
+      },
+      bad: {
+        html: `<fp-markdown value="# Node settings"></fp-markdown>`,
+        text: "Use Markdown to style your own layout.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-markdown size="compact" ${note}></fp-markdown>`,
+        text: "Use the compact size in panels and chat.",
+      },
+      bad: {
+        html: `<fp-markdown ${note}></fp-markdown>`,
+        text: "Use the document size for a short reply.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Markdown</strong> for text whose shape you cannot know ahead, such as a reply from
+      a model. For HTML you wrote yourself, use <a href="/components/prose">Prose</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Document</h3>
+  <Demo layout="stack" html={guide} />
+
+  <h3 id="compact">Compact and streaming</h3>
+  <p>
+    Set <code>streaming</code> while a reply is still arriving. Add
+    <code>speed="natural"</code> or <code>speed="fast"</code> to smooth bursty chunks into a steady
+    grapheme-safe reveal.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-markdown size="compact" ${note}></fp-markdown>
+<fp-markdown streaming speed="natural" value="Start it with"></fp-markdown>`}
+  />
+
+  <h3 id="safety">Untrusted text</h3>
+  <p>
+    Set <code>value</code> for anything someone else wrote. Tags show as plain characters, links
+    keep only web, mail and relative addresses, and images become links.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-markdown value="<img src=x onerror=alert(1)> [Run](javascript:alert(1))"></fp-markdown>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Headings, lists, quotes and links are rendered as real elements.</li>
+      <li>A streaming block is marked busy. Its caret is hidden from assistive technology.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,32 @@
+export const BOLT_ART = {
+  width: 64,
+  height: 68,
+  fill: { top: 3, bottom: 63 },
+  sides: [
+    { d: "M36 3L13 37L18 39.5L41 5.5L36 3Z", fill: "var(--_bolt-shade)" },
+    { d: "M13 37L28 37L33 39.5L18 39.5L13 37Z", fill: "var(--_bolt-shade)" },
+    { d: "M28 37L20 63L25 65.5L33 39.5L28 37Z", fill: "var(--_bolt-shade)" },
+    { d: "M20 63L49 26L54 28.5L25 65.5L20 63Z", fill: "var(--_bolt-shade)" },
+    { d: "M49 26L34 26L39 28.5L54 28.5L49 26Z", fill: "var(--_bolt-shade)" },
+    { d: "M34 26L43 3L48 5.5L39 28.5L34 26Z", fill: "var(--_bolt-shade)" },
+    { d: "M43 3L36 3L41 5.5L48 5.5L43 3Z", fill: "var(--_bolt-shade)" },
+  ],
+  litSides: [
+    { d: "M36 3L13 37L18 39.5L41 5.5L36 3Z", fill: "var(--_bolt-side)" },
+    { d: "M13 37L28 37L33 39.5L18 39.5L13 37Z", fill: "var(--_bolt-side)" },
+    { d: "M28 37L20 63L25 65.5L33 39.5L28 37Z", fill: "var(--_bolt-side)" },
+    { d: "M20 63L49 26L54 28.5L25 65.5L20 63Z", fill: "var(--_bolt-side)" },
+    { d: "M49 26L34 26L39 28.5L54 28.5L49 26Z", fill: "var(--_bolt-side)" },
+    { d: "M34 26L43 3L48 5.5L39 28.5L34 26Z", fill: "var(--_bolt-side)" },
+    { d: "M43 3L36 3L41 5.5L48 5.5L43 3Z", fill: "var(--_bolt-side)" },
+  ],
+  face: { d: "M36 3L13 37L28 37L20 63L49 26L34 26L43 3L36 3Z", fill: "var(--_bolt-empty)" },
+  litFace: { d: "M36 3L13 37L28 37L20 63L49 26L34 26L43 3L36 3Z", fill: "var(--_bolt-lit)" },
+  outline: {
+    d: "M36 3L13 37L28 37L20 63L49 26L34 26L43 3L36 3Z",
+    stroke: "var(--_bolt-lit)",
+    strokeWidth: 1.6,
+    cap: "round",
+    join: "round",
+  },
+} as const;

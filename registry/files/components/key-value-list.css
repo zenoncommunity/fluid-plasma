@@ -1,0 +1,104 @@
+/**
+ * design/fluid-plasma.figcraft: "12.01 Key value row" and "12.02 Key value
+ * list". Rows pad 12px with a 180px term column, a 16px gap and a subtle
+ * hairline under each row. Stacked rows use a 4px gap.
+ */
+@scope (fp-key-value-list) {
+  :scope {
+    display: block;
+    inline-size: 100%;
+  }
+}
+
+@scope (fp-key-value-row) {
+  :scope {
+    display: block;
+    border-block-end: var(--fp-border-width) solid var(--fp-border-subtle);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-label);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="row"] {
+    display: grid;
+    grid-template-columns: minmax(0, 11.25rem) minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding-block: 0.75rem;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  :scope[layout="stacked"] [data-fp-part="row"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  [data-fp-part="key"],
+  [data-fp-part="value"] {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  [data-fp-part="key"] {
+    color: var(--fp-text-muted);
+  }
+
+  [data-fp-part="value"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-code);
+    overflow-wrap: anywhere;
+  }
+
+  a[data-fp-part="text"] {
+    color: inherit;
+    text-decoration: underline;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  a[data-fp-part="text"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  fp-copy-text {
+    margin-block: -0.3125rem;
+    margin-inline: -0.375rem;
+  }
+
+  [data-fp-part="missing"] {
+    color: var(--fp-text-inactive);
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="bone"] {
+    display: block;
+    inline-size: 10rem;
+    max-inline-size: 100%;
+    block-size: 0.875rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-button-disabled);
+  }
+
+  [data-fp-part="slot"] {
+    align-self: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="footnote"] {
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>09 sentry / outline</title>
+  <g id="_09-sentry-outline" data-name="09-sentry-outline">
+    <path d="M184 40 C120 8 40 52 40 128 C40 204 120 248 184 216 C144 208 112 176 112 128 C112 80 144 48 184 40 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="80" cy="152" r="16" fill="#f5f5f5"/>
+    <path d="M208 72 C224 104 224 152 208 184" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

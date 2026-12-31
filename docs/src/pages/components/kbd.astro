@@ -1,0 +1,73 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const action = (name: string, keys: string) =>
+  `<span>${name} <fp-kbd keys="${keys}"></fp-kbd></span>`;
+---
+
+<ComponentDoc
+  title="Keyboard key"
+  lede="Names the keys that run a shortcut."
+  hero={`${action("Search", "Ctrl K")}
+${action("Go to wallet", "G then W")}
+${action("Close", "Esc")}`}
+  preview={`<fp-kbd keys="Ctrl K" data-playground-target></fp-kbd>`}
+  api={[{ tag: "fp-kbd", omit: ["text"], options: { surface: ["page", "ink"] } }]}
+  rules={[
+    {
+      good: { html: action("Search", "Ctrl K"), text: "Put the keys next to their action." },
+      bad: { html: `<fp-kbd keys="Ctrl K"></fp-kbd>`, text: "Show keys with no action." },
+    },
+    {
+      good: {
+        html: action("Go to wallet", "G then W"),
+        text: "Write then between keys pressed one after another.",
+      },
+      bad: {
+        html: action("Go to wallet", "G W"),
+        text: "Write a sequence so it looks like a chord.",
+      },
+    },
+    {
+      good: { html: action("Continue", "Enter"), text: "Put only key names in the keys." },
+      bad: {
+        html: `<fp-kbd keys="Press Enter to continue"></fp-kbd>`,
+        text: "Put a sentence inside the keys.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Keyboard key</strong> to show a shortcut beside the action it runs. For commands
+      to type, use <a href="/components/code">Code</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Single, chord and sequence</h3>
+  <p>
+    Split keys with spaces. The word <code>then</code> starts the next step.
+  </p>
+  <Demo
+    html={`<fp-kbd>Esc</fp-kbd>
+<fp-kbd keys="Ctrl K"></fp-kbd>
+<fp-kbd keys="G then W"></fp-kbd>`}
+  />
+
+  <h3 id="ink">Ink tray</h3>
+  <Demo
+    html={`<fp-kbd surface="ink" keys="Esc"></fp-kbd>
+<fp-kbd surface="ink" keys="Ctrl K"></fp-kbd>
+<fp-kbd surface="ink" keys="G then W"></fp-kbd>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Each key is a native <code>kbd</code> element.
+      </li>
+      <li>A shortcut shown here still has to be wired up by your code.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

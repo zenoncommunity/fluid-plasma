@@ -1,0 +1,73 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+import Code from "../components/Code.astro";
+---
+
+<DocLayout
+  heading="Installation"
+  lede={`Copy components into your project with the fp CLI, then load one stylesheet.`}
+  title="Installation"
+  description="Add Fluid Plasma's styles and components to a project."
+>
+  <h2 id="cli">With the fp CLI</h2>
+  <p>
+    Components arrive as source you own, with the styles they need. See the{" "}
+    <a href="/cli">CLI reference</a> to install <code>fp</code> and for every command.
+  </p>
+  <Code
+    code={`fp init
+fp add button input select`}
+  />
+
+  <p>
+    With the default folders, import the files <code>fp</code> copied from a file in{" "}
+    <code>src</code>:
+  </p>
+  <Code
+    code={`import "./styles/plasma/plasma.css";
+import "./components/button.ts";
+import "./components/icon/all.ts";`}
+  />
+
+  <h2 id="jsr">With JSR</h2>
+  <p>
+    <code>@znn/fp</code> is the JSR package for Fluid Plasma web components (including the icons
+    each component draws itself). Use the <code>fp</code> CLI above for the global stylesheet,
+    tokens, fonts and the full icon set.
+  </p>
+  <Code code={`bunx jsr add @znn/fp`} />
+
+  <h2 id="styles">Load the styles</h2>
+  <p>
+    One stylesheet loads the reset, tokens, fonts and component styles. It uses cascade layers, so
+    your own CSS always wins. Copy it with <code>fp init</code>, or in the Fluid Plasma workspace
+    import it directly:
+  </p>
+  <Code code={`import "@znn/fp/styles";`} />
+
+  <h2 id="components">Load the components</h2>
+  <p>Import the full set to register every element.</p>
+  <Code code={`import "@znn/fp";`} />
+  <p>To register only the components a page uses, import their tag entry points individually.</p>
+  <Code code={`import "@znn/fp/fp-button";`} />
+  <p>
+    Each component brings the icons it draws itself. For icons you name in your own HTML, copy the
+    icon set with <code>fp add icon</code> and import <code>./components/icon/all.ts</code>.
+  </p>
+
+  <h2 id="markup">Write HTML</h2>
+  <Code
+    code={`<fp-input label="Amount" trailing="ZNN"></fp-input>
+<fp-button>Send</fp-button>`}
+  />
+  <p>
+    Components are styled before JavaScript loads, so nothing shifts. Select and Tooltip need
+    JavaScript to open.
+  </p>
+
+  <h2 id="support">Browser support</h2>
+  <p>
+    Current Chrome, Edge, Firefox and Safari. Fluid Plasma relies on
+    <code>@scope</code>, <code>light-dark()</code>, <code>color-mix()</code> and container queries.
+  </p>
+</DocLayout>

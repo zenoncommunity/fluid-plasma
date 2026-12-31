@@ -1,0 +1,246 @@
+/**
+ * design/fluid-plasma.figcraft: "06.05 Crumb" and "06.06 Breadcrumbs". 28px
+ * crumbs with 14px text at size M, 22px crumbs with 12px text at size S, an
+ * 8px radius and caret separators.
+ */
+@scope (fp-crumb) {
+  :scope {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fp-crumb-gap, 0.125rem);
+    font-family: var(--fp-font-label);
+  }
+
+  :scope[size="m"] {
+    --fp-crumb-height: 1.75rem;
+    --fp-crumb-font: var(--fp-ui-fsize-label);
+    --fp-crumb-gap: 0.125rem;
+    --fp-crumb-caret: 0.875rem;
+  }
+
+  :scope[size="s"] {
+    --fp-crumb-height: 1.375rem;
+    --fp-crumb-font: var(--fp-ui-fsize-caption);
+    --fp-crumb-gap: 0px;
+    --fp-crumb-caret: 0.6875rem;
+  }
+
+  [data-fp-part="separator"] {
+    flex: none;
+    color: var(--fp-text-inactive);
+    font-size: var(--fp-crumb-caret, 0.875rem);
+  }
+
+  :scope:first-child [data-fp-part="separator"] {
+    display: none;
+  }
+
+  :scope:dir(rtl) [data-fp-part="separator"] {
+    scale: -1 1;
+  }
+
+  [data-fp-part="control"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: var(--fp-crumb-height, 1.75rem);
+    padding-inline: 0.375rem;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-text-muted);
+    font-size: var(--fp-crumb-font, var(--fp-ui-fsize-label));
+    font-weight: var(--fp-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  [data-fp-part="control"][data-icon-only] {
+    justify-content: center;
+    min-inline-size: var(--fp-crumb-height, 1.75rem);
+    padding-inline: 0.25rem;
+    font-size: calc(var(--fp-crumb-height, 1.75rem) - 0.5rem);
+  }
+
+  a[data-fp-part="control"]:hover {
+    background: var(--fp-accent-tint);
+    color: var(--fp-text-default);
+  }
+
+  a[data-fp-part="control"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="control"][aria-current="page"] {
+    color: var(--fp-text-default);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="control"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-breadcrumbs) {
+  :scope {
+    --_height: 1.75rem;
+    --_font: var(--fp-ui-fsize-label);
+    --_gap: 0.125rem;
+    --_caret: 0.875rem;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--_gap);
+    min-block-size: var(--_height);
+    font-family: var(--fp-font-label);
+  }
+
+  :scope[size="s"] {
+    --_height: 1.375rem;
+    --_font: var(--fp-ui-fsize-caption);
+    --_gap: 0px;
+    --_caret: 0.6875rem;
+  }
+
+  [data-fp-part="list"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--_gap);
+    --fp-crumb-height: var(--_height);
+    --fp-crumb-font: var(--_font);
+    --fp-crumb-gap: var(--_gap);
+    --fp-crumb-caret: var(--_caret);
+  }
+
+  :scope[loading] [data-fp-part="list"] {
+    display: none;
+  }
+
+  fp-crumb[data-folded] {
+    display: none;
+  }
+
+  [data-fp-part="more"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_gap);
+  }
+
+  [data-fp-part="separator"] {
+    flex: none;
+    color: var(--fp-text-inactive);
+    font-size: var(--_caret);
+  }
+
+  [data-fp-part="more"] button,
+  [data-fp-part="copy"] {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.75rem;
+    min-block-size: var(--_height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-text-muted);
+    font: inherit;
+    font-size: var(--_font);
+    cursor: pointer;
+  }
+
+  [data-fp-part="copy"] {
+    min-inline-size: var(--_height);
+    font-size: var(--_caret);
+  }
+
+  [data-fp-part="more"] button:hover,
+  [data-fp-part="copy"]:hover {
+    background: var(--fp-accent-tint);
+    color: var(--fp-text-default);
+  }
+
+  [data-fp-part="more"] button:focus-visible,
+  [data-fp-part="copy"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="bones"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_gap);
+    min-block-size: var(--_height);
+  }
+
+  [data-fp-part="bone"] {
+    display: block;
+    inline-size: 3.75rem;
+    block-size: 0.75rem;
+    margin-inline: 0.25rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-button-disabled);
+  }
+
+  [data-fp-part="bone"]:nth-of-type(2) {
+    inline-size: 5rem;
+  }
+
+  [data-fp-part="bone"]:nth-of-type(3) {
+    inline-size: 6.875rem;
+  }
+
+  :scope[size="s"] [data-fp-part="bone"] {
+    inline-size: 3rem;
+    block-size: 0.625rem;
+  }
+
+  :scope[size="s"] [data-fp-part="bone"]:nth-of-type(2) {
+    inline-size: 4rem;
+  }
+
+  :scope[size="s"] [data-fp-part="bone"]:nth-of-type(3) {
+    inline-size: 5.5rem;
+  }
+}
+
+@scope (fp-breadcrumbs, fp-crumb) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope a[data-fp-part="control"],
+    :scope [data-fp-part="more"] button,
+    :scope [data-fp-part="copy"] {
+      transition:
+        background-color 140ms var(--fp-motion-ease-snap),
+        color 140ms var(--fp-motion-ease-snap),
+        box-shadow 140ms var(--fp-motion-ease-snap),
+        transform 140ms var(--fp-motion-ease-snap);
+    }
+
+    :scope a[data-fp-part="control"]:active,
+    :scope [data-fp-part="more"] button:active,
+    :scope [data-fp-part="copy"]:active {
+      transform: scale(0.96);
+    }
+
+    :scope[data-unfolded]
+      [data-fp-part="list"]
+      > fp-crumb:not([data-folded], :first-child, :last-child) {
+      animation: fp-crumb-in 180ms var(--fp-motion-ease-snap);
+    }
+  }
+}
+
+@keyframes fp-crumb-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}

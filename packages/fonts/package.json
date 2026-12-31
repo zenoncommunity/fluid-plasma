@@ -1,0 +1,11 @@
+{
+	"name": "@znn/fp-fonts",
+	"version": "0.1.0",
+	"license": "OFL-1.1",
+	"description": "Giphurs and CodexMono, self-hosted",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./fonts.css": "./fonts.css"
+	}
+}

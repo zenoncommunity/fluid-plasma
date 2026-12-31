@@ -1,0 +1,16 @@
+---
+import { guessLanguage } from "../lib/guess-language.js";
+
+interface Props {
+  code: string;
+  lang?: string;
+}
+
+const code = Astro.props.code.trim();
+const lang = Astro.props.lang ?? guessLanguage(code);
+const numbered = code.includes("\n");
+---
+
+<fp-code class="code-standalone" language={lang} numbered={numbered}>
+  {code}
+</fp-code>

@@ -1,0 +1,135 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const names = ["12N11", "0x3639.com", "edgepillar.com"];
+const item = (name: string, extra = ` detail="z1qzal6…xp4s" value="120 ZNN"`) =>
+  `  <fp-list-item label="${name}"${extra}></fp-list-item>`;
+const pillars = names.map((name) => item(name)).join("\n");
+const plain = (selected: string[]) =>
+  names.map((name) => item(name, selected.includes(name) ? " selected" : "")).join("\n");
+const list = (attributes: string, body: string) => `<fp-list${attributes}>\n${body}\n</fp-list>`;
+const records = `${item("12N11", ` value="120 ZNN"`)}\n${item("0x3639.com", ` value="40 ZNN"`)}`;
+---
+
+<ComponentDoc
+  title="List"
+  lede="Lines up related items the reader can pick from."
+  hero={list(
+    ` heading="Pillars"`,
+    `${item("12N11", ` initials="12" detail="z1qzal6…xp4s" value="120 ZNN" selected`)}
+${item("0x3639.com", ` initials="0x" detail="z1qqjn4…m8ye" value="40 ZNN"`)}
+${item("edgepillar.com", ` initials="ED" detail="z1qr4pm…t2ka" value="8 ZNN"`)}`,
+  )}
+  preview={list(
+    ` label="Pillars" data-playground-target`,
+    `${item("12N11", ` detail="z1qzal6…xp4s" value="120 ZNN" data-playground-target`)}
+${item("0x3639.com")}`,
+  )}
+  api={[
+    { tag: "fp-list", omit: ["text"] },
+    {
+      tag: "fp-list-item",
+      omit: ["text"],
+      options: { icon: ["none", "cube", "zenon-syrius", "zenon-settings"] },
+      note: "These controls edit the first row in the preview.",
+    },
+  ]}
+  anatomy={[
+    ["fp-list", "Root", "The panel, with its title, loading and empty states."],
+    ["heading", "Title", "Visible title, from heading."],
+    ["fp-list-item", "Row", "A button, or a link with href."],
+    ["lead", "Icon or initials", "Sits before the title."],
+    ["words", "Text", "Title and detail line."],
+    ["value", "Trailing value", "Sits at the end of the row."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: list(` label="Pillars"`, records),
+        text: "Give every row the same shape.",
+      },
+      bad: {
+        html: list(
+          ` label="Mixed rows"`,
+          `${records}\n  <fp-list-item label="Sign out" icon="zenon-settings"></fp-list-item>`,
+        ),
+        text: "Mix records and actions in one list.",
+      },
+    },
+    {
+      good: { html: list(` label="One chosen"`, plain(["0x3639.com"])), text: "Select one row." },
+      bad: {
+        html: list(` label="All chosen"`, plain(names)),
+        text: "Select every row. Nothing stands out.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>List</strong> for one column of items to pick from. To compare records across
+      several attributes, use <a href="/components/table">Table</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="rows">Rows</h3>
+  <Demo
+    html={list(
+      ` label="Pillars"`,
+      `  <fp-list-item label="12N11"></fp-list-item>
+  <fp-list-item label="0x3639.com" icon="cube" selected></fp-list-item>
+  <fp-list-item label="edgepillar.com" initials="ED" detail="z1qzal6…xp4s" value="120 ZNN"></fp-list-item>
+  <fp-list-item label="Octopos01" disabled></fp-list-item>`,
+    )}
+  />
+
+  <h3 id="titled">Titled, divided and numbered</h3>
+  <Demo
+    html={[
+      list(` heading="Recent"`, pillars),
+      list(` label="Divided pillars" divided`, pillars),
+      list(` label="Ranked pillars" numbered`, plain([])),
+    ].join("\n")}
+  />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    html={`<fp-list label="Loading pillars" loading></fp-list>\n<fp-list label="No pillars"></fp-list>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The list is named by <code>label</code>, or by <code>heading</code> when there is no label.
+      </li>
+      <li>Every row is a button or a link.</li>
+      <li>
+        The chosen row carries <code>aria-current</code>.
+      </li>
+      <li>A loading list is marked busy.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function initListPage() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const list = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-list");
+    if (!root || !list || root.hasAttribute("data-list-bound")) return;
+    root.setAttribute("data-list-bound", "");
+    const rows = [...list.querySelectorAll<HTMLElement>(":scope > fp-list-item")];
+    const showRows = () => list.append(...rows);
+
+    root.addEventListener("playground-change", (event) => {
+      const { name, value } = (event as CustomEvent<{ name: string; value: string | null }>).detail;
+      if (name !== "empty") return;
+      if (value) for (const row of rows) row.remove();
+      else if (!rows.some((row) => row.isConnected)) showRows();
+    });
+    root.addEventListener("playground-reset", showRows);
+  }
+
+  initListPage();
+  document.addEventListener("astro:page-load", initListPage);
+</script>

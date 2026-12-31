@@ -1,0 +1,31 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+import "../../styles/tokens.css";
+
+const levels = [
+  ["0", "The page and inset wells"],
+  ["1", "Content panels"],
+  ["2", "Raised panels and toolbars"],
+  ["3", "Menus, dialogs and other overlays"],
+];
+---
+
+<DocLayout
+  heading="Elevation"
+  lede={`Each orbit has a matching shadow: an orbit-2 surface takes <code>--fp-shadow-2</code>. Dark mode shadows are deeper.`}
+  title="Elevation"
+  description="Shadows paired with each surface level."
+>
+  <ul class="tk-stage">
+    {levels.map(([level, use]) => (
+      <li>
+        <span
+          class="tk-level"
+          style={`background: var(--fp-orbit-${level}); box-shadow: var(--fp-shadow-${level})`}
+        />
+        <code>--fp-shadow-{level}</code>
+        <span>{use}</span>
+      </li>
+    ))}
+  </ul>
+</DocLayout>

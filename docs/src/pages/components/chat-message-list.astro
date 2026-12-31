@@ -1,0 +1,111 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const conversation = `<div data-chat-demo style="inline-size: 100%">
+<fp-chat-message-list label="Wallet help" style="--fp-chat-block-size: 20rem">
+  <fp-chat-system-message type="divider">Today</fp-chat-system-message>
+  <fp-chat-message time="14:30">Send 5 ZNN to my savings.</fp-chat-message>
+  <fp-chat-message from="assistant" time="14:30">Your plasma is low, so this will take longer.</fp-chat-message>
+</fp-chat-message-list>
+<fp-chat-composer placeholder="Ask about your wallet"></fp-chat-composer>
+</div>`;
+
+const box = (attributes: string, content = "") =>
+  `<div style="inline-size: 100%"><fp-chat-message-list ${attributes} style="--fp-chat-block-size: 11rem">${content}</fp-chat-message-list></div>`;
+
+const question = `<fp-chat-message>Why is it slow?</fp-chat-message>`;
+
+const anatomy: [string, string, string][] = [
+  ["Log", "Scroll area", "Holds messages and system messages, oldest first."],
+  ["Placeholder", "Loading", "Bubbles shown while loading."],
+  ["Empty state", "No messages", "An icon and the empty words."],
+  ["Jump button", "New messages", "Counts what arrived while the reader was scrolled back."],
+];
+---
+
+<ComponentDoc
+  title="Chat message list"
+  lede="Keeps a conversation in order and in view."
+  heroLayout="stack"
+  hero={conversation.replace("20rem", "13rem")}
+  previewLayout="stack"
+  preview={`<fp-chat-message-list data-playground-target label="Wallet help" empty="Ask about your wallet" style="--fp-chat-block-size: 14rem"></fp-chat-message-list>`}
+  api={[{ tag: "fp-chat-message-list", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(`label="Guided chat" empty="Ask about your wallet"`),
+        text: "Tell a new reader what to start with.",
+      },
+      bad: {
+        html: box(`label="Blank chat" empty="Nothing here"`),
+        text: "State that the list is empty and stop there.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `label="Streaming chat"`,
+          `${question}<fp-chat-message from="assistant" status="streaming">Your plasma is</fp-chat-message>`,
+        ),
+        text: "Stream a reply while it is being written.",
+      },
+      bad: {
+        html: box(`label="Waiting chat" loading`, question),
+        text: "Show loading bubbles while a reply is written.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Chat message list</strong> for a conversation that grows while people read it. For
+      a list that does not grow, use <a href="/components/list">List</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="try">Conversation</h3>
+  <p>Send a message. Scroll up first to see new ones counted in place of moving you.</p>
+  <Demo layout="stack" html={conversation} />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-message-list label="Loading conversation" loading style="--fp-chat-block-size: 14rem"></fp-chat-message-list>
+<fp-chat-message-list label="New conversation" empty="Ask about your wallet" style="--fp-chat-block-size: 14rem"></fp-chat-message-list>`}
+  />
+
+  <h3 id="adding">Adding messages</h3>
+  <p>
+    Append messages as children, or call <code>add(message, detail.from)</code> from the composer's{" "}
+    <code>send</code> event so the words travel from the field.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The messages sit in a <code>log</code> named by <code>label</code>.
+      </li>
+      <li>The scroll area takes keyboard focus.</li>
+      <li>While loading, the placeholders are announced as "Loading messages".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  import type { FpChatMessageList } from "@znn/fp";
+
+  document.addEventListener("send", (event) => {
+    const composer = event.target as HTMLElement;
+    const list = composer
+      .closest("[data-chat-demo]")
+      ?.querySelector<FpChatMessageList>("fp-chat-message-list");
+    if (!list) return;
+    const { message, from } = (event as CustomEvent<{ message: string; from: DOMRect }>).detail;
+    const bubble = document.createElement("fp-chat-message");
+    bubble.textContent = message;
+    list.add(bubble, from);
+  });
+</script>

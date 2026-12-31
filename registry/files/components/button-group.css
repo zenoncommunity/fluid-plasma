@@ -1,0 +1,117 @@
+/**
+ * design/fluid-plasma.figcraft: "01.05 Button group". A 40px ink pill with 4px
+ * of inset, 32px segments, a 2px gap and a short hairline between segments.
+ */
+@scope (fp-button-group) {
+  :scope {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--fp-font-body);
+  }
+
+  :scope[orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :scope:not([variant="dispersed"]) {
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+  }
+
+  :scope:not([variant="dispersed"])[orientation="vertical"] {
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope:not([variant="dispersed"]) > :is(fp-button, fp-icon-button) {
+    position: relative;
+  }
+
+  :scope:not([variant="dispersed"]) > :is(fp-button, fp-icon-button) > :is(button, a) {
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    block-size: 2rem;
+    padding-block: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--fp-ink-text-strong);
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  :scope:not([variant="dispersed"]):not([orientation="vertical"])
+    > :is(fp-button, fp-icon-button):first-child
+    > :is(button, a) {
+    border-start-start-radius: var(--fp-radius-pill);
+    border-end-start-radius: var(--fp-radius-pill);
+  }
+
+  :scope:not([variant="dispersed"]):not([orientation="vertical"])
+    > :is(fp-button, fp-icon-button):last-child
+    > :is(button, a) {
+    border-start-end-radius: var(--fp-radius-pill);
+    border-end-end-radius: var(--fp-radius-pill);
+  }
+
+  :scope:not([variant="dispersed"])[orientation="vertical"]
+    > :is(fp-button, fp-icon-button):first-child
+    > :is(button, a) {
+    border-start-start-radius: calc(var(--fp-radius-l) - 0.25rem);
+    border-start-end-radius: calc(var(--fp-radius-l) - 0.25rem);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope:not([variant="dispersed"])[orientation="vertical"]
+    > :is(fp-button, fp-icon-button):last-child
+    > :is(button, a) {
+    border-end-start-radius: calc(var(--fp-radius-l) - 0.25rem);
+    border-end-end-radius: calc(var(--fp-radius-l) - 0.25rem);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope:not([variant="dispersed"]) > fp-button > :is(button, a) {
+    inline-size: 100%;
+    padding-inline: 0.875rem;
+  }
+
+  :scope:not([variant="dispersed"]) > * > :is(button, a):hover {
+    background: var(--fp-ink-hover);
+  }
+
+  :scope:not([variant="dispersed"]) > * > :is(button[aria-expanded="true"], [aria-pressed="true"]) {
+    background: var(--fp-ink-line);
+  }
+
+  :scope:not([variant="dispersed"]) > * > :is(button, a):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope:not([variant="dispersed"]) > * > button:disabled {
+    background: transparent;
+    color: var(--fp-ink-text);
+  }
+
+  :scope:not([variant="dispersed"]) > :is(fp-button, fp-icon-button) + ::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: -0.09375rem;
+    inline-size: 1px;
+    background: var(--fp-ink-line);
+  }
+
+  :scope:not([variant="dispersed"])[orientation="vertical"]
+    > :is(fp-button, fp-icon-button)
+    + ::before {
+    inset-block: -0.09375rem auto;
+    inset-inline: 0.75rem;
+    inline-size: auto;
+    block-size: 1px;
+  }
+}

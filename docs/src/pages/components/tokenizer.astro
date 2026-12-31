@@ -1,0 +1,137 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const options = `
+  <fp-option value="carol">carol</fp-option>
+  <fp-option value="cashier">cashier</fp-option>
+  <fp-option value="treasury">treasury</fp-option>
+`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-select label="Network" value="main"><fp-option value="main">Mainnet</fp-option><fp-option value="test">Testnet</fp-option></fp-select>`,
+      ),
+      text: "Use a select for a single choice.",
+    },
+    bad: {
+      html: fill(`<fp-tokenizer label="Network" value="Mainnet"></fp-tokenizer>`),
+      text: "Use tokens for a single choice.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-tokenizer label="Tags" value="rent,payroll" help="Press Enter after each tag."></fp-tokenizer>`,
+      ),
+      text: "Say how to add the next value.",
+    },
+    bad: {
+      html: fill(`<fp-tokenizer label="Tags" value="rent,payroll"></fp-tokenizer>`),
+      text: "Leave people to guess how to add more.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["fp-option", "Suggestion", "Optional. Offered while people type."],
+  ["fp-token", "Value", "One for each value. The component creates them."],
+  ["remove all", "Action", "Empties the field."],
+  ["message", "Help or error", "Shows under the field."],
+];
+---
+
+<ComponentDoc
+  title="Tokenizer"
+  lede="Turns typed values into removable tokens."
+  hero={column(
+    `<fp-tokenizer label="Recipients" value="alice,bob" help="Press Enter after each address.">${options}</fp-tokenizer>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-tokenizer data-playground-target label="Recipients" placeholder="Search addresses">${options}</fp-tokenizer>
+<div><fp-token data-playground-target removable>treasury</fp-token></div>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-tokenizer",
+      omit: ["text"],
+      options: { value: ["", "carol", "carol,treasury"] },
+      note: "These controls edit the field.",
+    },
+    {
+      tag: "fp-token",
+      omit: ["text"],
+      options: {
+        tone: ["neutral", "zen", "quasar"],
+        size: ["s", "m"],
+        icon: ["none", "zenon-syrius", "user", "zenon-explore"],
+      },
+      note: "These controls edit the separate token, not the ones inside the field.",
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Tokenizer</strong> for any number of short values, typed or picked from
+      suggestions. To allow listed values only use <a href="/components/combobox">Combobox</a>. For
+      records with several fields use <a href="/components/list-input">List input</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      Suggestions are <code>fp-option</code> children. Each value becomes a{" "}
+      <a href="/components/token">Token</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-tokenizer label="Recipients" placeholder="Search addresses" value="alice,bob">${options}</fp-tokenizer>`}
+  />
+
+  <h3 id="keyboard">Keyboard</h3>
+  <p>
+    Enter or a comma adds a token. On an empty field, Backspace marks the last token and a second
+    press removes it. Arrow keys move through suggestions and Escape closes them. The same value is
+    not added twice.
+  </p>
+
+  <h3 id="states">Error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-tokenizer label="Recipients" value="alice,bob" error="Only one recipient allowed"></fp-tokenizer>
+<fp-tokenizer label="Recipients" value="alice,bob" disabled></fp-tokenizer>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Added and removed values are announced.</li>
+      <li>The input is a combobox. Help and error text describe it.</li>
+      <li>Each remove button names its value.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountTokenizerPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
+    const token = stage?.querySelector<HTMLElement>(":scope > div > fp-token");
+    const holder = token?.parentElement;
+    if (!root || !holder || !token || root.hasAttribute("data-tokenizer-bound")) return;
+    root.setAttribute("data-tokenizer-bound", "");
+    root.addEventListener("playground-reset", () => holder.append(token));
+  }
+
+  mountTokenizerPlayground();
+  document.addEventListener("astro:page-load", mountTokenizerPlayground);
+</script>

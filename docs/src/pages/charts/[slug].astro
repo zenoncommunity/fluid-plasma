@@ -1,0 +1,291 @@
+---
+import registry from "../../../../registry/registry.json";
+import ApiList from "../../components/ApiList.astro";
+import Code from "../../components/Code.astro";
+import ReferenceDoc from "../../components/ReferenceDoc.astro";
+import { chartLinks } from "../../data/nav.js";
+import { apiDeclaration } from "../../lib/cem.js";
+import { chartCatalog } from "../../lib/chart-catalog.ts";
+import { guides } from "../../data/charts/guide.ts";
+import { sections, type Section } from "../../data/charts/sections.ts";
+
+export function getStaticPaths() {
+  return sections.map((section) => ({
+    params: { slug: section.id },
+    props: { section },
+  }));
+}
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const { id } = section;
+const link = chartLinks.find((item) => item.path === `/charts/${id}`)!;
+const guide = guides[id];
+const entry = chartCatalog[id];
+if (!entry) throw new Error(`[docs] /charts/${id}: missing from chart-catalog.ts`);
+if (!registry.items.some((item: { name: string }) => item.name === entry.item)) {
+  throw new Error(`[docs] /charts/${id}: "${entry.item}" missing from registry.json`);
+}
+
+const declaration = apiDeclaration(entry.tag);
+const attributes = declaration.attributes.filter(
+  (attr: { name: string }) => !entry.omit.includes(attr.name),
+);
+const apiCount =
+  attributes.length +
+  declaration.events.length +
+  declaration.methods.length +
+  declaration.slots.length +
+  declaration.cssProperties.length +
+  entry.fields.length;
+const apiEvents = declaration.events.map((e: { name: string }) => e.name).join(" ");
+const importPath = `@znn/fp/components/${entry.item}.ts`;
+const dataSnippet = `${entry.dataHtml}\n\n<script type="module">\nimport "${importPath}";\n\n${entry.dataTs}\n</script>`;
+const dataNoteHtml = entry.dataNote
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/`([^`]+)`/g, "<code>$1</code>");
+---
+
+<ReferenceDoc
+  title={link.label}
+  lede={link.desc}
+  parents={[{ label: "Charts", href: "/charts" }]}
+  hero={entry.hero}
+  heroLayout="stack"
+  preview={entry.preview}
+  previewLayout="stack"
+  apiCount={apiCount}
+  apiEvents={apiEvents}
+  actions={{
+    page: "docs/src/pages/charts/[slug].astro",
+    source: `packages/components/src/components/${entry.item}.ts`,
+  }}
+>
+  <h2 id="usage">Usage</h2>
+  <p>{guide.usage}</p>
+  {["epochs", "hourly"].includes(id) && (
+    <p>
+      For a simple comparison across categories, use <a href="/components/bar-chart">Bar chart</a>.
+    </p>
+  )}
+  {["balance", "liquid"].includes(id) && (
+    <p>
+      For lines that share one scale, use{" "}
+      <a href="/components/time-series-chart">Time series chart</a>.
+    </p>
+  )}
+  <div class="doc-install">
+    <div class="doc-install-item">
+      <span class="doc-label">Install</span>
+      <fp-code type="single" language="sh">{`fp add ${entry.item}`}</fp-code>
+    </div>
+    <div class="doc-install-item">
+      <span class="doc-label">Import</span>
+      <fp-code type="single" language="ts">{`import "${importPath}";`}</fp-code>
+    </div>
+  </div>
+
+  <h2 id="data">Data</h2>
+  <p set:html={dataNoteHtml} />
+  <Code lang="html" code={dataSnippet} />
+
+  <h2 id="states">States</h2>
+  <p>
+    {guide.empty} Set <code>loading</code> while data is pending or <code>error</code> with a
+    message if the request fails. Set <code>empty</code> to customize the empty message.
+  </p>
+
+  <h2 id="accessibility">Accessibility</h2>
+  <ul>
+    {id !== "holders" && (
+      <li>
+        Tab to the plot and use the arrow keys to read values. Home and End move to the first and
+        last entries.
+      </li>
+    )}
+    <li>{guide.reading}</li>
+    <li>Loading and empty messages use the status role. Errors use the alert role.</li>
+  </ul>
+
+  <Fragment slot="api">
+    <ApiList tag={entry.tag} omit={entry.omit} options={entry.options} />
+    <h2 id="fields">Data</h2>
+    <ApiList rows={entry.fields} />
+  </Fragment>
+</ReferenceDoc>
+
+<script>
+  import "../../scripts/chart-hydrate.ts";
+</script>
+
+<style is:global>
+  .doc-install {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fp-space-m);
+    margin-block: var(--fp-space-m) var(--fp-space-l);
+  }
+
+  @media (width >= 48rem) {
+    .doc-install {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .doc-install-item {
+    display: grid;
+    gap: var(--fp-space-2xs);
+    min-inline-size: 0;
+  }
+
+  .ct-pair,
+  .ct-rings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--fp-space-l);
+  }
+
+  .ct-rings {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .ct-pick {
+    margin: var(--fp-space-xs) 0 0;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  .ct-pick:empty {
+    display: none;
+  }
+
+  .ct-tokens {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fp-space-s);
+    min-inline-size: 0;
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-caption);
+    line-height: 1.3;
+  }
+
+  .ct-tokens > .ct-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ct-tokens > .ct-head > .ct-title {
+    color: var(--fp-text-strong);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  .ct-token-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--fp-space-m) var(--fp-space-l);
+  }
+
+  @media (width < 46rem) {
+    .ct-token-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 26rem) {
+    .ct-token-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ct-token {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fp-space-s);
+    min-inline-size: 0;
+  }
+
+  .ct-token-head {
+    display: flex;
+    align-items: center;
+    gap: var(--fp-space-xs);
+    min-inline-size: 0;
+  }
+
+  .ct-token-label {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .ct-token-name {
+    color: var(--fp-text-strong);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  .ct-token-zts {
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ct-micro {
+    min-inline-size: 0;
+  }
+
+  .ct-token-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--fp-space-2xs);
+  }
+
+  .ct-token-when {
+    color: var(--fp-text-muted);
+  }
+
+  .ct-token-reading {
+    display: grid;
+    justify-items: end;
+    gap: var(--fp-space-3xs);
+    font-family: var(--fp-font-code);
+  }
+
+  .ct-token-value {
+    color: var(--fp-text-strong);
+  }
+
+  .ct-token-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  .ct-token-change[data-direction="up"]::before,
+  .ct-token-change[data-direction="down"]::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.375rem;
+    background: var(--fp-status-success);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .ct-token-change[data-direction="down"]::before {
+    background: var(--fp-status-error);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+</style>

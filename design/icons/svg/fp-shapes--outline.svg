@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>49 shapes / outline</title>
+  <g id="_49-shapes-outline" data-name="49-shapes-outline">
+    <polygon points="68,64 116,184 20,184" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="188" cy="68" r="44" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M156 148 L228 148 C232 148 236 152 236 156 L236 220 C236 224 232 228 228 228 L156 228 C152 228 148 224 148 220 L148 156 C148 152 152 148 156 148 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

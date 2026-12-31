@@ -1,0 +1,86 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const detail = `<span>ledger.getAccountInfoByAddress</span><span>&quot;znn&quot;: 340, &quot;qsr&quot;: 1200</span>`;
+
+const call = (attributes: string, content = detail) =>
+  `<fp-chat-tool-calls ${attributes}>${content}</fp-chat-tool-calls>`;
+
+const box = (content: string) => `<div style="inline-size: 100%">${content}</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["Head", "Summary", "Status, heading and a caret. Press it to open."],
+  ["Lines", "Detail", "One child element per line, such as the method and its result."],
+];
+---
+
+<ComponentDoc
+  title="Chat tool calls"
+  lede="Shows what an assistant did to reach its answer."
+  heroLayout="stack"
+  hero={box(call(`open heading="Read your balance"`))}
+  previewLayout="stack"
+  preview={`<fp-chat-tool-calls data-playground-target heading="Read your balance">${detail}</fp-chat-tool-calls>`}
+  api={[
+    {
+      tag: "fp-chat-tool-calls",
+      omit: ["text"],
+      options: { status: ["running", "done", "failed"] },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(call(`heading="Read your balance"`)),
+        text: "Title the call with what it did for the reader.",
+      },
+      bad: {
+        html: box(call(`heading="ledger.getAccountInfoByAddress"`)),
+        text: "Lead with the method name.",
+      },
+    },
+    {
+      good: {
+        html: box(call(`status="failed" heading="Could not reach the node"`)),
+        text: "Mark a failed call as failed.",
+      },
+      bad: {
+        html: box(call(`heading="Could not reach the node"`)),
+        text: "Put a check beside a failure.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Chat tool calls</strong> above an answer that needed a lookup or an action. To
+      fold other content, use <a href="/components/collapsible">Collapsible</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">Running, done and failed</h3>
+  <Demo
+    layout="stack"
+    html={`${call(`status="running" heading="Reading your balance"`)}
+${call(`heading="Read your balance"`)}
+${call(`status="failed" heading="Could not reach the node"`)}`}
+  />
+
+  <h3 id="open">Open</h3>
+  <p>
+    Opening or closing a call fires <code>toggle</code>. A call with no detail cannot be opened.
+  </p>
+  <Demo layout="stack" html={call(`open heading="Read your balance"`)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The head is a button that reports <code>aria-expanded</code>.
+      </li>
+      <li>The status icon or spinner is named Running, Done or Failed.</li>
+      <li>Closed detail is inert.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

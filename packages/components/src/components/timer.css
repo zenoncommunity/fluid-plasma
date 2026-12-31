@@ -1,0 +1,64 @@
+/**
+ * design/fluid-plasma.figcraft: "04.07 Timer". A state mark 8px before a mono
+ * clock in three sizes.
+ */
+@scope (fp-timer) {
+  :scope {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fp-text-strong);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-fsize-2);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+
+  :scope[size="s"] {
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  :scope[size="l"] {
+    font-size: var(--fp-fsize-4);
+  }
+
+  [data-fp-part="mark"] {
+    display: grid;
+    place-items: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--fp-text-muted);
+    font-size: 1rem;
+  }
+
+  :scope[size="s"] [data-fp-part="mark"] {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  :scope[size="s"] canvas {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+
+  :scope[size="l"] [data-fp-part="mark"] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  :scope[data-state="paused"] {
+    color: var(--fp-text-muted);
+  }
+
+  [data-fp-part="time"] {
+    display: inline-flex;
+    align-items: baseline;
+    overflow: hidden;
+  }
+
+  [data-fp-part="digit"] {
+    display: inline-block;
+  }
+}

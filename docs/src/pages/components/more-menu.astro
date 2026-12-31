@@ -1,0 +1,127 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const actions = `  <fp-menu-item icon="pencil-simple">Rename</fp-menu-item>
+  <fp-menu-item icon="copy">Copy address</fp-menu-item>
+  <fp-menu-label></fp-menu-label>
+  <fp-menu-item icon="x" tone="danger">Remove</fp-menu-item>`;
+const moreMenu = (attributes: string) => `<fp-more-menu label="Wallet actions"${attributes}>
+${actions}
+</fp-more-menu>`;
+const send = `<fp-button>Send</fp-button>`;
+
+const anatomy: [string, string, string][] = [
+  ["Button", "Trigger", "A round button with three dots, built in."],
+  ["fp-menu-item", "Row", "One action."],
+  ["fp-menu-label", "Heading or divider", "Titles a group. Empty, it draws a divider."],
+];
+---
+
+<ComponentDoc
+  title="More menu"
+  lede="A round button that pours a menu of secondary actions."
+  hero={`<div style="display: flex; align-items: center; gap: var(--fp-space-s); padding-block-end: calc(var(--fp-space-2xl) * 4)"><strong>Wallet 1</strong>${send}${moreMenu(" open")}</div>`}
+  preview={moreMenu(" data-playground-target")}
+  api={[
+    {
+      tag: "fp-more-menu",
+      omit: ["text"],
+      options: { placement: ["bottom-end", "bottom-start", "top-end", "right"] },
+      note: "Open the menu in the preview to see the change.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `${send}${moreMenu("")}`,
+        text: "Keep the main action visible beside it.",
+      },
+      bad: {
+        html: moreMenu(""),
+        text: "Hide the main action in the menu.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-button variant="secondary" icon="pencil-simple">Rename</fp-button>`,
+        text: "Show a single action as a button.",
+      },
+      bad: {
+        html: `<fp-more-menu label="Rename"><fp-menu-item>Rename</fp-menu-item></fp-more-menu>`,
+        text: "Hide a single action behind three dots.",
+      },
+    },
+    {
+      good: {
+        html: `<strong>Wallet 1</strong>${moreMenu("")}`,
+        text: "Give each item one menu.",
+      },
+      bad: {
+        html: `<strong>Wallet 1</strong>${moreMenu("")}${moreMenu("")}`,
+        text: "Set two menus side by side. Readers cannot tell them apart.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>More menu</strong> for the secondary actions of a row, card or header. For a menu
+      behind a labelled button, use <a href="/components/menu">Menu</a>. For a single action, use{" "}
+      <a href="/components/icon-button">Icon button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>m</code> is a 40px button and <code>s</code> is 32px.
+  </p>
+  <Demo
+    layout="center"
+    html={`${moreMenu("")}
+<fp-more-menu size="s" label="Node actions">
+  <fp-menu-item>Reconnect</fp-menu-item>
+  <fp-menu-item>Remove</fp-menu-item>
+</fp-more-menu>
+<fp-more-menu label="Unavailable actions" disabled></fp-more-menu>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> names the button and the menu. Say what the actions are for.
+      </li>
+      <li>Opening from the keyboard moves focus to the first row.</li>
+      <li>Arrow keys, Home and End move between rows. Typing a name jumps to it.</li>
+      <li>Escape closes the menu and returns focus to the button.</li>
+      <li>With reduced motion the menu appears at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountMoreMenuPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const menu = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-more-menu");
+    const panel = menu?.querySelector<HTMLElement>('[data-fp-part="panel"]');
+    if (!root || !panel || root.hasAttribute("data-menu-bound")) return;
+    root.setAttribute("data-menu-bound", "");
+    const rows = [
+      ...panel.querySelectorAll<HTMLElement>(":scope > :is(fp-menu-item, fp-menu-label)"),
+    ];
+    const restore = () => {
+      if (!rows.some((row) => row.isConnected)) panel.append(...rows);
+    };
+    root.addEventListener("playground-change", (event) => {
+      const { name, value } = (event as CustomEvent).detail;
+      if (name !== "message") return;
+      if (value) for (const row of rows) row.remove();
+      else restore();
+    });
+    root.addEventListener("playground-reset", restore);
+  }
+
+  mountMoreMenuPlayground();
+  document.addEventListener("astro:page-load", mountMoreMenuPlayground);
+</script>

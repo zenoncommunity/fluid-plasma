@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>12 liquidity / outline</title>
+  <g id="_12-liquidity-outline" data-name="12-liquidity-outline">
+    <path d="M128 24 C112 48 56 112 56 160 C56 200 88 232 128 232 C168 232 200 200 200 160 C200 112 144 48 128 24 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 152 C80 136 104 136 128 152 C152 168 176 168 200 152" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

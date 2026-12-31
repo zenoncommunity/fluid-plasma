@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-3">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-5">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-6">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-7">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-8">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-9">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-10">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-11">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+    <clipPath id="clip-path-12">
+      <path d="M49.868 17.312 L206.133 17.312 L206.133 238.688 L49.868 238.688 Z" />
+    </clipPath>
+  </defs>
+  <title>07 pillar / color</title>
+  <g id="_07-pillar-color" data-name="07-pillar-color">
+    <g>
+      <g clip-path="url(#clip-path-1)">
+        <polygon points="128,131.256 199.621,173.577 128,215.899 56.379,173.577" fill="#8b968b" />
+      </g>
+      <g clip-path="url(#clip-path-2)">
+        <polygon points="56.379,173.577 128,215.899 128,235.432 56.379,193.11" fill="#566056" />
+      </g>
+      <g clip-path="url(#clip-path-3)">
+        <polygon points="199.621,173.577 128,215.899 128,235.432 199.621,193.11" fill="#3c443c" />
+      </g>
+      <g clip-path="url(#clip-path-4)">
+        <path d="M128 21.935 L204.244 65.494 L128 109.053 L51.756 65.494 Z M128 34.632 L181.977 65.494 L128 96.356 L74.023 65.494 Z" fill="#3f9e28" fill-rule="evenodd" />
+      </g>
+      <g clip-path="url(#clip-path-5)">
+        <path d="M128 44.073 L204.244 87.632 L128 131.19 L51.756 87.632 Z M128 56.769 L181.977 87.632 L128 118.494 L74.023 87.632 Z" fill="#3f9e28" fill-rule="evenodd" />
+      </g>
+      <g clip-path="url(#clip-path-6)">
+        <path d="M128 66.21 L204.244 109.769 L128 153.328 L51.756 109.769 Z M128 78.907 L181.977 109.769 L128 140.631 L74.023 109.769 Z" fill="#3f9e28" fill-rule="evenodd" />
+      </g>
+      <g clip-path="url(#clip-path-7)">
+        <polygon points="82.423,46.612 128,72.656 128,199.621 82.423,173.577" fill="#7d887d" />
+      </g>
+      <g clip-path="url(#clip-path-8)">
+        <polygon points="173.577,46.612 128,72.656 128,199.621 173.577,173.577" fill="#535c53" />
+      </g>
+      <g clip-path="url(#clip-path-9)">
+        <polygon points="128,20.568 173.577,46.612 128,72.656 82.423,46.612" fill="#aab5aa" />
+      </g>
+      <g clip-path="url(#clip-path-10)">
+        <polygon points="51.756,65.494 128,109.053 204.244,65.494 181.977,65.494 128,96.356 74.023,65.494" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-11)">
+        <polygon points="51.756,87.632 128,131.19 204.244,87.632 181.977,87.632 128,118.494 74.023,87.632" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-12)">
+        <polygon points="51.756,109.769 128,153.328 204.244,109.769 181.977,109.769 128,140.631 74.023,109.769" fill="#73eb48" />
+      </g>
+    </g>
+  </g>
+  </svg>

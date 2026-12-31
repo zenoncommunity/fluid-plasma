@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-3">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-5">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-6">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-7">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-8">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-9">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-10">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-11">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-12">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-13">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-14">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-15">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-16">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-17">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-18">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-19">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+    <clipPath id="clip-path-20">
+      <path d="M46.454 17.906 L209.546 17.906 L209.546 239.247 L46.454 239.247 Z" />
+    </clipPath>
+  </defs>
+  <title>02 momentum / color</title>
+  <g id="_02-momentum-color" data-name="02-momentum-color">
+    <g>
+      <g>
+        <g clip-path="url(#clip-path-1)">
+          <polygon points="128,21.789 205.269,66.446 128,111.102 50.721,66.446" fill="#3c423a" />
+        </g>
+        <g clip-path="url(#clip-path-2)">
+          <polygon points="50.721,66.446 128,111.102 128,235.363 50.721,190.707" fill="#262b25" />
+        </g>
+        <g clip-path="url(#clip-path-3)">
+          <polygon points="128,111.102 205.279,66.446 205.279,190.707 128,235.363" fill="#181b17" />
+        </g>
+        <g clip-path="url(#clip-path-4)">
+          <polyline points="50.721,66.446 128,21.789 205.269,66.446" fill="none" stroke="#8a9585" stroke-width="2.528" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g clip-path="url(#clip-path-5)" opacity="0.14">
+          <polyline points="50.721,66.446 128,111.102 205.269,66.446" fill="none" stroke="#ffffff" stroke-width="1.163" />
+        </g>
+      </g>
+      <g>
+        <g clip-path="url(#clip-path-6)">
+          <polygon points="128,107.219 168.379,130.518 128,153.817 87.611,130.518" fill="#4cb826" />
+        </g>
+        <g clip-path="url(#clip-path-7)">
+          <polygon points="87.611,130.518 128,153.817 128,169.35 87.611,146.051" fill="#236b0e" />
+        </g>
+        <g clip-path="url(#clip-path-8)">
+          <polygon points="128,153.817 168.389,130.518 168.389,146.051 128,169.35" fill="#103606" />
+        </g>
+        <g clip-path="url(#clip-path-9)">
+          <polyline points="87.611,130.518 128,107.219 168.379,130.518" fill="none" stroke="#b8ff9c" stroke-width="1.942" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g clip-path="url(#clip-path-10)" opacity="0.14">
+          <polyline points="87.611,130.518 128,153.817 168.379,130.518" fill="none" stroke="#ffffff" stroke-width="1.163" />
+        </g>
+      </g>
+      <g>
+        <g clip-path="url(#clip-path-11)">
+          <polygon points="128,80.037 168.379,103.336 128,126.635 87.611,103.336" fill="#4cb826" />
+        </g>
+        <g clip-path="url(#clip-path-12)">
+          <polygon points="87.611,103.336 128,126.635 128,142.167 87.611,118.868" fill="#236b0e" />
+        </g>
+        <g clip-path="url(#clip-path-13)">
+          <polygon points="128,126.635 168.389,103.336 168.389,118.868 128,142.167" fill="#103606" />
+        </g>
+        <g clip-path="url(#clip-path-14)">
+          <polyline points="87.611,103.336 128,80.037 168.379,103.336" fill="none" stroke="#b8ff9c" stroke-width="1.942" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g clip-path="url(#clip-path-15)" opacity="0.14">
+          <polyline points="87.611,103.336 128,126.635 168.379,103.336" fill="none" stroke="#ffffff" stroke-width="1.163" />
+        </g>
+      </g>
+      <g>
+        <g clip-path="url(#clip-path-16)">
+          <polygon points="128,52.855 168.379,76.154 128,99.453 87.611,76.154" fill="#4cb826" />
+        </g>
+        <g clip-path="url(#clip-path-17)">
+          <polygon points="87.611,76.154 128,99.453 128,114.985 87.611,91.686" fill="#236b0e" />
+        </g>
+        <g clip-path="url(#clip-path-18)">
+          <polygon points="128,99.453 168.389,76.154 168.389,91.686 128,114.985" fill="#103606" />
+        </g>
+        <g clip-path="url(#clip-path-19)">
+          <polyline points="87.611,76.154 128,52.855 168.379,76.154" fill="none" stroke="#b8ff9c" stroke-width="1.942" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g clip-path="url(#clip-path-20)" opacity="0.14">
+          <polyline points="87.611,76.154 128,99.453 168.379,76.154" fill="none" stroke="#ffffff" stroke-width="1.163" />
+        </g>
+      </g>
+    </g>
+  </g>
+  </svg>

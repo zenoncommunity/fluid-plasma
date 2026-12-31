@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>06 tokens / outline</title>
+  <g id="_06-tokens-outline" data-name="06-tokens-outline">
+    <path d="M72 56 L72 88 C72 102 97 112 128 112 C159 112 184 102 184 88 L184 56" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="128" cy="56" rx="56" ry="24" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 120 L32 152 C32 166 57 176 88 176 C119 176 144 166 144 152 L144 120" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="88" cy="120" rx="56" ry="24" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 168 L112 200 C112 214 137 224 168 224 C199 224 224 214 224 200 L224 168" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="168" cy="168" rx="56" ry="24" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

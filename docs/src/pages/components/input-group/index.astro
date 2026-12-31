@@ -1,0 +1,231 @@
+---
+import ComponentDoc from "../../../components/ComponentDoc.astro";
+import Demo from "../../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const address = "z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz";
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-input-group appearance="coalesced"><input aria-label="Rule recipient with one action" placeholder="z1q…" /><button type="button">Send</button></fp-input-group>`,
+      ),
+      text: "Join a field with the one action that uses its value.",
+    },
+    bad: {
+      html: fill(
+        `<fp-input-group appearance="coalesced"><input aria-label="Rule recipient with three actions" placeholder="z1q…" /><button type="button">Send</button><button type="button">Save</button><button type="button">Clear</button></fp-input-group>`,
+      ),
+      text: "Pack a row of choices onto one field.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-input-group appearance="coalesced" error="Enter a full z1 address."><input aria-label="Rule recipient with a clear error" value="z1q" /><button type="button">Send</button></fp-input-group>`,
+      ),
+      text: "Say how to fix the address.",
+    },
+    bad: {
+      html: fill(
+        `<fp-input-group appearance="coalesced" error="Invalid."><input aria-label="Rule recipient with a vague error" value="z1q" /><button type="button">Send</button></fp-input-group>`,
+      ),
+      text: "Show an error that gives no way forward.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["input or fp-input", "Field", "Holds the value. fp-search-box works too."],
+  ["button or fp-button", "Action", "Uses the value. fp-icon-button works too."],
+  ["error", "Message", "Shows under the row while the error attribute is set."],
+];
+---
+
+<ComponentDoc
+  title="Input group"
+  lede="Puts one field and its action in a row."
+  hero={column(`<div style="display: grid; gap: var(--fp-space-s); inline-size: min(100%, 321px)">
+  <fp-input-group data-send-demo>
+    <input aria-label="Send from address" placeholder="Recipient address" value="${address}" />
+    <button type="button">Send</button>
+  </fp-input-group>
+  <fp-input-group appearance="coalesced" data-send-demo>
+    <input aria-label="Send to address" placeholder="Recipient address" value="${address}" />
+    <button type="button">Send</button>
+  </fp-input-group>
+</div>`)}
+  heroLayout="stack"
+  preview={`<fp-input-group data-playground-target>
+  <input aria-label="Preview recipient address" placeholder="Recipient address" value="${address}" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-input-group",
+      omit: ["text"],
+      options: {
+        appearance: ["dispersed", "coalesced"],
+        state: ["idle", "pending", "done", "error"],
+      },
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Input group</strong> when one action uses the value of one field, such as send or
+      copy. For a field without an action use <a href="/components/input">Input</a>. For a row of
+      actions use <a href="/components/button-group">Button group</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>The group places the field and the action you give it.</p>
+  </Fragment>
+
+  <h3 id="dispersed">Dispersed</h3>
+  <p>
+    This is the default. With a native <code>input</code> and <code>button</code>, the action grows
+    out of the field on focus. It is swallowed again on blur while the field is empty. On send it
+    pours back into the field.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input-group data-send-demo>
+  <input aria-label="Recipient address" placeholder="Recipient address" value="${address}" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+    code={`<fp-input-group>
+  <input aria-label="Recipient address" placeholder="Recipient address" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+  />
+  <p>With reduced motion, without WebGL2, or with another field element, the row stays still.</p>
+
+  <h3 id="coalesced">Coalesced</h3>
+  <p>
+    <code>appearance="coalesced"</code> joins the field and the action into one bar.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input-group appearance="coalesced" data-send-demo>
+  <input aria-label="Recipient in one bar" placeholder="Recipient address" value="${address}" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+    code={`<fp-input-group appearance="coalesced">
+  <input aria-label="Recipient in one bar" placeholder="Recipient address" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+  />
+
+  <h3 id="states">States</h3>
+  <p>
+    A send shows a check with <code>done</code> and then returns to rest. To wait for your own work,
+    set
+    <code>state="pending"</code> in the <code>send</code> listener, then <code>state="done"</code>.
+    Set <code>error</code> instead when the work fails. Press Send to run the whole flow.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input-group data-send-demo>
+  <input aria-label="Recipient with a slow drop send" placeholder="Recipient address" value="${address}" />
+  <button type="button">Send</button>
+</fp-input-group>
+<fp-input-group appearance="coalesced" data-send-demo style="inline-size: min(100%, 321px)">
+  <input aria-label="Recipient with a slow send" placeholder="Recipient address" value="${address}" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+    code={`group.addEventListener("send", async (event) => {
+  group.error = "";
+  group.state = "pending";
+  try {
+    await transfer(event.detail.value);
+    group.state = "done";
+  } catch {
+    group.error = "The transfer failed. Try again.";
+  }
+});`}
+  />
+  <p>
+    <code>disabled</code> reaches the field and the action. <code>required</code> reaches the field.{" "}
+    <code>loading</code> puts a spinner in the action and disables it. <code>error</code> shows a
+    message under the row and marks a native input invalid.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input-group appearance="coalesced" error="Enter a valid address.">
+  <input aria-label="Recipient with an error" value="z1q" />
+  <button type="button">Send</button>
+</fp-input-group>
+<fp-input-group appearance="coalesced" loading>
+  <input aria-label="Recipient being checked" value="z1qzal6c5s9rjnnxd2z7" />
+  <button type="button">Send</button>
+</fp-input-group>
+<fp-input-group appearance="coalesced" disabled>
+  <input aria-label="Recipient while locked" placeholder="Wallet locked" />
+  <button type="button">Send</button>
+</fp-input-group>`}
+  />
+
+  <h3 id="components">With components</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-input-group>
+  <fp-input aria-label="Deposit address" value="z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz" readonly></fp-input>
+  <fp-icon-button variant="secondary" icon="copy" label="Copy address"></fp-icon-button>
+</fp-input-group>`}
+  />
+
+  <h3 id="lab">Motion lab</h3>
+  <p>
+    Tune the birth and swallow of the action in the <a href="/components/input-group/lab">lab</a>.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Each control keeps its own name, so give the field a <code>label</code> or{" "}
+        <code>aria-label</code>.
+      </li>
+      <li>
+        <code>send</code> fires when the action runs, or on Enter, with a filled native input.
+      </li>
+      <li>
+        The <code>done</code> word is announced. An error that arrives later is announced as an
+        alert.
+      </li>
+      <li>
+        With <code>error</code>, a native input gets <code>aria-invalid</code> and is described by
+        the message.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  import type { FpInputGroup } from "@znn/fp/components/input-group.ts";
+
+  const PENDING = 1600;
+
+  document.addEventListener("send", (event) => {
+    const group = event.target as FpInputGroup;
+    const input = group.querySelector?.("input");
+    if (!group.matches?.("[data-send-demo]") || !input) return;
+    group.state = "pending";
+    window.setTimeout(() => (group.state = "done"), PENDING);
+    const rested = new MutationObserver(() => {
+      if (group.dataset.state !== "idle") return;
+      rested.disconnect();
+      if (input.value) return;
+      input.value = input.defaultValue;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    rested.observe(group, { attributeFilter: ["data-state"] });
+  });
+</script>

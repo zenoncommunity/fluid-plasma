@@ -1,0 +1,116 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const failure = "Not sent. Check your connection and try again.";
+
+const box = (attributes: string) =>
+  `<div style="inline-size: 100%"><fp-chat-composer ${attributes}></fp-chat-composer></div>`;
+
+const anatomy: [string, string, string][] = [
+  ["Attachments", "Files", "One chip per file name, each with a remove button."],
+  ["Field", "Draft", "Grows with the text, then scrolls."],
+  ["Actions", "Buttons", "Attach, dictate and send. Stop joins them while sending."],
+  ["Error", "Message", "Says why the last message did not go."],
+];
+---
+
+<ComponentDoc
+  title="Chat composer"
+  lede="Where a message gets written and sent."
+  heroLayout="stack"
+  hero={`<fp-chat-composer attachments="wallet.json,logs.txt" value="Why did my send fail?"></fp-chat-composer>`}
+  previewLayout="stack"
+  preview={`<fp-chat-composer data-playground-target placeholder="Ask about your wallet"></fp-chat-composer>`}
+  api={[
+    {
+      tag: "fp-chat-composer",
+      omit: ["text", "references"],
+      options: {
+        attachments: ["none", "wallet.json", "wallet.json,logs.txt"],
+        error: ["none", "Not sent. Try again."],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(`placeholder="Ask about your wallet"`),
+        text: "Say what the reader can ask.",
+      },
+      bad: {
+        html: box(`placeholder="Type here and press Enter"`),
+        text: "Explain the controls in the placeholder.",
+      },
+    },
+    {
+      good: {
+        html: box(`value="Why did my send fail?" error="${failure}"`),
+        text: "Say what went wrong and what to do.",
+      },
+      bad: {
+        html: box(`value="Why did my send fail?" error="Error 500"`),
+        text: "Show a bare error code.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Chat composer</strong> under a{" "}
+      <a href="/components/chat-message-list">Chat message list</a>. For other long text in a form,
+      use <a href="/components/textarea">Textarea</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>Enter sends. Shift and Enter starts a new line. The send button appears once there is text.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-composer label="Message" placeholder="Ask about your wallet"></fp-chat-composer>`}
+  />
+
+  <h3 id="states">Files, dictation and sending</h3>
+  <p>
+    The composer reports what was pressed with <code>attach</code>, <code>dictate</code> and{" "}
+    <code>stop</code>. Your app picks files, records speech and stops replies.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-composer attachments="wallet.json,logs.txt" value="Why did my send fail?"></fp-chat-composer>
+<fp-chat-composer listening></fp-chat-composer>
+<fp-chat-composer sending value="Why did my send fail?"></fp-chat-composer>`}
+  />
+
+  <h3 id="references">Named things</h3>
+  <p>
+    <code>references</code> shows what the draft names as{" "}
+    <a href="/components/badge#chips">chips</a> above the field. Your app finds them as the text
+    changes.
+    <code>send</code> carries a copy as <code>detail.references</code>, then the list empties.
+    Import <code>@znn/fp/chips</code> for the marks.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-composer value="Rewards for z1qzal…4dkp since 9,012,455 from 12N11" references='[{"chip":"address","text":"z1qzal…4dkp"},{"chip":"momentum","text":"9,012,455"},{"chip":"pillar","text":"12N11"}]'></fp-chat-composer>`}
+  />
+
+  <h3 id="blocked">Disabled and failed</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-composer disabled placeholder="Ask about your wallet"></fp-chat-composer>
+<fp-chat-composer value="Why did my send fail?" error="${failure}"></fp-chat-composer>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The field is named by <code>label</code>. Every button has its own name.
+      </li>
+      <li>An error is an alert. The field is marked invalid and described by it.</li>
+      <li>"Message sent" is announced after a send.</li>
+      <li>"Listening" is announced during dictation.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

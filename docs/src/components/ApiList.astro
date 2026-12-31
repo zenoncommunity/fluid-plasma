@@ -1,0 +1,282 @@
+---
+import { apiDeclaration } from "../lib/cem.js";
+
+interface Props {
+  tag?: string;
+  rows?: Row[];
+  omit?: string[];
+  options?: Record<string, string[]>;
+  note?: string;
+  reference?: boolean;
+}
+
+interface Row {
+  name: string;
+  type?: string;
+  default?: string;
+  description: string;
+  control?: { initial: string | boolean; options?: [string, string][] };
+  action?: string;
+  button?: string;
+}
+
+const { tag, rows, omit = [], options = {}, note, reference = false } = Astro.props;
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const describe = (value: string) =>
+  escapeHtml(value.replace(/@property/g, "").trim()).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function componentSections(tag: string) {
+  const api = apiDeclaration(tag);
+  return [
+    { title: "Attributes", rows: api.attributes.filter((a) => !omit.includes(a.name)) },
+    { title: "Events", rows: api.events },
+    {
+      title: "Methods",
+      rows: api.methods.map((m) => ({ ...m, name: `${m.name}()` })),
+    },
+    { title: "Slots", rows: api.slots },
+    { title: "CSS custom properties", rows: api.cssProperties },
+  ].filter((section) => section.rows.length > 0);
+}
+const sections: { title: string; rows: Row[] }[] = tag
+  ? componentSections(tag)
+  : [{ title: "", rows: rows ?? [] }];
+const EMPTY = "__none__";
+const typeValuesOf = (row: Row): string[] =>
+  [...(row.type ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+const isLiteralNone = (row: Row): boolean => typeValuesOf(row).includes("none");
+const choicesOf = (row: Row): { value: string; label: string }[] => {
+  const raw = options[row.name] ?? typeValuesOf(row);
+  const literalNone = isLiteralNone(row);
+  return raw.map((value) =>
+    !value || (value === "none" && !literalNone)
+      ? { value: EMPTY, label: "none" }
+      : { value, label: value },
+  );
+};
+const defaultOf = (row: Row) => (row.default && row.default !== "—" ? row.default : "");
+const preparedSections = sections.map((section) => ({
+  title: section.title,
+  rows: section.rows.map((row) => {
+    const choices = section.title === "Attributes" && !reference ? choicesOf(row) : [];
+    const fallback = defaultOf(row);
+    const nullable = choices.some((choice) => choice.value === EMPTY);
+    return {
+      row,
+      descriptionHtml: describe(row.description) || "—",
+      choices,
+      fallback,
+      nullable,
+    };
+  }),
+}));
+---
+
+{tag && (
+  <h2 id={tag} class="api-list-tag">
+    &lt;{tag}&gt;
+  </h2>
+)}
+{note && <p class="api-list-note">{note}</p>}
+{preparedSections.map((section) => (
+  <>
+    {section.title && <h3 class="api-list-heading">{section.title}</h3>}
+    <fp-key-value-list class="api-list">
+      {section.rows.map(({ row, descriptionHtml, choices, fallback, nullable }) => (
+        <fp-key-value-row>
+          <div slot="key" class="api-list-key">
+            <span class="api-list-name">{row.name}</span>
+            {row.type && <span class="api-list-meta">{row.type}</span>}
+          </div>
+          <div class="api-list-body">
+            <div class="api-list-copy">
+              <span set:html={descriptionHtml} />
+              {fallback && <span class="api-list-meta">Default {row.default}</span>}
+            </div>
+            {row.control && (
+              <div class="api-list-control">
+                {row.control.options ? (
+                  row.control.options.map(([, text]) => text).join("").length <= 12 ? (
+                    <fp-toggle-group
+                      label={row.name}
+                      data-control={row.name}
+                      value={row.control.initial}
+                      data-initial={row.control.initial}
+                    >
+                      {row.control.options.map(([value, text]) => (
+                        <fp-toggle-button size="s" value={value}>
+                          {text}
+                        </fp-toggle-button>
+                      ))}
+                    </fp-toggle-group>
+                  ) : (
+                    <fp-select
+                      size="s"
+                      label={row.name}
+                      hide-label
+                      data-control={row.name}
+                      value={row.control.initial}
+                      data-initial={row.control.initial}
+                    >
+                      {row.control.options.map(([value, text]) => (
+                        <fp-option value={value}>{text}</fp-option>
+                      ))}
+                    </fp-select>
+                  )
+                ) : (
+                  <fp-switch
+                    size="s"
+                    aria-label={row.name}
+                    data-control={row.name}
+                    checked={row.control.initial === true ? "" : undefined}
+                    data-initial={String(row.control.initial)}
+                  />
+                )}
+              </div>
+            )}
+            {row.action && (
+              <div class="api-list-control">
+                <fp-button size="s" variant="outline" data-action={row.action}>
+                  {row.button}
+                </fp-button>
+              </div>
+            )}
+            {section.title === "Attributes" && !reference && (
+              <div class="api-list-control">
+                {row.type === "boolean" ? (
+                  <fp-switch
+                    size="s"
+                    aria-label={`${tag} ${row.name}`}
+                    data-api-control={row.name}
+                    data-api-tag={tag}
+                    data-api-kind="switch"
+                  />
+                ) : choices.length > 0 ? (
+                  <fp-toggle-group
+                    label={`${tag} ${row.name}`}
+                    value={fallback || (nullable ? EMPTY : "")}
+                    data-api-control={row.name}
+                    data-api-tag={tag}
+                    data-api-kind="choice"
+                    data-api-default={fallback}
+                    data-api-nullable={nullable ? "" : undefined}
+                  >
+                    {choices.map((choice) => (
+                      <fp-toggle-button size="s" value={choice.value}>
+                        {choice.label}
+                      </fp-toggle-button>
+                    ))}
+                  </fp-toggle-group>
+                ) : (
+                  <fp-input
+                    size="s"
+                    label={`${tag} ${row.name}`}
+                    hide-label
+                    placeholder={fallback || "Not set"}
+                    data-api-control={row.name}
+                    data-api-tag={tag}
+                    data-api-kind="input"
+                    data-api-default={fallback}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </fp-key-value-row>
+      ))}
+    </fp-key-value-list>
+  </>
+))}
+
+<style>
+  .api-list-tag {
+    margin-block: var(--fp-space-2xl) var(--fp-space-xs);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-fsize-1);
+    font-weight: var(--fp-weight-semibold);
+    letter-spacing: -0.02em;
+    scroll-margin-block-start: calc(var(--top) + var(--fp-space-s));
+  }
+
+  .api-list-heading {
+    margin-block: var(--fp-space-l) var(--fp-space-2xs);
+    font-size: var(--fp-fsize-0);
+    font-weight: var(--fp-weight-semibold);
+    scroll-margin-block-start: calc(var(--top) + var(--fp-space-s));
+  }
+
+  .api-list-note {
+    max-inline-size: 68ch;
+    margin: 0;
+    color: var(--fp-text-muted);
+  }
+
+  .api-list-tag + .api-list-heading {
+    margin-block-start: var(--fp-space-s);
+  }
+
+  .api-list :global(fp-key-value-row [data-fp-part="row"]) {
+    grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .api-list-key,
+  .api-list-copy {
+    display: grid;
+    gap: 0.1875rem;
+    min-inline-size: 0;
+    line-height: 1.45;
+  }
+
+  .api-list-name {
+    color: var(--fp-text-strong);
+    font-family: var(--fp-font-code);
+    font-weight: var(--fp-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .api-list-meta {
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .api-list-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fp-space-2xs) var(--fp-space-l);
+    inline-size: 100%;
+  }
+
+  .api-list-copy {
+    flex: 1 1 14rem;
+    max-inline-size: 48ch;
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-body);
+    text-wrap: pretty;
+  }
+
+  .api-list-control {
+    display: flex;
+    flex: none;
+    align-items: center;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+  }
+
+  .api-list-control :global(fp-input) {
+    inline-size: 13rem;
+    max-inline-size: 100%;
+  }
+
+  .api-list-control :global(fp-toggle-group > fp-toggle-button > [data-fp-part="control"]) {
+    min-block-size: 1.75rem;
+    padding-inline: 0.625rem;
+    font-size: var(--fp-ui-fsize-caption);
+  }
+</style>

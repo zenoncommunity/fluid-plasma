@@ -1,0 +1,125 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const tokens = `  <fp-option value="znn">ZNN</fp-option>
+  <fp-option value="qsr">QSR</fp-option>
+  <fp-option value="ppbtc">ppBTC</fp-option>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-toggle-group label="Network" value="main"><fp-toggle-button value="main">Mainnet</fp-toggle-button><fp-toggle-button value="test">Testnet</fp-toggle-button></fp-toggle-group>`,
+      ),
+      text: "Show two choices side by side.",
+    },
+    bad: {
+      html: fill(
+        `<fp-combobox label="Network" value="main"><fp-option value="main">Mainnet</fp-option><fp-option value="test">Testnet</fp-option></fp-combobox>`,
+      ),
+      text: "Make two choices searchable.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-combobox label="Token" placeholder="Search tokens">${tokens}</fp-combobox>`),
+      text: "Say what people can search for.",
+    },
+    bad: {
+      html: fill(`<fp-combobox label="Token" placeholder="Select…">${tokens}</fp-combobox>`),
+      text: "Hide that the field takes typing.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["fp-option", "Item", "One choice. Typing filters on its text."],
+  ["chips", "Picked values", "Show inside the field when multiple is set."],
+  ["list", "Matches", 'Says "No results" or "Loading" when it has nothing to show.'],
+];
+---
+
+<ComponentDoc
+  title="Combobox"
+  lede="Filters a list as you type."
+  hero={column(`<fp-combobox label="Tokens to watch" multiple value="znn,qsr" help="Type to add another.">
+${tokens}
+</fp-combobox>`)}
+  heroLayout="stack"
+  preview={`<fp-combobox data-playground-target label="Token" placeholder="Search tokens">
+  <fp-option data-playground-target value="znn">ZNN</fp-option>
+  <fp-option value="qsr">QSR</fp-option>
+  <fp-option value="ppbtc">ppBTC</fp-option>
+</fp-combobox>`}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-combobox", omit: ["text"], options: { value: ["", "znn", "qsr", "znn,qsr"] } },
+    {
+      tag: "fp-option",
+      omit: ["text", "selected"],
+      options: { type: ["item", "title", "divider"] },
+      note: "These controls edit the ZNN option. Turn on open to see it.",
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Combobox</strong> when the list is long enough to search. For a shorter list use{" "}
+      <a href="/components/select">Select</a>. To accept values that are not listed use{" "}
+      <a href="/components/tokenizer">Tokenizer</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>The options are child elements. The field and the list are built in.</p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>Arrow keys move through matches and Enter picks one. Escape closes the list, then clears.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-combobox label="Token" placeholder="Search tokens">
+${tokens}
+</fp-combobox>`}
+  />
+
+  <h3 id="multiple">Multiple</h3>
+  <p>
+    With <code>multiple</code>, picks become chips. Backspace on an empty field removes the last.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-combobox label="Tokens" multiple value="znn,qsr">
+${tokens}
+</fp-combobox>`}
+  />
+
+  <h3 id="states">Loading, error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-combobox label="Token" loading placeholder="Loading"></fp-combobox>
+<fp-combobox label="Token" error="Choose a listed token">
+${tokens}
+</fp-combobox>
+<fp-combobox label="Token" disabled value="znn">
+${tokens}
+</fp-combobox>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The input is a <code>combobox</code> and the matches are a <code>listbox</code>. Focus stays
+        in the input while arrow keys move the highlight.
+      </li>
+      <li>Help and error text describe the input.</li>
+      <li>Each chip remove button names its option.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

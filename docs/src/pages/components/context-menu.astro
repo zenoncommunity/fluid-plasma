@@ -1,0 +1,130 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const row = (address: string, amount: string) =>
+  `<fp-surface slot="target" surface="ink" radius="m" class="fp-focus-ring" style="display: flex; justify-content: space-between; gap: var(--fp-space-s); inline-size: min(100%, 18rem)"><span>${address}</span><span>${amount.endsWith(" ZNN") ? tokenAmount(amount.replace(" ZNN", "")) : amount}</span></fp-surface>`;
+const actions = `  <fp-menu-item icon="copy">Copy address</fp-menu-item>
+  <fp-menu-item icon="magnifying-glass">Open in explorer</fp-menu-item>
+  <fp-menu-label></fp-menu-label>
+  <fp-menu-item icon="x" tone="danger">Remove address</fp-menu-item>`;
+const contextMenu = (attributes: string, address: string, amount: string) =>
+  `<fp-context-menu label="Address actions"${attributes}>
+  ${row(address, amount)}
+${actions}
+</fp-context-menu>`;
+const list = (rows: string) =>
+  `<fp-menu label="Address actions">
+${rows}
+</fp-menu>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot=target", "Item", "The thing the menu acts on. It takes focus."],
+  ["fp-menu-item", "Row", "One action or checkbox row."],
+  ["fp-menu-label", "Heading or divider", "Titles a group. Empty, it draws a divider."],
+];
+---
+
+<ComponentDoc
+  title="Context menu"
+  lede="Actions for one item, opened where the reader points."
+  hero={`<div style="display: grid; justify-items: center; gap: var(--fp-space-2xs); inline-size: 100%">
+${contextMenu("", "z1qzal6…xp4s", "120 ZNN")}
+${contextMenu("", "z1qpq8d…m3ke", "48 ZNN")}
+<fp-text tone="muted">Right-click or long-press an address.</fp-text>
+</div>`}
+  preview={contextMenu(" data-playground-target", "z1qzal6…xp4s", "120 ZNN")}
+  api={[
+    {
+      tag: "fp-context-menu",
+      omit: ["text", "placement"],
+      note: "Right-click the row in the preview to see the change.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `${row("z1qzal6…xp4s", "120 ZNN")}<fp-more-menu label="Address actions">${actions}</fp-more-menu>`,
+        text: "Offer the same actions from a visible button too.",
+      },
+      bad: {
+        html: row("z1qzal6…xp4s", "Right-click to send"),
+        text: "Hide the only way to act behind a right-click.",
+      },
+    },
+    {
+      good: {
+        html: list(actions),
+        text: "Keep to actions for the item that was pointed at.",
+      },
+      bad: {
+        html: list(`  <fp-menu-item icon="copy">Copy address</fp-menu-item>
+  <fp-menu-item icon="zenon-settings">Open settings</fp-menu-item>
+  <fp-menu-item icon="moon">Switch theme</fp-menu-item>
+  <fp-menu-item icon="question">Get help</fp-menu-item>`),
+        text: "Mix in actions for the whole app.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Context menu</strong> as a shortcut to the actions of a row or a card. Most
+      readers never find it alone, so also offer a <a href="/components/more-menu">More menu</a>.
+      For a menu behind a labelled button, use <a href="/components/menu">Menu</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="target">On a row</h3>
+  <p>Right-click or long-press the row. With the row focused, press Shift+F10 or the menu key.</p>
+  <Demo html={contextMenu("", "z1qzal6…xp4s", "120 ZNN")} />
+
+  <h3 id="checkable">Checkable rows</h3>
+  <Demo
+    html={`<fp-context-menu label="Columns">
+  ${row("z1qzal6…xp4s", "120 ZNN")}
+  <fp-menu-label>Columns</fp-menu-label>
+  <fp-menu-item checkable checked>Height</fp-menu-item>
+  <fp-menu-item checkable checked>Age</fp-menu-item>
+  <fp-menu-item checkable>Plasma</fp-menu-item>
+</fp-context-menu>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The target takes focus and says it has a menu.</li>
+      <li>Shift+F10 and the menu key open it at the first row.</li>
+      <li>Arrow keys, Home and End move between rows. Typing a name jumps to it.</li>
+      <li>Escape closes the menu and returns focus to the target.</li>
+      <li>With reduced motion the menu appears at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountContextMenuPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const menu = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-context-menu");
+    const panel = menu?.querySelector<HTMLElement>('[data-fp-part="panel"]');
+    if (!root || !panel || root.hasAttribute("data-menu-bound")) return;
+    root.setAttribute("data-menu-bound", "");
+    const rows = [
+      ...panel.querySelectorAll<HTMLElement>(":scope > :is(fp-menu-item, fp-menu-label)"),
+    ];
+    const restore = () => {
+      if (!rows.some((row) => row.isConnected)) panel.append(...rows);
+    };
+    root.addEventListener("playground-change", (event) => {
+      const { name, value } = (event as CustomEvent).detail;
+      if (name !== "message") return;
+      if (value) for (const row of rows) row.remove();
+      else restore();
+    });
+    root.addEventListener("playground-reset", restore);
+  }
+
+  mountContextMenuPlayground();
+  document.addEventListener("astro:page-load", mountContextMenuPlayground);
+</script>

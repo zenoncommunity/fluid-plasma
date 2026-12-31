@@ -1,0 +1,101 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) =>
+  `<div style="display: grid; flex: 1; gap: var(--fp-space-3xs); min-inline-size: 0">${content}</div>`;
+
+const named = (id: string, label: string, attributes = "") =>
+  `<fp-label for="${id}"${attributes}>${label}</fp-label><input id="${id}" class="demo-native" />`;
+
+const rules = [
+  {
+    good: {
+      html: fill(named("rule-label-name-do", "Recipient address")),
+      text: "Name the value the control holds.",
+    },
+    bad: {
+      html: fill(named("rule-label-name-dont", "Please type the address you want to send to")),
+      text: "Write an instruction as the label.",
+    },
+  },
+  {
+    good: {
+      html: fill(named("rule-label-optional-do", "Memo", " optional")),
+      text: "Mark a field people may skip with optional.",
+    },
+    bad: {
+      html: fill(named("rule-label-optional-dont", "Memo (you can leave this empty)")),
+      text: "Put the same note into the label text.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Label"
+  lede="Names a form control."
+  hero={column(
+    `<div style="display: grid; gap: var(--fp-space-3xs)">${named("hero-label", "Recipient address", ` tone="strong" required`)}</div>`,
+  )}
+  heroLayout="stack"
+  preview={`<div style="display: grid; gap: var(--fp-space-3xs); max-inline-size: 16ch">
+  <fp-label data-playground-target for="play-label">Recipient address on the Zenon network</fp-label>
+  <input id="play-label" class="demo-native" />
+</div>`}
+  api={[{ tag: "fp-label" }]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Label</strong> for native controls and inside{" "}
+      <a href="/components/field">Field</a>. It renders a native label, so <code>for</code> points
+      at any control on the page by id. <a href="/components/input">Input</a>,{" "}
+      <a href="/components/textarea">Textarea</a> and{" "}
+      <a href="/components/search-box">Search box</a> render their own from the <code>label</code>{" "}
+      attribute.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-label for="demo-memo" required>Memo</fp-label>
+<input id="demo-memo" class="demo-native" />`}
+  />
+
+  <h3 id="optional">Optional and hidden</h3>
+  <p>
+    <code>optional</code> adds "Optional". A required label does not show it.{" "}
+    <code>visually-hidden</code> keeps the name for screen readers when the control explains itself.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-label optional>Memo</fp-label>
+<div>
+  <fp-label visually-hidden for="demo-hidden">Filter pillars</fp-label>
+  <input id="demo-hidden" class="demo-native" placeholder="Filter pillars" />
+</div>`}
+  />
+
+  <h3 id="tone">Tone</h3>
+  <Demo
+    html={`<fp-label>Muted</fp-label>
+<fp-label tone="default">Default</fp-label>
+<fp-label tone="strong">Strong</fp-label>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The label names a control only when <code>for</code> matches its id.
+      </li>
+      <li>
+        <code>required</code> adds a marker to the label. Set <code>required</code> on the control
+        too.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

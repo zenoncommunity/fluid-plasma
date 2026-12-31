@@ -1,0 +1,136 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const panels = `  <div slot="panel" data-value="overview">12N11 produced 412 momentums today.</div>
+  <div slot="panel" data-value="delegators">128 addresses delegate to 12N11.</div>
+  <div slot="panel" data-value="rewards">Rewards are paid every epoch.</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["fp-tab", "Tab", "A button that shows a panel, or a link when it has href."],
+  ["slot panel", "Panel", "Content for one tab. Its data-value matches the tab value."],
+  ["Thumb", "Marker", "Slides under the selected tab in the segment variant."],
+];
+---
+
+<ComponentDoc
+  title="Tabs"
+  lede="Switches between panels on one page, or between pages of one subject."
+  hero={`<fp-tabs label="Pillar">
+  <fp-tab value="overview">Overview</fp-tab>
+  <fp-tab value="delegators" count="128">Delegators</fp-tab>
+  <fp-tab value="rewards">Rewards</fp-tab>
+${panels}
+</fp-tabs>`}
+  previewLayout="stack"
+  preview={`<fp-tabs data-playground-target label="Pillar">
+  <fp-tab value="overview">Overview</fp-tab>
+  <fp-tab data-playground-target value="delegators" count="128">Delegators</fp-tab>
+  <fp-tab value="rewards">Rewards</fp-tab>
+${panels}
+</fp-tabs>`}
+  api={[
+    {
+      tag: "fp-tabs",
+      omit: ["text"],
+      options: { value: ["overview", "delegators", "rewards"] },
+    },
+    {
+      tag: "fp-tab",
+      note: "These controls edit the Delegators tab in the preview.",
+      options: {
+        value: ["delegators", "nodes"],
+        href: ["none", "#fp-tab"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-tabs label="Pillar views"><fp-tab value="a">Overview</fp-tab><fp-tab value="b">Rewards</fp-tab></fp-tabs>`,
+        text: "Switch between views of one subject.",
+      },
+      bad: {
+        html: `<fp-tabs label="Checkout steps"><fp-tab value="a">1. Amount</fp-tab><fp-tab value="b">2. Sign</fp-tab><fp-tab value="c">3. Send</fp-tab></fp-tabs>`,
+        text: "Use tabs for steps in order.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-tabs label="Pillar lists"><fp-tab value="a">Overview</fp-tab><fp-tab value="b" count="128">Delegators</fp-tab></fp-tabs>`,
+        text: "Put a number in the count.",
+      },
+      bad: {
+        html: `<fp-tabs label="Pillar lists, long"><fp-tab value="a">Overview</fp-tab><fp-tab value="b">All 128 delegators</fp-tab></fp-tabs>`,
+        text: "Write the number into a long label.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Tabs</strong> for a few views of one subject. For steps in order, use{" "}
+      <a href="/components/progress-steps">Progress steps</a>. To pick a value, use{" "}
+      <a href="/components/toggle-group">Toggle group</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="segment">Segment</h3>
+  <p>The default. An ink pill list with a Zen green marker. A disabled tab cannot be picked.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-tabs label="Pillar">
+  <fp-tab value="overview">Overview</fp-tab>
+  <fp-tab value="delegators" count="128">Delegators</fp-tab>
+  <fp-tab value="rewards">Rewards</fp-tab>
+  <fp-tab value="slashing" disabled>Slashing</fp-tab>
+${panels}
+</fp-tabs>`}
+  />
+
+  <h3 id="underline">Underline</h3>
+  <p>
+    Set <code>variant="underline"</code> for a row that sits on the page.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-tabs variant="underline" label="Period">
+  <fp-tab value="day">Day</fp-tab>
+  <fp-tab value="week">Week</fp-tab>
+  <fp-tab value="month">Month</fp-tab>
+  <div slot="panel" data-value="day">Today</div>
+  <div slot="panel" data-value="week">This week</div>
+  <div slot="panel" data-value="month">This month</div>
+</fp-tabs>`}
+  />
+
+  <h3 id="links">Links</h3>
+  <p>
+    With <code>href</code> on the tabs the row is navigation. Mark the page in front of the reader
+    with
+    <code>current</code>.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-tabs label="Navigation pages">
+  <fp-tab href="/components/tabs" current>Tabs</fp-tab>
+  <fp-tab href="/components/sidebar">Sidebar</fp-tab>
+</fp-tabs>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Arrow keys, Home and End move between panel tabs and select them.</li>
+      <li>
+        Each panel tab controls a <code>tabpanel</code> named by that tab.
+      </li>
+      <li>
+        Link tabs are plain links with <code>aria-current</code> inside a navigation landmark.
+      </li>
+      <li>
+        <code>label</code> names the row.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

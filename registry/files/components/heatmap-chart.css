@@ -1,0 +1,64 @@
+@scope (fp-heatmap-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-day {
+    fill: var(--fp-border-subtle);
+    stroke: transparent;
+    stroke-width: 1.5;
+  }
+
+  .ct-day:not([data-level="0"], .ct-day-nodata),
+  .ct-swatch-level:not([data-level="0"], .ct-swatch-nodata) {
+    --_fill: color-mix(in srgb, var(--_heat) var(--_level), var(--fp-orbit-0));
+  }
+
+  .ct-day:not([data-level="0"], .ct-day-nodata) {
+    fill: var(--_fill);
+  }
+
+  .ct-day-nodata {
+    fill: transparent;
+    stroke: var(--fp-border-strong);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+  }
+
+  .ct-day[data-active] {
+    stroke: var(--fp-text-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: none;
+  }
+
+  [data-level="1"] {
+    --_level: 28%;
+  }
+
+  [data-level="2"] {
+    --_level: 50%;
+  }
+
+  [data-level="3"] {
+    --_level: 74%;
+  }
+
+  [data-level="4"] {
+    --_level: 100%;
+  }
+
+  .ct-swatch-level {
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--_fill, var(--fp-border-subtle));
+  }
+
+  .ct-swatch-nodata {
+    box-sizing: border-box;
+    margin-inline-start: var(--fp-space-xs);
+    border: 1px dashed var(--fp-border-strong);
+    background: transparent;
+  }
+}

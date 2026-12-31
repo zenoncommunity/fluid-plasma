@@ -1,0 +1,141 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Code from "../../components/Code.astro";
+import { iconRegistry } from "@znn/fp-icons/registry";
+
+const rank = (name: string) =>
+  name === "fluid-plasma" ? 0 : name.startsWith("fp-") ? 1 : name.startsWith("zenon-") ? 2 : 3;
+const names = Object.keys(iconRegistry).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+const custom = names.filter((name) => rank(name) < 3);
+const phosphor = names.filter((name) => rank(name) === 3);
+const icon = (name: string, size = "1.5rem") => `<fp-icon name="${name}" size="${size}"></fp-icon>`;
+---
+
+<ComponentDoc
+  title="Icon"
+  lede="Phosphor and Zenon icons as inline SVG."
+  hero={["fluid-plasma", "zenon-htlc", "zenon-sentry", "zenon-syrius", "zenon-momentum"]
+    .map((name) => icon(name, "2.5rem"))
+    .join("")}
+  preview={`<fp-icon name="zenon-accelerator-z" size="3rem" data-playground-target></fp-icon>`}
+  importPath="./components/icon/all.ts"
+  api={[
+    {
+      tag: "fp-icon",
+      omit: ["weight"],
+      options: {
+        name: ["zenon-accelerator-z", "fluid-plasma", "zenon-syrius", "caret-right", "warning"],
+        size: ["1em", "1.5rem", "2rem", "3rem"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${icon("warning")}<span>Plasma is low</span>`,
+        text: "Put words beside an icon that carries meaning.",
+      },
+      bad: { html: icon("warning"), text: "Ask an icon alone to explain a state." },
+    },
+    {
+      good: {
+        html: `<span><fp-icon name="fluid-plasma"></fp-icon> Pending</span>`,
+        text: "Let the icon follow the size of its text.",
+      },
+      bad: {
+        html: `<span>${icon("fluid-plasma", "3rem")} Pending</span>`,
+        text: "Let an icon overpower its words.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Icon</strong> to support words with a small picture. For an icon a person can
+      press, use <a href="/components/icon-button">Icon button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Size and mirroring</h3>
+  <p>
+    Icons are <code>1em</code> by default, so they match the text around them. Set <code>size</code>{" "}
+    to a CSS length to change it. <code>mirror</code> flips the icon. Only the regular weight ships,
+    plus the <a href="/foundations/iconography#zenon">Zenon color icons</a> from{" "}
+    <code>./components/icon/color/index.ts</code>.
+  </p>
+  <Demo
+    html={`<fp-icon name="rocket-launch"></fp-icon>
+<fp-icon name="rocket-launch" size="1.5rem"></fp-icon>
+<fp-icon name="rocket-launch" size="2rem"></fp-icon>
+<fp-icon name="caret-right" size="1.5rem" mirror></fp-icon>`}
+  />
+
+  <h3 id="meaning">Decorative or meaningful</h3>
+  <p>
+    Set <code>label</code> only when the icon carries meaning on its own.
+  </p>
+  <Demo html={`<fp-icon name="warning" size="1.5rem" label="Warning"></fp-icon>`} />
+
+  <h3 id="set">Available icons</h3>
+  <p>
+    {names.length} icons ship in <code>./components/icon/all.ts</code> (copied by{" "}
+    <code>fp add icon</code>). Importing <code>./components/icon/fp-icon.ts</code> alone gives only{" "}
+    <code>question</code>, the fallback. Register single icons from{" "}
+    <code>./components/icon/icons/*</code> with <code>FpIcon.register()</code>. Add a new one by
+    listing it in <code>packages/iconography/icon-subset.json</code> and running:
+  </p>
+  <Code code="bun run icons" />
+  <ul class="icon-grid">
+    {custom.map((name) => (
+      <li>
+        <fp-icon name={name} size="1.5rem" />
+        <code>{name}</code>
+      </li>
+    ))}
+  </ul>
+  <fp-divider align="start" class="icon-divider">Phosphor</fp-divider>
+  <ul class="icon-grid">
+    {phosphor.map((name) => (
+      <li>
+        <fp-icon name={name} size="1.5rem" />
+        <code>{name}</code>
+      </li>
+    ))}
+  </ul>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Icons are hidden from assistive technology by default.</li>
+      <li>
+        With <code>label</code> the icon is an image with that name.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style>
+  .icon-divider {
+    margin-block: var(--fp-space-m);
+  }
+
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--fp-space-2xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .icon-grid li {
+    display: grid;
+    justify-items: center;
+    gap: var(--fp-space-2xs);
+    padding: var(--fp-space-s) var(--fp-space-2xs);
+    font-size: var(--fp-fsize--1);
+  }
+
+  .icon-grid code {
+    background: none;
+  }
+</style>

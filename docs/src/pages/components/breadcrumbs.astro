@@ -1,0 +1,126 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const address = "z1qzal6c5s9rjnnxd2z7dvdhxpfmmj4fmncxp4s";
+
+const trail = `
+  <fp-crumb href="#default">Explorer</fp-crumb>
+  <fp-crumb href="#default">Accounts</fp-crumb>
+  <fp-crumb current>z1qzal6…xp4s</fp-crumb>
+`;
+
+const anatomy: [string, string, string][] = [
+  ["fp-crumb", "Step", "One level of the path. A link with href, plain text without it."],
+  ["Separator", "Caret", "Drawn before every crumb but the first."],
+  ["More button", "Fold", "Stands for the middle crumbs while collapsed is set."],
+  ["Copy button", "Action", "Writes the copy value to the clipboard."],
+];
+---
+
+<ComponentDoc
+  title="Breadcrumbs"
+  lede="Shows where a page sits and leads back up."
+  hero={`<fp-breadcrumbs copy="${address}" label="Account">
+  <fp-crumb href="#usage" icon="zenon-overview">Explorer</fp-crumb>
+  <fp-crumb href="#usage">Accounts</fp-crumb>
+  <fp-crumb current>z1qzal6…xp4s</fp-crumb>
+</fp-breadcrumbs>`}
+  preview={`<fp-breadcrumbs data-playground-target label="Account">
+  <fp-crumb href="#fp-breadcrumbs">Explorer</fp-crumb>
+  <fp-crumb data-playground-target href="#fp-crumb">Accounts</fp-crumb>
+  <fp-crumb href="#fp-crumb">Pillar owners</fp-crumb>
+  <fp-crumb current>z1qzal6…xp4s</fp-crumb>
+</fp-breadcrumbs>`}
+  api={[
+    { tag: "fp-breadcrumbs", omit: ["text"], options: { copy: ["none", address] } },
+    {
+      tag: "fp-crumb",
+      note: "These controls edit the Accounts crumb in the preview.",
+      options: {
+        href: ["none", "#fp-crumb"],
+        icon: ["none", "zenon-overview", "zenon-syrius", "user"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-breadcrumbs label="Page trail"><fp-crumb href="#usage">Explorer</fp-crumb><fp-crumb href="#usage">Accounts</fp-crumb><fp-crumb current>z1qzal6…xp4s</fp-crumb></fp-breadcrumbs>`,
+        text: "Follow the page hierarchy.",
+      },
+      bad: {
+        html: `<fp-breadcrumbs label="Visit history"><fp-crumb href="#usage">Settings</fp-crumb><fp-crumb href="#usage">Search</fp-crumb><fp-crumb current>Explorer</fp-crumb></fp-breadcrumbs>`,
+        text: "List the pages the reader visited.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-breadcrumbs label="Pillar trail"><fp-crumb href="#usage">Pillars</fp-crumb><fp-crumb current>12N11</fp-crumb></fp-breadcrumbs>`,
+        text: "Mark the page in front of the reader.",
+      },
+      bad: {
+        html: `<fp-breadcrumbs label="Unmarked trail"><fp-crumb href="#usage">Pillars</fp-crumb><fp-crumb href="#usage">12N11</fp-crumb></fp-breadcrumbs>`,
+        text: "Link the current page to itself.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Breadcrumbs</strong> on pages that sit two or more levels deep. To move between
+      views of one subject, use <a href="/components/tabs">Tabs</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="default">Sizes</h3>
+  <p>
+    <code>size="s"</code> is the small trail.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-breadcrumbs>${trail}</fp-breadcrumbs>
+<fp-breadcrumbs size="s" label="Breadcrumb, small">${trail}</fp-breadcrumbs>`}
+  />
+
+  <h3 id="collapsed">Collapsed</h3>
+  <p>
+    <code>collapsed</code> folds the middle steps behind a button. It needs three crumbs or more.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-breadcrumbs collapsed label="Collapsed breadcrumb">${trail}</fp-breadcrumbs>`}
+  />
+
+  <h3 id="copy">With copy</h3>
+  <p>
+    <code>copy</code> holds the full value, so a shortened address still copies whole. It fires{" "}
+    <code>crumb-copy</code> first. Cancel it to copy yourself.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-breadcrumbs copy="${address}" label="Account">${trail}</fp-breadcrumbs>`}
+  />
+
+  <h3 id="loading">Loading</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-breadcrumbs loading label="Loading breadcrumb"></fp-breadcrumbs>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The trail is a navigation landmark holding a list. <code>label</code> names it.
+      </li>
+      <li>
+        The crumb marked <code>current</code> carries <code>aria-current="page"</code>.
+      </li>
+      <li>The fold button is named "Show all steps". Opening it moves focus into the trail.</li>
+      <li>
+        While loading, the trail sets <code>aria-busy</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,89 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const picture = "/hal/math.jpg";
+const person = (name: string) => `<fp-avatar label="${name}"></fp-avatar><span>${name}</span>`;
+const generic = `<fp-avatar label="User" icon="user"></fp-avatar>`;
+---
+
+<ComponentDoc
+  title="Avatar"
+  lede="A picture or initials for a person, pillar or other entity."
+  hero={`<fp-avatar label="Ada Lovelace" size="xl"></fp-avatar>
+<fp-avatar label="Hal Finney" image="/hal/math.jpg" size="xl"></fp-avatar>
+<fp-avatar label="12N11" tone="zen" size="xl"></fp-avatar>
+<fp-avatar label="0x3639.com" tone="quasar" size="xl"></fp-avatar>
+<fp-avatar label="Treasury" icon="zenon-syrius" tone="plasma" size="xl"></fp-avatar>`}
+  preview={`<fp-avatar label="Ada Lovelace" size="xl" data-playground-target></fp-avatar>`}
+  api={[
+    {
+      tag: "fp-avatar",
+      omit: ["text"],
+      options: { icon: ["none", "user", "zenon-syrius", "cube"], image: ["none", picture] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-avatar label="Ada Lovelace"></fp-avatar><fp-avatar label="Grace Hopper"></fp-avatar>`,
+        text: "Set label to the name of the person or entity.",
+      },
+      bad: {
+        html: `${generic}${generic}`,
+        text: "Give different people the same generic avatar.",
+      },
+    },
+    {
+      good: { html: person("12N11"), text: "Show the name where identity matters." },
+      bad: {
+        html: `<fp-avatar label="12N11"></fp-avatar>`,
+        text: "Ask the reader to know someone by two letters.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Avatar</strong> to mark a person or entity. For several together, use{" "}
+      <a href="/components/avatar-group">Avatar group</a>. For a preview of a file or picture, use{" "}
+      <a href="/components/thumbnail">Thumbnail</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="initials">Initials</h3>
+  <p>
+    Initials come from <code>label</code>: the first letter of the first and last words. A single
+    word gives its first two letters.
+  </p>
+  <Demo
+    html={`<fp-avatar label="Ada Lovelace" size="xs"></fp-avatar>
+<fp-avatar label="Ada Lovelace" size="s"></fp-avatar>
+<fp-avatar label="Ada Lovelace"></fp-avatar>
+<fp-avatar label="12N11" size="l"></fp-avatar>
+<fp-avatar label="12N11" size="xl"></fp-avatar>`}
+  />
+
+  <h3 id="tone">Tones, icons and loading</h3>
+  <Demo
+    html={`<fp-avatar label="Zen" tone="zen"></fp-avatar>
+<fp-avatar label="Quasar" tone="quasar"></fp-avatar>
+<fp-avatar label="Plasma" tone="plasma"></fp-avatar>
+<fp-avatar label="Treasury" icon="zenon-syrius"></fp-avatar>
+<fp-avatar label="Loading pillar" loading></fp-avatar>`}
+  />
+
+  <h3 id="fallback">Broken image</h3>
+  <p>An image that fails to load falls back to the icon or initials.</p>
+  <Demo html={`<fp-avatar label="Missing Image" image="data:image/png,missing"></fp-avatar>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> is the accessible name of the image, icon or initials.
+      </li>
+      <li>Keep the label even when the name is already shown beside the avatar.</li>
+      <li>A loading avatar is marked busy.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

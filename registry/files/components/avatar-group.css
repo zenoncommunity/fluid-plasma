@@ -1,0 +1,77 @@
+/**
+ * design/fluid-plasma.figcraft: "11.10 Avatar group". Each avatar sits in a 2px
+ * ring of page colour and overlaps the one before by a quarter.
+ */
+@scope (fp-avatar-group) {
+  :scope {
+    --_size: var(--fp-control-height-s);
+    --_ring: 0 0 0 2px var(--fp-orbit-0);
+    --_shift: 8px;
+
+    display: inline-flex;
+    align-items: center;
+    padding-inline-end: 8px;
+    vertical-align: middle;
+  }
+
+  :scope[size="s"] {
+    --_size: calc(var(--fp-control-height-s) * 0.8);
+  }
+
+  :scope[size="l"] {
+    --_size: calc(var(--fp-control-height-l) * 1.5);
+  }
+
+  :scope > :is(fp-avatar, [data-fp-part="count"]) {
+    position: relative;
+    box-shadow: var(--fp-top-light), var(--_ring);
+  }
+
+  :scope > fp-avatar + fp-avatar,
+  :scope > fp-avatar ~ [data-fp-part="count"] {
+    margin-inline-start: calc(var(--_size) * -0.22);
+  }
+
+  :scope:dir(rtl) {
+    --_shift: -8px;
+  }
+
+  :scope > [hidden] {
+    display: none;
+  }
+
+  :scope > fp-avatar:hover {
+    z-index: 1;
+    box-shadow: var(--fp-top-light), var(--_ring), var(--fp-halo-page-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :scope > :is(fp-avatar, [data-fp-part="count"]) {
+      transition:
+        translate 260ms cubic-bezier(0.3, 1.35, 0.5, 1),
+        scale 180ms var(--fp-motion-ease-out),
+        box-shadow 180ms var(--fp-motion-ease-out);
+    }
+
+    :scope > fp-avatar:hover {
+      scale: 1.04;
+    }
+
+    :scope > fp-avatar:hover ~ * {
+      translate: var(--_shift) 0;
+    }
+  }
+
+  [data-fp-part="count"] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font: 600 calc(var(--_size) * 0.3) / 1 var(--fp-font-label);
+  }
+}

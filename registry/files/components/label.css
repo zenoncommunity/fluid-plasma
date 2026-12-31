@@ -1,0 +1,60 @@
+@scope (fp-label) {
+  :scope {
+    --_color: var(--fp-text-muted);
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  :scope[tone="default"] {
+    --_color: var(--fp-text-default);
+  }
+  :scope[tone="strong"] {
+    --_color: var(--fp-text-strong);
+  }
+  :scope[tone="inactive"] {
+    --_color: var(--fp-text-inactive);
+  }
+  :scope[tone="inverse"] {
+    --_color: var(--fp-text-inverse);
+  }
+
+  :scope:not([hydrated]),
+  label {
+    display: inline-block;
+    max-inline-size: 100%;
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-regular);
+    line-height: 1.25;
+    color: var(--_color);
+  }
+
+  :scope[required]:not([hydrated])::after,
+  :scope[required] label::after {
+    content: " *";
+    color: var(--fp-status-error);
+  }
+
+  :scope[optional]:not([required]) label::after {
+    content: "Optional";
+    margin-inline-start: 0.25rem;
+    color: var(--fp-text-muted);
+  }
+
+  :scope[visually-hidden] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :scope[clip] label,
+  :scope[clip]:not([hydrated]) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+}

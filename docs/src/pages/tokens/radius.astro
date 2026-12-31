@@ -1,0 +1,41 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+import { themeTokens } from "../../lib/tokens.js";
+import "../../styles/tokens.css";
+
+const use: Record<string, string> = {
+  none: "Tables and full-bleed media",
+  s: "Checkboxes, tooltips, options",
+  m: "Fields, menus, code blocks",
+  l: "Surfaces and dialogs",
+  xl: "Cards and screen panels",
+  pill: "Buttons, badges, switches",
+};
+const radii = themeTokens("--fp-radius-");
+const squircle = new Set(["s", "m", "l", "xl"]);
+const short = (name: string) => name.replace("--fp-radius-", "");
+const cornerStyle = (name: string): string =>
+  squircle.has(short(name)) ? "; corner-shape: var(--fp-corner-shape)" : "";
+---
+
+<DocLayout
+  heading="Radius"
+  lede="Larger elements get rounder corners, so nested shapes stay concentric."
+  title="Radius"
+  description="Corner radii for controls, containers and pills."
+>
+  <ul class="tk-shapes tk-shapes--described">
+    {radii.map((r) => (
+      <li>
+        <span class="tk-box" style={`border-radius: var(${r.name})${cornerStyle(r.name)}`} />
+        <code>{r.name}</code>
+        <span>{r.value}</span>
+        <span>{use[short(r.name)]}</span>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <code>s</code> to <code>xl</code> use the squircle curve where the browser supports it. Other
+    browsers round the corner.
+  </p>
+</DocLayout>

@@ -1,0 +1,19 @@
+---
+import Directory from "../../components/Directory.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+import { componentGroups } from "../../data/nav.js";
+
+const total = componentGroups.reduce((sum, group) => sum + group.links.length, 0);
+---
+
+<DocLayout
+  title="Components"
+  description={`Browse all ${total} Fluid Plasma components by category.`}
+  heading="Components"
+  lede={`All ${total} components grouped by category.`}
+  wide
+>
+  <Directory
+    groups={componentGroups.map((group) => ({ ...group, href: `/components/${group.slug}` }))}
+  />
+</DocLayout>

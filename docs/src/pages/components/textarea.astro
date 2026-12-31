@@ -1,0 +1,113 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const bio =
+  "Example bio for 12N11. We run two nodes in separate regions. Rewards are shared with delegators every epoch.";
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-textarea label="Memo" help="Anyone can read it." rows="2"></fp-textarea>`),
+      text: "Say who will see the text.",
+    },
+    bad: {
+      html: fill(`<fp-textarea label="Memo" rows="2"></fp-textarea>`),
+      text: "Hide that the memo is public.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-input label="Recipient address" placeholder="z1q…"></fp-input>`),
+      text: "Use an input for one short value.",
+    },
+    bad: {
+      html: fill(`<fp-textarea label="Recipient address" placeholder="z1q…"></fp-textarea>`),
+      text: "Give a single short value a tall field.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Textarea"
+  lede="Takes several lines of text."
+  hero={column(
+    `<fp-textarea label="Pillar bio" help="Shown on the pillar page." maxlength="140" value="${bio}"></fp-textarea>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-textarea data-playground-target label="Pillar bio" value="${bio}
+We have produced momentums since the first epoch.
+Ask us anything on the forum.
+Updates are posted every Monday."></fp-textarea>`}
+  previewLayout="stack"
+  api={[{ tag: "fp-textarea", omit: ["text"] }]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Textarea</strong> for notes, descriptions and messages. It shares the label, help
+      and error behaviour of Input. For a single short value use{" "}
+      <a href="/components/input">Input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-textarea label="Memo" placeholder="Optional note for the recipient" help="Stored on-chain. Anyone can read it."></fp-textarea>`}
+  />
+
+  <h3 id="auto">Grow with content</h3>
+  <p>
+    <code>resize="auto"</code> grows the field as the user types, using CSS{" "}
+    <code>field-sizing</code>. Browsers without it keep a normal, manually resizable field.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-textarea label="Description" resize="auto" rows="2"></fp-textarea>`}
+  />
+
+  <h3 id="limits">Length limits</h3>
+  <p>
+    <code>minlength</code> and <code>maxlength</code> work as on a native textarea.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-textarea label="Pillar bio" maxlength="140" help="Up to 140 characters."></fp-textarea>`}
+  />
+
+  <h3 id="states">States</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-textarea label="Memo" optional value="Delegation reward"></fp-textarea>
+<fp-textarea label="Pillar bio" error="Write at least one sentence."></fp-textarea>
+<fp-textarea label="Public key" readonly value="ed25519"></fp-textarea>
+<fp-textarea label="Notes" disabled></fp-textarea>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-textarea label="Small" size="s" rows="2"></fp-textarea>
+<fp-textarea label="Medium" rows="2"></fp-textarea>
+<fp-textarea label="Large" size="l" rows="2"></fp-textarea>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> renders a native <code>&lt;label for&gt;</code>. Without it, set{" "}
+        <code>aria-label</code> on the element.
+      </li>
+      <li>
+        Help and error text are linked with <code>aria-describedby</code>. An error sets{" "}
+        <code>aria-invalid</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

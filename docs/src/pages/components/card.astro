@@ -1,0 +1,149 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const card = (attributes: string, body: string) => `<fp-card ${attributes}>
+${body}
+</fp-card>`;
+const header = (text: string) => `  <div slot="header">${text}</div>`;
+const note = (text: string) => `  <fp-text tone="muted">${text}</fp-text>`;
+const actions = (buttons: string) => `  <div slot="actions">${buttons}</div>`;
+const wide = `style="inline-size: min(100%, 16rem)"`;
+const link = `<a href="#usage">12N11</a>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot=media", "Picture", "An image, video or block, flush with the top edge."],
+  ["slot=header", "Title", "Names the item. Carries the check when selected."],
+  ["(default)", "Body", "Everything without a slot."],
+  ["slot=actions", "Actions", "Buttons or links at the bottom."],
+];
+---
+
+<ComponentDoc
+  title="Card"
+  lede="A panel for one item."
+  hero={`${card(
+    `selected ${wide}`,
+    `${header("12N11")}
+${note("Your current pillar")}
+${actions(`<fp-button size="s">Delegate</fp-button>`)}`,
+  )}
+${card(
+  wide,
+  `${header("0x3639.com")}
+${note("12.1% of delegated weight")}
+${actions(`<fp-button size="s">Delegate</fp-button>`)}`,
+)}`}
+  preview={card(
+    `data-playground-target ${wide}`,
+    `  <div slot="media"></div>
+${header(`<a href="#usage">12N11</a>`)}
+${note("18.4% of delegated weight")}`,
+  )}
+  api={[{ tag: "fp-card", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: card(
+          wide,
+          `${header("12N11")}
+${note("Your current pillar")}
+${actions(`<fp-button size="s">Delegate</fp-button>`)}`,
+        ),
+        text: "Keep one subject and its main action in a card.",
+      },
+      bad: {
+        html: card(
+          wide,
+          `${header("12N11")}
+${note("Your current pillar")}
+${actions(`<fp-button size="s">Delegate</fp-button><fp-button size="s">Send</fp-button><fp-button size="s">Fuse</fp-button>`)}`,
+        ),
+        text: "Compete for attention with several primary actions.",
+      },
+    },
+    {
+      good: {
+        html: card(`interactive ${wide}`, `${header(link)}\n${note("Pillar details")}`),
+        text: "Give an interactive card one link.",
+      },
+      bad: {
+        html: card(
+          `interactive ${wide}`,
+          `${header(link)}
+${note("Pillar details")}
+${actions(`<fp-button size="s">Delegate</fp-button>`)}`,
+        ),
+        text: "Add a button to a card that leads to one place.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Card</strong> for one item with a header, content and actions. For a plain panel
+      that groups content, use <a href="/components/surface">Surface</a>. To compare many items, use{" "}
+      <a href="/components/table">Table</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Header and actions</h3>
+  <p>
+    Mark children with <code>slot="media"</code>, <code>slot="header"</code> or{" "}
+    <code>slot="actions"</code>. Everything else is the body.
+  </p>
+  <Demo
+    html={card(
+      `style="inline-size: min(100%, 20rem)"`,
+      `${header("12N11")}
+${note("Pillar with 18.4% of delegated weight")}
+  <div slot="actions">
+    <fp-button>Delegate</fp-button>
+    <fp-button variant="ghost">Details</fp-button>
+  </div>`,
+    )}
+  />
+
+  <h3 id="interactive">Interactive</h3>
+  <p>
+    Add <code>interactive</code> when the card leads to one place. Its single link becomes the hit
+    area for the whole card, and the card lifts on hover.
+  </p>
+  <Demo
+    html={card(
+      `interactive style="inline-size: min(100%, 20rem)"`,
+      `${header(`<a href="#interactive">Momentum explorer</a>`)}
+${note("Browse momentums, accounts and transactions.")}`,
+    )}
+  />
+
+  <h3 id="surface">Surface and media</h3>
+  <p>
+    <code>surface="ink"</code> is the default. <code>surface="orbit"</code> follows the page theme.
+  </p>
+  <Demo
+    html={`${card(wide, `  <div slot="media"></div>\n${header("Ink")}\n${note("Media sits flush with the top edge.")}`)}
+${card(`surface="orbit" ${wide}`, `  <div slot="media"></div>\n${header("Orbit")}\n${note("A raised panel on the page.")}`)}`}
+  />
+
+  <h3 id="states">Selected and loading</h3>
+  <Demo
+    html={`${card(`selected ${wide}`, `${header("12N11")}\n${note("Your current pillar")}`)}
+<fp-card loading ${wide}></fp-card>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        An interactive card uses its link as the name. Keyboard focus on the link rings the whole
+        card.
+      </li>
+      <li>A selected card shows a check that reads as Selected.</li>
+      <li>
+        A loading card sets <code>aria-busy</code> and hides its placeholder bars from screen
+        readers.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

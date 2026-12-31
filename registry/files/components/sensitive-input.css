@@ -1,0 +1,88 @@
+/**
+ * design/fluid-plasma.figcraft: "02.04 Sensitive input". The input field with
+ * 16px reveal and copy glyphs, and a success line after copying.
+ */
+@scope (fp-sensitive-input) {
+  .action {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: transparent;
+    color: var(--fp-ink-text);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .action:hover {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  .action:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  .action:disabled {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  .copy-slot {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .pour {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .note {
+    position: absolute;
+    inset-block-end: calc(100% + 0.875rem);
+    inset-inline-end: 0;
+    z-index: 4;
+    padding: 0.4375rem 0.8125rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .copied {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@scope (fp-sensitive-input) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope .action {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        background-color 120ms ease,
+        color 120ms ease,
+        opacity 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope .action:active {
+      transform: scale(0.9);
+    }
+  }
+}

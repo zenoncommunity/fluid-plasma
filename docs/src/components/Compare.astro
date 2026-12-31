@@ -1,0 +1,231 @@
+---
+interface Example {
+  html: string;
+  text: string;
+}
+
+interface Rule {
+  good: Example;
+  bad: Example;
+}
+
+interface Props {
+  rules: Rule[];
+}
+
+const { rules } = Astro.props;
+const sides = [
+  { key: "good", label: "Do", icon: "check" },
+  { key: "bad", label: "Don't", icon: "x" },
+] as const;
+---
+
+<div class="compare" data-outline-skip style={`--rules: ${rules.length}`}>
+  {sides.map((side) => (
+    <section class="compare-side" data-side={side.key}>
+      <h3 class="compare-label">{side.label}</h3>
+      <ul class="compare-card" role="list">
+        {rules.map((rule) => (
+          <li class="compare-example">
+            <div class="compare-visual" inert set:html={rule[side.key].html} />
+            <p class="compare-text">
+              <fp-icon name={side.icon} size="1.25rem" />
+              <span>{rule[side.key].text}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    gap: var(--fp-space-l) var(--fp-space-s);
+    margin-block: 0 var(--fp-space-xl);
+  }
+
+  .compare-side {
+    --verdict: var(--fp-accent);
+    --verdict-tint: light-dark(var(--fp-zen-3), var(--fp-zen-12));
+
+    display: grid;
+    gap: var(--fp-space-2xs);
+    min-inline-size: 0;
+  }
+
+  .compare-side[data-side="bad"] {
+    --verdict: var(--fp-status-error);
+    --verdict-tint: light-dark(var(--fp-red-3), var(--fp-red-12));
+  }
+
+  .compare-label {
+    margin: 0;
+    color: var(--verdict);
+    font-size: var(--fp-fsize-2);
+    font-weight: var(--fp-weight-bold);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .compare-card {
+    display: grid;
+    gap: var(--fp-space-m);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--fp-space-s);
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--verdict-tint);
+    list-style: none;
+  }
+
+  .compare-example {
+    display: grid;
+    align-content: start;
+    gap: var(--fp-space-2xs);
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .compare-visual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fp-space-2xs);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .compare-visual:not(
+    :has(
+      > :global(
+        :is(
+          fp-asset-card,
+          fp-bar-chart,
+          fp-bottom-sheet,
+          fp-calendar,
+          fp-card,
+          fp-carousel,
+          fp-chat-composer,
+          fp-chat-tool-calls,
+          fp-choice-card,
+          fp-code,
+          fp-code-diff,
+          fp-collapsible,
+          fp-command-palette,
+          fp-context-menu,
+          fp-dialog,
+          fp-drawer,
+          fp-footer,
+          fp-header,
+          fp-lightbox,
+          fp-list,
+          fp-mega-menu,
+          fp-mega-menu-bento,
+          fp-menu,
+          fp-mobile-list-row,
+          fp-mobile-nav,
+          fp-operation-list,
+          fp-overlay,
+          fp-selectable-card-group,
+          fp-sidebar,
+          fp-skeleton[type="card"],
+          fp-stat-tile,
+          fp-surface,
+          fp-table,
+          fp-time-series-chart,
+          fp-toast,
+          fp-transfer-list,
+          fp-tree-list
+        )
+      ),
+      > div
+        > :global(
+          :is(
+            fp-asset-card,
+            fp-bar-chart,
+            fp-bottom-sheet,
+            fp-calendar,
+            fp-card,
+            fp-carousel,
+            fp-chat-composer,
+            fp-chat-tool-calls,
+            fp-choice-card,
+            fp-code,
+            fp-code-diff,
+            fp-collapsible,
+            fp-command-palette,
+            fp-context-menu,
+            fp-dialog,
+            fp-drawer,
+            fp-footer,
+            fp-header,
+            fp-lightbox,
+            fp-list,
+            fp-mega-menu,
+            fp-mega-menu-bento,
+            fp-menu,
+            fp-mobile-list-row,
+            fp-mobile-nav,
+            fp-operation-list,
+            fp-overlay,
+            fp-selectable-card-group,
+            fp-sidebar,
+            fp-skeleton[type="card"],
+            fp-stat-tile,
+            fp-surface,
+            fp-table,
+            fp-time-series-chart,
+            fp-toast,
+            fp-transfer-list,
+            fp-tree-list
+          )
+        )
+    )
+  ),
+  .compare-visual:has(> :global(span)) {
+    padding: var(--fp-space-s);
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--page);
+  }
+
+  .compare-text {
+    display: flex;
+    align-items: start;
+    gap: var(--fp-space-2xs);
+    max-inline-size: 46ch;
+    margin: 0;
+    color: var(--fp-text-strong);
+    font-size: var(--fp-ui-fsize-label);
+    line-height: 1.45;
+  }
+
+  .compare-text fp-icon {
+    flex: none;
+    color: var(--verdict);
+  }
+
+  @media (width >= 48rem) {
+    .compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto repeat(var(--rules), auto);
+      row-gap: 0;
+    }
+
+    .compare-side {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
+
+    .compare-card {
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+      row-gap: var(--fp-space-m);
+    }
+  }
+</style>

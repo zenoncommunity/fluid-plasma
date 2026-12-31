@@ -1,0 +1,89 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const moment = "2026-12-14T14:30:05Z";
+const column = "display:grid;justify-items:start;gap:var(--fp-space-2xs)";
+---
+
+<ComponentDoc
+  title="Timestamp"
+  lede="Shows when something happened."
+  hero={`<div style="${column}">
+  <span>Momentum produced <fp-timestamp value="${moment}"></fp-timestamp></span>
+  <span>Reward collected <fp-timestamp value="${moment}" format="datetime" copy></fp-timestamp></span>
+</div>`}
+  preview={`<fp-timestamp value="${moment}" data-playground-target></fp-timestamp>`}
+  api={[
+    {
+      tag: "fp-timestamp",
+      omit: ["text"],
+      options: {
+        value: [moment, "2025-01-02T09:00:00Z"],
+        format: ["relative", "datetime", "date", "time"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<span>Pillar registered</span><fp-timestamp value="2025-01-02T09:00:00Z" format="date"></fp-timestamp>`,
+        text: "Write out the date of an old record.",
+      },
+      bad: {
+        html: `<span>Pillar registered</span><fp-timestamp value="2025-01-02T09:00:00Z"></fp-timestamp>`,
+        text: "Use relative time for an old record.",
+      },
+    },
+    {
+      good: {
+        html: `<div style="${column}"><fp-timestamp value="${moment}" format="datetime"></fp-timestamp><fp-timestamp value="2026-12-13T08:12:40Z" format="datetime"></fp-timestamp></div>`,
+        text: "Use one format down a list.",
+      },
+      bad: {
+        html: `<div style="${column}"><fp-timestamp value="${moment}"></fp-timestamp><fp-timestamp value="2026-12-13T08:12:40Z" format="datetime"></fp-timestamp></div>`,
+        text: "Mix formats that readers then have to compare.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Timestamp</strong> for a moment in the past or future. To count time while work
+      runs, use a <a href="/components/timer">Timer</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="formats">Formats</h3>
+  <p>
+    Dates and times are written in UTC. Relative time updates itself. Hover or focus shows the exact
+    moment, unless <code>plain</code> is set.
+  </p>
+  <Demo
+    html={`<fp-timestamp value="${moment}"></fp-timestamp>
+<fp-timestamp value="${moment}" format="datetime"></fp-timestamp>
+<fp-timestamp value="${moment}" format="date"></fp-timestamp>
+<fp-timestamp value="${moment}" format="time"></fp-timestamp>`}
+  />
+
+  <h3 id="copy">Copy</h3>
+  <p>
+    With <code>copy</code>, a press copies the ISO 8601 moment.
+  </p>
+  <Demo html={`<fp-timestamp value="${moment}" format="datetime" copy></fp-timestamp>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        It renders a <code>time</code> element with a <code>datetime</code> value.
+      </li>
+      <li>
+        The timestamp takes focus to show the exact time. With <code>plain</code> and no{" "}
+        <code>copy</code>, it does not.
+      </li>
+      <li>
+        With <code>copy</code>, it is a button named Copy followed by the exact moment.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

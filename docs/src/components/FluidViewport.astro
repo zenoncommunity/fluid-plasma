@@ -1,0 +1,30 @@
+---
+import { fluidWidths } from "../lib/fluid-math.ts";
+import { fluidTokens } from "../lib/tokens.js";
+import "../styles/fluid-scale.css";
+
+const tokens = [...fluidTokens("--fp-space-"), ...fluidTokens("--fp-fsize-")];
+const range = fluidWidths(tokens.find((t) => t.name === "--fp-space-s")!.value)!;
+---
+
+<div class="fs-viewport" data-fluid-viewport data-tokens={tokens.map((t) => t.name).join(" ")}>
+  <div class="fs-viewport-head">
+    <span class="fs-viewport-title">Viewport</span>
+    <span class="fs-num fs-num--large">
+      <span data-fluid-width></span>
+    </span>
+    <span class="fs-viewport-mode" data-fluid-mode></span>
+    <fp-button size="s" variant="secondary" data-fluid-reset disabled>
+      {" "}
+      Match window{" "}
+    </fp-button>
+  </div>
+  <fp-slider label="Preview width" min="320" max={range.max} value="1280" unit="px"></fp-slider>
+</div>
+
+<script>
+  import { mountFluidViewport, unmountFluidViewport } from "../lib/fluid-scale.ts";
+
+  document.addEventListener("astro:before-swap", unmountFluidViewport);
+  document.addEventListener("astro:page-load", () => void mountFluidViewport());
+</script>

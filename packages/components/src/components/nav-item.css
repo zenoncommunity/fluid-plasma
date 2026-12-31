@@ -1,0 +1,94 @@
+/**
+ * design/fluid-plasma.figcraft: "06.08 Nav item". A 36px ink pill with 12px of
+ * side padding and a 12px chevron on menu triggers.
+ */
+@scope (fp-nav-item) {
+  :scope {
+    display: inline-block;
+    flex: none;
+  }
+
+  :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: var(--fp-ui-row-height);
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-nav-item-bg, var(--fp-ink));
+    color: var(--fp-ink-text);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: var(--fp-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :is(a, button):hover {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  :is(a, button):is([aria-current="page"], [aria-expanded="true"]) {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid transparent;
+    color: var(--fp-ink-text-strong);
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  fp-icon {
+    flex: none;
+    font-size: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(a, button) {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-nav-item) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope :is(a, button) {
+      transition:
+        background-color 150ms var(--fp-motion-ease-snap),
+        color 150ms var(--fp-motion-ease-snap),
+        box-shadow 150ms var(--fp-motion-ease-snap),
+        transform 150ms var(--fp-motion-ease-snap);
+    }
+
+    :scope :is(a, button):active {
+      transform: scale(0.97);
+    }
+
+    :scope[expandable][open] fp-icon {
+      animation: fp-nav-caret 160ms var(--fp-motion-ease-snap);
+    }
+  }
+}
+
+@keyframes fp-nav-caret {
+  from {
+    rotate: -90deg;
+    opacity: 0.35;
+  }
+}
+
+@scope (fp-nav-item) {
+  :scope :is(a, button) {
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+  }
+}

@@ -1,0 +1,240 @@
+/**
+ * design/fluid-plasma.figcraft: "01.06 Toggle button" and "01.07 Toggle group".
+ * A toggle is an ink pill that floods Zen green when on. A group is an ink
+ * squircle with 4px of inset and 12px segments.
+ */
+@scope (fp-toggle-button, fp-toggle-group) {
+  :scope:is(fp-toggle-button) {
+    position: relative;
+    display: inline-flex;
+    font-family: var(--fp-font-body);
+  }
+
+  :scope:is(fp-toggle-button)[data-liquid="true"] > [data-fp-part="control"] {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    box-shadow: none;
+    transition:
+      color 170ms cubic-bezier(0.45, 0, 0.55, 1) 140ms,
+      scale var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :scope:is(fp-toggle-button)[data-liquid="true"] > [data-fp-part="control"][aria-pressed="true"] {
+    transition:
+      color 260ms cubic-bezier(0.45, 0, 0.55, 1) 0ms,
+      scale var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :scope:is(fp-toggle-button)[data-liquid="true"] > [data-fp-part="control"]:hover,
+  :scope:is(fp-toggle-button)[data-liquid="true"] > [data-fp-part="control"][aria-pressed="true"] {
+    background: transparent;
+  }
+
+  :scope:is(fp-toggle-button)[data-liquid="true"] > [data-fp-part="control"]:focus-visible {
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope:is(fp-toggle-button)[data-splash] > [data-fp-part="control"],
+  :scope:is(fp-toggle-button)[data-splash] > [data-fp-part="control"][aria-pressed="true"] {
+    transition: scale var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :scope:is(fp-toggle-button)[data-splash="moving"] > [data-fp-part="control"] {
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="wet"] {
+    position: absolute;
+    inset: 0;
+    color: var(--fp-button-on-accent);
+    pointer-events: none;
+  }
+
+  [data-fp-part="control"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding-inline: 0.875rem 1rem;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font: 600 var(--fp-ui-fsize-label) / 1.3 var(--fp-font-body);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      scale var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :scope[size="s"] [data-fp-part="control"] {
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  [data-fp-part="control"]:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  [data-fp-part="control"]:active {
+    scale: 0.96;
+  }
+
+  [data-fp-part="control"][aria-pressed="true"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  [data-fp-part="control"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="control"]:disabled {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  [data-fp-part="text"]:empty {
+    display: none;
+  }
+
+  [data-fp-part="control"]:has(> [data-fp-part="text"]:empty) {
+    padding-inline: 0;
+  }
+
+  :scope:is(fp-toggle-button)[data-round="true"] > [data-fp-part="control"] {
+    position: relative;
+    padding-inline: 0;
+  }
+
+  :scope:is(fp-toggle-button)[data-round="true"]
+    > [data-fp-part="control"]
+    > [data-fp-part="text"]:not(:empty) {
+    display: flex;
+  }
+
+  :scope:is(fp-toggle-group) {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+  }
+
+  :scope:is(fp-toggle-group) > [data-fp-part="thumb"] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 0;
+    border-radius: calc(var(--fp-radius-m) * 0.75);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-accent-brand);
+    pointer-events: none;
+    transition:
+      transform 240ms cubic-bezier(0.22, 1.12, 0.36, 1),
+      inline-size 240ms cubic-bezier(0.22, 1.12, 0.36, 1),
+      block-size 240ms cubic-bezier(0.22, 1.12, 0.36, 1);
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button {
+    position: relative;
+    z-index: 1;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > [data-fp-part="control"] {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+    padding-inline: 1rem;
+    border-radius: calc(var(--fp-radius-m) * 0.75);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    box-shadow: none;
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  :scope:is(fp-toggle-group):has(> fp-toggle-button[size="s"]) {
+    gap: 0.125rem;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button[size="s"] > [data-fp-part="control"] {
+    position: relative;
+    min-inline-size: var(--fp-ui-control-height, 2rem);
+    min-block-size: calc(var(--fp-ui-control-height, 2rem) - 0.5rem);
+    padding-inline: 0.5rem;
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button[size="s"] > [data-fp-part="control"]::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > button:has(> [data-fp-part="text"]:empty) {
+    padding-inline: 0;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > button > [data-fp-part="check"] {
+    display: none;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > [data-fp-part="control"]:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > [data-fp-part="control"][aria-pressed="true"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  :scope:is(fp-toggle-group)[data-fluid-thumb="true"]
+    > fp-toggle-button
+    > [data-fp-part="control"][aria-pressed="true"] {
+    background: transparent;
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > [data-fp-part="control"]:focus-visible {
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope:is(fp-toggle-group) > fp-toggle-button > [data-fp-part="control"]:disabled {
+    background: transparent;
+    color: var(--fp-ink-text);
+  }
+
+  :scope:is(fp-toggle-group)[variant="chips"] {
+    display: block;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :scope:is(fp-toggle-group)[variant="chips"] > fp-toggle-button {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope:is(fp-toggle-button)[data-splash] > [data-fp-part="control"],
+    [data-fp-part="control"],
+    :scope:is(fp-toggle-group) > [data-fp-part="thumb"] {
+      transition: none;
+    }
+
+    [data-fp-part="control"]:active {
+      scale: none;
+    }
+  }
+}

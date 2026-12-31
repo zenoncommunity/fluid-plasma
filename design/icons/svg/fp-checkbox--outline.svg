@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>41 checkbox / outline</title>
+  <g id="_41-checkbox-outline" data-name="41-checkbox-outline">
+    <path d="M56 32 L200 32 C213 32 224 43 224 56 L224 200 C224 213 213 224 200 224 L56 224 C43 224 32 213 32 200 L32 56 C32 43 43 32 56 32 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="76,128 112,164 184,92" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

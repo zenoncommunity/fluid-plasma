@@ -1,0 +1,33 @@
+/**
+ * design/fluid-plasma.figcraft: "04.05 Date time input". A date field and a
+ * narrower time field 8px apart, with a leading calendar glyph.
+ */
+@scope (fp-date-time-input) {
+  [data-fp-part="parts"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 0.5rem;
+  }
+
+  fp-date-picker {
+    flex: 1.44 1 10rem;
+  }
+
+  fp-time-input {
+    flex: 1 1 9rem;
+  }
+
+  fp-date-picker [data-fp-part="field"] > fp-icon {
+    order: -1;
+  }
+
+  :scope[data-invalid] fp-date-picker > [data-fp-part="field"] {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  fp-date-picker > [data-fp-part="message"],
+  fp-time-input > [data-fp-part="message"] {
+    display: none;
+  }
+}

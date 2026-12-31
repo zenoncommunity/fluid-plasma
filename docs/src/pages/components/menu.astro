@@ -1,0 +1,176 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const menu = (label: string, rows: string) => `<fp-menu label="${label}">
+${rows}
+</fp-menu>`;
+const hero = menu(
+  "Wallet",
+  `  <fp-menu-label>Wallet</fp-menu-label>
+  <fp-menu-item icon="copy" shortcut="⌘C">Copy address</fp-menu-item>
+  <fp-menu-item icon="pencil-simple">Rename wallet</fp-menu-item>
+  <fp-menu-item icon="paper-plane-tilt">Send from wallet</fp-menu-item>
+  <fp-menu-label></fp-menu-label>
+  <fp-menu-item icon="x" tone="danger">Remove wallet</fp-menu-item>`,
+);
+const preview = `<fp-menu label="Network" data-playground-target>
+  <fp-button slot="trigger" variant="secondary" trailing="caret-down">Network</fp-button>
+  <fp-menu-item checked>Mainnet</fp-menu-item>
+  <fp-menu-item>Testnet</fp-menu-item>
+  <fp-menu-item disabled>Devnet</fp-menu-item>
+</fp-menu>
+<fp-menu label="Wallet">
+  <fp-menu-label data-playground-target>Wallet</fp-menu-label>
+  <fp-menu-item icon="copy" shortcut="⌘C" data-playground-target>Copy address</fp-menu-item>
+  <fp-menu-item icon="pencil-simple">Rename wallet</fp-menu-item>
+</fp-menu>`;
+const items = (...labels: string[]) =>
+  labels.map((label) => `  <fp-menu-item>${label}</fp-menu-item>`).join("\n");
+
+const anatomy: [string, string, string][] = [
+  ["slot=trigger", "Opener", "Optional. Without it the menu sits in the page."],
+  ["fp-menu-item", "Row", "One action, with an optional icon, shortcut or check."],
+  ["fp-menu-label", "Heading or divider", "Titles a group. Empty, it draws a divider."],
+  ["slot=submenu", "Nested menu", "A menu inside a row."],
+  ["Status row", "Loading or empty", "Replaces the rows while loading or when there are none."],
+];
+---
+
+<ComponentDoc
+  title="Menu"
+  lede="A list of actions on an ink surface."
+  hero={hero}
+  preview={preview}
+  api={[
+    {
+      tag: "fp-menu",
+      omit: ["text"],
+      options: { placement: ["bottom-start", "bottom-end", "top-start", "right"] },
+      note: "These controls edit the Network menu. Open it to see the change.",
+    },
+    {
+      tag: "fp-menu-item",
+      omit: ["text"],
+      options: { icon: ["none", "copy", "x", "zenon-syrius"] },
+      note: "These controls edit the Copy address row.",
+    },
+    { tag: "fp-menu-label", omit: ["text"] },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: menu("Wallet actions", items("Copy address", "Rename wallet", "Add note")),
+        text: "Start each action with a verb.",
+      },
+      bad: {
+        html: menu("Options", items("Address", "Name", "OK")),
+        text: "Mix nouns and answers into a list of actions.",
+      },
+    },
+    {
+      good: {
+        html: menu(
+          "Wallet actions",
+          `${items("Copy address", "Rename wallet")}
+  <fp-menu-label></fp-menu-label>
+  <fp-menu-item tone="danger">Remove wallet</fp-menu-item>`,
+        ),
+        text: "Put the destructive action last, after a divider.",
+      },
+      bad: {
+        html: menu("Wallet actions", items("Copy address", "Remove wallet", "Rename wallet")),
+        text: "Bury a destructive action between safe ones.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Menu</strong> for a short list of actions or a pick from a few choices. For the
+      actions of one item, use <a href="/components/more-menu">More menu</a> or{" "}
+      <a href="/components/context-menu">Context menu</a>. To pick a value in a form, use{" "}
+      <a href="/components/select">Select</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="trigger">From a trigger</h3>
+  <p>
+    Put the control in <code>slot="trigger"</code>. The menu pours from under it.
+  </p>
+  <Demo
+    html={`<fp-menu label="Network">
+  <fp-button slot="trigger" variant="secondary" trailing="caret-down">Network</fp-button>
+  <fp-menu-item checked>Mainnet</fp-menu-item>
+  <fp-menu-item>Testnet</fp-menu-item>
+  <fp-menu-item disabled>Devnet</fp-menu-item>
+</fp-menu>`}
+  />
+
+  <h3 id="groups">Groups, shortcuts and submenus</h3>
+  <Demo
+    html={`<fp-menu label="Wallet">
+  <fp-menu-label>Wallet</fp-menu-label>
+  <fp-menu-item icon="copy" shortcut="⌘C">Copy address</fp-menu-item>
+  <fp-menu-item icon="pencil-simple">Rename</fp-menu-item>
+  <fp-menu-item icon="paper-plane-tilt">Send from
+    <fp-menu slot="submenu" label="Send from">
+      <fp-menu-item>Wallet 1</fp-menu-item>
+      <fp-menu-item>Wallet 2</fp-menu-item>
+    </fp-menu>
+  </fp-menu-item>
+  <fp-menu-label></fp-menu-label>
+  <fp-menu-item icon="x" tone="danger">Remove wallet</fp-menu-item>
+</fp-menu>`}
+  />
+
+  <h3 id="states">Loading and empty</h3>
+  <p>
+    Set <code>loading</code> while you fetch rows. With no rows the menu shows <code>message</code>.
+  </p>
+  <Demo
+    html={`<fp-menu label="Loading wallets" loading></fp-menu>
+<fp-menu label="Matching wallets" message="No wallets found"></fp-menu>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Give each menu a <code>label</code>. It is the accessible name.
+      </li>
+      <li>Arrow keys, Home and End move between rows. Typing a name jumps to it.</li>
+      <li>Right and left arrows open and close a submenu.</li>
+      <li>
+        On the trigger, the down arrow opens at the first row and the up arrow at the last. Escape
+        closes the menu and returns focus to the trigger.
+      </li>
+      <li>A disabled row can take focus but cannot be picked.</li>
+      <li>With reduced motion the menu appears at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountMenuPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const menu = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-menu");
+    const panel = menu?.querySelector<HTMLElement>('[data-fp-part="panel"]');
+    if (!root || !panel || root.hasAttribute("data-menu-bound")) return;
+    root.setAttribute("data-menu-bound", "");
+    const rows = [...panel.querySelectorAll<HTMLElement>(":scope > fp-menu-item")];
+    const restore = () => {
+      if (!rows.some((row) => row.isConnected)) panel.append(...rows);
+    };
+    root.addEventListener("playground-change", (event) => {
+      const { target, name, value } = (event as CustomEvent).detail;
+      if (target !== menu || name !== "message") return;
+      if (value) for (const row of rows) row.remove();
+      else restore();
+    });
+    root.addEventListener("playground-reset", restore);
+  }
+
+  mountMenuPlayground();
+  document.addEventListener("astro:page-load", mountMenuPlayground);
+</script>

@@ -1,0 +1,96 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const cube = (attrs: string) => `<fp-momentum ${attrs}></fp-momentum>`;
+const set = (type: string, states: string[]) =>
+  states
+    .map(
+      (state) =>
+        `<span style="display: inline-grid; justify-items: center; gap: var(--fp-space-2xs)">${cube(`type="${type}" state="${state}"`)}<code>${state}</code></span>`,
+    )
+    .join("\n");
+---
+
+<ComponentDoc
+  title="Momentum"
+  lede="One cube of the Network of Momentum, or a link between two."
+  hero={`${cube(`state="full"`)}
+${cube(`type="anchor"`)}
+${cube(`type="contract" state="usage"`)}
+${cube(`type="account"`)}
+${cube(`type="link" state="confirm"`)}`}
+  preview={`<fp-momentum data-playground-target state="full"></fp-momentum>`}
+  api={[
+    {
+      tag: "fp-momentum",
+      omit: ["text"],
+      options: { type: ["momentum", "anchor", "contract", "account", "link"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${cube(`state="full" label="Momentum 9,012,455"`)}<span>9,012,455</span>`,
+        text: "Show the height or hash beside the cube.",
+      },
+      bad: {
+        html: cube(`state="full"`),
+        text: "Expect the cube alone to say which momentum it is.",
+      },
+    },
+    {
+      good: {
+        html: `${cube(`type="account" state="failed"`)}<span>Send failed</span>`,
+        text: "Say a failure in words.",
+      },
+      bad: {
+        html: cube(`type="account" state="failed"`),
+        text: "Leave the drawing to report a failure.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      <code>type</code> picks what is drawn and <code>state</code> how it stands. For a momentum
+      with its anchor and contract, use <a href="/components/momentum-stack">Momentum stack</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="momentum">Momentum</h3>
+  <Demo html={set("momentum", ["empty", "light", "medium", "full", "live", "next"])} />
+
+  <h3 id="anchor">Anchor</h3>
+  <Demo html={set("anchor", ["attested", "pending"])} />
+
+  <h3 id="contract">Contract</h3>
+  <Demo html={set("contract", ["solid", "usage", "draft"])} />
+
+  <h3 id="account">Account blocks</h3>
+  <Demo
+    html={set("account", [
+      "send",
+      "receive",
+      "in-transit",
+      "unconfirmed",
+      "contract-call",
+      "contract-receive",
+      "failed",
+      "legacy",
+    ])}
+  />
+
+  <h3 id="link">Links</h3>
+  <Demo html={set("link", ["received", "in-transit", "sequence", "confirm"])} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Each cube is an image named from its type and state, such as "Momentum, full".{" "}
+        <code>label</code> replaces that name.
+      </li>
+      <li>Nothing moves.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

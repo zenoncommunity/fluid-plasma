@@ -1,0 +1,41 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+import Openers from "../../components/Openers.astro";
+import { componentGroups } from "../../data/nav.js";
+import { allSpecimens, wideSpecimens } from "../../data/specimens.ts";
+import "../../styles/landing.css";
+
+export function getStaticPaths() {
+  return componentGroups.map((group) => ({
+    params: { group: group.slug },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const items = group.links.map((item) => ({
+  ...item,
+  slug: item.path.split("/").at(-1)!,
+}));
+const hasOpeners = items.some((item) => /data-(?:open|close)/.test(allSpecimens[item.slug] ?? ""));
+---
+
+<DocLayout
+  title={`${group.label} components`}
+  description={`${group.label} components in Fluid Plasma.`}
+  heading={group.label}
+  lede={`${items.length} ${items.length === 1 ? "component" : "components"} in this category.`}
+  wide
+>
+  <ul class="showcase" aria-label={`${group.label} components`}>
+    {items.map((item) => (
+      <li class:list={["showcase-tile", wideSpecimens.has(item.slug) && "showcase-tile--wide"]}>
+        <a class="showcase-link" href={item.path}>
+          {item.label}
+        </a>
+        <div class="showcase-specimen" set:html={allSpecimens[item.slug]} />
+      </li>
+    ))}
+  </ul>
+  {hasOpeners && <Openers />}
+</DocLayout>

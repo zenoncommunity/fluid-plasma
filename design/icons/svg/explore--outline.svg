@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>31 explore / outline</title>
+  <g id="_31-explore-outline" data-name="31-explore-outline">
+    <path d="M32 24 L96 24 C100.418 24 104 27.582 104 32 L104 96 C104 100.418 100.418 104 96 104 L32 104 C27.582 104 24 100.418 24 96 L24 32 C24 27.582 27.582 24 32 24 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 152 L96 152 C100.418 152 104 155.582 104 160 L104 224 C104 228.418 100.418 232 96 232 L32 232 C27.582 232 24 228.418 24 224 L24 160 C24 155.582 27.582 152 32 152 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 24 L224 24 C228.418 24 232 27.582 232 32 L232 96 C232 100.418 228.418 104 224 104 L160 104 C155.582 104 152 100.418 152 96 L152 32 C152 27.582 155.582 24 160 24 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 152 L224 152 C228.418 152 232 155.582 232 160 L232 224 C232 228.418 228.418 232 224 232 L160 232 C155.582 232 152 228.418 152 224 L152 160 C152 155.582 155.582 152 160 152 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

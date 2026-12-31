@@ -1,0 +1,109 @@
+/**
+ * design/fluid-plasma.figcraft: "01.08 Link". A 28px row with a 6px radius,
+ * a 1px underline and the page focus halo. Standalone links are semibold and
+ * underline only on hover and focus.
+ */
+@scope (fp-link) {
+  :scope {
+    display: inline;
+  }
+
+  a {
+    margin-inline: -0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-link-fg, var(--fp-text-default));
+    text-decoration: none;
+    box-decoration-break: clone;
+    transition:
+      color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  [data-fp-part="label"] {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  a[href]:visited {
+    color: var(--fp-link-visited, var(--fp-text-muted));
+  }
+
+  a[href]:hover {
+    color: var(--fp-link-hover, var(--fp-accent-strong));
+    cursor: pointer;
+  }
+
+  a:focus-visible {
+    outline: 2px solid transparent;
+    color: var(--fp-link-fg, var(--fp-text-default));
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  a[aria-disabled="true"] {
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  fp-icon {
+    margin-inline-start: 0.25rem;
+    font-size: 0.875rem;
+    vertical-align: -0.125em;
+  }
+
+  :scope[type="standalone"] a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.75rem;
+    margin-inline: 0;
+    padding-block: 0;
+    font-size: var(--fp-ui-fsize-field);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :scope[type="standalone"] [data-fp-part="label"] {
+    text-decoration-color: transparent;
+  }
+
+  :scope[type="standalone"] a[href]:is(:hover, :focus-visible) [data-fp-part="label"] {
+    text-decoration-color: currentcolor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-link) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope a {
+      transition:
+        color 140ms var(--fp-motion-ease-snap),
+        box-shadow 180ms var(--fp-motion-ease-snap),
+        transform 140ms var(--fp-motion-ease-snap);
+    }
+
+    :scope a:active {
+      transform: scale(0.97);
+      transition-duration: 100ms;
+    }
+
+    :scope [data-fp-part="label"] {
+      transition: text-decoration-color 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope[type="external"] fp-icon {
+      display: inline-block;
+      transition: transform 160ms var(--fp-motion-ease-snap);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :scope[type="external"] a:hover fp-icon {
+        transform: translateX(2px);
+      }
+    }
+  }
+}

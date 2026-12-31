@@ -1,0 +1,217 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+import Code from "../components/Code.astro";
+
+const commands = [
+  ["init", "Set up a project and copy the global styles."],
+  ["add", "Copy components and everything they depend on."],
+  ["view", "Show an item's files, dependencies and elements."],
+  ["diff", "Compare your copies with the registry."],
+  ["update", "Replace your copies with the registry's versions."],
+];
+const exitCodes = [
+  ["0", "Success. diff also returns 0 when files differ."],
+  ["1", "Unexpected error."],
+  ["2", "Usage error, or a file would be overwritten without --force."],
+  ["3", "Unknown item or registry problem."],
+  ["4", "A registry file failed its integrity check."],
+  ["5", "npm dependency install failed."],
+  ["130", "Interrupted with Ctrl-C."],
+];
+const globalFlags = [
+  ["--registry <dir>", "Read items from this directory."],
+  ["--json", "Print JSON."],
+  ["--plain", "Print one record per line."],
+  ["-q, --quiet", "Print errors only."],
+  ["--no-color", "Disable color."],
+  ["--no-input", "Never prompt."],
+  ["-h, --help", "Show help. fp help [command] does the same."],
+  ["--version", "Show the version."],
+];
+const env = [
+  ["PLASMA_REGISTRY", "Registry directory. bundled uses the one built into the CLI."],
+  ["PLASMA_NO_INPUT=1", "Never prompt."],
+  ["PLASMA_TIMEOUT", "npm install timeout in seconds. Default 120."],
+  ["NO_COLOR", "Disable color."],
+  ["FORCE_COLOR", "Enable color when output is not a terminal."],
+  ["DEBUG=1", "Print stack traces for unexpected errors. PLASMA_DEBUG also works."],
+];
+---
+
+<DocLayout
+  title="fp CLI"
+  heading="fp CLI"
+  lede="Copies components into your project as source you own, with the styles and npm dependencies they need."
+  description="Copy components into your project as source you own."
+>
+  <h2 id="install">Install</h2>
+  <p>
+    Build <code>fp</code> from the Fluid Plasma repository and link it so the command works in your
+    own projects.
+  </p>
+  <Code
+    code={`bun install
+bun run fp:build
+bun link
+fp --help`}
+  />
+
+  <h2 id="usage">Usage</h2>
+  <Code
+    code={`fp init
+fp add button
+fp view
+fp diff
+fp update`}
+  />
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Command</th>
+          <th scope="col">What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {commands.map(([name, desc]) => (
+          <tr>
+            <>
+              <td>
+                <code>{name}</code>
+              </td>
+              <td>{desc}</td>
+            </>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="init">
+    <code>init</code>
+  </h3>
+  <Code code="fp init [--components <dir>] [--styles <dir>] [--no-styles] [-f] [-n]" />
+  <p>
+    Components default to <code>src/components</code> and styles to <code>src/styles</code>. Your
+    settings are saved in <code>plasma.config.json</code>, and <code>plasma.lock.json</code> records
+    what was copied.
+  </p>
+
+  <h3 id="add">
+    <code>add</code>
+  </h3>
+  <Code code="fp add <item...> [--standalone] [--no-install] [--timeout <sec>] [-f] [-n]" />
+  <p>
+    <code>--standalone</code> copies one self-contained file instead of the component and its
+    runtime. Changed files are never overwritten without asking; pass <code>--force</code> in
+    scripts.
+  </p>
+
+  <h3 id="view">
+    <code>view</code>
+  </h3>
+  <Code code="fp view [item...]" />
+  <p>Without arguments, lists every item.</p>
+
+  <h3 id="diff">
+    <code>diff</code>
+  </h3>
+  <Code code="fp diff [item...]" />
+  <p>
+    Lines starting with <code>-</code> are in the registry. Lines starting with <code>+</code> are
+    yours.
+  </p>
+
+  <h3 id="update">
+    <code>update</code>
+  </h3>
+  <Code code="fp update [item...] [--no-install] [--timeout <sec>] [-n]" />
+  <p>
+    Overwrites your copies without asking, so commit or stash local edits first. It also copies
+    dependencies your items have gained. It lists files that left the registry and npm packages no
+    installed item needs any more, and removes neither.
+  </p>
+
+  <h2 id="options">Options</h2>
+  <p>
+    <code>init</code>, <code>add</code> and <code>update</code> take <code>-n, --dry-run</code>,
+    which prints what would change and writes nothing. They also take <code>-f, --force</code>,
+    which overwrites changed files. <code>update</code> never prompts, so <code>--force</code>{" "}
+    changes nothing there.
+  </p>
+  <p>
+    <code>add</code> and <code>update</code> take <code>--no-install</code>, which prints the npm
+    install command without running it, and <code>--timeout &lt;sec&gt;</code>.
+  </p>
+  <p>Every command takes these.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Flag</th>
+          <th scope="col">Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        {globalFlags.map(([name, effect]) => (
+          <tr>
+            <>
+              <td>
+                <code>{name}</code>
+              </td>
+              <td>{effect}</td>
+            </>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="exit-codes">Exit codes</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        {exitCodes.map(([code, meaning]) => (
+          <tr>
+            <>
+              <td>
+                <code>{code}</code>
+              </td>
+              <td>{meaning}</td>
+            </>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="environment">Environment</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Variable</th>
+          <th scope="col">Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        {env.map(([name, effect]) => (
+          <tr>
+            <>
+              <td>
+                <code>{name}</code>
+              </td>
+              <td>{effect}</td>
+            </>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</DocLayout>

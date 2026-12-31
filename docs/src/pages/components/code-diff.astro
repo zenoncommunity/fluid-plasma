@@ -1,0 +1,94 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const change = `original="peers = 8&#10;port = 35997" modified="peers = 8&#10;port = 35995&#10;ws = true"`;
+const lines = (count: number, last: string) =>
+  [...Array.from({ length: count }, (_, i) => `key${i} = 1`), last].join("&#10;");
+const config = (count: number) =>
+  `original="${lines(count, "port = 35997")}" modified="${lines(count, "port = 35995")}"`;
+const small = (html: string) => `<div style="inline-size: 17rem">${html}</div>`;
+---
+
+<ComponentDoc
+  title="Code diff"
+  lede="Shows what changed between two versions of a file, line by line."
+  hero={`<fp-code-diff file="node.config" view="split" ${change}></fp-code-diff>`}
+  heroLayout="stack"
+  preview={`<fp-code-diff file="node.config" context="2" ${config(6)} data-playground-target></fp-code-diff>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-code-diff",
+      omit: ["text"],
+      options: { view: ["unified", "split"] },
+    },
+  ]}
+  anatomy={[
+    ["head", "Header", "File name with added and removed counts."],
+    ["body", "Lines", "Number, sign and text of each line."],
+    ["fold", "Button", "Shows a run of unchanged lines."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: small(`<fp-code-diff file="node.config" ${change}></fp-code-diff>`),
+        text: "Name the file the reader is approving.",
+      },
+      bad: {
+        html: small(`<fp-code-diff ${change}></fp-code-diff>`),
+        text: "Leave the file unnamed.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-stat-tile label="Balance" value="335 ZNN" trend="down" change="5 ZNN sent"></fp-stat-tile>`,
+        text: "Show a changed value with its change.",
+      },
+      bad: {
+        html: small(
+          `<fp-code-diff original="Balance 340 ZNN" modified="Balance 335 ZNN"></fp-code-diff>`,
+        ),
+        text: "Use a diff to show a value that changed.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Code diff</strong> when someone must check an edit before or after it happens. To
+      show one version, use <a href="/components/code">Code</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="unified">Unified</h3>
+  <Demo layout="stack" html={`<fp-code-diff file="node.config" ${change}></fp-code-diff>`} />
+
+  <h3 id="split">Split</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-code-diff file="node.config" view="split" ${change}></fp-code-diff>`}
+  />
+
+  <h3 id="folding">Folding and loading</h3>
+  <p>
+    Unchanged lines far from a change fold into one button, which fires <code>expand</code>.{" "}
+    <code>context</code> sets how many stay visible.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-code-diff file="node.config" context="0" ${config(24)}></fp-code-diff>
+<fp-code-diff file="node.config" loading></fp-code-diff>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Added and removed lines carry a sign and a spoken word, not only a colour.</li>
+      <li>
+        The lines are a focusable region named after <code>file</code>. In split view each side is a
+        region named Original or Modified.
+      </li>
+      <li>The counts are read as words, such as "2 added".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

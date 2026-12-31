@@ -1,0 +1,185 @@
+/**
+ * design/fluid-plasma.figcraft: "06.13 Tree list". A 280px ink panel with the
+ * menu radius and 8px of padding. Rows are 32px with a 10px radius, and every
+ * level adds a 14px guide column with a 1px branch line.
+ */
+@scope (fp-tree-list) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    inline-size: 17.5rem;
+    max-inline-size: 100%;
+    padding: 0.5rem;
+    border-radius: var(--fp-menu-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: var(--fp-weight-medium);
+  }
+}
+
+@scope (fp-tree-item) {
+  :scope {
+    display: block;
+    outline: 2px solid transparent;
+  }
+
+  :scope > [data-fp-part="row"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--fp-ui-control-height);
+    padding-inline: 0.5rem;
+    border-radius: 0.625rem;
+    corner-shape: var(--fp-corner-shape);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  :scope > [data-fp-part="row"]:hover {
+    background: var(--fp-ink-line);
+  }
+
+  :scope[selected] > [data-fp-part="row"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :scope:focus-visible > [data-fp-part="row"] {
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope[disabled] > [data-fp-part="row"] {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  [data-fp-part="guide"] {
+    flex: none;
+    align-self: stretch;
+    inline-size: 0.875rem;
+    background: linear-gradient(var(--fp-ink-line), var(--fp-ink-line)) 6px 0 / 1px 100% no-repeat;
+  }
+
+  [data-fp-part="caret"],
+  [data-fp-part="spacer"] {
+    flex: none;
+    inline-size: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  [data-fp-part="glyph"] {
+    flex: none;
+    font-size: 0.875rem;
+  }
+
+  :scope > [data-fp-part="row"]:dir(rtl) [data-fp-part="caret"][name="caret-right"] {
+    scale: -1 1;
+  }
+
+  [data-fp-part="label"] {
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  :scope > [data-fp-part="group"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-block-start: 0.125rem;
+  }
+
+  :scope > [data-fp-part="group"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="bones"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline-start: calc(0.5rem + var(--_depth, 1) * 1.375rem);
+  }
+
+  [data-fp-part="bones"] > span {
+    position: relative;
+    display: block;
+    block-size: var(--fp-ui-control-height);
+  }
+
+  [data-fp-part="bones"] > span::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 0.3125rem);
+    inset-inline-start: 0;
+    inline-size: 9.375rem;
+    block-size: 0.625rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="bones"] > span:nth-child(2)::before {
+    inline-size: 11.25rem;
+  }
+
+  [data-fp-part="bones"] > span:nth-child(3)::before {
+    inline-size: 7.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope > [data-fp-part="row"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-tree-item) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope > [data-fp-part="row"] {
+      transition:
+        background-color 140ms var(--fp-motion-ease-snap),
+        color 140ms var(--fp-motion-ease-snap),
+        box-shadow 140ms var(--fp-motion-ease-snap),
+        transform 140ms var(--fp-motion-ease-snap);
+    }
+
+    :scope > [data-fp-part="row"]:active {
+      transform: scale(0.98);
+    }
+
+    :scope > [data-fp-part="group"]:not([hidden]) {
+      animation: fp-branch-in 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope[expanded] > [data-fp-part="row"] [data-fp-part="caret"] {
+      animation: fp-caret-turn 160ms var(--fp-motion-ease-snap);
+    }
+  }
+}
+
+@keyframes fp-branch-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fp-caret-turn {
+  from {
+    rotate: -90deg;
+    opacity: 0.35;
+  }
+}

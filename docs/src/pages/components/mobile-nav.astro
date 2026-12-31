@@ -1,0 +1,129 @@
+---
+import { brandSvg, zenonWordmark } from "@znn/fp-icons/brand";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const rows = (open: boolean) => `
+  <span slot="brand">${brandSvg(zenonWordmark, { label: "Zenon" })}</span>
+  <fp-sidebar-item href="#usage" icon="zenon-syrius" current>Wallet</fp-sidebar-item>
+  <details${open ? " open" : ""}>
+    <summary><fp-icon name="cube"></fp-icon>Explorer</summary>
+    <fp-sidebar-item href="#usage">Momentums</fp-sidebar-item>
+    <fp-sidebar-item href="#usage">Transactions</fp-sidebar-item>
+    <fp-sidebar-item href="#usage">Tokens</fp-sidebar-item>
+  </details>
+  <fp-sidebar-item href="#usage" icon="shield-check">Pillars</fp-sidebar-item>
+  <fp-sidebar-item href="#usage" icon="lightning">Plasma</fp-sidebar-item>
+  <fp-sidebar-item href="#usage" icon="zenon-settings">Settings</fp-sidebar-item>
+  <fp-button slot="footer">Connect wallet</fp-button>
+`;
+
+const short = (items: string, label: string) =>
+  `<fp-mobile-nav inline label="${label}" style="--fp-mobile-nav-block-size: 18rem">${items}</fp-mobile-nav>`;
+
+const item = (name: string, attributes = "") =>
+  `<fp-sidebar-item${attributes}>${name}</fp-sidebar-item>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot brand", "Wordmark", "Sits beside the close button."],
+  ["fp-sidebar-item", "Row", "One destination."],
+  ["details", "Section", "Its summary is a row that opens more rows."],
+  ["slot footer", "Action", "Pinned to the bottom."],
+];
+---
+
+<ComponentDoc
+  title="Mobile nav"
+  lede="The navigation drawer of a small screen."
+  hero={`<fp-mobile-nav inline label="Wallet menu">${rows(true)}</fp-mobile-nav>`}
+  preview={`<fp-button variant="secondary" data-open-nav="api-mobile-nav">Open menu</fp-button>
+<fp-mobile-nav data-playground-target id="api-mobile-nav" label="Wallet menu">
+  <fp-sidebar-item href="#fp-mobile-nav" icon="zenon-syrius" current>Wallet</fp-sidebar-item>
+  <fp-sidebar-item href="#fp-mobile-nav" icon="shield-check">Pillars</fp-sidebar-item>
+</fp-mobile-nav>`}
+  api={[{ tag: "fp-mobile-nav", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: short(
+          item("Wallet", ' icon="zenon-syrius" current') +
+            item("Pillars", ' icon="shield-check"') +
+            item("Settings", ' icon="zenon-settings"'),
+          "Short menu",
+        ),
+        text: "Keep the top level short.",
+      },
+      bad: {
+        html: short(
+          [
+            "Momentums",
+            "Transactions",
+            "Tokens",
+            "Pillars",
+            "Sentinels",
+            "Plasma",
+            "Staking",
+            "Settings",
+          ]
+            .map((name) => item(name))
+            .join(""),
+          "Long menu",
+        ),
+        text: "Flatten every page into one long list.",
+      },
+    },
+    {
+      good: {
+        html: short(item("Wallet", " current") + item("Pillars"), "Marked menu"),
+        text: "Mark the page in front of the reader.",
+      },
+      bad: {
+        html: short(item("Wallet") + item("Pillars"), "Unmarked menu"),
+        text: "Leave the reader to guess where they are.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Mobile nav</strong> for the destinations of a small screen. On wide screens, use{" "}
+      <a href="/components/sidebar">Sidebar</a>. For content that is not navigation, use{" "}
+      <a href="/components/drawer">Drawer</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="drawer">Drawer</h3>
+  <p>
+    Set <code>open</code> or call <code>show()</code>. Closing it fires <code>nav-close</code>.
+  </p>
+  <Demo
+    html={`<fp-button data-open-nav="docs-mobile-nav">Open menu</fp-button>
+<fp-mobile-nav id="docs-mobile-nav" label="Wallet drawer">${rows(false)}</fp-mobile-nav>`}
+  />
+
+  <h3 id="panel">Panel</h3>
+  <p>
+    <code>inline</code> places the panel in the page, for a permanent side panel.
+  </p>
+  <Demo html={`<fp-mobile-nav inline label="Wallet menu, in page">${rows(true)}</fp-mobile-nav>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The open drawer is a modal dialog named by <code>label</code>. Focus stays inside it.
+      </li>
+      <li>Escape, the close button, the scrim and any link close it.</li>
+      <li>The close button is named "Close menu".</li>
+      <li>Sections are native disclosure elements.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const trigger = (event.target as Element).closest<HTMLElement>("[data-open-nav]");
+    if (!trigger) return;
+    document.getElementById(trigger.dataset.openNav ?? "")?.setAttribute("open", "");
+  });
+</script>

@@ -1,0 +1,115 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const itemsOf = (labels: string[]) =>
+  JSON.stringify(labels.map((label) => ({ value: label.toLowerCase(), label })));
+const items = itemsOf(["Hash", "From", "To", "Amount", "Height", "Age", "Token"]);
+const shortItems = itemsOf(["Hash", "From", "Amount", "Age"]);
+const base = `placeholder="Find a column" items='${items}' value="hash,from,to,amount"`;
+const short = `items='${shortItems}' value="hash,amount"`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-transfer-list label="Columns" chosen="Shown" available="Hidden" ${short}></fp-transfer-list>`,
+      ),
+      text: "Name both lists for what being in them means.",
+    },
+    bad: {
+      html: fill(
+        `<fp-transfer-list label="Columns" chosen="List A" available="List B" ${short}></fp-transfer-list>`,
+      ),
+      text: "Give the lists names that mean nothing.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-field><fp-label>Networks</fp-label><fp-checkbox checked>Testnet</fp-checkbox><fp-checkbox>Devnet</fp-checkbox></fp-field>`,
+      ),
+      text: "Use checkboxes for a few items.",
+    },
+    bad: {
+      html: fill(
+        `<fp-transfer-list label="Networks" items='${itemsOf(["Testnet", "Devnet"])}' value="testnet"></fp-transfer-list>`,
+      ),
+      text: "Use two lists for a few items.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["filter", "Search field", "Narrows both lists."],
+  ["chosen list", "Picked items", "Their order is the value."],
+  ["available list", "Other items", "Items that are not picked."],
+  ["bulk buttons", "Actions", "Clear all and Add all."],
+  ["handle", "Reorder", "Moves a picked item when reorderable is set."],
+];
+---
+
+<ComponentDoc
+  title="Transfer list"
+  lede="Chooses what shows and in what order."
+  hero={column(`<fp-transfer-list label="Table columns" reorderable ${base}></fp-transfer-list>`)}
+  heroLayout="stack"
+  preview={`<fp-transfer-list data-playground-target label="Columns" items='${shortItems}' value="hash,amount"></fp-transfer-list>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-transfer-list",
+      omit: ["text"],
+      options: {
+        value: ["", "hash,amount", "from,age"],
+        items: [shortItems, itemsOf(["Hash", "Age"])],
+      },
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Transfer list</strong> when people choose from many items and their order matters,
+      such as table columns. For a few items use <a href="/components/checkbox">Checkbox</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      <code>items</code> sets what can be chosen. The component builds both lists.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>The value is the chosen items in order, separated by commas.</p>
+  <Demo layout="stack" html={`<fp-transfer-list label="Columns" ${base}></fp-transfer-list>`} />
+
+  <h3 id="reorder">Reorder</h3>
+  <p>
+    Press a handle, move the item with the arrow keys and press Enter to drop it. Handles can also
+    be dragged.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-transfer-list label="Columns" reorderable ${base}></fp-transfer-list>`}
+  />
+
+  <h3 id="states">Disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-transfer-list label="Columns" disabled ${base}></fp-transfer-list>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Each list is named by its heading. Each move button names its item.</li>
+      <li>Up and Down move between rows. Escape puts a held item back.</li>
+      <li>The filter field is named by its placeholder.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

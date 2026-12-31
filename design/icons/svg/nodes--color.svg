@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>13 nodes / color</title>
+  <g id="_13-nodes-color" data-name="13-nodes-color">
+    <polygon points="71.875,89.346 105.369,108.628 71.875,128 38.38,108.628" fill="#c3c8cd" />
+    <polygon points="38.38,108.628 71.875,128 71.875,166.654 38.38,147.372" fill="#9aa0a6" />
+    <polygon points="71.875,128 105.369,108.628 105.369,147.372 71.875,166.654" fill="#5b6066" />
+    <polygon points="184.125,24.53 217.62,43.812 184.125,63.184 150.631,43.812" fill="#c3c8cd" />
+    <polygon points="150.631,43.812 184.125,63.184 184.125,101.838 150.631,82.557" fill="#9aa0a6" />
+    <polygon points="184.125,63.184 217.62,43.812 217.62,82.557 184.125,101.838" fill="#5b6066" />
+    <polygon points="184.125,154.162 217.62,173.443 184.125,192.816 150.631,173.443" fill="#c3c8cd" />
+    <polygon points="150.631,173.443 184.125,192.816 184.125,231.47 150.631,212.188" fill="#9aa0a6" />
+    <polygon points="184.125,192.816 217.62,173.443 217.62,212.188 184.125,231.47" fill="#5b6066" />
+    <line x1="88.622" y1="118.314" x2="150.631" y2="82.557" fill="none" stroke="#73eb48" stroke-width="10.863" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="88.622" y1="137.686" x2="150.631" y2="173.443" fill="none" stroke="#73eb48" stroke-width="10.863" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="184.125" y1="82.557" x2="184.125" y2="154.162" fill="none" stroke="#73eb48" stroke-width="10.863" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  </svg>

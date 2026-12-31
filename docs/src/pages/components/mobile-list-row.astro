@@ -1,0 +1,65 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const row = (type: string, amount = "120.00 ZNN", address = "z1qzal6…xp4s", extra = "") =>
+  `<fp-mobile-list-row type="${type}" address="${address}" amount="${amount}" age="4 seconds"${extra}></fp-mobile-list-row>`;
+---
+
+<ComponentDoc
+  title="Mobile list row"
+  lede="Shows a transaction where a table will not fit."
+  hero={`<div style="display:grid;gap:var(--fp-space-2xs)">${[
+    row("received", "+120.00 ZNN"),
+    row("sent", "8.25 ZNN", "z1qr4pm…t2ka"),
+    row("pending", "1,500.00 QSR", "z1qqjn4…m8ye"),
+  ].join("")}</div>`}
+  preview={row("sent", "120.00 ZNN", "z1qzal6…xp4s", " data-playground-target")}
+  api={[{ tag: "fp-mobile-list-row", omit: ["text"] }]}
+  anatomy={[
+    ["glyph", "Icon", "Chosen from type."],
+    ["words", "Title and address", "The type name, or your label."],
+    ["figures", "Amount and age", "Shown as given."],
+  ]}
+  rules={[
+    {
+      good: { html: row("sent"), text: "Shorten addresses." },
+      bad: {
+        html: row("sent", "120.00 ZNN", "z1qzal6c5s9rjnnxd2z7dvdhxpfmmj4fmncxp4s"),
+        text: "Pass a full address that crowds the row.",
+      },
+    },
+    {
+      good: { html: row("received", "+120.00 ZNN"), text: "Give the amount its unit and sign." },
+      bad: { html: row("received", "120"), text: "Pass a bare number." },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Mobile list row</strong> for one transaction on a narrow screen. On a wide screen,
+      use
+      <a href="/components/table">Table</a>. For other items to pick from, use{" "}
+      <a href="/components/list">List</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="types">Types</h3>
+  <Demo
+    layout="stack"
+    html={[row("sent"), row("received", "+120.00 ZNN"), row("pending"), row("failed")].join("\n")}
+  />
+
+  <h3 id="loading">Loading</h3>
+  <Demo layout="stack" html={`<fp-mobile-list-row loading></fp-mobile-list-row>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The whole row is one button, or a link with <code>href</code>.
+      </li>
+      <li>Its title names the type in words.</li>
+      <li>A loading row is marked busy and named "Loading".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

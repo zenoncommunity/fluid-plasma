@@ -1,0 +1,80 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const box = (content: string) => `<div style="inline-size: 100%">${content}</div>`;
+
+const types = `<fp-chat-system-message>Carol joined the chat</fp-chat-system-message>
+<fp-chat-system-message type="divider">Today</fp-chat-system-message>
+<fp-chat-system-message type="warning">The node is behind by 40 momentums</fp-chat-system-message>`;
+---
+
+<ComponentDoc
+  title="Chat system message"
+  lede="Marks events in a conversation that nobody typed."
+  heroLayout="stack"
+  hero={box(`<div style="display: grid; gap: var(--fp-space-2xs)">
+<fp-chat-system-message type="divider">Today</fp-chat-system-message>
+<fp-chat-system-message>Carol joined the chat</fp-chat-system-message>
+<fp-chat-message from="person" author="Carol" time="14:30">Is the node behind?</fp-chat-message>
+<fp-chat-system-message type="warning">The node is behind by 40 momentums</fp-chat-system-message>
+</div>`)}
+  previewLayout="stack"
+  preview={`<fp-chat-system-message data-playground-target>The node is behind by 40 momentums</fp-chat-system-message>`}
+  api={[
+    {
+      tag: "fp-chat-system-message",
+      omit: ["text"],
+      options: { type: ["note", "divider", "warning"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: box(
+          `<fp-chat-system-message type="warning">The node is behind by 40 momentums</fp-chat-system-message>`,
+        ),
+        text: "Keep it to one short line.",
+      },
+      bad: {
+        html: box(
+          `<fp-chat-system-message type="warning">The node you are connected to is behind the rest of the network by 40 momentums, so balances may be out of date until it catches up.</fp-chat-system-message>`,
+        ),
+        text: "Write a paragraph.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `<fp-chat-message from="assistant">Hi, I can help with your wallet.</fp-chat-message>`,
+        ),
+        text: "Greet as an assistant message.",
+      },
+      bad: {
+        html: box(
+          `<fp-chat-system-message>Hi, I can help with your wallet.</fp-chat-system-message>`,
+        ),
+        text: "Use a system message for a greeting.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Chat system message</strong> for joins, new days and warnings in a conversation.
+      For words that someone wrote, use <a href="/components/chat-message">Chat message</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="types">Note, divider and warning</h3>
+  <Demo layout="stack" html={types} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        A divider is a <code>separator</code> named by its words. The other types are notes.
+      </li>
+      <li>The warning icon is named "Warning".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

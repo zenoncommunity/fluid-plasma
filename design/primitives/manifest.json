@@ -1,0 +1,620 @@
+[
+  {
+    "group": "Momentum",
+    "name": "Empty",
+    "file": "momentum--empty.svg",
+    "nodeId": 19375
+  },
+  {
+    "group": "Momentum",
+    "name": "Light",
+    "file": "momentum--light.svg",
+    "nodeId": 19383
+  },
+  {
+    "group": "Momentum",
+    "name": "Medium",
+    "file": "momentum--medium.svg",
+    "nodeId": 19398
+  },
+  {
+    "group": "Momentum",
+    "name": "Full",
+    "file": "momentum--full.svg",
+    "nodeId": 19420
+  },
+  {
+    "group": "Momentum",
+    "name": "Live",
+    "file": "momentum--live.svg",
+    "nodeId": 19449
+  },
+  {
+    "group": "Momentum",
+    "name": "Next",
+    "file": "momentum--next.svg",
+    "nodeId": 19471
+  },
+  {
+    "group": "Usage",
+    "name": "All plasma",
+    "file": "usage--all-plasma.svg",
+    "nodeId": 19484
+  },
+  {
+    "group": "Usage",
+    "name": "Mostly plasma",
+    "file": "usage--mostly-plasma.svg",
+    "nodeId": 19489
+  },
+  {
+    "group": "Usage",
+    "name": "Mostly PoW",
+    "file": "usage--mostly-pow.svg",
+    "nodeId": 19496
+  },
+  {
+    "group": "Usage",
+    "name": "All PoW",
+    "file": "usage--all-pow.svg",
+    "nodeId": 19503
+  },
+  {
+    "group": "Anchor",
+    "name": "Attested",
+    "file": "anchor--attested.svg",
+    "nodeId": 19509
+  },
+  {
+    "group": "Anchor",
+    "name": "Pending",
+    "file": "anchor--pending.svg",
+    "nodeId": 19519
+  },
+  {
+    "group": "Contract",
+    "name": "Solid",
+    "file": "contract--solid.svg",
+    "nodeId": 19525
+  },
+  {
+    "group": "Contract",
+    "name": "Usage",
+    "file": "contract--usage.svg",
+    "nodeId": 19533
+  },
+  {
+    "group": "Contract",
+    "name": "Draft",
+    "file": "contract--draft.svg",
+    "nodeId": 19544
+  },
+  {
+    "group": "Shadow",
+    "name": "Plain",
+    "file": "shadow--plain.svg",
+    "nodeId": 19550
+  },
+  {
+    "group": "Shadow",
+    "name": "Attested",
+    "file": "shadow--attested.svg",
+    "nodeId": 19553
+  },
+  {
+    "group": "Shadow",
+    "name": "Pending",
+    "file": "shadow--pending.svg",
+    "nodeId": 19558
+  },
+  {
+    "group": "Shadow",
+    "name": "Next",
+    "file": "shadow--next.svg",
+    "nodeId": 19562
+  },
+  {
+    "group": "Shadow",
+    "name": "Selected",
+    "file": "shadow--selected.svg",
+    "nodeId": 19564
+  },
+  {
+    "group": "Shadow",
+    "name": "Block count",
+    "file": "shadow--block-count.svg",
+    "nodeId": 19568
+  },
+  {
+    "group": "Shadow",
+    "name": "Fill meter",
+    "file": "shadow--fill-meter.svg",
+    "nodeId": 19574
+  },
+  {
+    "group": "Shadow",
+    "name": "In transit",
+    "file": "shadow--in-transit.svg",
+    "nodeId": 19581
+  },
+  {
+    "group": "Block",
+    "name": "Send",
+    "file": "block--send.svg",
+    "nodeId": 19585
+  },
+  {
+    "group": "Block",
+    "name": "Receive",
+    "file": "block--receive.svg",
+    "nodeId": 19593
+  },
+  {
+    "group": "Block",
+    "name": "In transit",
+    "file": "block--in-transit.svg",
+    "nodeId": 19601
+  },
+  {
+    "group": "Block",
+    "name": "Unconfirmed",
+    "file": "block--unconfirmed.svg",
+    "nodeId": 19606
+  },
+  {
+    "group": "Block",
+    "name": "Contract call",
+    "file": "block--contract-call.svg",
+    "nodeId": 19611
+  },
+  {
+    "group": "Block",
+    "name": "Contract receive",
+    "file": "block--contract-receive.svg",
+    "nodeId": 19619
+  },
+  {
+    "group": "Block",
+    "name": "Failed",
+    "file": "block--failed.svg",
+    "nodeId": 19627
+  },
+  {
+    "group": "Block",
+    "name": "Legacy",
+    "file": "block--legacy.svg",
+    "nodeId": 19635
+  },
+  {
+    "group": "Link",
+    "name": "Received",
+    "file": "link--received.svg",
+    "nodeId": 19644
+  },
+  {
+    "group": "Link",
+    "name": "In transit",
+    "file": "link--in-transit.svg",
+    "nodeId": 19648
+  },
+  {
+    "group": "Link",
+    "name": "Sequence",
+    "file": "link--sequence.svg",
+    "nodeId": 19652
+  },
+  {
+    "group": "Link",
+    "name": "Confirm",
+    "file": "link--confirm.svg",
+    "nodeId": 19656
+  },
+  {
+    "group": "Stack",
+    "name": "Momentum",
+    "file": "stack--momentum.svg",
+    "nodeId": 19660
+  },
+  {
+    "group": "Stack",
+    "name": "Anchored",
+    "file": "stack--anchored.svg",
+    "nodeId": 19696
+  },
+  {
+    "group": "Stack",
+    "name": "Contract",
+    "file": "stack--contract.svg",
+    "nodeId": 19741
+  },
+  {
+    "group": "Stack",
+    "name": "Pending",
+    "file": "stack--pending.svg",
+    "nodeId": 19796
+  },
+  {
+    "group": "Stack",
+    "name": "Draft",
+    "file": "stack--draft.svg",
+    "nodeId": 19847
+  },
+  {
+    "group": "Stack",
+    "name": "Live",
+    "file": "stack--live.svg",
+    "nodeId": 19899
+  },
+  {
+    "group": "Stack",
+    "name": "Next",
+    "file": "stack--next.svg",
+    "nodeId": 19936
+  },
+  {
+    "group": "Chip",
+    "name": "Address",
+    "file": "chip--address.svg",
+    "nodeId": 21313
+  },
+  {
+    "group": "Chip",
+    "name": "Contract",
+    "file": "chip--contract.svg",
+    "nodeId": 21318
+  },
+  {
+    "group": "Chip",
+    "name": "Pillar",
+    "file": "chip--pillar.svg",
+    "nodeId": 21323
+  },
+  {
+    "group": "Chip",
+    "name": "Token",
+    "file": "chip--token.svg",
+    "nodeId": 21328
+  },
+  {
+    "group": "Chip",
+    "name": "Hash",
+    "file": "chip--hash.svg",
+    "nodeId": 21333
+  },
+  {
+    "group": "Chip",
+    "name": "Momentum",
+    "file": "chip--momentum.svg",
+    "nodeId": 21338
+  },
+  {
+    "group": "Chip",
+    "name": "Transaction",
+    "file": "chip--transaction.svg",
+    "nodeId": 21343
+  },
+  {
+    "group": "Chip",
+    "name": "Checking",
+    "file": "chip--checking.svg",
+    "nodeId": 21348
+  },
+  {
+    "group": "Chip",
+    "name": "Invalid",
+    "file": "chip--invalid.svg",
+    "nodeId": 21353
+  },
+  {
+    "group": "Chip",
+    "name": "ZNN",
+    "file": "chip--znn.svg",
+    "nodeId": 21463
+  },
+  {
+    "group": "Chip",
+    "name": "QSR",
+    "file": "chip--qsr.svg",
+    "nodeId": 21467
+  },
+  {
+    "group": "Chip",
+    "name": "Plasma",
+    "file": "chip--plasma.svg",
+    "nodeId": 21651
+  },
+  {
+    "group": "Chip",
+    "name": "Bridge",
+    "file": "chip--bridge.svg",
+    "nodeId": 21691
+  },
+  {
+    "group": "Chip",
+    "name": "Accelerator-Z",
+    "file": "chip--accelerator-z.svg",
+    "nodeId": 21711
+  },
+  {
+    "group": "Chip",
+    "name": "Sentinel",
+    "file": "chip--sentinel.svg",
+    "nodeId": 21728
+  },
+  {
+    "group": "Chip",
+    "name": "Stake",
+    "file": "chip--stake.svg",
+    "nodeId": 21747
+  },
+  {
+    "group": "Chip",
+    "name": "Swap",
+    "file": "chip--swap.svg",
+    "nodeId": 21764
+  },
+  {
+    "group": "Chip",
+    "name": "HTLC",
+    "file": "chip--htlc.svg",
+    "nodeId": 21773
+  },
+  {
+    "group": "Chip",
+    "name": "Liquidity",
+    "file": "chip--liquidity.svg",
+    "nodeId": 21785
+  },
+  {
+    "group": "Chip",
+    "name": "Spork",
+    "file": "chip--spork.svg",
+    "nodeId": 21795
+  },
+  {
+    "group": "Chip",
+    "name": "Tokens",
+    "file": "chip--tokens.svg",
+    "nodeId": 21813
+  },
+  {
+    "group": "Chip",
+    "name": "Sentry",
+    "file": "chip--sentry.svg",
+    "nodeId": 22054
+  },
+  {
+    "group": "Coin",
+    "name": "ZNN",
+    "file": "coin--znn.svg",
+    "nodeId": 21471
+  },
+  {
+    "group": "Coin",
+    "name": "QSR",
+    "file": "coin--qsr.svg",
+    "nodeId": 21477
+  },
+  {
+    "group": "Coin",
+    "name": "ZTS",
+    "file": "coin--zts.svg",
+    "nodeId": 21560
+  },
+  {
+    "group": "Nav icon",
+    "name": "Momentum",
+    "file": "nav-icon--momentum.svg",
+    "nodeId": 36131
+  },
+  {
+    "group": "Nav icon",
+    "name": "Transaction",
+    "file": "nav-icon--transaction.svg",
+    "nodeId": 36172
+  },
+  {
+    "group": "Nav icon",
+    "name": "Account",
+    "file": "nav-icon--account.svg",
+    "nodeId": 36227
+  },
+  {
+    "group": "Nav icon",
+    "name": "Tokens",
+    "file": "nav-icon--tokens.svg",
+    "nodeId": 36308
+  },
+  {
+    "group": "Nav icon",
+    "name": "New token",
+    "file": "nav-icon--new-token.svg",
+    "nodeId": 64773
+  },
+  {
+    "group": "Nav icon",
+    "name": "Pillar",
+    "file": "nav-icon--pillar.svg",
+    "nodeId": 36318
+  },
+  {
+    "group": "Nav icon",
+    "name": "Sentinel",
+    "file": "nav-icon--sentinel.svg",
+    "nodeId": 36417
+  },
+  {
+    "group": "Nav icon",
+    "name": "Accelerator-Z",
+    "file": "nav-icon--accelerator-z.svg",
+    "nodeId": 36432
+  },
+  {
+    "group": "Nav icon",
+    "name": "Bridge",
+    "file": "nav-icon--bridge.svg",
+    "nodeId": 36447
+  },
+  {
+    "group": "Nav icon",
+    "name": "Liquidity",
+    "file": "nav-icon--liquidity.svg",
+    "nodeId": 36469
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Momentum",
+    "file": "nav-line-icon--momentum.svg",
+    "nodeId": 38970
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Transaction",
+    "file": "nav-line-icon--transaction.svg",
+    "nodeId": 38973
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Tokens",
+    "file": "nav-line-icon--tokens.svg",
+    "nodeId": 38977
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Pillar",
+    "file": "nav-line-icon--pillar.svg",
+    "nodeId": 38982
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Sentinel",
+    "file": "nav-line-icon--sentinel.svg",
+    "nodeId": 38989
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Bridge",
+    "file": "nav-line-icon--bridge.svg",
+    "nodeId": 38994
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Liquidity",
+    "file": "nav-line-icon--liquidity.svg",
+    "nodeId": 39000
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Account chain",
+    "file": "nav-line-icon--account-chain.svg",
+    "nodeId": 39003
+  },
+  {
+    "group": "Nav line icon",
+    "name": "Account identicon",
+    "file": "nav-line-icon--account-identicon.svg",
+    "nodeId": 39007
+  },
+  {
+    "group": "Producer card reel",
+    "name": "Landed",
+    "file": "producer-card-reel--landed.svg",
+    "nodeId": 55991
+  },
+  {
+    "group": "Producer card reel",
+    "name": "Rolling",
+    "file": "producer-card-reel--rolling.svg",
+    "nodeId": 56096
+  },
+  {
+    "group": "Staked/Faceted column",
+    "name": "ZNN",
+    "file": "staked-faceted-column--znn.svg",
+    "nodeId": 64901
+  },
+  {
+    "group": "Staked/Faceted column",
+    "name": "QSR",
+    "file": "staked-faceted-column--qsr.svg",
+    "nodeId": 64924
+  },
+  {
+    "group": "Staked/Share ring",
+    "name": "ZNN",
+    "file": "staked-share-ring--znn.svg",
+    "nodeId": 64948
+  },
+  {
+    "group": "Staked/Share ring",
+    "name": "QSR",
+    "file": "staked-share-ring--qsr.svg",
+    "nodeId": 64978
+  },
+  {
+    "group": "Staked/Floating plates",
+    "name": "ZNN",
+    "file": "staked-floating-plates--znn.svg",
+    "nodeId": 65009
+  },
+  {
+    "group": "Staked/Floating plates",
+    "name": "QSR",
+    "file": "staked-floating-plates--qsr.svg",
+    "nodeId": 65021
+  },
+  {
+    "group": "Staked/Empty vault",
+    "name": "ZNN",
+    "file": "staked-empty-vault--znn.svg",
+    "nodeId": 65034
+  },
+  {
+    "group": "Staked/Empty vault",
+    "name": "QSR",
+    "file": "staked-empty-vault--qsr.svg",
+    "nodeId": 65043
+  },
+  {
+    "group": "Plasma fill",
+    "name": "0",
+    "file": "plasma-fill--0.svg",
+    "nodeId": 67874
+  },
+  {
+    "group": "Plasma fill",
+    "name": "25",
+    "file": "plasma-fill--25.svg",
+    "nodeId": 67885
+  },
+  {
+    "group": "Plasma fill",
+    "name": "50",
+    "file": "plasma-fill--50.svg",
+    "nodeId": 67900
+  },
+  {
+    "group": "Plasma fill",
+    "name": "75",
+    "file": "plasma-fill--75.svg",
+    "nodeId": 67917
+  },
+  {
+    "group": "Plasma fill",
+    "name": "100",
+    "file": "plasma-fill--100.svg",
+    "nodeId": 67936
+  },
+  {
+    "group": "Nav icon",
+    "name": "Overview",
+    "file": "nav-icon--overview.svg",
+    "nodeId": 70999
+  },
+  {
+    "group": "Nav icon",
+    "name": "Nodes",
+    "file": "nav-icon--nodes.svg",
+    "nodeId": 71014
+  }
+]

@@ -1,0 +1,160 @@
+.docs-shell--wide .docs-main {
+  inline-size: 100%;
+}
+
+.article > .showcase-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.showcase {
+  --showcase-line: color-mix(in srgb, var(--fp-border-subtle) 80%, var(--page));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-auto-flow: row dense;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  list-style: none;
+  border: 1px solid var(--showcase-line);
+  border-radius: var(--fp-radius-m);
+  corner-shape: var(--fp-corner-shape);
+}
+
+.showcase-tile {
+  min-inline-size: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fp-space-s);
+  min-block-size: 14.5rem;
+  padding: var(--fp-space-m);
+  background: var(--page);
+  box-shadow: 0 0 0 1px var(--showcase-line);
+}
+
+.showcase-specimen {
+  min-inline-size: 0;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fp-space-2xs);
+  inline-size: 100%;
+  transition: opacity 120ms ease-out;
+}
+
+.showcase-specimen:has(:not(:defined)),
+.showcase-specimen:has([data-fp-component]:not([hydrated])) {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-specimen {
+    transition: none;
+  }
+}
+
+.showcase-specimen
+  > :is(
+    fp-input,
+    fp-textarea,
+    fp-search-box,
+    fp-field,
+    fp-input-group,
+    fp-select,
+    fp-combobox,
+    fp-collapsible
+  ) {
+  inline-size: 100%;
+}
+
+.showcase-specimen:has(> fp-slider) {
+  overflow-x: clip;
+}
+
+.showcase-specimen .lp-wide {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.showcase-specimen .lp-mini {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--fp-space-s);
+}
+
+.showcase-specimen .lp-bento {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--fp-space-3xs);
+}
+
+.showcase-specimen .lp-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--fp-space-s) var(--fp-space-m);
+  justify-items: center;
+  align-items: center;
+}
+
+.showcase-specimen .lp-bento > fp-token {
+  justify-content: space-between;
+}
+
+.showcase-specimen .lp-menu {
+  --fp-menu-inline-size: 13.75rem;
+}
+
+.showcase-specimen .lp-picture {
+  inline-size: 17.5rem;
+  max-inline-size: 100%;
+  block-size: 10rem;
+}
+
+.showcase-specimen .lp-native {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--fp-space-2xs) var(--fp-space-xs);
+  border: 0;
+  border-radius: var(--fp-radius-m);
+  corner-shape: var(--fp-corner-shape);
+  background: var(--fp-silica-4);
+}
+
+@media (width >= 60rem) {
+  .showcase-tile--wide {
+    grid-column: span 2;
+  }
+}
+
+.showcase-link {
+  align-self: flex-start;
+  color: var(--fp-text-strong);
+  font-family: var(--fp-font-heading);
+  font-size: var(--fp-fsize-0);
+  font-weight: var(--fp-weight-semibold);
+  text-decoration: none;
+  border-radius: var(--fp-radius-s);
+  corner-shape: var(--fp-corner-shape);
+}
+
+.showcase-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.showcase-link:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--fp-halo-page-focus);
+}

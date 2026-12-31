@@ -1,0 +1,407 @@
+---
+import Demo from "../../components/Demo.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+import { themeTokens } from "../../lib/tokens.js";
+import "../../styles/tokens.css";
+
+const motion = themeTokens("--fp-motion-");
+const use: Record<string, string> = {
+  "--fp-motion-fast": "Hover, press and focus feedback",
+  "--fp-motion-base": "Small movements such as a switch thumb or a card lift",
+  "--fp-motion-slow": "Panels and larger layout changes",
+  "--fp-motion-ease-out": "Things entering or responding to input",
+  "--fp-motion-ease-snap": "Quick state changes such as a lift, a ring or a turning caret",
+  "--fp-motion-ease-in-out": "Things moving from one place to another",
+};
+
+const column = "display:grid;gap:var(--fp-space-s);inline-size:100%";
+const start = "display:grid;gap:var(--fp-space-s);justify-items:start";
+const row = "display:flex;flex-wrap:wrap;gap:var(--fp-space-2xs)";
+const button = (attributes: string, text: string, variant = "secondary") =>
+  `<fp-button size="s" variant="${variant}" ${attributes}>${text}</fp-button>`;
+const controls = (...buttons: string[]) => `<div style="${row}">${buttons.join("")}</div>`;
+const small = (html: string) => `<div style="inline-size:17rem">${html}</div>`;
+const replayable = (html: string, style = "") =>
+  `<div data-replay-stage style="${style}">${html}</div><template data-replay-source>${html}</template>`;
+
+const steps = ["Sign", "Publish", "Confirm", "Receive"]
+  .map((name) => `<fp-step label="${name}"></fp-step>`)
+  .join("");
+const list = (attributes: string, body = steps) =>
+  `<fp-progress-steps${attributes}>${body}</fp-progress-steps>`;
+
+const commands = [
+  "button",
+  "input",
+  "select",
+  "dialog",
+  "tooltip",
+  "menu",
+  "toast",
+  "table",
+  "tabs",
+  "badge",
+  "banner",
+  "meter",
+  "avatar",
+  "code",
+  "markdown",
+  "skeleton",
+  "spinner",
+  "collapsible",
+  "breadcrumbs",
+];
+const snippet = ["fp init", ...commands.map((name) => `fp add ${name}`)].join("\n");
+
+const lines = (port: number) =>
+  [...Array.from({ length: 12 }, (_, i) => `key${i} = 1`), `port = ${port}`].join("&#10;");
+const address = "z1qzal6c5s9rjnnxd2z7dvdxpwrtkh6vp7xp4s";
+
+const picture = "/hal/running.jpg";
+const thumb = `<fp-thumbnail size="l" label="Running bitcoin" removable src='${picture}'></fp-thumbnail>`;
+
+const people = ["Alex Kim", "Mo Reyes", "Jo Stone"]
+  .map((name) => `<fp-avatar label="${name}"></fp-avatar>`)
+  .join("");
+const group = `<fp-avatar-group label="Signers" size="l" total="7">${people}</fp-avatar-group>`;
+const tags = `<fp-overflow-list label="Tags" max="2">${[
+  "ZNN",
+  "QSR",
+  "Plasma",
+  "Pillar",
+  "Sentinel",
+]
+  .map((name) => `<span>${name}</span>`)
+  .join("")}</fp-overflow-list>`;
+
+const days = JSON.stringify(
+  [40, 62, 55, 90, 74, 118, 96, 130, 84, 142, 108, 150].map((value, i) => ({
+    label: `Dec ${i + 13}`,
+    value,
+  })),
+);
+const months = JSON.stringify(
+  [310, 420, 505, 480, 640, 720, 905, 1204, 1150, 1320, 1480, 1610].map((znn, i) => ({
+    label: `Month ${i + 1}`,
+    znn,
+  })),
+);
+---
+
+<DocLayout
+  heading="Motion"
+  lede="Motion confirms that something happened. With reduced motion, every duration drops to 1ms."
+  title="Motion"
+  description="Durations, easings and reduced motion."
+>
+  <fp-table class="docs-table" label="Motion tokens" wrap>
+    <fp-table-head-cell width="14rem" mono>
+      {" "}
+      Token{" "}
+    </fp-table-head-cell>
+    <fp-table-head-cell width="13rem" mono>
+      {" "}
+      Value{" "}
+    </fp-table-head-cell>
+    <fp-table-head-cell>Use for</fp-table-head-cell>
+    {motion.map((t) => (
+      <fp-table-row>
+        <code>{t.name}</code>
+        <code>{t.value}</code>
+        <span>{use[t.name]}</span>
+      </fp-table-row>
+    ))}
+  </fp-table>
+
+  <h2 id="components">Component motion</h2>
+  <p>Try each component motion with the controls that start it.</p>
+
+  <h3 id="progress-steps">Progress steps</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-steps-demo data-start="0" style="${column}">
+  ${list(` current="0" layout="on-track" interactive`)}
+  ${controls(
+    button('data-steps="back"', "Back"),
+    button('data-steps="advance"', "Advance"),
+    button('data-steps="fail"', "Fail"),
+    button('data-steps="reset"', "Reset", "ghost"),
+  )}
+</div>`}
+  />
+
+  <h3 id="meter">Meter</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-meter-demo style="${column}">
+  <fp-meter label="Plasma" value="63"></fp-meter>
+  ${controls(
+    ...["0", "8", "42", "63", "100"].map((value) => button(`data-meter="${value}"`, value)),
+    button('data-meter="loading"', "Loading"),
+  )}
+</div>`}
+  />
+
+  <h3 id="markdown">Markdown</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-markdown-demo style="${column}">
+  <div style="min-block-size:14rem"><fp-markdown size="compact" speed="natural"></fp-markdown></div>
+  ${controls(
+    button('data-markdown="natural"', "Stream"),
+    button('data-markdown="fast"', "Stream fast"),
+    button('data-markdown="move"', "Remove and put back"),
+    button('data-markdown="finish"', "Finish", "ghost"),
+  )}
+</div>`}
+  />
+
+  <h3 id="code">Code</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-code-demo style="${column};padding-block-start:var(--fp-space-l)">
+  <div><fp-code language="sh">${snippet}</fp-code></div>
+  ${controls(button('data-code="line"', "Add a line"), button('data-code="move"', "Remove and put back"))}
+</div>`}
+  />
+
+  <h3 id="code-diff">Code diff</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-code-diff file="node.config" context="2" original="${lines(35997)}" modified="${lines(35995)}"></fp-code-diff>`}
+  />
+
+  <h3 id="copy-text">Copy text</h3>
+  <Demo
+    layout="stack"
+    html={`<div style="${start};padding-block-start:var(--fp-space-l)">
+  <fp-copy-text type="field" value="${address}" display="z1qzal6…xp4s" label="Copy wallet address"></fp-copy-text>
+  <fp-copy-text value="${address}" display="z1qzal6…xp4s"></fp-copy-text>
+</div>`}
+  />
+
+  <h3 id="citation">Citation</h3>
+  <Demo
+    html={`<span>Confirmed in the last momentum <fp-citation number="1" heading="Momentum 9,120,441" origin="explorer.zenon.org"></fp-citation></span>`}
+  />
+
+  <h3 id="badge">Badge</h3>
+  <Demo html={`<fp-badge status="info" href="#badge">Open the link badge</fp-badge>`} />
+
+  <h3 id="avatar">Avatar</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-replay-demo style="${start}">
+  ${replayable(`<a href="#avatar"><fp-avatar label="Ada Lovelace" size="xl" image="${picture}"></fp-avatar></a>`)}
+  ${button("data-replay", "Replay")}
+</div>`}
+  />
+
+  <h3 id="avatar-group">Avatar group</h3>
+  <Demo html={`${group}<div dir="rtl">${group}</div>`} />
+
+  <h3 id="overflow-list">Overflow list</h3>
+  <Demo layout="stack" html={`${small(tags)}<div dir="rtl">${small(tags)}</div>`} />
+
+  <h3 id="banner">Banner</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-banner-demo style="${column}">
+  <div>
+    <fp-banner status="warning" heading="Plasma is low" description="Fuse QSR to send without waiting." dismissible></fp-banner>
+    <fp-text>The page below follows the banner up.</fp-text>
+  </div>
+  ${controls(button('data-banner="dismiss"', "Dismiss"), button('data-banner="reset"', "Reset"))}
+</div>`}
+  />
+
+  <h3 id="empty">Empty</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-replay-demo style="${column};grid-template-columns:minmax(0,1fr);justify-items:center">
+  ${replayable(`<fp-empty icon="zenon-syrius" heading="No transactions yet" description="Receive ZNN to get started."></fp-empty>`, "max-inline-size:100%")}
+  ${button("data-replay", "Replay")}
+</div>`}
+  />
+
+  <h3 id="freshness-line">Freshness line</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-freshness-demo style="${start}">
+  <fp-freshness-line></fp-freshness-line>
+  ${controls(
+    button('data-freshness="fresh"', "Fresh"),
+    button('data-freshness="refreshing"', "Refreshing"),
+    button('data-freshness="stale"', "Stale"),
+    button('data-freshness="offline"', "Offline"),
+  )}
+</div>`}
+  />
+
+  <h3 id="stat-tile">Stat tile</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-stat-demo style="${start}">
+  <fp-stat-tile label="Momentum height" value="9120441" trend="up" change="2.4% today" source="Source: your node"></fp-stat-tile>
+  ${button("data-stat-change", "Change value")}
+</div>`}
+  />
+
+  <h3 id="skeleton">Skeleton</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-skeleton-demo style="${start};inline-size:100%">
+  <fp-skeleton type="card" shimmer></fp-skeleton>
+  ${button("data-skeleton-shimmer", "Toggle shimmer")}
+</div>`}
+  />
+
+  <h3 id="thumbnail">Thumbnail</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-replay-demo style="${start}">
+  ${replayable(thumb)}
+  ${button("data-replay", "Replay")}
+</div>`}
+  />
+
+  <h3 id="bar-chart">Bar chart</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-bar-chart label="Transactions per day" summary="150 today" data='${days}'></fp-bar-chart>`}
+  />
+
+  <h3 id="time-series-chart">Time series chart</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-time-series-chart label="Balance, 12 months" series='[{"key":"znn","label":"ZNN"}]' data='${months}'></fp-time-series-chart>`}
+  />
+
+  <h3 id="mobile-list-row">Mobile list row</h3>
+  <Demo
+    layout="stack"
+    html={`<div data-row-demo style="${column}">
+  <fp-mobile-list-row type="pending" address="z1qqjn4…m8ye" amount="1,500.00 QSR" age="4 seconds"></fp-mobile-list-row>
+  ${controls(button('data-row="pending"', "Pending"), button('data-row="sent"', "Sent"))}
+</div>`}
+  />
+</DocLayout>
+
+<script>
+  const paragraph =
+    "A node keeps **your own** copy of the ledger. It checks every momentum as it arrives, so you never have to trust a stranger for a balance.";
+  const reply = [
+    "## Run a node",
+    paragraph,
+    "1. Download the release\n2. Open the config\n3. Start the node",
+    paragraph,
+    "> Sync can take a while.",
+    paragraph,
+    "[Read the full guide](/installation) when you are ready.",
+  ].join("\n\n");
+  let timer = 0;
+  let readings = 0;
+
+  function stepLists(demo: HTMLElement, action: string) {
+    for (const list of demo.querySelectorAll("fp-progress-steps")) {
+      const length = list.querySelectorAll(":scope > fp-step").length;
+      const current = Number(list.getAttribute("current"));
+      const next = {
+        back: Math.max(0, current - 1),
+        advance: Math.min(length, current + 1),
+        reset: Number(demo.dataset.start),
+        fail: current,
+      }[action];
+      list.setAttribute("current", String(next));
+      if (action === "fail") list.toggleAttribute("failed");
+      if (action === "reset") list.removeAttribute("failed");
+    }
+  }
+
+  function stream(demo: HTMLElement, action: string) {
+    const block = demo.querySelector("fp-markdown");
+    if (!block) return;
+    if (action === "move") {
+      block.parentElement?.append(block);
+      return;
+    }
+    window.clearInterval(timer);
+    if (action === "finish") {
+      block.removeAttribute("streaming");
+      return;
+    }
+    let length = 0;
+    block.setAttribute("speed", action);
+    block.setAttribute("streaming", "");
+    block.setAttribute("value", " ");
+    timer = window.setInterval(() => {
+      length += 180;
+      block.setAttribute("value", reply.slice(0, length));
+      if (length >= reply.length) window.clearInterval(timer);
+    }, 250);
+  }
+
+  function replay(demo: HTMLElement) {
+    const stage = demo.querySelector("[data-replay-stage]");
+    const source = demo.querySelector<HTMLTemplateElement>("[data-replay-source]");
+    if (!stage || !source) return;
+    stage.replaceChildren();
+    requestAnimationFrame(() => {
+      if (stage.isConnected) stage.append(source.content.cloneNode(true));
+    });
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    window.clearInterval(timer);
+    timer = 0;
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    const button = target.closest<HTMLElement>("fp-button");
+    if (!button) return;
+    const within = (name: string) => button.closest<HTMLElement>(`[${name}]`);
+    const data = button.dataset;
+
+    const stepsDemo = within("data-steps-demo");
+    if (stepsDemo && data.steps) stepLists(stepsDemo, data.steps);
+
+    const markdownDemo = within("data-markdown-demo");
+    if (markdownDemo && data.markdown) stream(markdownDemo, data.markdown);
+
+    const meter = within("data-meter-demo")?.querySelector("fp-meter");
+    if (meter && data.meter) {
+      meter.toggleAttribute("loading", data.meter === "loading");
+      if (data.meter !== "loading") meter.setAttribute("value", data.meter);
+    }
+
+    const code = within("data-code-demo")?.querySelector<HTMLElement & { text: string }>("fp-code");
+    if (code && data.code === "move") code.parentElement?.append(code);
+    if (code && data.code === "line") code.text = `${code.text}\nfp add card`;
+
+    const banner = within("data-banner-demo")?.querySelector("fp-banner");
+    if (banner && data.banner === "reset") banner.hidden = false;
+    if (banner && data.banner === "dismiss") banner.dismiss();
+
+    const replayDemo = within("data-replay-demo");
+    if (replayDemo && data.replay !== undefined) replay(replayDemo);
+
+    const line = within("data-freshness-demo")?.querySelector("fp-freshness-line");
+    if (line && data.freshness) line.setAttribute("state", data.freshness);
+
+    const tile = within("data-stat-demo")?.querySelector("fp-stat-tile");
+    if (tile && data.statChange !== undefined) {
+      readings += 1;
+      tile.setAttribute("value", String(9120441 + readings * 37));
+      tile.setAttribute("change", `${(2.4 + (readings % 5) * 0.3).toFixed(1)}% today`);
+    }
+
+    if (data.skeletonShimmer !== undefined) {
+      within("data-skeleton-demo")?.querySelector("fp-skeleton")?.toggleAttribute("shimmer");
+    }
+
+    if (data.row) {
+      within("data-row-demo")?.querySelector("fp-mobile-list-row")?.setAttribute("type", data.row);
+    }
+  });
+</script>

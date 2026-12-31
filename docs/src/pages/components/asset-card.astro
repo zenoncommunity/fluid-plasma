@@ -1,0 +1,91 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const assetCard = (attributes: string) => `<fp-asset-card ${attributes}></fp-asset-card>`;
+const stack = `<fp-asset-card-stack label="ZNN">
+  <fp-asset-card heading="Balance" amount="1,250" symbol="ZNN" detail="Available to send"></fp-asset-card>
+  <fp-asset-card heading="Staked" amount="500" symbol="ZNN" detail="Unlocks by epoch"></fp-asset-card>
+  <fp-asset-card heading="Received" amount="+25" symbol="ZNN" detail="From one sender"></fp-asset-card>
+</fp-asset-card-stack>`;
+const narrow = (card: string) => `<div style="inline-size: min(100%, 17rem)">${card}</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["Heading", "Label", "Says what the amount is."],
+  ["Figure", "Amount and symbol", "The number, already formatted, and its token."],
+  ["Detail", "Second line", "Opens on hover or focus."],
+  ["fp-asset-card-stack", "Stack", "Draws its cards as one liquid outline."],
+];
+---
+
+<ComponentDoc
+  title="Asset card"
+  lede="A balance, alone or in a linked stack."
+  hero={stack}
+  preview={`${assetCard(`amount="1,250" symbol="ZNN" detail="Staked 500 ZNN" open data-playground-target`)}
+<fp-asset-card-stack label="QSR" data-playground-target>
+  <fp-asset-card heading="Balance" amount="9,800" symbol="QSR" tone="quasar"></fp-asset-card>
+  <fp-asset-card heading="Fused" amount="120" symbol="QSR" tone="quasar"></fp-asset-card>
+</fp-asset-card-stack>`}
+  api={[
+    {
+      tag: "fp-asset-card",
+      omit: ["text"],
+      note: "These controls edit the ZNN card that stands alone.",
+    },
+    { tag: "fp-asset-card-stack", omit: ["text"] },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: narrow(assetCard(`amount="1,250" symbol="ZNN" open detail="Staked 500 ZNN"`)),
+        text: "Show one figure and keep the rest one step away.",
+      },
+      bad: {
+        html: narrow(
+          assetCard(`heading="Balance, staked, received" amount="1,250 / 500 / 25" symbol="ZNN"`),
+        ),
+        text: "Pack several figures into one card.",
+      },
+    },
+    {
+      good: {
+        html: narrow(assetCard(`amount="9,800" symbol="QSR" tone="quasar"`)),
+        text: "Match the tone to the token.",
+      },
+      bad: {
+        html: narrow(assetCard(`amount="9,800" symbol="QSR"`)),
+        text: "Colour QSR the same as ZNN.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Asset card</strong> for a token balance. For a figure with a trend or a
+      description, use <a href="/components/stat-tile">Stat tile</a>. For any other item, use{" "}
+      <a href="/components/card">Card</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="single">Single</h3>
+  <Demo
+    html={`${assetCard(`amount="1,250" symbol="ZNN" detail="Staked 500 ZNN"`)}
+${assetCard(`amount="9,800" symbol="QSR" tone="quasar" detail="Fused 120 QSR"`)}`}
+  />
+
+  <h3 id="stack">Stack</h3>
+  <p>Drag a card away until the neck snaps.</p>
+  <Demo layout="center" html={stack} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>A card with a detail line takes focus, and focus opens the detail.</li>
+      <li>
+        A stack is a group named by <code>label</code>. Each card in it is a button.
+      </li>
+      <li>Enter or Space sets a card apart and marks it as pressed.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

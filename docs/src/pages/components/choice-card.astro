@@ -1,0 +1,80 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const pair =
+  "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--fp-space-2xs);inline-size:100%";
+const stack = "display:grid;gap:var(--fp-space-2xs);inline-size:100%";
+
+const anatomy: [string, string, string][] = [
+  ["Mark", "State", "Shows the pick. Round for a radio, squared for a checkbox."],
+  ["Heading", "Name", "The accessible name of the option. Falls back to the text content."],
+  ["Description", "Detail", "One line under the heading."],
+];
+---
+
+<ComponentDoc
+  title="Choice card"
+  lede="A whole card that is one radio or checkbox."
+  hero={`<div style="${pair}">
+  <fp-choice-card name="choice-hero" value="fuse" heading="Fuse QSR" description="Send without fees" checked></fp-choice-card>
+  <fp-choice-card name="choice-hero" value="pow" heading="Proof of work" description="Takes a while"></fp-choice-card>
+</div>`}
+  heroLayout="stack"
+  preview={`<fp-choice-card description="Send without fees" data-playground-target>Fuse QSR</fp-choice-card>`}
+  api={[{ tag: "fp-choice-card" }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<div style="${stack}"><fp-choice-card name="choice-rule-do" heading="Fuse QSR" description="Send without fees" checked></fp-choice-card><fp-choice-card name="choice-rule-do" heading="Proof of work" description="Takes a while"></fp-choice-card></div>`,
+        text: "Add one line that tells the options apart.",
+      },
+      bad: {
+        html: `<div style="${stack}"><fp-choice-card name="choice-rule-dont" heading="Fuse QSR" checked></fp-choice-card><fp-choice-card name="choice-rule-dont" heading="Proof of work"></fp-choice-card></div>`,
+        text: "Use cards for bare labels. A radio is enough.",
+      },
+    },
+    {
+      good: {
+        html: `<div style="${stack}"><fp-choice-card heading="Fuse QSR" description="Send without fees"></fp-choice-card></div>`,
+        text: "Keep the description short.",
+      },
+      bad: {
+        html: `<div style="${stack}"><fp-choice-card heading="Fuse QSR" description="Lock your QSR for as long as you like to generate plasma, which lets the network accept your transactions without any fee or proof of work."></fp-choice-card></div>`,
+        text: "Put a paragraph in a card.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Choice card</strong> when each option needs a line of detail. For bare labels, use
+      a<a href="/components/radio">Radio</a> or a <a href="/components/checkbox">Checkbox</a>. To
+      put cards under one question, use a{" "}
+      <a href="/components/selectable-card-group">Selectable card group</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="radio">Radio</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-choice-card name="source" value="fuse" heading="Fuse QSR" description="Send without fees" checked></fp-choice-card>
+<fp-choice-card name="source" value="pow" heading="Proof of work" description="Takes a while"></fp-choice-card>`}
+  />
+
+  <h3 id="checkbox">Checkbox</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-choice-card type="checkbox" heading="Rewards" description="Every epoch" checked></fp-choice-card>
+<fp-choice-card type="checkbox" heading="Votes" description="New proposals" disabled></fp-choice-card>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>It renders a native radio or checkbox. A press anywhere on the card picks it.</li>
+      <li>The label of the control holds the heading and the description.</li>
+      <li>Cards with the same name form a radio group.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
