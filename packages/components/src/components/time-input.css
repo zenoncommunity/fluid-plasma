@@ -1,0 +1,46 @@
+/**
+ * design/fluid-plasma.figcraft: "04.04 Time input". A mono value after a clock
+ * glyph, over 36px times with 2px between them.
+ */
+@scope (fp-time-input) {
+  [data-fp-part="input"] {
+    font-family: var(--fp-font-code);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-fp-part="layer"] > [data-fp-part="panel"] {
+    inline-size: 12.5rem;
+  }
+
+  [data-fp-part="list"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-block-size: 9.5rem;
+  }
+
+  [data-fp-part="option"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--fp-ui-row-height);
+    padding-inline: 0.625rem;
+    border-radius: var(--fp-menu-row-radius);
+    corner-shape: var(--fp-corner-shape);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  [data-fp-part="option"]:hover,
+  [data-fp-part="option"][data-active] {
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="option"][aria-selected="true"]::after {
+    content: "✓";
+    color: var(--fp-accent-brand);
+  }
+}

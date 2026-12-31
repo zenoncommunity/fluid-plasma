@@ -1,0 +1,114 @@
+/*
+  design/fluid-plasma.figcraft: "06.17 Outline". 30px rows, a 2px rail at the
+  middle of a 12px column, labels at 18px and an extra 12px for level 3. The
+  bead is drawn by the liquid outline runtime; the CSS rail and bead below are
+  the fallback without script.
+*/
+@scope (fp-outline) {
+  :scope {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--fp-font-label);
+  }
+
+  :scope[data-empty] {
+    display: none;
+  }
+
+  [data-fp-part="title"] {
+    margin-block-end: 0.5rem;
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: 1.875rem;
+    padding-block: 0.25rem;
+    padding-inline: 1.125rem 0.5rem;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: var(--fp-weight-medium);
+    line-height: 1.35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a[data-level="3"] {
+    padding-inline-start: 1.875rem;
+  }
+
+  a:hover {
+    color: var(--fp-text-strong);
+  }
+
+  a[aria-current] {
+    color: var(--fp-text-strong);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  a:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  :scope:not([data-bead]) a::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.3125rem;
+    inline-size: 0.125rem;
+    background: var(--fp-border-subtle);
+  }
+
+  :scope:not([data-bead]) a[aria-current]::before {
+    inset-inline-start: 0.03125rem;
+    inline-size: 0.6875rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-accent-brand);
+  }
+
+  [data-fp-part="rail"] {
+    position: absolute;
+    inset-inline-start: 0;
+    pointer-events: none;
+  }
+}
+
+@scope (fp-outline) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope a {
+      transition:
+        color 180ms var(--fp-motion-ease-snap),
+        transform 180ms var(--fp-motion-ease-snap),
+        box-shadow 180ms var(--fp-motion-ease-snap);
+    }
+
+    :scope a[aria-current] {
+      transform: translateX(2px);
+    }
+
+    :scope a:active {
+      transform: scale(0.98);
+    }
+
+    :scope:not([data-bead]) a::before {
+      transition:
+        inline-size 180ms var(--fp-motion-ease-snap),
+        inset-inline-start 180ms var(--fp-motion-ease-snap),
+        background-color 180ms var(--fp-motion-ease-snap);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :scope a:hover {
+        transform: translateX(2px);
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const bar = (content: string) => `<div style="inline-size: 100%">
+<fp-header>
+  <a slot="brand" href="#usage">Zenon</a>
+${content}
+</fp-header>
+</div>`;
+
+const nav = (label: string, current: boolean) =>
+  `  <nav slot="nav" aria-label="${label}"><a href="#usage"${current ? ' aria-current="page"' : ""}>Explorer</a><a href="#usage">Pillars</a></nav>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot brand", "Wordmark", "The product name at the start of the bar."],
+  ["slot nav", "Navigation", "The main links. A sheet on small screens."],
+  ["slot actions", "Actions", "Buttons at the end of the bar."],
+  ["Menu button", "Toggle", "Shows on screens under 64rem."],
+];
+---
+
+<ComponentDoc
+  title="Header"
+  lede="The top bar of a product."
+  heroLayout="stack"
+  hero={`<fp-header>
+  <a slot="brand" href="#usage">Zenon</a>
+  <nav slot="nav" aria-label="Main">
+    <a href="#usage" aria-current="page">Explorer</a>
+    <a href="#usage">Pillars</a>
+    <a href="#usage">Tokens</a>
+  </nav>
+  <div slot="actions">
+    <fp-icon-button variant="ghost" size="s" icon="magnifying-glass" label="Search"></fp-icon-button>
+    <fp-button size="s">Connect wallet</fp-button>
+  </div>
+</fp-header>`}
+  previewLayout="stack"
+  preview={`<fp-header data-playground-target>
+  <a slot="brand" href="#fp-header">Zenon</a>
+  <nav slot="nav" aria-label="Preview">
+    <a href="#fp-header" aria-current="page">Explorer</a>
+    <a href="#fp-header">Pillars</a>
+  </nav>
+  <div slot="actions"><fp-button size="s">Connect wallet</fp-button></div>
+</fp-header>`}
+  api={[{ tag: "fp-header", omit: ["text"], options: { controls: ["none", "wallet-drawer"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: bar(`  <div slot="actions"><fp-button size="s">Connect wallet</fp-button></div>`),
+        text: "Keep one clear action at the end of the bar.",
+      },
+      bad: {
+        html: bar(
+          `  <div slot="actions"><fp-button size="s">Send</fp-button><fp-button size="s">Fuse</fp-button></div>`,
+        ),
+        text: "Crowd the bar with several primary actions.",
+      },
+    },
+    {
+      good: { html: bar(nav("Marked", true)), text: "Mark the page in front of the reader." },
+      bad: { html: bar(nav("Unmarked", false)), text: "Leave every link looking the same." },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Header</strong> once, at the top of a product. When the links need descriptions,
+      use
+      <a href="/components/mega-menu">Mega menu</a>. For many destinations that stay in view, use{" "}
+      <a href="/components/sidebar">Sidebar</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>On screens under 64rem the navigation moves into a sheet behind the menu button.</p>
+  </Fragment>
+
+  <h3 id="ink">Ink</h3>
+  <p>The default is the dark bar.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-header>
+  <a slot="brand" href="#ink">Zenon</a>
+  <nav slot="nav" aria-label="Sample">
+    <a href="#ink" aria-current="page">Explorer</a>
+    <a href="#page">Pillars</a>
+  </nav>
+  <div slot="actions">
+    <fp-icon-button variant="ghost" size="s" icon="magnifying-glass" label="Search"></fp-icon-button>
+  </div>
+</fp-header>`}
+  />
+
+  <h3 id="page">Page</h3>
+  <p>
+    <code>surface="page"</code> follows the page colors.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-header surface="page">
+  <a slot="brand" href="#page">Zenon</a>
+  <nav slot="nav" aria-label="Page sample">
+    <a href="#ink">Explorer</a>
+  </nav>
+</fp-header>`}
+  />
+
+  <h3 id="drawer">Your own drawer</h3>
+  <p>
+    Set <code>controls</code> to the id of a panel and the menu button opens that instead. Listen
+    for
+    <code>menu-toggle</code> to show it.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The menu button is named by <code>label</code>, reports <code>aria-expanded</code> and
+        points at what it opens.
+      </li>
+      <li>Escape closes the menu and returns focus to the button.</li>
+      <li>A press outside or on a link closes the menu.</li>
+      <li>
+        Give the <code>nav</code> you pass its own <code>aria-label</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

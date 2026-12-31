@@ -1,0 +1,83 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const momentum = `heading="Momentum 9,120,441" origin="explorer.zenon.org"`;
+const marker = (attributes: string) => `<fp-citation ${attributes}></fp-citation>`;
+const plasma = marker(`number="1" heading="Plasma" origin="zenon.org"`);
+---
+
+<ComponentDoc
+  title="Citation"
+  lede="Points from a claim to where it came from."
+  hero={`<span>Confirmed in the last momentum ${marker(`number="1" ${momentum}`)} and seen by the explorer ${marker(`source="Explorer" ${momentum} href="https://explorer.zenon.org"`)}</span>`}
+  preview={`<span>Confirmed in the last momentum <fp-citation number="1" ${momentum} data-playground-target></fp-citation></span>`}
+  api={[
+    {
+      tag: "fp-citation",
+      omit: ["text"],
+      options: { placement: ["top", "bottom", "right", "left"] },
+    },
+  ]}
+  anatomy={[
+    ["marker", "Button", "A number, or a source name with a link icon."],
+    ["heading", "Title", "Names the source in the card."],
+    ["origin", "Address", "Where the source lives. Links with href."],
+    ["(default)", "Slot", "Extra detail in the card."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<span>Fees are zero ${plasma}. Pillars produce momentums.</span>`,
+        text: "Place the marker right after its claim.",
+      },
+      bad: {
+        html: `<span>Fees are zero. Pillars produce momentums. ${plasma}</span>`,
+        text: "Leave the reader to guess which claim it supports.",
+      },
+    },
+    {
+      good: {
+        html: `<span><fp-link href="#guide">Read the Plasma guide</fp-link></span>`,
+        text: "Use a link for more reading.",
+      },
+      bad: {
+        html: `<span>Read the Plasma guide ${marker(`source="Click here"`)}</span>`,
+        text: "Use a citation as a link.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Citation</strong> to show where a claim came from, such as in an answer from a
+      model. For more reading, use <a href="/components/link">Link</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Number</h3>
+  <p>The card opens on hover, focus or press.</p>
+  <Demo
+    layout="center"
+    html={`<span>Confirmed in the last momentum ${marker(`number="1" ${momentum}`)}</span>`}
+  />
+
+  <h3 id="label">Named source</h3>
+  <Demo
+    layout="center"
+    html={`<span>Confirmed in the last momentum ${marker(`source="Explorer" ${momentum} href="https://explorer.zenon.org"`)}</span>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The marker is a button named "Source", its number or name, and the <code>heading</code>.
+      </li>
+      <li>
+        The card is a dialog named by <code>heading</code>, or by <code>label</code> when there is
+        no heading.
+      </li>
+      <li>Escape closes the card. A click outside closes it too.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

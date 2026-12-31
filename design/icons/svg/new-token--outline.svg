@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>14 new-token / outline</title>
+  <g id="_14-new-token-outline" data-name="14-new-token-outline">
+    <circle cx="104" cy="152" r="80" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="184" cy="72" r="48" fill="#0f0f0f" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M168 72 L200 72 M184 56 L184 88" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

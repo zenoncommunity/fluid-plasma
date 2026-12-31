@@ -1,0 +1,192 @@
+/**
+ * design/fluid-plasma.figcraft: "08.08 Lightbox". A 92% ink backdrop, a picture
+ * with a 16px radius, 40px round controls, a caption and a count.
+ */
+@scope (fp-lightbox) {
+  :scope {
+    display: contents;
+  }
+
+  [data-fp-part="dialog"] {
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: color-mix(in srgb, var(--fp-ink) 92%, transparent);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-small);
+    text-align: center;
+  }
+
+  [data-fp-part="dialog"]:modal {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+  }
+
+  [data-fp-part="dialog"]::backdrop {
+    background: transparent;
+  }
+
+  :scope[inline] [data-fp-part="dialog"] {
+    position: relative;
+    inline-size: min(40rem, 100%);
+    block-size: 26.25rem;
+    margin: 0;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  [data-fp-part="stage"] {
+    position: absolute;
+    inset: 4rem 5rem 6rem;
+    display: flex;
+    overflow: hidden;
+    scrollbar-width: none;
+  }
+
+  [data-fp-part="stage"] > * {
+    display: none;
+    margin: auto;
+  }
+
+  [data-fp-part="stage"] > [data-current] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+    block-size: 100%;
+    inline-size: 100%;
+  }
+
+  [data-fp-part="stage"] img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    object-fit: contain;
+  }
+
+  [data-fp-part="stage"] > img[data-current] {
+    display: block;
+    block-size: auto;
+    inline-size: auto;
+  }
+
+  figcaption {
+    display: none;
+  }
+
+  :scope[zoomed] [data-fp-part="stage"] {
+    inset: 0;
+    overflow: auto;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+  }
+
+  :scope[zoomed] [data-fp-part="stage"] > [data-current] {
+    flex: none;
+    block-size: auto;
+    inline-size: auto;
+  }
+
+  :scope[zoomed] [data-fp-part="stage"] img {
+    max-inline-size: none;
+    max-block-size: none;
+    inline-size: 172cqi;
+    border-radius: var(--fp-radius-none);
+  }
+
+  [data-fp-part="dialog"] {
+    container-type: inline-size;
+  }
+
+  :scope[data-state="loading"] [data-fp-part="stage"] {
+    visibility: hidden;
+  }
+
+  button {
+    position: absolute;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  button:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="close"] {
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  [data-fp-part="zoom"] {
+    inset-block-start: 1rem;
+    inset-inline-end: 4rem;
+  }
+
+  [data-fp-part="previous"] {
+    inset-block-start: calc(50% - 1.25rem);
+    inset-inline-start: 1.5rem;
+  }
+
+  [data-fp-part="next"] {
+    inset-block-start: calc(50% - 1.25rem);
+    inset-inline-end: 1.5rem;
+  }
+
+  [data-fp-part="caption"],
+  [data-fp-part="count"] {
+    position: absolute;
+    inset-inline: 1rem;
+    max-inline-size: none;
+    margin: 0;
+  }
+
+  [data-fp-part="caption"] {
+    inset-block-end: 2.5rem;
+  }
+
+  [data-fp-part="count"] {
+    inset-block-end: 0.75rem;
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="spinner"] {
+    position: absolute;
+    inset-block-start: calc(50% - 0.75rem);
+    inset-inline-start: calc(50% - 0.75rem);
+  }
+
+  @media (width < 40rem) {
+    [data-fp-part="stage"] {
+      inset-inline: 0.5rem;
+    }
+  }
+}

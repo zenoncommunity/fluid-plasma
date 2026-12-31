@@ -1,0 +1,122 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const sent = `<fp-toast status="success" heading="Sent 120 ZNN" description="To z1qzal6…xp4s"><fp-button slot="action" variant="nested" size="s">View</fp-button></fp-toast>`;
+const failed = (attributes: string) => `<fp-toast ${attributes} persistent></fp-toast>`;
+
+const anatomy: [string, string, string][] = [
+  ["Glyph", "Status", "Shows the kind of report. A spinner takes its place while loading."],
+  ["Heading", "Report", "Says what happened in a few words."],
+  ["Count", "Stack size", "Shows how many toasts are stacked behind this one."],
+  ["slot=action", "One action", "Holds one small button beside the heading."],
+  ["Close", "Dismiss", "Hides the toast. Removed when persistent is set."],
+  ["Description", "Detail", "Adds a second line under the heading."],
+];
+---
+
+<ComponentDoc
+  title="Toast"
+  lede="Reports what just happened."
+  hero={sent}
+  preview={sent.replace("<fp-toast", "<fp-toast data-playground-target")}
+  api={[{ tag: "fp-toast", omit: ["text"], options: { count: ["none", "2", "3"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: failed(
+          `status="error" heading="Send failed" description="Check the node and send again."`,
+        ),
+        text: "Say what happened and what to do next.",
+      },
+      bad: {
+        html: failed(`status="error" heading="Error E_102" description="Invalid input."`),
+        text: "Lead with an error code.",
+      },
+    },
+    {
+      good: {
+        html: failed(`status="success" heading="Sent 120 ZNN" description="To z1qzal6…xp4s"`),
+        text: "Keep the heading short and put detail in the description.",
+      },
+      bad: {
+        html: failed(
+          `status="success" heading="Your transfer of 120 ZNN to the address z1qzal6…xp4s has now been sent"`,
+        ),
+        text: "Put the whole story in the heading.",
+      },
+    },
+    {
+      good: {
+        html: failed(`status="error" heading="Send failed"`),
+        text: "Match the status to what happened.",
+      },
+      bad: {
+        html: failed(`heading="Send failed"`),
+        text: "Report a failure with the neutral status.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Toast</strong> to confirm something that just happened, without stopping the
+      reader. For a message that should stay on the page, use{" "}
+      <a href="/components/banner">Banner</a>. When the reader must decide, use{" "}
+      <a href="/components/dialog">Dialog</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="statuses">Statuses</h3>
+  <Demo
+    html={`<fp-toast heading="Address copied"></fp-toast>
+<fp-toast status="info" heading="Node is syncing"></fp-toast>
+<fp-toast status="success" heading="Sent 120 ZNN"></fp-toast>
+<fp-toast status="warning" heading="Plasma is low"></fp-toast>
+<fp-toast status="error" heading="Send failed"></fp-toast>
+<fp-toast status="loading" heading="Sending"></fp-toast>`}
+  />
+
+  <h3 id="layouts">Detail, action and stack</h3>
+  <Demo
+    html={`<fp-toast status="success" heading="Sent 120 ZNN" description="To z1qzal6…xp4s"></fp-toast>
+<fp-toast status="info" heading="Node is syncing"><fp-button slot="action" variant="nested" size="s">View</fp-button></fp-toast>
+<fp-toast heading="Address copied" count="3"></fp-toast>`}
+  />
+
+  <h3 id="behavior">Removing toasts</h3>
+  <p>
+    A toast does not leave on its own. Place toasts in a region of your own and remove them when you
+    are done with them. The close button hides the toast and fires <code>toast-dismiss</code>.
+    Cancel the event to keep the toast.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Errors and warnings use <code>role="alert"</code> and are announced at once. The rest use{" "}
+        <code>role="status"</code> and wait their turn.
+      </li>
+      <li>
+        A loading toast sets <code>aria-busy</code>.
+      </li>
+      <li>The close button is named Dismiss.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountToastPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const toast = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-toast");
+    if (!root || !toast || root.hasAttribute("data-toast-bound")) return;
+    root.setAttribute("data-toast-bound", "");
+    const restore = () => (toast.hidden = false);
+    root.addEventListener("playground-change", restore);
+    root.addEventListener("playground-reset", restore);
+  }
+
+  mountToastPlayground();
+  document.addEventListener("astro:page-load", mountToastPlayground);
+</script>

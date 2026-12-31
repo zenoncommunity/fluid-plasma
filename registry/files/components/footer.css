@@ -1,0 +1,119 @@
+/**
+ * design/fluid-plasma.figcraft: "07.05 Footer". An ink panel with a 32px radius
+ * and padding: 200px link columns 64px apart, a 1px rule, then the product name
+ * and the source link at either end.
+ */
+@scope (fp-footer) {
+  :scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: flex-start;
+    box-sizing: border-box;
+    inline-size: 100%;
+    gap: 1.5rem 4rem;
+    padding: 2rem;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    container-type: inline-size;
+    font-family: var(--fp-font-label);
+    line-height: 1.3;
+  }
+
+  :scope::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+    block-size: 1px;
+    background: var(--fp-ink-line);
+  }
+
+  :scope > [slot="column"] {
+    order: 1;
+    display: flex;
+    flex: 0 0 12.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  :scope > [slot="column"] ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :scope > [slot="column"] li {
+    margin: 0;
+  }
+
+  :scope > [slot="column"] > :is(h2, h3, h4, p, strong) {
+    margin: 0;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-semibold);
+    line-height: 1.3;
+  }
+
+  a {
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+
+  :scope > [slot="column"] a {
+    color: var(--fp-ink-text-strong);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: var(--fp-weight-medium);
+  }
+
+  a:hover {
+    text-decoration: underline 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope > [slot="brand"] {
+    order: 3;
+    margin: 0;
+    margin-inline-end: auto;
+    color: var(--fp-ink-text-strong);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :scope > [slot="brand"] svg {
+    display: block;
+    inline-size: auto;
+    block-size: 0.9rem;
+  }
+
+  :scope > [slot="legal"] {
+    order: 4;
+    margin: 0;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  @container (inline-size < 32rem) {
+    :scope > :is([slot="column"], [slot="brand"]) {
+      flex-basis: 100%;
+    }
+
+    :scope > [slot="legal"] {
+      margin-block-start: -1rem;
+    }
+  }
+}

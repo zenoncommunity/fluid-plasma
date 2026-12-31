@@ -1,0 +1,70 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const onButton = (size: string, name: string) =>
+  `<span style="position: relative; display: inline-flex"><fp-icon-button variant="secondary" icon="bell" label="${name}"></fp-icon-button><fp-dot size="${size}" style="position: absolute; inset-block-start: 14%; inset-inline-end: 14%; translate: 50% -50%"></fp-dot></span>`;
+
+const besideItem = (text: string, size = "s") =>
+  `<span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)"><fp-nav-item href="/components/dot">${text}</fp-nav-item><fp-dot size="${size}" label="New"></fp-dot></span>`;
+---
+
+<ComponentDoc
+  title="Dot"
+  lede="A moving blob that says something is new."
+  hero={`${onButton("m", "Notifications, new")}
+${besideItem("Activity")}`}
+  preview={`<fp-dot data-playground-target size="m" label="New"></fp-dot>`}
+  api={[{ tag: "fp-dot", omit: ["text"], options: { size: ["s", "m"] } }]}
+  rules={[
+    {
+      good: {
+        html: onButton("s", "Notifications, new"),
+        text: "Say what is new in words, here in the name of the button.",
+      },
+      bad: {
+        html: onButton("s", "Notifications"),
+        text: "Let the dot be the only sign that something is new.",
+      },
+    },
+    {
+      good: { html: besideItem("Activity"), text: "Mark the one place that changed." },
+      bad: {
+        html: `${besideItem("Wallet")} ${besideItem("Activity")} ${besideItem("Pillars")}`,
+        text: "Put a dot on every destination.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Dot</strong> when something new waits somewhere else. To give a count or a status
+      in words, use <a href="/components/badge">Badge</a>. The dot has no position of its own, so
+      the element around it places it.
+    </p>
+  </Fragment>
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>s</code> is 12px and <code>m</code> 16px.
+  </p>
+  <Demo html={`<fp-dot></fp-dot> <fp-dot size="m"></fp-dot>`} />
+
+  <h3 id="icon-button">On an icon button</h3>
+  <Demo html={`${onButton("s", "Notifications, new")} ${onButton("m", "Notifications, new")}`} />
+
+  <h3 id="nav-item">Beside a nav item</h3>
+  <Demo html={besideItem("Activity")} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Without a label the dot is decoration and hidden from assistive technology.</li>
+      <li>
+        With <code>label</code> it is an image with that name. Set one when nothing else says what
+        is new.
+      </li>
+      <li>With reduced motion it draws a still frame.</li>
+      <li>It pauses while off screen.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

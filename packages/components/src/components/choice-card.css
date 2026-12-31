@@ -1,0 +1,158 @@
+/**
+ * design/fluid-plasma.figcraft: "03.05 Choice card" and "03.06 Selectable card
+ * group". Ink cards with a 16px squircle, 16px padding and a 20px mark. The
+ * board outlines a picked card; cards carry no borders here, so the pick reads
+ * from the filled mark and a lighter body.
+ */
+@scope (fp-choice-card, fp-selectable-card-group) {
+  :scope:is(fp-choice-card) {
+    display: block;
+    min-inline-size: 0;
+    font-family: var(--fp-font-body);
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    block-size: 100%;
+    padding: 1rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  label:hover,
+  label:has(> input:checked) {
+    background: var(--fp-ink-hover);
+  }
+
+  label:has(> input:focus-visible) {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: var(--fp-radius-pill);
+    box-shadow: inset 0 0 0 1.5px var(--fp-ink-text);
+    color: var(--fp-button-on-accent);
+    font-size: 0.875rem;
+  }
+
+  input[type="checkbox"] + .mark {
+    border-radius: calc(var(--fp-radius-s) * 0.75);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  .mark fp-icon {
+    visibility: hidden;
+  }
+
+  input:checked + .mark {
+    background: var(--fp-accent-brand);
+    box-shadow: none;
+  }
+
+  input:checked + .mark fp-icon {
+    visibility: visible;
+  }
+
+  .copy {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+
+  .heading {
+    font-size: var(--fp-ui-fsize-field);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .description {
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.3;
+  }
+
+  label:has(> input:disabled) {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  label:has(> input:disabled) .description {
+    color: var(--fp-text-inactive);
+  }
+
+  :scope:is(fp-choice-card)[error] label {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  :scope:is(fp-selectable-card-group) {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="legend"] {
+    color: var(--fp-text-strong);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: 600;
+  }
+
+  [data-fp-part="legend"]:empty {
+    display: none;
+  }
+
+  [data-fp-part="cards"] {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  :scope:is(fp-selectable-card-group)[layout="row"] [data-fp-part="cards"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  [data-fp-part="message"] {
+    margin: 0;
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="message"][data-error] {
+    color: var(--fp-status-error);
+  }
+
+  :scope:is(fp-selectable-card-group)[error] label {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    label {
+      transition: none;
+    }
+  }
+}

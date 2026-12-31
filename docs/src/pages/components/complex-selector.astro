@@ -1,0 +1,134 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const token = {
+  name: "token",
+  label: "Token",
+  options: [
+    { value: "znn", label: "ZNN" },
+    { value: "qsr", label: "QSR" },
+  ],
+};
+const plasma = (work: string) => ({
+  name: "plasma",
+  label: "Plasma",
+  options: [
+    { value: "fused", label: "Fused", summary: "fused plasma" },
+    { value: "work", label: "Work", summary: work },
+  ],
+});
+const groups = JSON.stringify([token, plasma("proof of work")]);
+const base = `label="Pay with" placeholder="Choose a source" groups='${groups}'`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-toggle-group label="Token" value="znn"><fp-toggle-button value="znn">ZNN</fp-toggle-button><fp-toggle-button value="qsr">QSR</fp-toggle-button></fp-toggle-group>`,
+      ),
+      text: "Show a single part in the open.",
+    },
+    bad: {
+      html: fill(
+        `<fp-complex-selector label="Token" groups='${JSON.stringify([token])}' value="token=znn"></fp-complex-selector>`,
+      ),
+      text: "Hide a single part behind a panel.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-complex-selector ${base} value="token=znn&amp;plasma=work"></fp-complex-selector>`,
+      ),
+      text: "Keep each summary short.",
+    },
+    bad: {
+      html: fill(
+        `<fp-complex-selector label="Pay with" groups='${JSON.stringify([token, plasma("proof of work done on this device before anything is sent")])}' value="token=znn&amp;plasma=work"></fp-complex-selector>`,
+      ),
+      text: "Write summaries that get cut off.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["field", "Trigger", "Shows the icon and a summary of the picks."],
+  ["panel", "Choices", "Opens under the field."],
+  ["group", "Part", "A heading and one row of choices."],
+  ["message", "Help or error", "Shows under the field."],
+];
+---
+
+<ComponentDoc
+  title="Complex selector"
+  lede="Makes one field from a choice with several parts."
+  hero={column(
+    `<fp-complex-selector ${base} value="token=znn&amp;plasma=fused" help="Fused plasma sends at once."></fp-complex-selector>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-complex-selector data-playground-target ${base}></fp-complex-selector>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-complex-selector",
+      omit: ["text"],
+      options: {
+        value: ["", "token=znn&plasma=fused", "token=qsr&plasma=work"],
+        groups: [groups, JSON.stringify([token])],
+        icon: ["shield-check", "zenon-syrius", "key"],
+      },
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Complex selector</strong> when two or more small choices are made together, such
+      as the token and the Plasma source. For one list use <a href="/components/select">Select</a>.
+      For one short choice use <a href="/components/toggle-group">Toggle group</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      <code>groups</code> sets the parts. The component builds the field and the panel.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    The value reads like <code>token=znn&amp;plasma=fused</code>. A form accepts it once every part
+    is picked.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-complex-selector ${base} value="token=znn&amp;plasma=fused"></fp-complex-selector>`}
+  />
+
+  <h3 id="states">Empty, loading, error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-complex-selector ${base}></fp-complex-selector>
+<fp-complex-selector ${base} loading></fp-complex-selector>
+<fp-complex-selector ${base} value="token=znn&amp;plasma=fused" error="Not enough plasma"></fp-complex-selector>
+<fp-complex-selector ${base} value="token=znn&amp;plasma=fused" disabled></fp-complex-selector>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The field opens a <code>dialog</code>. Each part is a radio group named by its heading.
+      </li>
+      <li>
+        Left and Right pick within a part. Up and Down move between parts. Escape closes and returns
+        focus.
+      </li>
+      <li>The field name includes the label and the current summary.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

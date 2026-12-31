@@ -1,0 +1,87 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Progress bar"
+  lede="Shows how far a task has run."
+  hero={`<fp-progress-bar label="Syncing momentums" value="64"></fp-progress-bar>
+<fp-progress-bar variant="feed" label="Publishing" indeterminate></fp-progress-bar>`}
+  preview={`<fp-progress-bar label="Syncing momentums" value="80" data-playground-target></fp-progress-bar>`}
+  api={[{ tag: "fp-progress-bar", omit: ["text"] }]}
+  anatomy={[
+    ["label", "Name", "What is running."],
+    ["percent", "Value", "Hidden while the amount is unknown."],
+    ["track", "Bar", "Liquid channel or thread."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-progress-bar label="Publishing" indeterminate></fp-progress-bar>`,
+        text: "Leave the amount open when you cannot measure it.",
+      },
+      bad: {
+        html: `<fp-progress-bar label="Publishing" value="99"></fp-progress-bar>`,
+        text: "Invent a percentage.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-progress-bar label="Syncing momentums" value="40"></fp-progress-bar>`,
+        text: "Name the task.",
+      },
+      bad: {
+        html: `<fp-progress-bar label="Please wait" value="40"></fp-progress-bar>`,
+        text: "Use a label that names nothing.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Progress bar</strong> for a task that runs to an end, such as a sync. For a short
+      wait, use <a href="/components/spinner">Spinner</a>. For named stages, use{" "}
+      <a href="/components/progress-steps">Progress steps</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="channel">Channel</h3>
+  <Demo
+    html={`<fp-progress-bar label="Syncing" value="0"></fp-progress-bar>
+<fp-progress-bar label="Syncing" value="40"></fp-progress-bar>
+<fp-progress-bar label="Synced" value="100"></fp-progress-bar>
+<fp-progress-bar label="Publishing" indeterminate></fp-progress-bar>`}
+  />
+
+  <h3 id="feed">Feed</h3>
+  <Demo
+    html={`<fp-progress-bar variant="feed" label="Syncing" value="40"></fp-progress-bar>
+<fp-progress-bar variant="feed" label="Publishing" indeterminate></fp-progress-bar>`}
+  />
+
+  <h3 id="states">Paused and failed</h3>
+  <Demo
+    html={`<fp-progress-bar label="Paused" value="40" status="paused"></fp-progress-bar>
+<fp-progress-bar label="Sync failed" value="40" status="failed"></fp-progress-bar>`}
+  />
+
+  <h3 id="sizes">Small</h3>
+  <Demo
+    html={`<fp-progress-bar size="s" label="Syncing" value="40"></fp-progress-bar>
+<fp-progress-bar size="s" variant="feed" label="Syncing" value="40"></fp-progress-bar>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The bar is announced as a progress bar named by <code>label</code>. Without a label the name
+        is "Progress".
+      </li>
+      <li>
+        An indeterminate bar reports no value. A paused or failed bar says so with its percentage.
+      </li>
+      <li>Paused, failed and reduced motion bars are drawn still.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

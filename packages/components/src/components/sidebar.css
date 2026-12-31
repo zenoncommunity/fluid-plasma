@@ -1,0 +1,167 @@
+/*
+  design/fluid-plasma.figcraft: "06.11 Sidebar item" and "06.12 Sidebar".
+  A 232px ink panel: radius 22, inset 6, rows 36px with radius 16. Those are
+  the menu radius, inset and row radius from surfaces.css.
+*/
+@scope (fp-sidebar) {
+  :scope {
+    --fp-sidebar-item-fg: var(--fp-ink-text-raised);
+    --fp-sidebar-item-strong: var(--fp-ink-text-strong);
+    --fp-sidebar-item-hover: var(--fp-ink-hover);
+    --fp-sidebar-item-current: var(--fp-ink-line);
+    --fp-sidebar-item-disabled: var(--fp-text-inactive);
+    --fp-sidebar-item-halo: var(--fp-halo-ink-focus);
+    --_heading: var(--fp-ink-text);
+    --_divider: var(--fp-ink-line);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: var(--fp-menu-inset);
+    border-radius: var(--fp-menu-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    box-shadow: var(--fp-top-light);
+    font-family: var(--fp-font-label);
+  }
+
+  :scope[surface="page"] {
+    --fp-sidebar-item-fg: var(--fp-text-default);
+    --fp-sidebar-item-strong: var(--fp-text-strong);
+    --fp-sidebar-item-hover: var(--fp-silica-3);
+    --fp-sidebar-item-current: var(--fp-silica-4);
+    --fp-sidebar-item-halo: var(--fp-halo-page-focus);
+    --_heading: var(--fp-text-muted);
+    --_divider: var(--fp-border-subtle);
+
+    background: var(--fp-orbit-1);
+    color: var(--fp-text-strong);
+    box-shadow: none;
+  }
+
+  :scope > [slot="head"] {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--fp-ui-row-height);
+    padding-inline: 0.625rem 0.75rem;
+  }
+
+  :scope > [slot="heading"] {
+    margin: 0;
+    padding: 0.5rem 0.625rem 0.25rem;
+    color: var(--_heading);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-medium);
+    letter-spacing: normal;
+  }
+
+  :scope > [slot="heading"]:not(:first-child) {
+    margin-block-start: 0.625rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--_divider);
+  }
+}
+
+@scope (fp-sidebar-item) {
+  :scope {
+    display: block;
+    flex: none;
+  }
+
+  :scope:not([hydrated]) {
+    display: flex;
+    align-items: center;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.625rem;
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.625rem;
+    border: 0;
+    border-radius: var(--fp-menu-row-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-sidebar-item-fg, var(--fp-text-muted));
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: var(--fp-weight-medium);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :is(a, button):hover {
+    background: var(--fp-sidebar-item-hover, var(--fp-silica-3));
+    color: var(--fp-sidebar-item-strong, var(--fp-text-strong));
+  }
+
+  :is(a, button)[aria-current="page"] {
+    background: var(--fp-sidebar-item-current, var(--fp-silica-4));
+    color: var(--fp-sidebar-item-strong, var(--fp-text-strong));
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-sidebar-item-halo, var(--fp-halo-page-focus));
+  }
+
+  button:disabled,
+  a[aria-disabled="true"] {
+    background: transparent;
+    color: var(--fp-sidebar-item-disabled, var(--fp-text-inactive));
+    cursor: not-allowed;
+  }
+
+  fp-icon {
+    flex: none;
+    font-size: 1.25rem;
+  }
+
+  [data-fp-part="label"] {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  [data-fp-part="count"] {
+    flex: none;
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+  }
+
+  [data-fp-part="count"]::before {
+    content: "\200b";
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(a, button) {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-sidebar-item) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope :is(a, button) {
+      transition:
+        background-color 150ms var(--fp-motion-ease-snap),
+        color 150ms var(--fp-motion-ease-snap),
+        box-shadow 150ms var(--fp-motion-ease-snap);
+    }
+  }
+}

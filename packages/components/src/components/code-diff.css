@@ -1,0 +1,180 @@
+/** design/fluid-plasma.figcraft: "11.06 Code diff". 20px ink squircle, 24px lines. */
+@scope (fp-code-diff) {
+  :scope {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.75rem;
+    border-radius: 1.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-caption);
+    line-height: 1rem;
+  }
+
+  [data-fp-part="head"] {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 1.875rem;
+    padding-inline: 1rem;
+    border-block-end: 1px solid var(--fp-ink-line);
+  }
+
+  [data-fp-part="file"] {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-size: var(--fp-ui-fsize-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-fp-part="added"] {
+    color: var(--fp-ink-success);
+  }
+
+  [data-fp-part="removed"] {
+    color: var(--fp-ink-error);
+  }
+
+  [data-fp-part="body"] {
+    overflow-x: auto;
+  }
+
+  [data-fp-part="body"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  [data-fp-part="sides"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  [data-fp-part="sides"] > div {
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  [data-fp-part="sides"] > div:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  [data-fp-part="line"] {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    min-inline-size: max-content;
+    min-block-size: 1.5rem;
+    padding-inline: 1rem;
+  }
+
+  [data-kind="add"] {
+    background: color-mix(in srgb, var(--fp-accent-brand) 14%, transparent);
+  }
+
+  [data-kind="remove"] {
+    background: color-mix(in srgb, var(--fp-ink-error) 16%, transparent);
+  }
+
+  [data-kind="empty"] {
+    background: color-mix(in srgb, var(--fp-ink-text-strong) 4%, transparent);
+  }
+
+  [data-fp-part="number"] {
+    min-inline-size: 3ch;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    color: var(--fp-ink-text);
+    user-select: none;
+  }
+
+  [data-fp-part="sign"] {
+    min-inline-size: 1ch;
+    user-select: none;
+  }
+
+  [data-kind="add"] > [data-fp-part="sign"] {
+    color: var(--fp-ink-success);
+  }
+
+  [data-kind="remove"] > [data-fp-part="sign"] {
+    color: var(--fp-ink-error);
+  }
+
+  [data-fp-part="word"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-fp-part="code"] {
+    white-space: pre;
+  }
+
+  [data-fp-part="fold"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 1.875rem;
+    padding: 0 1rem;
+    border: 0;
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text);
+    font: 450 var(--fp-ui-fsize-caption) / 1.3 var(--fp-font-body);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-fp-part="fold"]:hover {
+      background: var(--fp-ink-raised);
+      color: var(--fp-ink-text-strong);
+    }
+  }
+
+  [data-fp-part="fold"]:active {
+    background: var(--fp-ink-hover);
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="fold"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  [data-fp-part="body"][aria-busy="true"] > span {
+    display: block;
+    max-inline-size: calc(100% - 2rem);
+    inline-size: 18.75rem;
+    block-size: 0.625rem;
+    margin: 0.4375rem 1rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="body"][aria-busy="true"] > [data-fp-part="second"] {
+    inline-size: 23.75rem;
+  }
+
+  [data-fp-part="body"][aria-busy="true"] > [data-fp-part="third"] {
+    inline-size: 16.25rem;
+  }
+
+  [data-fp-part="body"][aria-busy="true"] > [data-fp-part="fourth"] {
+    inline-size: 21.25rem;
+  }
+}

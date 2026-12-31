@@ -1,0 +1,77 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const height = `label="Momentum height" value="9120441"`;
+---
+
+<ComponentDoc
+  title="Stat tile"
+  lede="Puts one number up front."
+  hero={`<fp-stat-tile ${height} trend="up" change="2.4% today" source="Source: your node"></fp-stat-tile>
+<fp-stat-tile label="Active pillars" value="96" trend="flat" change="No change" source="Source: your node"></fp-stat-tile>`}
+  preview={`<fp-stat-tile ${height} trend="up" change="2.4% today" source="Source: your node" data-playground-target></fp-stat-tile>`}
+  api={[{ tag: "fp-stat-tile", omit: ["text"] }]}
+  anatomy={[
+    ["label", "Name", "What the number measures."],
+    ["value", "Number", "Already formatted."],
+    ["change", "Trend", "An arrow and words. Hidden when trend is none."],
+    ["source", "Origin", "Where the number came from."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-stat-tile ${height}></fp-stat-tile>`,
+        text: "Say what the number measures.",
+      },
+      bad: {
+        html: `<fp-stat-tile label="Data" value="9120441"></fp-stat-tile>`,
+        text: "Use a vague label.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-stat-tile ${height} trend="up" change="2.4% today"></fp-stat-tile>`,
+        text: "Say the change with its unit and period.",
+      },
+      bad: {
+        html: `<fp-stat-tile ${height} trend="up" change="2.4"></fp-stat-tile>`,
+        text: "Leave the unit and period unsaid.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Stat tile</strong> for one headline number. For a reading within a range, use{" "}
+      <a href="/components/meter">Meter</a>. For many numbers to compare, use{" "}
+      <a href="/components/table">Table</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="trends">Trends</h3>
+  <Demo
+    html={`<fp-stat-tile ${height} trend="up" change="2.4% today" source="Source: your node"></fp-stat-tile>
+<fp-stat-tile ${height} trend="down" change="1.1% today" source="Source: your node"></fp-stat-tile>
+<fp-stat-tile ${height} trend="flat" change="No change" source="Source: your node"></fp-stat-tile>`}
+  />
+
+  <h3 id="states">Loading and unavailable</h3>
+  <p>
+    <code>note</code> gives the reason when the number is <code>unavailable</code>.
+  </p>
+  <Demo
+    html={`<fp-stat-tile label="Momentum height" loading></fp-stat-tile>
+<fp-stat-tile label="Momentum height" unavailable note="Node did not answer"></fp-stat-tile>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The tile is a group named by <code>label</code>.
+      </li>
+      <li>Write the change in words. The arrow and colour only repeat it.</li>
+      <li>A loading tile is marked busy.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

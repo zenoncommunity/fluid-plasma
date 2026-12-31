@@ -1,0 +1,78 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Action button"
+  lede="The one action a view is about."
+  hero={`<fp-action-button label="Send" done="Sent" size="xl"></fp-action-button>`}
+  preview={`<fp-action-button label="Send" data-playground-target></fp-action-button>`}
+  api={[
+    {
+      tag: "fp-action-button",
+      omit: ["text"],
+      options: { state: ["idle", "pending", "done", "error"], size: ["m", "l", "xl"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-action-button label="Send"></fp-action-button><fp-button variant="secondary">Cancel</fp-button>`,
+        text: "Give it the action the view leads to.",
+      },
+      bad: {
+        html: `<fp-action-button label="Cancel"></fp-action-button><fp-button variant="secondary">Send</fp-button>`,
+        text: "Spend it on a way out.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-action-button label="Stake"></fp-action-button><fp-button variant="secondary">Delegate</fp-button>`,
+        text: "Use one action button in a view.",
+      },
+      bad: {
+        html: `<fp-action-button label="Stake"></fp-action-button><fp-action-button label="Delegate"></fp-action-button>`,
+        text: "Put two side by side. Neither leads.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Action button</strong> for the single action a view exists for, such as send or
+      stake. For every other action, use <a href="/components/button">Button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    layout="center"
+    html={`<fp-action-button label="Send"></fp-action-button>
+<fp-action-button label="Send" size="l"></fp-action-button>`}
+  />
+
+  <h3 id="states">States</h3>
+  <p>
+    For work that takes time, set <code>state="pending"</code> in the <code>action</code> listener,
+    then
+    <code>done</code> or <code>error</code>. A press on the error state sends the action again.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-action-button label="Send" state="pending"></fp-action-button>
+<fp-action-button label="Send" state="error" error="Not enough plasma"></fp-action-button>
+<fp-action-button label="Send" disabled></fp-action-button>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>It renders a native button.</li>
+      <li>
+        While pending, the button sets <code>aria-busy</code>.
+      </li>
+      <li>The error message is announced as an alert.</li>
+      <li>With reduced motion, or without WebGL2, it is a still ink button.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

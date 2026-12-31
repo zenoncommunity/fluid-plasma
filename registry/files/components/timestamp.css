@@ -1,0 +1,52 @@
+/**
+ * design/fluid-plasma.figcraft: "04.06 Timestamp". Muted mono text that turns
+ * default and underlined under the pointer, with the exact time in an ink
+ * bubble.
+ */
+@scope (fp-timestamp) {
+  :scope {
+    display: inline-block;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :scope[format="relative"],
+  :scope:not([format]) {
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="trigger"] {
+    display: inline-block;
+    padding: 0.125rem 0.25rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  button[data-fp-part="trigger"] {
+    cursor: pointer;
+  }
+
+  [data-fp-part="trigger"]:hover,
+  [data-fp-part="trigger"]:focus-visible {
+    color: var(--fp-text-default);
+    text-decoration: underline;
+  }
+
+  [data-fp-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="exact"] {
+    font-family: var(--fp-font-code);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

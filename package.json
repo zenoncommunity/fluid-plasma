@@ -1,0 +1,50 @@
+{
+  "name": "design-system",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*",
+    "docs"
+  ],
+  "engines": {
+    "node": "^22.23.4 || ^24.16.0 || >=26.3.0"
+  },
+  "scripts": {
+    "tokens": "bun tooling/tokens/generate-fluid-tokens.ts",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --max-warnings=0",
+    "fix": "oxlint --fix && oxfmt .",
+    "check": "tsc --noEmit -p tsconfig.base.json && bun run corners && node packages/components/scripts/jsr-icons.mjs --check && bun run lint && bun run fmt:check",
+    "verify": "bun run check && bun run test && bun run build",
+    "registry": "bun tooling/plasma/build-registry.ts",
+    "icons": "bun tooling/generate-icons.ts",
+    "cem": "bun run --filter=@znn/fp cem && bun run --filter=@znn/fp-icons cem",
+    "build": "bun run --cwd docs build",
+    "dev:docs": "bun run --cwd docs dev --port ${PORT:-4321}",
+    "prepare": "lefthook install",
+    "fonts": "bun tooling/fonts/subset.ts",
+    "corners": "bun tooling/check-corner-shape.ts",
+    "test": "bun run test:components && bun run test:unit",
+    "test:components": "bun run --filter=@znn/fp test",
+    "test:unit": "bun run --filter=@znn/fp-css test && bun run --filter=@znn/fp-icons test && node --test \"tooling/cem/**/*.test.mjs\" \"tooling/plasma/**/*.test.ts\"",
+    "fp": "bun tooling/plasma/cli.ts",
+    "fp:bundle": "bun tooling/plasma/build-bundled.ts && oxfmt tooling/plasma/bundled-files.ts",
+    "fp:build": "tsc -p tooling/plasma/tsconfig.build.json",
+    "fp:compile": "bun build --compile tooling/plasma/cli.ts --outfile dist/fp"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "lefthook": "^2.3.3",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "utopia-core": "1.6.0"
+  },
+  "bin": {
+    "fp": "./dist/cli.js"
+  }
+}

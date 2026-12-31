@@ -1,0 +1,5532 @@
+{
+  "name": "@znn/fp-registry",
+  "version": "0.1.0",
+  "schema": "./registry.schema.json",
+  "items": [
+    {
+      "name": "styles",
+      "type": "foundation",
+      "description": "Global CSS foundation — layer order, reset, layout, ink surfaces, fluid tokens, plasma theme",
+      "files": [
+        {
+          "path": "files/styles/reset.css",
+          "target": "$styles/plasma/reset.css",
+          "integrity": "sha256-5t0aRUYhkH2l0ZQNiHwXCvTMVcCejhgZettqxNTpkWQ="
+        },
+        {
+          "path": "files/styles/layout.css",
+          "target": "$styles/plasma/layout.css",
+          "integrity": "sha256-yh0gHbzMr3wZDs8yPkb0pugPbmYqGrsB755FQkxO19Y="
+        },
+        {
+          "path": "files/styles/surfaces.css",
+          "target": "$styles/plasma/surfaces.css",
+          "integrity": "sha256-u2pFTbTdKwr9WuL6pEzrPRfpTJS+Pt6ZVuRRYeqk8qY="
+        },
+        {
+          "path": "files/styles/fluid-tokens.css",
+          "target": "$styles/plasma/fluid-tokens.css",
+          "integrity": "sha256-CvTPcvMKa1CXZ9UEqSWClkDDEOH2+o3j46wK/9yI584="
+        },
+        {
+          "path": "files/styles/theme-plasma.css",
+          "target": "$styles/plasma/theme-plasma.css",
+          "integrity": "sha256-qPFR7iPl+lIlmN427PHKRTyrUFr3A6icX08vZYyssmc="
+        },
+        {
+          "path": "files/styles/plasma.css",
+          "target": "$styles/plasma/plasma.css",
+          "integrity": "sha256-BWXgrkyy0T9Sob0hXRb1SukbjXiorb544fuzOMrISB0="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    },
+    {
+      "name": "runtime",
+      "type": "runtime",
+      "description": "FpBase and the shared runtime helpers every component builds on",
+      "files": [
+        {
+          "path": "files/runtime/adopt.ts",
+          "target": "$components/runtime/adopt.ts",
+          "integrity": "sha256-cTLkaXMb3641jmTdifHzI45l+uvGA38JgVSGCj8NSYM="
+        },
+        {
+          "path": "files/runtime/amount.ts",
+          "target": "$components/runtime/amount.ts",
+          "integrity": "sha256-omE6ti2hKerVxZbNYDoHa3sNeL9yHpcp23Tz4IvGNuE="
+        },
+        {
+          "path": "files/runtime/anchored.ts",
+          "target": "$components/runtime/anchored.ts",
+          "integrity": "sha256-hs56BimrlUu4Vtk6iPU87JVNwCnB/cuiyRTenu30ZuY="
+        },
+        {
+          "path": "files/runtime/art.ts",
+          "target": "$components/runtime/art.ts",
+          "integrity": "sha256-eLh0bRiW943XD347eY34v1XLft26tvEImB239aVBZSE="
+        },
+        {
+          "path": "files/runtime/block-caret.ts",
+          "target": "$components/runtime/block-caret.ts",
+          "integrity": "sha256-KFxq/r3KExQKXWP2kS9kAN4JR6DrrwWB0RAcFZ+wRVc="
+        },
+        {
+          "path": "files/runtime/chart.ts",
+          "target": "$components/runtime/chart.ts",
+          "integrity": "sha256-WMkZ1SHepZlfClRkZQdXn1FQCCq8CUvUSy52SGG5aHA="
+        },
+        {
+          "path": "files/runtime/charts/bars-renderer.ts",
+          "target": "$components/runtime/charts/bars-renderer.ts",
+          "integrity": "sha256-uhr9OYtVeImrf4pJ3BfoasriQEuYgbJEP7dL3p4uYA0="
+        },
+        {
+          "path": "files/runtime/charts/controls.ts",
+          "target": "$components/runtime/charts/controls.ts",
+          "integrity": "sha256-gWnKcYKy6p259QYMU8lS091QmZpyFpe7wMCJzliVD1Q="
+        },
+        {
+          "path": "files/runtime/charts/dates.ts",
+          "target": "$components/runtime/charts/dates.ts",
+          "integrity": "sha256-4pNJhxkopK9mzHEhwvv52kaOY1SMR2NGbT2C0GBGlxQ="
+        },
+        {
+          "path": "files/runtime/charts/engine.ts",
+          "target": "$components/runtime/charts/engine.ts",
+          "integrity": "sha256-B8amfnER3Qn7oRjzeR1jITj+0eYixBTEOgUHT/K7dN0="
+        },
+        {
+          "path": "files/runtime/charts/format.ts",
+          "target": "$components/runtime/charts/format.ts",
+          "integrity": "sha256-ldlOGRpRR71sARiLiISgLxNAqJXjD2RqipKSCkb6xqs="
+        },
+        {
+          "path": "files/runtime/charts/overlay.ts",
+          "target": "$components/runtime/charts/overlay.ts",
+          "integrity": "sha256-j3NLUhMSNqijq9V+VHiMDic/0v0XeWGOaLX153QA8JY="
+        },
+        {
+          "path": "files/runtime/charts/pack.ts",
+          "target": "$components/runtime/charts/pack.ts",
+          "integrity": "sha256-pa8Lso+O8BEOR8/3dY0s6L7EGclXs4wr+zOVOUCm8bs="
+        },
+        {
+          "path": "files/runtime/charts/readout.ts",
+          "target": "$components/runtime/charts/readout.ts",
+          "integrity": "sha256-fjJ7K8zKh0hg2X5jmEkCIPCh8c3UCjM684jWensUAuw="
+        },
+        {
+          "path": "files/runtime/charts/scale.ts",
+          "target": "$components/runtime/charts/scale.ts",
+          "integrity": "sha256-+vu+YpZktlfnVbbtEiHO28ScETKjMi7tShDJ1UmIU1s="
+        },
+        {
+          "path": "files/runtime/charts/squarify.ts",
+          "target": "$components/runtime/charts/squarify.ts",
+          "integrity": "sha256-icnd7njvDh1crEhh/C74Fot0TC0Kxbk8vl0vA76KAz4="
+        },
+        {
+          "path": "files/runtime/charts/types.ts",
+          "target": "$components/runtime/charts/types.ts",
+          "integrity": "sha256-GODpid/g9EtYx7Y0DrfL/d+GxwSomjUgYVNqVlwEFWs="
+        },
+        {
+          "path": "files/runtime/cn.ts",
+          "target": "$components/runtime/cn.ts",
+          "integrity": "sha256-rh7+7umMkDhQt8Drja/SV8LoJL9hFcO6k+yE+yZprag="
+        },
+        {
+          "path": "files/runtime/date.ts",
+          "target": "$components/runtime/date.ts",
+          "integrity": "sha256-V8SmWxiL+9gJHQf8vPLaawxAyLocNKwoadW/6UwXpVA="
+        },
+        {
+          "path": "files/runtime/diff.ts",
+          "target": "$components/runtime/diff.ts",
+          "integrity": "sha256-lRW6G1njOXWRL8zK5g6e3C9lWjqLzaCK9w3oyvuwnP4="
+        },
+        {
+          "path": "files/runtime/drag-spring.ts",
+          "target": "$components/runtime/drag-spring.ts",
+          "integrity": "sha256-9niHlmkxowZB/ZlUK8O8hWHsej0LUhkMcapUsyDrHnM="
+        },
+        {
+          "path": "files/runtime/dsd.ts",
+          "target": "$components/runtime/dsd.ts",
+          "integrity": "sha256-UFAeXfi4gvDR5vKTjkoFzfNNq7cQXomp8GIhhipfES8="
+        },
+        {
+          "path": "files/runtime/events.ts",
+          "target": "$components/runtime/events.ts",
+          "integrity": "sha256-ItjjLT+686hdGZ0rGTFbsuKMGNjeN3Gv+zQk6un1V2k="
+        },
+        {
+          "path": "files/runtime/field-base.ts",
+          "target": "$components/runtime/field-base.ts",
+          "integrity": "sha256-q9CyzJa8/cjTxavxCNSewD3eTaFeGPVLe+iEEmOQInA="
+        },
+        {
+          "path": "files/runtime/flow.ts",
+          "target": "$components/runtime/flow.ts",
+          "integrity": "sha256-0Era3rL6xkRHq99qnhm0vyg4vLAflHqzBsezZBmqJ/k="
+        },
+        {
+          "path": "files/runtime/form-control.ts",
+          "target": "$components/runtime/form-control.ts",
+          "integrity": "sha256-8cMYg57UzW7PxC15D7PRCn0herERZMJqAYnYDA45W84="
+        },
+        {
+          "path": "files/runtime/fp-base.ts",
+          "target": "$components/runtime/fp-base.ts",
+          "integrity": "sha256-tjN3B7eiSfnHBjL+cm4zroO1bOCSADHgSuymFYVlj4k="
+        },
+        {
+          "path": "files/runtime/index.ts",
+          "target": "$components/runtime/index.ts",
+          "integrity": "sha256-rGFCvIDjVperVadd6EpgDC7cF7Q6xGDNO5+rmWQPpfc="
+        },
+        {
+          "path": "files/runtime/internals.ts",
+          "target": "$components/runtime/internals.ts",
+          "integrity": "sha256-2JfowdhzenRrjSFTQmUSbePEwiMpUXzon0/pH06rYsQ="
+        },
+        {
+          "path": "files/runtime/label-info.ts",
+          "target": "$components/runtime/label-info.ts",
+          "integrity": "sha256-83KespvFmyPmT1VWADIyIPaeG43tcl8GnQTwDYwc9Bw="
+        },
+        {
+          "path": "files/runtime/markdown.ts",
+          "target": "$components/runtime/markdown.ts",
+          "integrity": "sha256-CtGH1kpJ1b6YfTOsGjLyZK2YQac+Zr+ut6WA5evit4k="
+        },
+        {
+          "path": "files/runtime/modal.ts",
+          "target": "$components/runtime/modal.ts",
+          "integrity": "sha256-opt+TMnf8lt7vQJ2iNhdremZ9SN/MXPjUX0VslEPsKw="
+        },
+        {
+          "path": "files/runtime/motion/blob-spinner.ts",
+          "target": "$components/runtime/motion/blob-spinner.ts",
+          "integrity": "sha256-bQlZv+CIEyn7bC2xfPIvpsfAeCJ6VxhNnokoARLaE28="
+        },
+        {
+          "path": "files/runtime/motion/card-stack.ts",
+          "target": "$components/runtime/motion/card-stack.ts",
+          "integrity": "sha256-ylbqtj0dZtLx+hnQHf5rBfuk9EJj5c3+oVJjoyArGmA="
+        },
+        {
+          "path": "files/runtime/motion/digit-roll.ts",
+          "target": "$components/runtime/motion/digit-roll.ts",
+          "integrity": "sha256-O3hVFqr2NuQRwpWfEejXt0U/R+5h5X0rWhXpS3YbNLM="
+        },
+        {
+          "path": "files/runtime/motion/drop-popover.ts",
+          "target": "$components/runtime/motion/drop-popover.ts",
+          "integrity": "sha256-MLNHPEvdXaUXakzi9gYxtm5XewXhPVBlE6pe/o3TAhk="
+        },
+        {
+          "path": "files/runtime/motion/index.ts",
+          "target": "$components/runtime/motion/index.ts",
+          "integrity": "sha256-xbxXpr+812uN049ur25bXDnKBHkCnp0pNwQ09+xLKcw="
+        },
+        {
+          "path": "files/runtime/motion/liquid-button.ts",
+          "target": "$components/runtime/motion/liquid-button.ts",
+          "integrity": "sha256-QCKv/eIt3inDgCGj4xUehzPhNuGNi/Lk9eCaoAHfBbg="
+        },
+        {
+          "path": "files/runtime/motion/liquid-drops.ts",
+          "target": "$components/runtime/motion/liquid-drops.ts",
+          "integrity": "sha256-twi3MFnfjAaCl/zNylg/i48XVMz2FXi8IKRe33y/haQ="
+        },
+        {
+          "path": "files/runtime/motion/liquid-gl.ts",
+          "target": "$components/runtime/motion/liquid-gl.ts",
+          "integrity": "sha256-H3DfQPEl9/oN+ObByxCjC9gR1HnJlbJ0t3f/sQIgF0w="
+        },
+        {
+          "path": "files/runtime/motion/liquid-glsl.ts",
+          "target": "$components/runtime/motion/liquid-glsl.ts",
+          "integrity": "sha256-pQ/9G/qGBSHG79PQjUpij7EhyEGXT6G6CImIKaTjNqQ="
+        },
+        {
+          "path": "files/runtime/motion/liquid-marker.ts",
+          "target": "$components/runtime/motion/liquid-marker.ts",
+          "integrity": "sha256-u0+T60M1P6aiI6xQ7oAn8MH2pNm8ZKeAAlNH58odpiY="
+        },
+        {
+          "path": "files/runtime/motion/liquid-neck.ts",
+          "target": "$components/runtime/motion/liquid-neck.ts",
+          "integrity": "sha256-tdlxw/EyJVYtNsZSC3yeYhLRiqW3ABVHvIvLKAUW+TU="
+        },
+        {
+          "path": "files/runtime/motion/liquid-note.ts",
+          "target": "$components/runtime/motion/liquid-note.ts",
+          "integrity": "sha256-0dZ0kNFcCPk9seDD4GUP1ys/2/jqejkuFy1xdjNpwk8="
+        },
+        {
+          "path": "files/runtime/motion/liquid-toggle.ts",
+          "target": "$components/runtime/motion/liquid-toggle.ts",
+          "integrity": "sha256-TIVzKwxI6nPNBtFxBXsH6iarHQK6E1Zpz+UlSIleehY="
+        },
+        {
+          "path": "files/runtime/motion/motion-dom.ts",
+          "target": "$components/runtime/motion/motion-dom.ts",
+          "integrity": "sha256-6Iv9f1+uJWb//VPcEphIrXWxg+Gr3J3v3buVOxHQyhY="
+        },
+        {
+          "path": "files/runtime/motion/motion-env.ts",
+          "target": "$components/runtime/motion/motion-env.ts",
+          "integrity": "sha256-zoWSKUk6is87w4L4+2Jx3CqA4cW1BWpJY5VYU5YwVjo="
+        },
+        {
+          "path": "files/runtime/motion/motion-math.ts",
+          "target": "$components/runtime/motion/motion-math.ts",
+          "integrity": "sha256-xOH6WmIA/zB9BnKwMadD3i4NZL9YIM1uR4uTOvQUKKU="
+        },
+        {
+          "path": "files/runtime/motion/slider-drops.ts",
+          "target": "$components/runtime/motion/slider-drops.ts",
+          "integrity": "sha256-Nfa26eODAei+hhbJbrgldharrKh6SPvdBJxTHrdYgxI="
+        },
+        {
+          "path": "files/runtime/motion/spinner-slot.ts",
+          "target": "$components/runtime/motion/spinner-slot.ts",
+          "integrity": "sha256-58ttApRuja9GabovnbwmeqJP8P2NaYP2nH/Vn/8RyHs="
+        },
+        {
+          "path": "files/runtime/motion/splash-toggle.ts",
+          "target": "$components/runtime/motion/splash-toggle.ts",
+          "integrity": "sha256-+cEJ4y9Giq0XUnMcds7/Nym8z0mChwA+OD/A1rpTcNA="
+        },
+        {
+          "path": "files/runtime/overlay-position.ts",
+          "target": "$components/runtime/overlay-position.ts",
+          "integrity": "sha256-c8FDrvOfmw9EHjW1iXqcFghlGFrvJhDamSspV8FNUcc="
+        },
+        {
+          "path": "files/runtime/parts.ts",
+          "target": "$components/runtime/parts.ts",
+          "integrity": "sha256-o9UxBWQIiqoTWzlMxFI+5ke7NdG/F935XQljrZgUEv0="
+        },
+        {
+          "path": "files/runtime/streaming-text.ts",
+          "target": "$components/runtime/streaming-text.ts",
+          "integrity": "sha256-tkFwftZi5EQ4KfKa8xqW92h1VuQ/ILR3ozXL/xNgZvw="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    },
+    {
+      "name": "highlight",
+      "type": "runtime",
+      "description": "Syntax highlighting runtime for fp-code (lazy-loads prismjs grammars)",
+      "files": [
+        {
+          "path": "files/runtime/highlight.ts",
+          "target": "$components/runtime/highlight.ts",
+          "integrity": "sha256-c1yK16ae5T8gXIt0snXanaRtCp7EfV5HTHJRWBojY6w="
+        },
+        {
+          "path": "files/runtime/prismjs.d.ts",
+          "target": "$components/runtime/prismjs.d.ts",
+          "integrity": "sha256-wG7h6KATIhxrK3rT5IdUUBpJq+o2sc+dUA1ZxHfQpD4="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": { "prismjs": "^1.30.0" },
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    },
+    {
+      "name": "chart-geo",
+      "type": "runtime",
+      "description": "World map geometry runtime for node map charts (d3-geo, topojson-client, world-atlas)",
+      "files": [
+        {
+          "path": "files/runtime/charts/geo-modules.d.ts",
+          "target": "$components/runtime/charts/geo-modules.d.ts",
+          "integrity": "sha256-MrTGsvNFCKmd/aYP1V/Z7PzOyWuCBAo5v64VASiIXyI="
+        },
+        {
+          "path": "files/runtime/charts/geo.ts",
+          "target": "$components/runtime/charts/geo.ts",
+          "integrity": "sha256-tlH6j210GDIuB+UHZcPrcqoABctrbRYaa8SAnrzWoAc="
+        },
+        {
+          "path": "files/runtime/charts/iso.ts",
+          "target": "$components/runtime/charts/iso.ts",
+          "integrity": "sha256-asg2EGd+CD4/4NAAoCN7GtBbUeLqhZHFA9VWL1wBlWY="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {
+        "d3-geo": "^3.1.2",
+        "topojson-client": "^3.1.0",
+        "world-atlas": "^2.0.2"
+      },
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    },
+    {
+      "name": "manifests",
+      "type": "foundation",
+      "description": "Custom Elements Manifests for the registry items (view-only API metadata)",
+      "files": [
+        {
+          "path": "manifests/components.json",
+          "target": null,
+          "integrity": "sha256-z+uo4jPEB0Zw1QzsGYQvyIEHT+nX4LiV7PkLtGJ2fIM="
+        },
+        {
+          "path": "manifests/icons.json",
+          "target": null,
+          "integrity": "sha256-yIrjkdmIniomrokx8JebHbG01rI+ZlX9sZHDNmqgrYo="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    },
+    {
+      "name": "action-button",
+      "type": "component",
+      "description": "fp-action-button",
+      "files": [
+        {
+          "path": "files/components/action-button.ts",
+          "target": "$components/action-button.ts",
+          "integrity": "sha256-GKZMAhlVRIYKExEt6BF9C1bvnDbtGIleELWJySCrXqA="
+        },
+        {
+          "path": "files/components/action-button.css",
+          "target": "$components/action-button.css",
+          "integrity": "sha256-gz+HFQFHDiOKgYVnkxePXbAFs7bB8b0qcpQSR0bRPb4="
+        },
+        {
+          "path": "standalone/action-button.ts",
+          "target": null,
+          "integrity": "sha256-ObohtF5WElHqiZyW83P6px980UZDO61y9y+YtPqV8X8="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/action-button.ts"],
+        "tags": ["fp-action-button"]
+      },
+      "standalone": "standalone/action-button.ts"
+    },
+    {
+      "name": "amount",
+      "type": "component",
+      "description": "fp-amount",
+      "files": [
+        {
+          "path": "files/components/amount.ts",
+          "target": "$components/amount.ts",
+          "integrity": "sha256-3TP3oED8OjFhTWaBWgDMs5wq32R5oDTKHGYsvPS70JI="
+        },
+        {
+          "path": "files/components/amount.css",
+          "target": "$components/amount.css",
+          "integrity": "sha256-x6VKK486AfmJpAhjQhFQCd+B/ovOQ4OPDA5Xu1QHaNY="
+        },
+        {
+          "path": "standalone/amount.ts",
+          "target": null,
+          "integrity": "sha256-Ttjus5Eku/4+CM1dQvcnaxS0ZtV2lv6NpvoAtCX+xX4="
+        }
+      ],
+      "registryDependencies": ["runtime", "zts"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/amount.ts"],
+        "tags": ["fp-amount"]
+      },
+      "standalone": "standalone/amount.ts"
+    },
+    {
+      "name": "asset-card",
+      "type": "component",
+      "description": "fp-asset-card, fp-asset-card-stack",
+      "files": [
+        {
+          "path": "files/components/asset-card.ts",
+          "target": "$components/asset-card.ts",
+          "integrity": "sha256-74EUYFw0bYb+cc/IpRH/fRYEuewoBLW7DosjkGfrD+U="
+        },
+        {
+          "path": "files/components/asset-card.css",
+          "target": "$components/asset-card.css",
+          "integrity": "sha256-FTJcUaxVm94K616fH/Yt9NwKh9XsZzZODqJ4mSGxa0A="
+        },
+        {
+          "path": "standalone/asset-card.ts",
+          "target": null,
+          "integrity": "sha256-WcpNyyty3wiSN5ehu44+VXiJAAqInkAXlva3wUCru5c="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/asset-card.ts"],
+        "tags": ["fp-asset-card", "fp-asset-card-stack"]
+      },
+      "standalone": "standalone/asset-card.ts"
+    },
+    {
+      "name": "avatar",
+      "type": "component",
+      "description": "fp-avatar",
+      "files": [
+        {
+          "path": "files/components/avatar.ts",
+          "target": "$components/avatar.ts",
+          "integrity": "sha256-CyrZHSAsBp+PTJMH2ki7msxLOzxCf3w/j2cLBomrx1M="
+        },
+        {
+          "path": "files/components/avatar.css",
+          "target": "$components/avatar.css",
+          "integrity": "sha256-8UKzoayUWHyvLR+jCnp41FWcSy7mrldbps2U7VnAByo="
+        },
+        {
+          "path": "standalone/avatar.ts",
+          "target": null,
+          "integrity": "sha256-M8G11e8dhtYOqS4bci5njio362N4SwXuErtamuxazxg="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/avatar.ts"],
+        "tags": ["fp-avatar"]
+      },
+      "standalone": "standalone/avatar.ts"
+    },
+    {
+      "name": "avatar-group",
+      "type": "component",
+      "description": "fp-avatar-group",
+      "files": [
+        {
+          "path": "files/components/avatar-group.ts",
+          "target": "$components/avatar-group.ts",
+          "integrity": "sha256-heLaN98W+92KMjFJVow0KLBP8ld60OW1qI9caFREm3o="
+        },
+        {
+          "path": "files/components/avatar-group.css",
+          "target": "$components/avatar-group.css",
+          "integrity": "sha256-MZ02ziUuIO+omLVLKlQ+GaGJJd4I76pvbuy2P+yYVIg="
+        },
+        {
+          "path": "standalone/avatar-group.ts",
+          "target": null,
+          "integrity": "sha256-9l/AspNoezgkks2fr8ARF3gJBmjo195GwyfXJBB4wcs="
+        }
+      ],
+      "registryDependencies": ["avatar", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/avatar-group.ts"],
+        "tags": ["fp-avatar-group"]
+      },
+      "standalone": "standalone/avatar-group.ts"
+    },
+    {
+      "name": "badge",
+      "type": "component",
+      "description": "fp-badge",
+      "files": [
+        {
+          "path": "files/components/badge.ts",
+          "target": "$components/badge.ts",
+          "integrity": "sha256-ssymyZp784TYmerLqLNw6iichGLONQyhp6V1njHllIc="
+        },
+        {
+          "path": "files/components/badge.css",
+          "target": "$components/badge.css",
+          "integrity": "sha256-5bjbX1Z0V+n3bUjGai+Lk1Ujj5Elr0bz4Xma0NSkxQA="
+        },
+        {
+          "path": "standalone/badge.ts",
+          "target": null,
+          "integrity": "sha256-rn0KdECClyfslBTEHOolICUve4pY9P91xr1n/1oQ088="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/badge.ts"],
+        "tags": ["fp-badge"]
+      },
+      "standalone": "standalone/badge.ts"
+    },
+    {
+      "name": "badge-chips",
+      "type": "component",
+      "description": "badge-chips",
+      "files": [
+        {
+          "path": "files/components/badge-chips.ts",
+          "target": "$components/badge-chips.ts",
+          "integrity": "sha256-wHpTPGIKYyQixVLmdt2DT0skdYRWXY6MRV6L7icOWHI="
+        },
+        {
+          "path": "standalone/badge-chips.ts",
+          "target": null,
+          "integrity": "sha256-oUhaQ5weeetgVZAiMmpg9g0XoiNjLpWUPEY7H/iMmWo="
+        }
+      ],
+      "registryDependencies": ["badge", "chip-art", "runtime"],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/badge-chips.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/badge-chips.ts"
+    },
+    {
+      "name": "balance-chart",
+      "type": "component",
+      "description": "fp-balance-chart",
+      "files": [
+        {
+          "path": "files/components/balance-chart.ts",
+          "target": "$components/balance-chart.ts",
+          "integrity": "sha256-di/0Tx+DJzyfcNZD1UtUpdkpa3ODE3QAif8jplm9PIE="
+        },
+        {
+          "path": "files/components/balance-chart.css",
+          "target": "$components/balance-chart.css",
+          "integrity": "sha256-BvPUquYH0jFMHhS8dFPghyA7YJBhhSKNLUJXzmgcbVM="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "standalone/balance-chart.ts",
+          "target": null,
+          "integrity": "sha256-Gea5Zgl2Ul9JAdad+DF85ZA6NV0FJTJDjR90aTIFvSk="
+        }
+      ],
+      "registryDependencies": [
+        "amount",
+        "button-group",
+        "icon-button",
+        "option",
+        "popover",
+        "runtime",
+        "select",
+        "toggle-group"
+      ],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/balance-chart.ts"],
+        "tags": ["fp-balance-chart"]
+      },
+      "standalone": "standalone/balance-chart.ts"
+    },
+    {
+      "name": "banner",
+      "type": "component",
+      "description": "fp-banner",
+      "files": [
+        {
+          "path": "files/components/banner.ts",
+          "target": "$components/banner.ts",
+          "integrity": "sha256-juml1fWoDnq+uPeS/IDjEiq0pFOYyqFEs26kVIjuAP8="
+        },
+        {
+          "path": "files/components/banner.css",
+          "target": "$components/banner.css",
+          "integrity": "sha256-mvPQfoOinewEB1lKds+ehiRQGhl9Wom4SSy8rA4NFzE="
+        },
+        {
+          "path": "standalone/banner.ts",
+          "target": null,
+          "integrity": "sha256-Vo7oNJn0GzNB0VULzHUVFuJLaRCn9UNaabQ9eibuHUI="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/banner.ts"],
+        "tags": ["fp-banner"]
+      },
+      "standalone": "standalone/banner.ts"
+    },
+    {
+      "name": "bar-chart",
+      "type": "component",
+      "description": "fp-bar-chart",
+      "files": [
+        {
+          "path": "files/components/bar-chart.ts",
+          "target": "$components/bar-chart.ts",
+          "integrity": "sha256-motGkT04B9L51zjpFf0opq1iHYKpiHkZUbBIPcnev+4="
+        },
+        {
+          "path": "files/components/bar-chart.css",
+          "target": "$components/bar-chart.css",
+          "integrity": "sha256-jQ7N194HCQQ+Ikn0yLPBXbRvS7lv0dglMH5JpfmBzyU="
+        },
+        {
+          "path": "standalone/bar-chart.ts",
+          "target": null,
+          "integrity": "sha256-BABg/z61GCxrCMkTiT/4sLTd9nFAHxCnKtCRF29KfHA="
+        }
+      ],
+      "registryDependencies": ["runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/bar-chart.ts"],
+        "tags": ["fp-bar-chart"]
+      },
+      "standalone": "standalone/bar-chart.ts"
+    },
+    {
+      "name": "blockquote",
+      "type": "component",
+      "description": "fp-blockquote",
+      "files": [
+        {
+          "path": "files/components/blockquote.ts",
+          "target": "$components/blockquote.ts",
+          "integrity": "sha256-BSF/QWUTAYuXsQ6jvENC4YfrpHkwRnzm2CTJuZ2Hysg="
+        },
+        {
+          "path": "files/components/blockquote.css",
+          "target": "$components/blockquote.css",
+          "integrity": "sha256-17KnKIPUbBOQcD0OCi46esisEqvC9OVPYdBrc/Qxj4U="
+        },
+        {
+          "path": "standalone/blockquote.ts",
+          "target": null,
+          "integrity": "sha256-BoNr3iO0sW46iM/TJUAUypDsbTngeG/4avkrIsrjVXw="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/blockquote.ts"],
+        "tags": ["fp-blockquote"]
+      },
+      "standalone": "standalone/blockquote.ts"
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "component",
+      "description": "fp-bottom-sheet",
+      "files": [
+        {
+          "path": "files/components/bottom-sheet.ts",
+          "target": "$components/bottom-sheet.ts",
+          "integrity": "sha256-iGWdDDaM+p7r2+6BMmGuHySSPX6ScpM20Qv0guWzwGc="
+        },
+        {
+          "path": "files/components/bottom-sheet.css",
+          "target": "$components/bottom-sheet.css",
+          "integrity": "sha256-2RJPmudibR2h87LgolNW82H+4cFaN5egqAy5HuOggzQ="
+        },
+        {
+          "path": "standalone/bottom-sheet.ts",
+          "target": null,
+          "integrity": "sha256-YTND7selZRVUhlPn2XGKbyaGkEN/+XppkbNHPBAqwEk="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-menu-inline-size"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/bottom-sheet.ts"],
+        "tags": ["fp-bottom-sheet"]
+      },
+      "standalone": "standalone/bottom-sheet.ts"
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "component",
+      "description": "fp-breadcrumbs, fp-crumb",
+      "files": [
+        {
+          "path": "files/components/breadcrumbs.ts",
+          "target": "$components/breadcrumbs.ts",
+          "integrity": "sha256-W3kuuD7MfXL4/t6oW29yhjToNjia7/3M+n41RT1LCoc="
+        },
+        {
+          "path": "files/components/breadcrumbs.css",
+          "target": "$components/breadcrumbs.css",
+          "integrity": "sha256-SJD+GbU6KCOPPZPfgIWsUlr4g6y4J4HaKUAI7VOEykQ="
+        },
+        {
+          "path": "standalone/breadcrumbs.ts",
+          "target": null,
+          "integrity": "sha256-Frq8r6lCVVoElgI0S+rkXMY5h9TjvzgWlXOBlUH1tIE="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-crumb-caret", "--fp-crumb-font", "--fp-crumb-gap", "--fp-crumb-height"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/breadcrumbs.ts"],
+        "tags": ["fp-breadcrumbs", "fp-crumb"]
+      },
+      "standalone": "standalone/breadcrumbs.ts"
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "description": "fp-button",
+      "files": [
+        {
+          "path": "files/components/button.ts",
+          "target": "$components/button.ts",
+          "integrity": "sha256-2loRCNF+eNtE577fM341k/oSh9gK94TRgaB0myaFzeY="
+        },
+        {
+          "path": "files/components/button.css",
+          "target": "$components/button.css",
+          "integrity": "sha256-4z+61Ghihbos82PJDVLkhIbacd+myh48KdOiL/YHOuY="
+        },
+        {
+          "path": "standalone/button.ts",
+          "target": null,
+          "integrity": "sha256-1Kb54VsQ1KTgsXSTrmQCBg2jkF9OZrFb3Uwvnosntas="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/button.ts"],
+        "tags": ["fp-button"]
+      },
+      "standalone": "standalone/button.ts"
+    },
+    {
+      "name": "button-group",
+      "type": "component",
+      "description": "fp-button-group",
+      "files": [
+        {
+          "path": "files/components/button-group.ts",
+          "target": "$components/button-group.ts",
+          "integrity": "sha256-LM2/s3x52Zf56sacQOIzx6bF31UriowXQgabyXjApas="
+        },
+        {
+          "path": "files/components/button-group.css",
+          "target": "$components/button-group.css",
+          "integrity": "sha256-6dnHxtm4Nxa0r7Xm+3ZFklOaXbFeLPEhhWpu0d75yRg="
+        },
+        {
+          "path": "standalone/button-group.ts",
+          "target": null,
+          "integrity": "sha256-x8rKfdYOjQRScZhSmn29Taj+xZ76uPyZdIMiolXSo3c="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/button-group.ts"],
+        "tags": ["fp-button-group"]
+      },
+      "standalone": "standalone/button-group.ts"
+    },
+    {
+      "name": "calendar",
+      "type": "component",
+      "description": "fp-calendar, fp-calendar-day",
+      "files": [
+        {
+          "path": "files/components/calendar.ts",
+          "target": "$components/calendar.ts",
+          "integrity": "sha256-p57FkMrGRJZUXZ7grcTB/r6BLpAWA2qFJSRW942SUqI="
+        },
+        {
+          "path": "files/components/calendar.css",
+          "target": "$components/calendar.css",
+          "integrity": "sha256-l8l8of6lyMNeR3P90qmFdMqB237WSZJFx8veT8acO5w="
+        },
+        {
+          "path": "standalone/calendar.ts",
+          "target": null,
+          "integrity": "sha256-Gk2toaIfPQnM9WTFFbw+0KYqLmX3mtaROuaQ0ogHYJY="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/calendar.ts"],
+        "tags": ["fp-calendar", "fp-calendar-day"]
+      },
+      "standalone": "standalone/calendar.ts"
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "description": "fp-card",
+      "files": [
+        {
+          "path": "files/components/card.ts",
+          "target": "$components/card.ts",
+          "integrity": "sha256-vOHODAqkkR531HdYeE1vkHo38L7DyHoJDMOehNDnkls="
+        },
+        {
+          "path": "files/components/card.css",
+          "target": "$components/card.css",
+          "integrity": "sha256-MkTvooca/nhjVlrt9NMRuQXs1ew4b18/3Pus9RWsTZA="
+        },
+        {
+          "path": "standalone/card.ts",
+          "target": null,
+          "integrity": "sha256-wGdA1ntJzZm5/M/Vislls7oZlGiT2mfPaX5yH3UpQcA="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/card.ts"],
+        "tags": ["fp-card"]
+      },
+      "standalone": "standalone/card.ts"
+    },
+    {
+      "name": "carousel",
+      "type": "component",
+      "description": "fp-carousel",
+      "files": [
+        {
+          "path": "files/components/carousel.ts",
+          "target": "$components/carousel.ts",
+          "integrity": "sha256-d8kP4jKWZ3gndBqbq7TIwPomSvT+ZEDQoyeQTerGpR0="
+        },
+        {
+          "path": "files/components/carousel.css",
+          "target": "$components/carousel.css",
+          "integrity": "sha256-PtoEmnJ8dhFjHARpLo4pWiGRaXRl+IrWV1nrFqostZE="
+        },
+        {
+          "path": "standalone/carousel.ts",
+          "target": null,
+          "integrity": "sha256-vTr8OFFbLUpUB2pzv+K1BHJ7mmfoY6gtTqJT3uIw6hc="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/carousel.ts"],
+        "tags": ["fp-carousel"]
+      },
+      "standalone": "standalone/carousel.ts"
+    },
+    {
+      "name": "chat-composer",
+      "type": "component",
+      "description": "fp-chat-composer",
+      "files": [
+        {
+          "path": "files/components/chat-composer.ts",
+          "target": "$components/chat-composer.ts",
+          "integrity": "sha256-AT+Sd9ZNaXtFu4nlOnCZwps9ubSOB8O0RrBvWd3XZC0="
+        },
+        {
+          "path": "files/components/chat-composer.css",
+          "target": "$components/chat-composer.css",
+          "integrity": "sha256-1ActrEItVFRJNt7B6C4cx1xso3FFoy2mjj+8yHp30xc="
+        },
+        {
+          "path": "standalone/chat-composer.ts",
+          "target": null,
+          "integrity": "sha256-52zA+eoMzSKs2Wkut8Iuu2dZoPueoE9+zVZcTj5mmk8="
+        }
+      ],
+      "registryDependencies": ["badge", "icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chat-composer.ts"],
+        "tags": ["fp-chat-composer"]
+      },
+      "standalone": "standalone/chat-composer.ts"
+    },
+    {
+      "name": "chat-message",
+      "type": "component",
+      "description": "fp-chat-message",
+      "files": [
+        {
+          "path": "files/components/chat-message.ts",
+          "target": "$components/chat-message.ts",
+          "integrity": "sha256-wR/U0JE408tgSUYaaqN4TuiFl5nzvanHCHRhMzMYmPU="
+        },
+        {
+          "path": "files/components/chat-message.css",
+          "target": "$components/chat-message.css",
+          "integrity": "sha256-ZxxL56VVDYqyQQ+kKpKJ1oE86omURS+G6FLXAmXWzNo="
+        },
+        {
+          "path": "standalone/chat-message.ts",
+          "target": null,
+          "integrity": "sha256-rzygEw4Ilk/pxfdNUDA0/VnMrYuzQIwLlMMg6mF7MuA="
+        }
+      ],
+      "registryDependencies": ["avatar", "icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chat-message.ts"],
+        "tags": ["fp-chat-message"]
+      },
+      "standalone": "standalone/chat-message.ts"
+    },
+    {
+      "name": "chat-message-list",
+      "type": "component",
+      "description": "fp-chat-message-list",
+      "files": [
+        {
+          "path": "files/components/chat-message-list.ts",
+          "target": "$components/chat-message-list.ts",
+          "integrity": "sha256-mnPH0FwFKXd53FyERA6nTEsBh/5Kp59TvX2kMsOacGo="
+        },
+        {
+          "path": "files/components/chat-message-list.css",
+          "target": "$components/chat-message-list.css",
+          "integrity": "sha256-WnDbFNEjMBNsIkso60gOEykfmvyGyjbVG9jvASlrM84="
+        },
+        {
+          "path": "standalone/chat-message-list.ts",
+          "target": null,
+          "integrity": "sha256-H2WdJhkO/rsvNxyj7KbdJGnpclywtKo3Uar9d3sSDXo="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chat-message-list.ts"],
+        "tags": ["fp-chat-message-list"]
+      },
+      "standalone": "standalone/chat-message-list.ts"
+    },
+    {
+      "name": "chat-system-message",
+      "type": "component",
+      "description": "fp-chat-system-message",
+      "files": [
+        {
+          "path": "files/components/chat-system-message.ts",
+          "target": "$components/chat-system-message.ts",
+          "integrity": "sha256-Th4blB0sSTYbSl/c10DF6Z1ruLqbY/2/2hkLyAarxsc="
+        },
+        {
+          "path": "files/components/chat-system-message.css",
+          "target": "$components/chat-system-message.css",
+          "integrity": "sha256-sPEKuxwwz3uZdR8vVjXA2A4PjbnFhEwzgD1Z2A8b/u8="
+        },
+        {
+          "path": "standalone/chat-system-message.ts",
+          "target": null,
+          "integrity": "sha256-ivDMd0VkQZZu1CzFZq5ZEygJJvZF/Iv2TxpUpAJ+pzo="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chat-system-message.ts"],
+        "tags": ["fp-chat-system-message"]
+      },
+      "standalone": "standalone/chat-system-message.ts"
+    },
+    {
+      "name": "chat-tool-calls",
+      "type": "component",
+      "description": "fp-chat-tool-calls",
+      "files": [
+        {
+          "path": "files/components/chat-tool-calls.ts",
+          "target": "$components/chat-tool-calls.ts",
+          "integrity": "sha256-5Pth/x2GmMTxQlEZlJWp19QavzDhgNY/q/J5TYjFh1w="
+        },
+        {
+          "path": "files/components/chat-tool-calls.css",
+          "target": "$components/chat-tool-calls.css",
+          "integrity": "sha256-CRnCnnKDU1AT5bQXMhwnqFpaFYmN4rugqSOSMiyRCFg="
+        },
+        {
+          "path": "standalone/chat-tool-calls.ts",
+          "target": null,
+          "integrity": "sha256-O6utKUHU/8wLNTVmGuY4zs5gW+4KfYQAxpxtzFvfIB8="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chat-tool-calls.ts"],
+        "tags": ["fp-chat-tool-calls"]
+      },
+      "standalone": "standalone/chat-tool-calls.ts"
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "description": "fp-checkbox",
+      "files": [
+        {
+          "path": "files/components/checkbox.ts",
+          "target": "$components/checkbox.ts",
+          "integrity": "sha256-MSPrtP+GZDjbJq6sRD0EE3LP6VeJoF5x2Dn8wz7PpVw="
+        },
+        {
+          "path": "files/components/choice.css",
+          "target": "$components/choice.css",
+          "integrity": "sha256-QXBTya6ixIh2FHRGbqFcGpwuiUE+rdvHNu1VQLkAqKA="
+        },
+        {
+          "path": "standalone/checkbox.ts",
+          "target": null,
+          "integrity": "sha256-2Kn8z0CFSgA7SOe42qnLoqyAkCdhS0ZC4sVPT39jqPw="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/checkbox.ts"],
+        "tags": ["fp-checkbox"]
+      },
+      "standalone": "standalone/checkbox.ts"
+    },
+    {
+      "name": "chip-art",
+      "type": "component",
+      "description": "chip-art",
+      "files": [
+        {
+          "path": "files/components/chip-art.ts",
+          "target": "$components/chip-art.ts",
+          "integrity": "sha256-+FCL5AKL5OTQxSfTGnDgP4FvRq5N6WAvOzUZXteSkeM="
+        },
+        {
+          "path": "standalone/chip-art.ts",
+          "target": null,
+          "integrity": "sha256-QpxGWrcDoKPAlbu51F+ktRD/FexFbFNwsSQmbe2zcPs="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/chip-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/chip-art.ts"
+    },
+    {
+      "name": "choice-card",
+      "type": "component",
+      "description": "fp-choice-card, fp-selectable-card-group",
+      "files": [
+        {
+          "path": "files/components/choice-card.ts",
+          "target": "$components/choice-card.ts",
+          "integrity": "sha256-9IV5cegohXbG1alyd+UPcQHsR0mQulDyvgM829oZX74="
+        },
+        {
+          "path": "files/components/choice-card.css",
+          "target": "$components/choice-card.css",
+          "integrity": "sha256-YKIHBd3yC61S/bpz/mwsAGg8al5rf9V6kDQGxgLnT3Y="
+        },
+        {
+          "path": "standalone/choice-card.ts",
+          "target": null,
+          "integrity": "sha256-0WWCHTFic5FblFuIlkEMz4GGaxzwKG4RBaOV7YwvFuE="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/choice-card.ts"],
+        "tags": ["fp-choice-card", "fp-selectable-card-group"]
+      },
+      "standalone": "standalone/choice-card.ts"
+    },
+    {
+      "name": "citation",
+      "type": "component",
+      "description": "fp-citation",
+      "files": [
+        {
+          "path": "files/components/citation.ts",
+          "target": "$components/citation.ts",
+          "integrity": "sha256-IXxLqiAAbujn1z+i93iV3ltCKc0VLKtp/NnnZMm2Grc="
+        },
+        {
+          "path": "files/components/citation.css",
+          "target": "$components/citation.css",
+          "integrity": "sha256-FuFiWp4CsHCw+g5iRxJs8NqokSyZWrXSwxXOqGwZY9g="
+        },
+        {
+          "path": "files/components/popover.css",
+          "target": "$components/popover.css",
+          "integrity": "sha256-Lyw8lPpRYUvdiiHqZprWYPZJNWB9UstHzOrd02Pq/mc="
+        },
+        {
+          "path": "standalone/citation.ts",
+          "target": null,
+          "integrity": "sha256-jKzwbb9dNSFU4asyEomtxKi5M9uM3kETRi4LDghQwqk="
+        }
+      ],
+      "registryDependencies": ["icon", "popover", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-popover-radius"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/citation.ts"],
+        "tags": ["fp-citation"]
+      },
+      "standalone": "standalone/citation.ts"
+    },
+    {
+      "name": "city-node-map",
+      "type": "component",
+      "description": "fp-city-node-map",
+      "files": [
+        {
+          "path": "files/components/city-node-map.ts",
+          "target": "$components/city-node-map.ts",
+          "integrity": "sha256-gmRmt2DXCxSQr9Uula25ZpVQd62ng6cOQP1M5fqmQyQ="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/city-node-map.css",
+          "target": "$components/city-node-map.css",
+          "integrity": "sha256-YYxCkyQM0QOUuMS7i+pLI2jpyd06EujNnPDVPmFwQog="
+        },
+        {
+          "path": "standalone/city-node-map.ts",
+          "target": null,
+          "integrity": "sha256-itD3fJGRop6J+jDb8gqHeVH8te+EKLaHGgBWPrdz2UI="
+        }
+      ],
+      "registryDependencies": ["button-group", "chart-geo", "icon-button", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/city-node-map.ts"],
+        "tags": ["fp-city-node-map"]
+      },
+      "standalone": "standalone/city-node-map.ts"
+    },
+    {
+      "name": "code",
+      "type": "component",
+      "description": "fp-code",
+      "files": [
+        {
+          "path": "files/components/code.ts",
+          "target": "$components/code.ts",
+          "integrity": "sha256-pc0+6aQmrKbARzc+qKB44PXKmvzMphCWITo4Irzdh2Y="
+        },
+        {
+          "path": "files/components/code.css",
+          "target": "$components/code.css",
+          "integrity": "sha256-ia1JasEKNoZPGoykIH8Gox7b7Gz0n95iPUiB6KsfXV4="
+        },
+        {
+          "path": "standalone/code.ts",
+          "target": null,
+          "integrity": "sha256-SozlYkJcbGifPpYY4DL3fgDz+y9dMjHdQbYBC+/jV1c="
+        }
+      ],
+      "registryDependencies": ["highlight", "icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/code.ts"],
+        "tags": ["fp-code"]
+      },
+      "standalone": "standalone/code.ts"
+    },
+    {
+      "name": "code-diff",
+      "type": "component",
+      "description": "fp-code-diff",
+      "files": [
+        {
+          "path": "files/components/code-diff.ts",
+          "target": "$components/code-diff.ts",
+          "integrity": "sha256-CbPzRVLbdt9zFV4naD3coS7Jnwpe/ZolqnylGkPPqo0="
+        },
+        {
+          "path": "files/components/code-diff.css",
+          "target": "$components/code-diff.css",
+          "integrity": "sha256-V0HAH0iSXOhIz1HmAO9SGZU7VT0FOmfiT1i0Q4FNH+s="
+        },
+        {
+          "path": "standalone/code-diff.ts",
+          "target": null,
+          "integrity": "sha256-Jv2lomdv72ttVj3dKdUhzFAsXqlUrcN+d8VJx3hZAdU="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/code-diff.ts"],
+        "tags": ["fp-code-diff"]
+      },
+      "standalone": "standalone/code-diff.ts"
+    },
+    {
+      "name": "collapsible",
+      "type": "component",
+      "description": "fp-collapsible",
+      "files": [
+        {
+          "path": "files/components/collapsible.ts",
+          "target": "$components/collapsible.ts",
+          "integrity": "sha256-yl/yYmLuKt+d0+V5VL0fmXSCAzaQfkh3qItRVlQvPu0="
+        },
+        {
+          "path": "files/components/collapsible.css",
+          "target": "$components/collapsible.css",
+          "integrity": "sha256-+oR6oexY/E0E76ugUITH4qwSngScoImBzpWjenlnzOE="
+        },
+        {
+          "path": "standalone/collapsible.ts",
+          "target": null,
+          "integrity": "sha256-gBgukbtuR5ZUKryqPvhmZLrAcYyiwZge/1kOmRn4ap0="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/collapsible.ts"],
+        "tags": ["fp-collapsible"]
+      },
+      "standalone": "standalone/collapsible.ts"
+    },
+    {
+      "name": "combobox",
+      "type": "component",
+      "description": "fp-combobox",
+      "files": [
+        {
+          "path": "files/components/combobox.ts",
+          "target": "$components/combobox.ts",
+          "integrity": "sha256-7F6CRu5nEWIMiyKfXTTyQIO0JbQOlC/WAq1bVlNQ65E="
+        },
+        {
+          "path": "files/components/combobox.css",
+          "target": "$components/combobox.css",
+          "integrity": "sha256-q+g5QliABAuMSQHiwW6dA0fwW13FTOMOYm2SmbkP6Kk="
+        },
+        {
+          "path": "standalone/combobox.ts",
+          "target": null,
+          "integrity": "sha256-VFgRgQeIWuKKFeb28sTVzIP255q/t9TpczXUlikSINo="
+        }
+      ],
+      "registryDependencies": ["icon", "option", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/combobox.ts"],
+        "tags": ["fp-combobox"]
+      },
+      "standalone": "standalone/combobox.ts"
+    },
+    {
+      "name": "command-palette",
+      "type": "component",
+      "description": "fp-command-palette",
+      "files": [
+        {
+          "path": "files/components/command-palette.ts",
+          "target": "$components/command-palette.ts",
+          "integrity": "sha256-QS3+FF3qi31Gpod1HQJ22TixsgxRsP9B66DqWeR+PE4="
+        },
+        {
+          "path": "files/components/command-palette.css",
+          "target": "$components/command-palette.css",
+          "integrity": "sha256-AAahxt58xlhTbBMtYaNNhrLky1HlKQjTSYe5k+D+pWQ="
+        },
+        {
+          "path": "standalone/command-palette.ts",
+          "target": null,
+          "integrity": "sha256-BN5UaZre5KUIObWnR9lgvdLBgI1ID/xjBDLwAApZrkc="
+        }
+      ],
+      "registryDependencies": ["icon", "menu", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/command-palette.ts"],
+        "tags": ["fp-command-palette"]
+      },
+      "standalone": "standalone/command-palette.ts"
+    },
+    {
+      "name": "comment-pin",
+      "type": "component",
+      "description": "fp-comment-pin",
+      "files": [
+        {
+          "path": "files/components/comment-pin.ts",
+          "target": "$components/comment-pin.ts",
+          "integrity": "sha256-GJsuE0kzHhM/JEdTwWwuUXxkCfOxkS3b7GU8yhvA1fw="
+        },
+        {
+          "path": "files/components/comment-pin.css",
+          "target": "$components/comment-pin.css",
+          "integrity": "sha256-b6E9XaT1c+OE+bMM7CENZ7jOWZf8XpEF7O0vN/tLG8U="
+        },
+        {
+          "path": "files/components/popover.css",
+          "target": "$components/popover.css",
+          "integrity": "sha256-Lyw8lPpRYUvdiiHqZprWYPZJNWB9UstHzOrd02Pq/mc="
+        },
+        {
+          "path": "standalone/comment-pin.ts",
+          "target": null,
+          "integrity": "sha256-kAuFvj9c7oSHLU8UzI3D4ok4uETsZ9WpjyHhCtfx1Mw="
+        }
+      ],
+      "registryDependencies": ["icon", "popover", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-popover-radius"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/comment-pin.ts"],
+        "tags": ["fp-comment-pin"]
+      },
+      "standalone": "standalone/comment-pin.ts"
+    },
+    {
+      "name": "complex-selector",
+      "type": "component",
+      "description": "fp-complex-selector",
+      "files": [
+        {
+          "path": "files/components/complex-selector.ts",
+          "target": "$components/complex-selector.ts",
+          "integrity": "sha256-fy3k77Y0IDgVnM3PRr6M1kaly6JQ1UiTXE2tIXIuS08="
+        },
+        {
+          "path": "files/components/complex-selector.css",
+          "target": "$components/complex-selector.css",
+          "integrity": "sha256-6KCTpgD3IoxC8jijKVmutjAHcd+lt5KWoE3jinDCoJE="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "standalone/complex-selector.ts",
+          "target": null,
+          "integrity": "sha256-/QbFCTQf/dp5jU+u+VON9LZ2NiOj00YJ3dCvablvCO4="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/complex-selector.ts"],
+        "tags": ["fp-complex-selector"]
+      },
+      "standalone": "standalone/complex-selector.ts"
+    },
+    {
+      "name": "composed-chart",
+      "type": "component",
+      "description": "fp-composed-chart",
+      "files": [
+        {
+          "path": "files/components/composed-chart.ts",
+          "target": "$components/composed-chart.ts",
+          "integrity": "sha256-aIdRSpywTCm7VHJDfODEkqaLt8xRlnFLhB8lwfpBeKM="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/composed-chart.css",
+          "target": "$components/composed-chart.css",
+          "integrity": "sha256-/0cSJXyRvIjQUwcFvG6fk9ZWW04eOhU7vcAe13Vs4MI="
+        },
+        {
+          "path": "standalone/composed-chart.ts",
+          "target": null,
+          "integrity": "sha256-f6XYQTQA/CGoc5vdU6icc1tm6Vi5tsso0MC/4pIRstw="
+        }
+      ],
+      "registryDependencies": [
+        "amount",
+        "button-group",
+        "icon-button",
+        "option",
+        "popover",
+        "runtime",
+        "select",
+        "toggle-group"
+      ],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/composed-chart.ts"],
+        "tags": ["fp-composed-chart"]
+      },
+      "standalone": "standalone/composed-chart.ts"
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "description": "fp-context-menu",
+      "files": [
+        {
+          "path": "files/components/context-menu.ts",
+          "target": "$components/context-menu.ts",
+          "integrity": "sha256-BS/ft15SfSYtgMVrRrsU5MI5bOwFVZd6VCSaN8OZTqg="
+        },
+        {
+          "path": "files/components/menu.css",
+          "target": "$components/menu.css",
+          "integrity": "sha256-MSttujoprFA/p8z7/Ug6y2zLgBNhzOJePmAD9g9W99Y="
+        },
+        {
+          "path": "standalone/context-menu.ts",
+          "target": null,
+          "integrity": "sha256-UNMOlRE7h+0Z4TkwCDp7WBsxl92qAS4CxVDJRERhV7E="
+        }
+      ],
+      "registryDependencies": ["menu", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-menu-inline-size"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/context-menu.ts"],
+        "tags": ["fp-context-menu"]
+      },
+      "standalone": "standalone/context-menu.ts"
+    },
+    {
+      "name": "copy-text",
+      "type": "component",
+      "description": "fp-copy-text",
+      "files": [
+        {
+          "path": "files/components/copy-text.ts",
+          "target": "$components/copy-text.ts",
+          "integrity": "sha256-zxGVtlZk0aAn0VjD6wBM1q8Yc4y1k99KnOIM7h56gzo="
+        },
+        {
+          "path": "files/components/copy-text.css",
+          "target": "$components/copy-text.css",
+          "integrity": "sha256-77QuFdrGh+cHhgas2XuX9YzG8FWnne5Vd4egP//CrbY="
+        },
+        {
+          "path": "standalone/copy-text.ts",
+          "target": null,
+          "integrity": "sha256-TMIOZq6QTLeQBCF1zEyghINUYSaogqjeRASRMFBa4vQ="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/copy-text.ts"],
+        "tags": ["fp-copy-text"]
+      },
+      "standalone": "standalone/copy-text.ts"
+    },
+    {
+      "name": "country-node-map",
+      "type": "component",
+      "description": "fp-country-node-map",
+      "files": [
+        {
+          "path": "files/components/country-node-map.ts",
+          "target": "$components/country-node-map.ts",
+          "integrity": "sha256-yLBrzRTfApGX1olqJ4NoficDfbawyg2mLztZlHJW7oI="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/country-node-map.css",
+          "target": "$components/country-node-map.css",
+          "integrity": "sha256-GthTkNVnRPOOb743LdH8bguiJ6p4J9wwyCarRkprhtc="
+        },
+        {
+          "path": "standalone/country-node-map.ts",
+          "target": null,
+          "integrity": "sha256-NmcyUP+ttfUheGoMuNnQ7kO12Mebtg6q/4ipAnf6EG4="
+        }
+      ],
+      "registryDependencies": ["button-group", "chart-geo", "icon-button", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/country-node-map.ts"],
+        "tags": ["fp-country-node-map"]
+      },
+      "standalone": "standalone/country-node-map.ts"
+    },
+    {
+      "name": "date-picker",
+      "type": "component",
+      "description": "fp-date-picker",
+      "files": [
+        {
+          "path": "files/components/date-picker.ts",
+          "target": "$components/date-picker.ts",
+          "integrity": "sha256-PLmcK27IgilZSiZB/CXmjdvB9F9o6W3vQyCXZo+KEAU="
+        },
+        {
+          "path": "files/components/date-picker.css",
+          "target": "$components/date-picker.css",
+          "integrity": "sha256-SLt4L5WcqO1Oxsn7FuwpHjCFhFZTeO14+sbkBN/MBhc="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "standalone/date-picker.ts",
+          "target": null,
+          "integrity": "sha256-IqU235yszRHc6LKrah1ZMj3vLJSzBjjZYhg9srI/XDE="
+        }
+      ],
+      "registryDependencies": ["calendar", "icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/date-picker.ts"],
+        "tags": ["fp-date-picker"]
+      },
+      "standalone": "standalone/date-picker.ts"
+    },
+    {
+      "name": "date-time-input",
+      "type": "component",
+      "description": "fp-date-time-input",
+      "files": [
+        {
+          "path": "files/components/date-time-input.ts",
+          "target": "$components/date-time-input.ts",
+          "integrity": "sha256-KBSfSp1zUqPh9W8HMXfb+V7S6ugT09uEkP1wnfjYExs="
+        },
+        {
+          "path": "files/components/date-time-input.css",
+          "target": "$components/date-time-input.css",
+          "integrity": "sha256-UGTMNarVk0o5fcEzgbfPOkcUmp6jXloQyebBr1IciVY="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "standalone/date-time-input.ts",
+          "target": null,
+          "integrity": "sha256-ae4wStl/wUH0BDLQnUOt7D99CbBhhgbqBJEAmW2eij4="
+        }
+      ],
+      "registryDependencies": ["date-picker", "runtime", "time-input"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/date-time-input.ts"],
+        "tags": ["fp-date-time-input"]
+      },
+      "standalone": "standalone/date-time-input.ts"
+    },
+    {
+      "name": "dialog",
+      "type": "component",
+      "description": "fp-dialog",
+      "files": [
+        {
+          "path": "files/components/dialog.ts",
+          "target": "$components/dialog.ts",
+          "integrity": "sha256-5uPfyvcZEPlTR5jaNOZlkM4BDmS436G8swlWMzTmb84="
+        },
+        {
+          "path": "files/components/dialog.css",
+          "target": "$components/dialog.css",
+          "integrity": "sha256-wp5/Xr0anmMjanJj/kCUqixLmfsg1drW1RYLUoCyIII="
+        },
+        {
+          "path": "standalone/dialog.ts",
+          "target": null,
+          "integrity": "sha256-HefdGxfatik5cWIDEwCcotQeaAd2HZjIkQ4QvfoPPeA="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/dialog.ts"],
+        "tags": ["fp-dialog"]
+      },
+      "standalone": "standalone/dialog.ts"
+    },
+    {
+      "name": "divider",
+      "type": "component",
+      "description": "fp-divider",
+      "files": [
+        {
+          "path": "files/components/divider.ts",
+          "target": "$components/divider.ts",
+          "integrity": "sha256-rfwanOXq8YrT11oCjVILPXrpX9pBPHcscpHeBRrL6/E="
+        },
+        {
+          "path": "files/components/divider.css",
+          "target": "$components/divider.css",
+          "integrity": "sha256-RB4tYfod7DdlNYWMvA9NH8DYz3RFZK5dTRFNT04XaWY="
+        },
+        {
+          "path": "standalone/divider.ts",
+          "target": null,
+          "integrity": "sha256-/ebtmtZ1rQtYTbzf/lMLHiDjlcQbBLI6j5xmzW1QQ9k="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-divider-line"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/divider.ts"],
+        "tags": ["fp-divider"]
+      },
+      "standalone": "standalone/divider.ts"
+    },
+    {
+      "name": "dot",
+      "type": "component",
+      "description": "fp-dot",
+      "files": [
+        {
+          "path": "files/components/dot.ts",
+          "target": "$components/dot.ts",
+          "integrity": "sha256-jc/5leMzpPqKsW/32gyoStYPGBdZfvVGLjMk+rI+GIQ="
+        },
+        {
+          "path": "files/components/dot.css",
+          "target": "$components/dot.css",
+          "integrity": "sha256-IEclSo8RIQfK4hSa1XL3SCETVm0l4JnEkh37p2lr+P8="
+        },
+        {
+          "path": "standalone/dot.ts",
+          "target": null,
+          "integrity": "sha256-3WmBHggmatOEAxAFiAjpZOUDfstMWp4UArh45efEKDE="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/dot.ts"],
+        "tags": ["fp-dot"]
+      },
+      "standalone": "standalone/dot.ts"
+    },
+    {
+      "name": "drawer",
+      "type": "component",
+      "description": "fp-drawer",
+      "files": [
+        {
+          "path": "files/components/drawer.ts",
+          "target": "$components/drawer.ts",
+          "integrity": "sha256-/1dJpkkCfcMg/FHvxLcNDD1UkmIiagPNWRhF47rQq7A="
+        },
+        {
+          "path": "files/components/drawer.css",
+          "target": "$components/drawer.css",
+          "integrity": "sha256-J6EuWkZMTQrHWo53YJDdLixM4tCVJHXk08s4Y7w9t5Y="
+        },
+        {
+          "path": "standalone/drawer.ts",
+          "target": null,
+          "integrity": "sha256-Lw8UhYhYGmHgkRwf/XeUrcXnL/Eqc6UbamF6dPnl2V0="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/drawer.ts"],
+        "tags": ["fp-drawer"]
+      },
+      "standalone": "standalone/drawer.ts"
+    },
+    {
+      "name": "empty",
+      "type": "component",
+      "description": "fp-empty",
+      "files": [
+        {
+          "path": "files/components/empty.ts",
+          "target": "$components/empty.ts",
+          "integrity": "sha256-3ftMtKAmKEIehhVXimV3Ye9rQ4iRcABnUU2ED/QV1q8="
+        },
+        {
+          "path": "files/components/empty.css",
+          "target": "$components/empty.css",
+          "integrity": "sha256-UYWdVvBu9Zghd9b9sxGHDYHTIfPej1uRxLH994kfbe8="
+        },
+        {
+          "path": "standalone/empty.ts",
+          "target": null,
+          "integrity": "sha256-hBSGnPxLCzsN9pfujEFDKXzSdx9gDrRUhguRItZDTHI="
+        }
+      ],
+      "registryDependencies": ["copy-text", "icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/empty.ts"],
+        "tags": ["fp-empty"]
+      },
+      "standalone": "standalone/empty.ts"
+    },
+    {
+      "name": "epoch-bars-chart",
+      "type": "component",
+      "description": "fp-epoch-bars-chart",
+      "files": [
+        {
+          "path": "files/components/epoch-bars-chart.ts",
+          "target": "$components/epoch-bars-chart.ts",
+          "integrity": "sha256-D1T/bib3x+wsk3ZWSKysY7qvF40z7EF8nkcaqPHicWE="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/epoch-bars-chart.css",
+          "target": "$components/epoch-bars-chart.css",
+          "integrity": "sha256-HmLmCJJdgM4HCgBMo6YK9umhTQeDqgV01CiIzvBbgLE="
+        },
+        {
+          "path": "standalone/epoch-bars-chart.ts",
+          "target": null,
+          "integrity": "sha256-txjaeI5TpF09ZwVXta5MqsLURKcjbtU0rPkhhjtKZSs="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/epoch-bars-chart.ts"],
+        "tags": ["fp-epoch-bars-chart"]
+      },
+      "standalone": "standalone/epoch-bars-chart.ts"
+    },
+    {
+      "name": "field",
+      "type": "component",
+      "description": "fp-field",
+      "files": [
+        {
+          "path": "files/components/field.ts",
+          "target": "$components/field.ts",
+          "integrity": "sha256-8jBJahnK+GbpoiItFhp94C+JmMTv+3fKPWGJMT9BH2U="
+        },
+        {
+          "path": "files/components/field.css",
+          "target": "$components/field.css",
+          "integrity": "sha256-arbjY+CE6h1oXKizDuSXKyt+brAfyS7nkA4x66uSmEM="
+        },
+        {
+          "path": "standalone/field.ts",
+          "target": null,
+          "integrity": "sha256-9vQbQpd+9ZH/bR1HKTW1QcFbj+ZudfVO6mHB6YyIAXY="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/field.ts"],
+        "tags": ["fp-field"]
+      },
+      "standalone": "standalone/field.ts"
+    },
+    {
+      "name": "file-input",
+      "type": "component",
+      "description": "fp-file-input",
+      "files": [
+        {
+          "path": "files/components/file-input.ts",
+          "target": "$components/file-input.ts",
+          "integrity": "sha256-bJ45JY7G93JXnOGUYAx7IGR/nKBkwQMHBjtFyaedub4="
+        },
+        {
+          "path": "files/components/file-input.css",
+          "target": "$components/file-input.css",
+          "integrity": "sha256-MVQ4HO8LEt9xZTifhhy72SBiyhCQ8qWdRVcgVP/nD6E="
+        },
+        {
+          "path": "standalone/file-input.ts",
+          "target": null,
+          "integrity": "sha256-nHk4EfgjMKWwaWH+3yYrYMlh3g55mQ2DL3c4POIjwdk="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/file-input.ts"],
+        "tags": ["fp-file-input"]
+      },
+      "standalone": "standalone/file-input.ts"
+    },
+    {
+      "name": "footer",
+      "type": "component",
+      "description": "fp-footer",
+      "files": [
+        {
+          "path": "files/components/footer.ts",
+          "target": "$components/footer.ts",
+          "integrity": "sha256-4F+3ATa/LuOC0b9e9TUIbJ0Fy9SkPgvtnS9zhKSuMwY="
+        },
+        {
+          "path": "files/components/footer.css",
+          "target": "$components/footer.css",
+          "integrity": "sha256-kszrzjf2cnosGwOpTvlpiRrrEf/ODNO91XqVx7qzkj4="
+        },
+        {
+          "path": "standalone/footer.ts",
+          "target": null,
+          "integrity": "sha256-mfGgCS7YWOSGNCbqKk0KrDc9bmrx/O3ouCjNDF2YSwE="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/footer.ts"],
+        "tags": ["fp-footer"]
+      },
+      "standalone": "standalone/footer.ts"
+    },
+    {
+      "name": "freshness-line",
+      "type": "component",
+      "description": "fp-freshness-line",
+      "files": [
+        {
+          "path": "files/components/freshness-line.ts",
+          "target": "$components/freshness-line.ts",
+          "integrity": "sha256-paWrMPocYM9lQhCXDOlQpn3kYhnF5Egt6ujmDGBQO0c="
+        },
+        {
+          "path": "files/components/freshness-line.css",
+          "target": "$components/freshness-line.css",
+          "integrity": "sha256-UcyNEJeeedr7WB4bRu25I3947kFcmkCDJDbD0zlme8Y="
+        },
+        {
+          "path": "standalone/freshness-line.ts",
+          "target": null,
+          "integrity": "sha256-auEVhMd8m6j1NJ06MqC/YzXc/aQ8c5W7KO/5oezN74w="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/freshness-line.ts"],
+        "tags": ["fp-freshness-line"]
+      },
+      "standalone": "standalone/freshness-line.ts"
+    },
+    {
+      "name": "header",
+      "type": "component",
+      "description": "fp-header",
+      "files": [
+        {
+          "path": "files/components/header.ts",
+          "target": "$components/header.ts",
+          "integrity": "sha256-3HvaO8wDUYrGFvi/eN10oGa7EXySCb1TRw/BMXKnZG4="
+        },
+        {
+          "path": "files/components/header.css",
+          "target": "$components/header.css",
+          "integrity": "sha256-PVf8bJJqUok+kVmaGrJaspcnrjLGa6H+B+ZlqqS/Py0="
+        },
+        {
+          "path": "standalone/header.ts",
+          "target": null,
+          "integrity": "sha256-yeQQIl1G9yrOXS1LuokmI0PQencvGTs9XW8UaUAEybk="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-button-ghost-fg", "--fp-button-ghost-hover", "--fp-button-halo"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/header.ts"],
+        "tags": ["fp-header"]
+      },
+      "standalone": "standalone/header.ts"
+    },
+    {
+      "name": "heatmap-chart",
+      "type": "component",
+      "description": "fp-heatmap-chart",
+      "files": [
+        {
+          "path": "files/components/heatmap-chart.ts",
+          "target": "$components/heatmap-chart.ts",
+          "integrity": "sha256-sF9ol7FbTiErusxFkamqLom8zfZ/WQ9cmYWlGCV82cw="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/heatmap-chart.css",
+          "target": "$components/heatmap-chart.css",
+          "integrity": "sha256-IRBsn/PoYjxVVsAOF7xHmXhPDJcQjpcmpQOB7C1uT/g="
+        },
+        {
+          "path": "standalone/heatmap-chart.ts",
+          "target": null,
+          "integrity": "sha256-Q5WEsHGiVypX4xEFxDB+8RpIrEClwZ3DynvKKR8guQo="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/heatmap-chart.ts"],
+        "tags": ["fp-heatmap-chart"]
+      },
+      "standalone": "standalone/heatmap-chart.ts"
+    },
+    {
+      "name": "holder-bubble-map",
+      "type": "component",
+      "description": "fp-holder-bubble-map",
+      "files": [
+        {
+          "path": "files/components/holder-bubble-map.ts",
+          "target": "$components/holder-bubble-map.ts",
+          "integrity": "sha256-vIsksjanX9ijWqEXcKkfEtYnp89H4eTZ33zayAbl/Ko="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/holder-bubble-map.css",
+          "target": "$components/holder-bubble-map.css",
+          "integrity": "sha256-07yeZ4E0vy96rRfojWqOWc3Ot/8FnMHNzXeeXA0Ul/Q="
+        },
+        {
+          "path": "standalone/holder-bubble-map.ts",
+          "target": null,
+          "integrity": "sha256-cXudOltyvhj2xcmSrf8UXaJ+x67Rz6qd3IkcP9bc450="
+        }
+      ],
+      "registryDependencies": ["button-group", "holders-treemap-chart", "icon-button", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/holder-bubble-map.ts"],
+        "tags": ["fp-holder-bubble-map"]
+      },
+      "standalone": "standalone/holder-bubble-map.ts"
+    },
+    {
+      "name": "holders-treemap-chart",
+      "type": "component",
+      "description": "fp-holders-treemap-chart",
+      "files": [
+        {
+          "path": "files/components/holders-treemap-chart.ts",
+          "target": "$components/holders-treemap-chart.ts",
+          "integrity": "sha256-c7kgQVg5PNIsFrQtTLvvZb1za7lSaHvRhVxAQM16RCU="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/holders-treemap-chart.css",
+          "target": "$components/holders-treemap-chart.css",
+          "integrity": "sha256-0jqEUY5RzgLiTflGF+74SPnUzYDK30/uqA/7IqGpkxI="
+        },
+        {
+          "path": "standalone/holders-treemap-chart.ts",
+          "target": null,
+          "integrity": "sha256-E6/4GJ/L/xH/ea/fDvxLtLSyMZ/Ucdtg91dLIj57zG4="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/holders-treemap-chart.ts"],
+        "tags": ["fp-holders-treemap-chart"]
+      },
+      "standalone": "standalone/holders-treemap-chart.ts"
+    },
+    {
+      "name": "hourly-bars-chart",
+      "type": "component",
+      "description": "fp-hourly-bars-chart",
+      "files": [
+        {
+          "path": "files/components/hourly-bars-chart.ts",
+          "target": "$components/hourly-bars-chart.ts",
+          "integrity": "sha256-CGdmeWHv+2MEnqhq30qa7pP/PzRtKyFv6kHyRni3ZJo="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/hourly-bars-chart.css",
+          "target": "$components/hourly-bars-chart.css",
+          "integrity": "sha256-hs4cuJyye3TYjCRl7qdpJMdcVjo5njXpZ0OFK/Ixpvo="
+        },
+        {
+          "path": "standalone/hourly-bars-chart.ts",
+          "target": null,
+          "integrity": "sha256-AUSLrNnEfPT/JLhV7RJyDPEKvTSIXetORsccaAIdZrU="
+        }
+      ],
+      "registryDependencies": ["option", "runtime", "select", "toggle-group"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/hourly-bars-chart.ts"],
+        "tags": ["fp-hourly-bars-chart"]
+      },
+      "standalone": "standalone/hourly-bars-chart.ts"
+    },
+    {
+      "name": "hover-card",
+      "type": "component",
+      "description": "fp-hover-card",
+      "files": [
+        {
+          "path": "files/components/hover-card.ts",
+          "target": "$components/hover-card.ts",
+          "integrity": "sha256-Hwv+kMrJPqDNJOoOCiCrZr6x0ArBMe0bp/kybqYGyv4="
+        },
+        {
+          "path": "files/components/hover-card.css",
+          "target": "$components/hover-card.css",
+          "integrity": "sha256-YJm+DxYbpAB5KJce+xLjM1w2VIwr5SRy5qTEBng7x0c="
+        },
+        {
+          "path": "files/components/popover.css",
+          "target": "$components/popover.css",
+          "integrity": "sha256-Lyw8lPpRYUvdiiHqZprWYPZJNWB9UstHzOrd02Pq/mc="
+        },
+        {
+          "path": "standalone/hover-card.ts",
+          "target": null,
+          "integrity": "sha256-G3OHJGQk1qHHhMkZjx69o/cH8A+XE8Rx9fPfnqOY52I="
+        }
+      ],
+      "registryDependencies": ["popover", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-popover-inline-size", "--fp-popover-radius"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/hover-card.ts"],
+        "tags": ["fp-hover-card"]
+      },
+      "standalone": "standalone/hover-card.ts"
+    },
+    {
+      "name": "icon-button",
+      "type": "component",
+      "description": "fp-icon-button",
+      "files": [
+        {
+          "path": "files/components/icon-button.ts",
+          "target": "$components/icon-button.ts",
+          "integrity": "sha256-m/hbzFcteJOoeBlQyxHufyLYaWEJwyjQu5gZyEBD+Pc="
+        },
+        {
+          "path": "files/components/button.css",
+          "target": "$components/button.css",
+          "integrity": "sha256-4z+61Ghihbos82PJDVLkhIbacd+myh48KdOiL/YHOuY="
+        },
+        {
+          "path": "standalone/icon-button.ts",
+          "target": null,
+          "integrity": "sha256-NG8Mlk5iX915sfhB8Vt7JEzQA8GWrD/RVlyg/35evv4="
+        }
+      ],
+      "registryDependencies": ["button", "icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/icon-button.ts"],
+        "tags": ["fp-icon-button"]
+      },
+      "standalone": "standalone/icon-button.ts"
+    },
+    {
+      "name": "info-tip",
+      "type": "component",
+      "description": "fp-info-tip",
+      "files": [
+        {
+          "path": "files/components/info-tip.ts",
+          "target": "$components/info-tip.ts",
+          "integrity": "sha256-b5cHZ8w+Oaz+eDga38shAEXT6WwNwk+naWNumwXqq5o="
+        },
+        {
+          "path": "files/components/info-tip.css",
+          "target": "$components/info-tip.css",
+          "integrity": "sha256-MYvDozkKrxJCtd2jOyolIN0wnpS5SehC1p+CELzen6o="
+        },
+        {
+          "path": "files/components/popover.css",
+          "target": "$components/popover.css",
+          "integrity": "sha256-Lyw8lPpRYUvdiiHqZprWYPZJNWB9UstHzOrd02Pq/mc="
+        },
+        {
+          "path": "standalone/info-tip.ts",
+          "target": null,
+          "integrity": "sha256-oYQy/nF8Sn3wkP3ybjo696SRCl2WFCaI3hrIbNw+XFY="
+        }
+      ],
+      "registryDependencies": ["icon", "popover", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-popover-inline-size", "--fp-popover-radius"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/info-tip.ts"],
+        "tags": ["fp-info-tip"]
+      },
+      "standalone": "standalone/info-tip.ts"
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "description": "fp-input",
+      "files": [
+        {
+          "path": "files/components/input.ts",
+          "target": "$components/input.ts",
+          "integrity": "sha256-uLnSJfwcxRgivGu3DfbYAUXhHmDBsFml9HkLxnnTTpo="
+        },
+        {
+          "path": "files/components/input.css",
+          "target": "$components/input.css",
+          "integrity": "sha256-uz+a1NWdLp3zSIbHYYrdBlzTBbLgCurHhJlDUVg58Is="
+        },
+        {
+          "path": "standalone/input.ts",
+          "target": null,
+          "integrity": "sha256-jqiII5Cd3i98vTUPGe1Ux+3+9Uzf9/0Bm2FkHC9gZds="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "tooltip"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/input.ts"],
+        "tags": ["fp-input"]
+      },
+      "standalone": "standalone/input.ts"
+    },
+    {
+      "name": "input-group",
+      "type": "component",
+      "description": "fp-input-group",
+      "files": [
+        {
+          "path": "files/components/input-group.ts",
+          "target": "$components/input-group.ts",
+          "integrity": "sha256-1ZklU5o4PPnujHwS09qCSmixciyR41fVOR56loyJx2U="
+        },
+        {
+          "path": "files/components/input-group.css",
+          "target": "$components/input-group.css",
+          "integrity": "sha256-cBz8hcU7rUI5OIShKOVMmEwp7zdN5JHRGEHYTj9MRJQ="
+        },
+        {
+          "path": "standalone/input-group.ts",
+          "target": null,
+          "integrity": "sha256-Pe9PDiRNQldSrK7nkw22bcezuwUNdOcX7K7Ggx6I/Gc="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/input-group.ts"],
+        "tags": ["fp-input-group"]
+      },
+      "standalone": "standalone/input-group.ts"
+    },
+    {
+      "name": "kbd",
+      "type": "component",
+      "description": "fp-kbd",
+      "files": [
+        {
+          "path": "files/components/kbd.ts",
+          "target": "$components/kbd.ts",
+          "integrity": "sha256-fDhX/q2Q609NgaTvB54D7B4zbWRxIMe7K4FlGVFV+1c="
+        },
+        {
+          "path": "files/components/kbd.css",
+          "target": "$components/kbd.css",
+          "integrity": "sha256-OJREUz8FNt4x1DRCqKuEW4k+ZXQJZvd3qDw0MntJOnc="
+        },
+        {
+          "path": "standalone/kbd.ts",
+          "target": null,
+          "integrity": "sha256-ODvNQlqPNa6wkwCq5BOCumS7oeOf4veCmqWQUxU8Ph4="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/kbd.ts"],
+        "tags": ["fp-kbd"]
+      },
+      "standalone": "standalone/kbd.ts"
+    },
+    {
+      "name": "key-value-list",
+      "type": "component",
+      "description": "fp-key-value-list, fp-key-value-row",
+      "files": [
+        {
+          "path": "files/components/key-value-list.ts",
+          "target": "$components/key-value-list.ts",
+          "integrity": "sha256-6X8Q8uKpsBevzRywWn8uCtD4/2LWqfmaBcjUvXmelmE="
+        },
+        {
+          "path": "files/components/key-value-list.css",
+          "target": "$components/key-value-list.css",
+          "integrity": "sha256-NfJrPBqshNbBEnFuE+AsivLcFSaR6xMkUFfPASDCQW4="
+        },
+        {
+          "path": "standalone/key-value-list.ts",
+          "target": null,
+          "integrity": "sha256-rtMaO+Lpyye0+pODMnVBrcgAaue6ZIvpA3CBVse5em4="
+        }
+      ],
+      "registryDependencies": ["copy-text", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/key-value-list.ts"],
+        "tags": ["fp-key-value-list", "fp-key-value-row"]
+      },
+      "standalone": "standalone/key-value-list.ts"
+    },
+    {
+      "name": "label",
+      "type": "component",
+      "description": "fp-label",
+      "files": [
+        {
+          "path": "files/components/label.ts",
+          "target": "$components/label.ts",
+          "integrity": "sha256-d3WF3DUR1kdDLXvKMkgWVhmcdHJyO+lZnLxW24q7c/0="
+        },
+        {
+          "path": "files/components/label.css",
+          "target": "$components/label.css",
+          "integrity": "sha256-XQk85vDRvq5NcMonLAGFjjLwHk1hEftpKf84BeJXX6U="
+        },
+        {
+          "path": "standalone/label.ts",
+          "target": null,
+          "integrity": "sha256-NW9sYS7RJjb2+puXMP9OyBNAOeEGKkUr3PRetzqBr/s="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/label.ts"],
+        "tags": ["fp-label"]
+      },
+      "standalone": "standalone/label.ts"
+    },
+    {
+      "name": "lightbox",
+      "type": "component",
+      "description": "fp-lightbox",
+      "files": [
+        {
+          "path": "files/components/lightbox.ts",
+          "target": "$components/lightbox.ts",
+          "integrity": "sha256-inBTBMeRbcSML0Xuew0ZtZLPlaChe5+spnyhSsk/h+s="
+        },
+        {
+          "path": "files/components/lightbox.css",
+          "target": "$components/lightbox.css",
+          "integrity": "sha256-t0CRjrk71TKRBnPeCRlW58vQbb2WnCp9nVqgI6vBb1Q="
+        },
+        {
+          "path": "standalone/lightbox.ts",
+          "target": null,
+          "integrity": "sha256-+nNzPfXgzfEX440xVatdWzzVKJ/5XuzGfOMFImKZRGA="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/lightbox.ts"],
+        "tags": ["fp-lightbox"]
+      },
+      "standalone": "standalone/lightbox.ts"
+    },
+    {
+      "name": "link",
+      "type": "component",
+      "description": "fp-link",
+      "files": [
+        {
+          "path": "files/components/link.ts",
+          "target": "$components/link.ts",
+          "integrity": "sha256-F+tz5yb3mFasVcHC20VZVEmU0NM9Hi8//SosFW5qdEI="
+        },
+        {
+          "path": "files/components/link.css",
+          "target": "$components/link.css",
+          "integrity": "sha256-EgquOqcKKz5R0glQiRavjvtF57RGiBfuyxdoqNCY7l8="
+        },
+        {
+          "path": "standalone/link.ts",
+          "target": null,
+          "integrity": "sha256-ZSv7zcTHsTNw+FLGqCjgf60BJVte+ap5aL+Oe7baxl8="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/link.ts"],
+        "tags": ["fp-link"]
+      },
+      "standalone": "standalone/link.ts"
+    },
+    {
+      "name": "liquid-line-chart",
+      "type": "component",
+      "description": "fp-liquid-line-chart",
+      "files": [
+        {
+          "path": "files/components/liquid-line-chart.ts",
+          "target": "$components/liquid-line-chart.ts",
+          "integrity": "sha256-skAiiDSiiGRHVDInaMm9CZzF1b7tol1wQU71mxyImFg="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/liquid-line-chart.css",
+          "target": "$components/liquid-line-chart.css",
+          "integrity": "sha256-HkHqy75w3tYgYVW3/nw7T4jZry5RayXygIz8fd+bVWg="
+        },
+        {
+          "path": "standalone/liquid-line-chart.ts",
+          "target": null,
+          "integrity": "sha256-cOQ/DzcPDvju/QF/WwEwHzPGA4J/HCgpKYp9yszIESA="
+        }
+      ],
+      "registryDependencies": [
+        "button-group",
+        "icon-button",
+        "option",
+        "popover",
+        "runtime",
+        "select",
+        "toggle-group"
+      ],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/liquid-line-chart.ts"],
+        "tags": ["fp-liquid-line-chart"]
+      },
+      "standalone": "standalone/liquid-line-chart.ts"
+    },
+    {
+      "name": "list",
+      "type": "component",
+      "description": "fp-list, fp-list-item",
+      "files": [
+        {
+          "path": "files/components/list.ts",
+          "target": "$components/list.ts",
+          "integrity": "sha256-DxCtTvVX83eUMfhlr3qMofHL1RW9HSpKCJ+TIPYwfPc="
+        },
+        {
+          "path": "files/components/list.css",
+          "target": "$components/list.css",
+          "integrity": "sha256-q1kypl2H6t3PUgH3rhvWYfNYk9Xd3+1qFJogR+AbHrA="
+        },
+        {
+          "path": "standalone/list.ts",
+          "target": null,
+          "integrity": "sha256-X3vvFzhQCXe7alaQaTGsBSUYPNQi94/89SxBWV3iHzw="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/list.ts"],
+        "tags": ["fp-list", "fp-list-item"]
+      },
+      "standalone": "standalone/list.ts"
+    },
+    {
+      "name": "list-input",
+      "type": "component",
+      "description": "fp-list-input",
+      "files": [
+        {
+          "path": "files/components/list-input.ts",
+          "target": "$components/list-input.ts",
+          "integrity": "sha256-zfwF7DO1Il0iqVbrGGKf0m+z5cYFjsOF7gr0GKgxSTo="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "files/components/list-input.css",
+          "target": "$components/list-input.css",
+          "integrity": "sha256-FVnmI+kFipbCcdSa+JmJVwkAa8UshoYD2OgXyGo8yV4="
+        },
+        {
+          "path": "standalone/list-input.ts",
+          "target": null,
+          "integrity": "sha256-U8bI4drsdC/8dFxjU6xagZotjNjH4muiUAmxpMMr7RE="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/list-input.ts"],
+        "tags": ["fp-list-input"]
+      },
+      "standalone": "standalone/list-input.ts"
+    },
+    {
+      "name": "markdown",
+      "type": "component",
+      "description": "fp-markdown",
+      "files": [
+        {
+          "path": "files/components/markdown.ts",
+          "target": "$components/markdown.ts",
+          "integrity": "sha256-v2wMV2/z3nosySRvq1Fy/28Ojwe9qwdErnhf9eF3q3M="
+        },
+        {
+          "path": "files/components/markdown.css",
+          "target": "$components/markdown.css",
+          "integrity": "sha256-pOhmw8oOjAX3ZwATgxkF1qcx86+/Csc+umO79NhIL40="
+        },
+        {
+          "path": "standalone/markdown.ts",
+          "target": null,
+          "integrity": "sha256-nj5KDi3wNp9lylaW/gQtVcHzDokg+LFq1T4xMCnW3co="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/markdown.ts"],
+        "tags": ["fp-markdown"]
+      },
+      "standalone": "standalone/markdown.ts"
+    },
+    {
+      "name": "mega-menu",
+      "type": "component",
+      "description": "fp-mega-menu",
+      "files": [
+        {
+          "path": "files/components/mega-menu.ts",
+          "target": "$components/mega-menu.ts",
+          "integrity": "sha256-QKlXT5aBGFZaPRv6R9uI4dWbKaEHAfhJljwYdGt1FLo="
+        },
+        {
+          "path": "files/components/mega-menu.css",
+          "target": "$components/mega-menu.css",
+          "integrity": "sha256-eX1SleAGmcm5ExCBk41YU54YR30MNTwnWvXzwtCPOyc="
+        },
+        {
+          "path": "standalone/mega-menu.ts",
+          "target": null,
+          "integrity": "sha256-GGuChFeYueeuv9VG1QOpLjsOg+PZ0bVnVksyJA1QXgw="
+        }
+      ],
+      "registryDependencies": ["nav-item", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/mega-menu.ts"],
+        "tags": ["fp-mega-menu"]
+      },
+      "standalone": "standalone/mega-menu.ts"
+    },
+    {
+      "name": "mega-menu-bento",
+      "type": "component",
+      "description": "fp-mega-menu-bento",
+      "files": [
+        {
+          "path": "files/components/mega-menu-bento.ts",
+          "target": "$components/mega-menu-bento.ts",
+          "integrity": "sha256-Rae6rJCxddojfsAjlcyQ1cS59kDEakBrJqqrr/D9o90="
+        },
+        {
+          "path": "files/components/mega-menu-bento.css",
+          "target": "$components/mega-menu-bento.css",
+          "integrity": "sha256-YHzGaUPvZk9inSwrwDuq7jmLMvG2xDOIPduX8eFW3tQ="
+        },
+        {
+          "path": "files/components/mega-menu.css",
+          "target": "$components/mega-menu.css",
+          "integrity": "sha256-eX1SleAGmcm5ExCBk41YU54YR30MNTwnWvXzwtCPOyc="
+        },
+        {
+          "path": "standalone/mega-menu-bento.ts",
+          "target": null,
+          "integrity": "sha256-sCbt0ogBUy0wiObQzTGHLk5IcP0ZRat2VfxsCNgydKE="
+        }
+      ],
+      "registryDependencies": ["mega-menu", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/mega-menu-bento.ts"],
+        "tags": ["fp-mega-menu-bento"]
+      },
+      "standalone": "standalone/mega-menu-bento.ts"
+    },
+    {
+      "name": "menu",
+      "type": "component",
+      "description": "fp-menu, fp-menu-item, fp-menu-label",
+      "files": [
+        {
+          "path": "files/components/menu.ts",
+          "target": "$components/menu.ts",
+          "integrity": "sha256-4Xx7EnsX1BIGtlW3WpaFseYnvgN4C+hff+5t2pL47Yk="
+        },
+        {
+          "path": "files/components/menu.css",
+          "target": "$components/menu.css",
+          "integrity": "sha256-MSttujoprFA/p8z7/Ug6y2zLgBNhzOJePmAD9g9W99Y="
+        },
+        {
+          "path": "standalone/menu.ts",
+          "target": null,
+          "integrity": "sha256-r+XUDsk+YXcl7ZYTlbu51RabI2YdRyvqRjv+le+bQ98="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-menu-inline-size"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/menu.ts"],
+        "tags": ["fp-menu", "fp-menu-item", "fp-menu-label"]
+      },
+      "standalone": "standalone/menu.ts"
+    },
+    {
+      "name": "menu-bar",
+      "type": "component",
+      "description": "fp-menu-bar, fp-menu-bar-item",
+      "files": [
+        {
+          "path": "files/components/menu-bar.ts",
+          "target": "$components/menu-bar.ts",
+          "integrity": "sha256-NoI7Sz2QZoBAwxVDYpWZdXMfzsoiuCRuNbwOBpnJNf0="
+        },
+        {
+          "path": "files/components/menu-bar.css",
+          "target": "$components/menu-bar.css",
+          "integrity": "sha256-tNL8WIV2tvCPQCFsDi+wLPFPOiesN+PD9JxIvwqM+n0="
+        },
+        {
+          "path": "standalone/menu-bar.ts",
+          "target": null,
+          "integrity": "sha256-rj0SJbs0Lw98RfvGZEVHQLrMexSytXMn5Gauq70WHpc="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-menu-bar-icon"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/menu-bar.ts"],
+        "tags": ["fp-menu-bar", "fp-menu-bar-item"]
+      },
+      "standalone": "standalone/menu-bar.ts"
+    },
+    {
+      "name": "meter",
+      "type": "component",
+      "description": "fp-meter",
+      "files": [
+        {
+          "path": "files/components/meter.ts",
+          "target": "$components/meter.ts",
+          "integrity": "sha256-t61d/RCP2yP5wYATdToUExAhY6bzdHCJ8HvpEO3VD/Q="
+        },
+        {
+          "path": "files/components/meter.css",
+          "target": "$components/meter.css",
+          "integrity": "sha256-SwD6sjWg7WM8nsr1rz86PymIW8eeaL/uCWcxFRYo3+8="
+        },
+        {
+          "path": "standalone/meter.ts",
+          "target": null,
+          "integrity": "sha256-j8bM/5lpxCJccsTUxHBCTCYB40aadx0Zg0N4aW+sYuI="
+        }
+      ],
+      "registryDependencies": ["meter-bolt-art", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-accent-brand", "--fp-border-subtle"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/meter.ts"],
+        "tags": ["fp-meter"]
+      },
+      "standalone": "standalone/meter.ts"
+    },
+    {
+      "name": "meter-bolt-art",
+      "type": "component",
+      "description": "meter-bolt-art",
+      "files": [
+        {
+          "path": "files/components/meter-bolt-art.ts",
+          "target": "$components/meter-bolt-art.ts",
+          "integrity": "sha256-cHh8/Z7yV0BHe1Wtuq3QwFpqEIARfv0J5LGOsm1AaIg="
+        },
+        {
+          "path": "standalone/meter-bolt-art.ts",
+          "target": null,
+          "integrity": "sha256-cHh8/Z7yV0BHe1Wtuq3QwFpqEIARfv0J5LGOsm1AaIg="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/meter-bolt-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/meter-bolt-art.ts"
+    },
+    {
+      "name": "mobile-list-row",
+      "type": "component",
+      "description": "fp-mobile-list-row",
+      "files": [
+        {
+          "path": "files/components/mobile-list-row.ts",
+          "target": "$components/mobile-list-row.ts",
+          "integrity": "sha256-N/BeB2QQLLCeqC6/84rkwCu36nQASuPSzTmtXvIHEUM="
+        },
+        {
+          "path": "files/components/mobile-list-row.css",
+          "target": "$components/mobile-list-row.css",
+          "integrity": "sha256-FpvJ7+ieDCgo3F+mA2Q6DYTVZOKrOvXqyTuc0QJxxNI="
+        },
+        {
+          "path": "standalone/mobile-list-row.ts",
+          "target": null,
+          "integrity": "sha256-XF+uTW58DadTHsweMaya/y+XBU5+Cw7VHp4B4Z7oLdA="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/mobile-list-row.ts"],
+        "tags": ["fp-mobile-list-row"]
+      },
+      "standalone": "standalone/mobile-list-row.ts"
+    },
+    {
+      "name": "mobile-nav",
+      "type": "component",
+      "description": "fp-mobile-nav",
+      "files": [
+        {
+          "path": "files/components/mobile-nav.ts",
+          "target": "$components/mobile-nav.ts",
+          "integrity": "sha256-LcA7vEaznrfxNbsZRk1pSvVSzyzpavMbYG0DHz69+hw="
+        },
+        {
+          "path": "files/components/mobile-nav.css",
+          "target": "$components/mobile-nav.css",
+          "integrity": "sha256-1Shlq1/BP2UJfBs54+5Cvn7aWovkJPOLQvzDKm+uci4="
+        },
+        {
+          "path": "standalone/mobile-nav.ts",
+          "target": null,
+          "integrity": "sha256-aAVO0QL2tNVUyVWl3/Oiq6uQTsBdvXZ4cZi9agpOgUw="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "sidebar"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [
+        "--fp-sidebar-item-current",
+        "--fp-sidebar-item-disabled",
+        "--fp-sidebar-item-fg",
+        "--fp-sidebar-item-halo",
+        "--fp-sidebar-item-hover",
+        "--fp-sidebar-item-strong"
+      ],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/mobile-nav.ts"],
+        "tags": ["fp-mobile-nav"]
+      },
+      "standalone": "standalone/mobile-nav.ts"
+    },
+    {
+      "name": "momentum",
+      "type": "component",
+      "description": "fp-momentum",
+      "files": [
+        {
+          "path": "files/components/momentum.ts",
+          "target": "$components/momentum.ts",
+          "integrity": "sha256-k+YIYYIlqnKE9IPKjRCwQUNz6n/lot+QlNp5tUEBdkc="
+        },
+        {
+          "path": "files/components/momentum.css",
+          "target": "$components/momentum.css",
+          "integrity": "sha256-jR0AERWhwscmE6D3+FZMwXi/QKHUph3Iv4Y1/R8RUXA="
+        },
+        {
+          "path": "standalone/momentum.ts",
+          "target": null,
+          "integrity": "sha256-QfcLnq8SEL13qXAo2tV4Uqwl+mQaamyk5HSLTiDNcfI="
+        }
+      ],
+      "registryDependencies": ["momentum-art", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/momentum.ts"],
+        "tags": ["fp-momentum"]
+      },
+      "standalone": "standalone/momentum.ts"
+    },
+    {
+      "name": "momentum-art",
+      "type": "component",
+      "description": "momentum-art",
+      "files": [
+        {
+          "path": "files/components/momentum-art.ts",
+          "target": "$components/momentum-art.ts",
+          "integrity": "sha256-TghL3vHb04vdoHrchUYo8DmeejBVDrTz4ITaWT2945w="
+        },
+        {
+          "path": "standalone/momentum-art.ts",
+          "target": null,
+          "integrity": "sha256-OuCtis9/IdTtWN23SwFGBKj6J8jDE3cOqzWIJIe6qJE="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/momentum-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/momentum-art.ts"
+    },
+    {
+      "name": "momentum-stack",
+      "type": "component",
+      "description": "fp-momentum-stack",
+      "files": [
+        {
+          "path": "files/components/momentum-stack.ts",
+          "target": "$components/momentum-stack.ts",
+          "integrity": "sha256-4+2d12WI3NYChGMPcCZ7QqBU/6KpsINkDQToCgCjXWM="
+        },
+        {
+          "path": "files/components/momentum-stack.css",
+          "target": "$components/momentum-stack.css",
+          "integrity": "sha256-FZADfRdbO8myge32xTSjwqkEqdi4ZGbhFaOYXoBhkvs="
+        },
+        {
+          "path": "standalone/momentum-stack.ts",
+          "target": null,
+          "integrity": "sha256-8Fj00+BQskb9mKeJabU9LjFDajShxMZxIuyb5721z0U="
+        }
+      ],
+      "registryDependencies": ["momentum-art", "momentum-stack-art", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/momentum-stack.ts"],
+        "tags": ["fp-momentum-stack"]
+      },
+      "standalone": "standalone/momentum-stack.ts"
+    },
+    {
+      "name": "momentum-stack-art",
+      "type": "component",
+      "description": "momentum-stack-art",
+      "files": [
+        {
+          "path": "files/components/momentum-stack-art.ts",
+          "target": "$components/momentum-stack-art.ts",
+          "integrity": "sha256-2B6QL8O2li72X1HEaaqWql5TNP9JMsSmpS8tMewE65M="
+        },
+        {
+          "path": "standalone/momentum-stack-art.ts",
+          "target": null,
+          "integrity": "sha256-5425HQXxDtMaQB0v++Riv9OfsDqOEassHYPYTtuDq9s="
+        }
+      ],
+      "registryDependencies": ["momentum-art", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/momentum-stack-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/momentum-stack-art.ts"
+    },
+    {
+      "name": "more-menu",
+      "type": "component",
+      "description": "fp-more-menu",
+      "files": [
+        {
+          "path": "files/components/more-menu.ts",
+          "target": "$components/more-menu.ts",
+          "integrity": "sha256-SaNRJ81gI2rWiBXrbtUw0TcT1NnYuM7KOXv0kG5IzTc="
+        },
+        {
+          "path": "files/components/menu.css",
+          "target": "$components/menu.css",
+          "integrity": "sha256-MSttujoprFA/p8z7/Ug6y2zLgBNhzOJePmAD9g9W99Y="
+        },
+        {
+          "path": "standalone/more-menu.ts",
+          "target": null,
+          "integrity": "sha256-+oPm+MJmWtySecwUxsQ3EKQSbHrGnWbpI9OIsHUMlS4="
+        }
+      ],
+      "registryDependencies": ["icon", "menu", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-menu-inline-size"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/more-menu.ts"],
+        "tags": ["fp-more-menu"]
+      },
+      "standalone": "standalone/more-menu.ts"
+    },
+    {
+      "name": "nav-icon",
+      "type": "component",
+      "description": "fp-nav-icon",
+      "files": [
+        {
+          "path": "files/components/nav-icon.ts",
+          "target": "$components/nav-icon.ts",
+          "integrity": "sha256-QZFghmG5ieelDciDT5aEKHJlvp+1k0hH7XS+qdC9XyY="
+        },
+        {
+          "path": "files/components/nav-icon.css",
+          "target": "$components/nav-icon.css",
+          "integrity": "sha256-M+ekgooJcMJp6rRckcF7069ciJM6TrTVwuyqbx3oOOs="
+        },
+        {
+          "path": "standalone/nav-icon.ts",
+          "target": null,
+          "integrity": "sha256-vuzdsVtE7FHTcWdXkYfWhSUoclr7ZNjBvsSbHNmT+Eo="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/nav-icon.ts"],
+        "tags": ["fp-nav-icon"]
+      },
+      "standalone": "standalone/nav-icon.ts"
+    },
+    {
+      "name": "nav-item",
+      "type": "component",
+      "description": "fp-nav-item",
+      "files": [
+        {
+          "path": "files/components/nav-item.ts",
+          "target": "$components/nav-item.ts",
+          "integrity": "sha256-LeHYI+lKLlVR/vtr2Js8LpBa/x0BI57HeBja8gQhE5A="
+        },
+        {
+          "path": "files/components/nav-item.css",
+          "target": "$components/nav-item.css",
+          "integrity": "sha256-wO7sd+MrZzhQFhpqWVYMBinFXByu8Lb5xEcXCX43Uvw="
+        },
+        {
+          "path": "standalone/nav-item.ts",
+          "target": null,
+          "integrity": "sha256-s+j9xnmDLUkVm5PrbMboKm4SleFGGnkfIUnT8TqXFnc="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/nav-item.ts"],
+        "tags": ["fp-nav-item"]
+      },
+      "standalone": "standalone/nav-item.ts"
+    },
+    {
+      "name": "number-input",
+      "type": "component",
+      "description": "fp-number-input",
+      "files": [
+        {
+          "path": "files/components/number-input.ts",
+          "target": "$components/number-input.ts",
+          "integrity": "sha256-dN09dBJpgRF6DRWDWHzW/Ix78bJwT7gwof8u9c6fdo4="
+        },
+        {
+          "path": "files/components/input.css",
+          "target": "$components/input.css",
+          "integrity": "sha256-uz+a1NWdLp3zSIbHYYrdBlzTBbLgCurHhJlDUVg58Is="
+        },
+        {
+          "path": "files/components/number-input.css",
+          "target": "$components/number-input.css",
+          "integrity": "sha256-NT3XQprG+InmGPtRT9L5tWELEBUpa1p6WdJkgKdu7aE="
+        },
+        {
+          "path": "standalone/number-input.ts",
+          "target": null,
+          "integrity": "sha256-EG6/K7KvBa80FW7Sc9VzG7ykHGBzwP/i3JxWrgeNejA="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "tooltip"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/number-input.ts"],
+        "tags": ["fp-number-input"]
+      },
+      "standalone": "standalone/number-input.ts"
+    },
+    {
+      "name": "operation-list",
+      "type": "component",
+      "description": "fp-operation, fp-operation-list",
+      "files": [
+        {
+          "path": "files/components/operation-list.ts",
+          "target": "$components/operation-list.ts",
+          "integrity": "sha256-kXSpFJRDLj87sG6Fswe0arQHZ+VJNB6EowVfSwsXp1Q="
+        },
+        {
+          "path": "files/components/operation-list.css",
+          "target": "$components/operation-list.css",
+          "integrity": "sha256-HezQuwAF7Aj7DyOlULRaGwyetIDN/bNasKrcvxlfZQk="
+        },
+        {
+          "path": "standalone/operation-list.ts",
+          "target": null,
+          "integrity": "sha256-5zEd9e5Yygw30s/ZhQAgZiFbL/n6BG8Sidaf2wQR8tY="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/operation-list.ts"],
+        "tags": ["fp-operation", "fp-operation-list"]
+      },
+      "standalone": "standalone/operation-list.ts"
+    },
+    {
+      "name": "option",
+      "type": "component",
+      "description": "fp-option",
+      "files": [
+        {
+          "path": "files/components/option.ts",
+          "target": "$components/option.ts",
+          "integrity": "sha256-hsqPHdsjaD4LOXZZeO2gm/Ciihwkuhzv1l+qW9xy3Co="
+        },
+        {
+          "path": "files/components/option.css",
+          "target": "$components/option.css",
+          "integrity": "sha256-ws62NmHTkNWmARCUrrzYTNdi0m9VZ1kAFiRqwl/5Gsw="
+        },
+        {
+          "path": "standalone/option.ts",
+          "target": null,
+          "integrity": "sha256-b1nAcD0ENwA9UoXB8WkEe2o2vptLkq0id/WJoLrGdAw="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/option.ts"],
+        "tags": ["fp-option"]
+      },
+      "standalone": "standalone/option.ts"
+    },
+    {
+      "name": "outline",
+      "type": "component",
+      "description": "fp-outline",
+      "files": [
+        {
+          "path": "files/components/outline.ts",
+          "target": "$components/outline.ts",
+          "integrity": "sha256-ythmdIxpbvngSflQYN3/OwI0+Nd+F4OB0unXHhxs+as="
+        },
+        {
+          "path": "files/components/outline.css",
+          "target": "$components/outline.css",
+          "integrity": "sha256-JUba524/eI98UVMmSUmTAvnEfMale9Dx9JF31QgLiWw="
+        },
+        {
+          "path": "standalone/outline.ts",
+          "target": null,
+          "integrity": "sha256-IPk4vjr9nX9r/vf4urHrhhICiJl1CQm3AtZfGwWqFSQ="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/outline.ts"],
+        "tags": ["fp-outline"]
+      },
+      "standalone": "standalone/outline.ts"
+    },
+    {
+      "name": "overflow-list",
+      "type": "component",
+      "description": "fp-overflow-list",
+      "files": [
+        {
+          "path": "files/components/overflow-list.ts",
+          "target": "$components/overflow-list.ts",
+          "integrity": "sha256-WPbRTj7cEkJVGag421Y0LXV/GDULr7QgaY8QNgqcvWE="
+        },
+        {
+          "path": "files/components/overflow-list.css",
+          "target": "$components/overflow-list.css",
+          "integrity": "sha256-pWFup229TZ6ExtC8YIiVQltfMUyZqZCkh2BTbyGz8wo="
+        },
+        {
+          "path": "standalone/overflow-list.ts",
+          "target": null,
+          "integrity": "sha256-gU1l1HKP3l7J851KA1/JmCOy7fGvUjJ3nA0C5l5je1w="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/overflow-list.ts"],
+        "tags": ["fp-overflow-list"]
+      },
+      "standalone": "standalone/overflow-list.ts"
+    },
+    {
+      "name": "overlay",
+      "type": "component",
+      "description": "fp-overlay",
+      "files": [
+        {
+          "path": "files/components/overlay.ts",
+          "target": "$components/overlay.ts",
+          "integrity": "sha256-uVXR8b9EkhrrxxbrgbsXGny/uyjemuksg7EuomQbn5Y="
+        },
+        {
+          "path": "files/components/overlay.css",
+          "target": "$components/overlay.css",
+          "integrity": "sha256-KwqG/4PcbBT1IszmShnlf9uJYo59lCi3qSklglICcPs="
+        },
+        {
+          "path": "standalone/overlay.ts",
+          "target": null,
+          "integrity": "sha256-qcwpJjd8ReUHmXYbhT66/EKdxitlfyfE8+pOE2edcH4="
+        }
+      ],
+      "registryDependencies": ["runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/overlay.ts"],
+        "tags": ["fp-overlay"]
+      },
+      "standalone": "standalone/overlay.ts"
+    },
+    {
+      "name": "page-title",
+      "type": "component",
+      "description": "fp-page-title",
+      "files": [
+        {
+          "path": "files/components/page-title.ts",
+          "target": "$components/page-title.ts",
+          "integrity": "sha256-NDLpAcwMFAVCeoNSQgi4FqZwJDZeqM/NcLDoFtubGlo="
+        },
+        {
+          "path": "files/components/page-title.css",
+          "target": "$components/page-title.css",
+          "integrity": "sha256-9KUEtW73J3ytWAI0kTMlDS7d07UX4MueypOZ3E5E0KE="
+        },
+        {
+          "path": "standalone/page-title.ts",
+          "target": null,
+          "integrity": "sha256-DY+e70l1in4cHDU4FFWR3dY8qa+3IcGSgeDS5Blf9X4="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/page-title.ts"],
+        "tags": ["fp-page-title"]
+      },
+      "standalone": "standalone/page-title.ts"
+    },
+    {
+      "name": "pagination",
+      "type": "component",
+      "description": "fp-page-button, fp-pagination",
+      "files": [
+        {
+          "path": "files/components/pagination.ts",
+          "target": "$components/pagination.ts",
+          "integrity": "sha256-vwCFV/6AWh1FIzu18BN3zX2RDgvkdpsPrd+9Qmyij50="
+        },
+        {
+          "path": "files/components/pagination.css",
+          "target": "$components/pagination.css",
+          "integrity": "sha256-LBNDB8ImVw9FTg/6mNfkboiwcSLTz0/rX+qxAyKkNRA="
+        },
+        {
+          "path": "standalone/pagination.ts",
+          "target": null,
+          "integrity": "sha256-FZglJhII1G0wIQ0KopZuUhwnJM4Fr/Ew17OXyMfUl2c="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/pagination.ts"],
+        "tags": ["fp-page-button", "fp-pagination"]
+      },
+      "standalone": "standalone/pagination.ts"
+    },
+    {
+      "name": "pillar-reel",
+      "type": "component",
+      "description": "fp-pillar-reel",
+      "files": [
+        {
+          "path": "files/components/pillar-reel.ts",
+          "target": "$components/pillar-reel.ts",
+          "integrity": "sha256-Q2BB3o9wTMG6Sr+Hw1Y0j9sLTeizMtGqscPu3SxZVXQ="
+        },
+        {
+          "path": "files/components/pillar-reel.css",
+          "target": "$components/pillar-reel.css",
+          "integrity": "sha256-K+4FeGTmZeb/ZiSI4bL4GA+sOHNCuA5q4Z7ntoMkQpw="
+        },
+        {
+          "path": "standalone/pillar-reel.ts",
+          "target": null,
+          "integrity": "sha256-67n/lsbAaX/WDSXD6xfHmyzC4pg9TLd6sZwoJ82WXoM="
+        }
+      ],
+      "registryDependencies": ["pillar-reel-art", "runtime", "zts"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/pillar-reel.ts"],
+        "tags": ["fp-pillar-reel"]
+      },
+      "standalone": "standalone/pillar-reel.ts"
+    },
+    {
+      "name": "pillar-reel-art",
+      "type": "component",
+      "description": "pillar-reel-art",
+      "files": [
+        {
+          "path": "files/components/pillar-reel-art.ts",
+          "target": "$components/pillar-reel-art.ts",
+          "integrity": "sha256-UOQrdbVdKwOCXIvIOBoLPOUPShA6UkxULD9SYqRXxBE="
+        },
+        {
+          "path": "standalone/pillar-reel-art.ts",
+          "target": null,
+          "integrity": "sha256-keQSpqnNfAT1AdnqcDFU1/17flwYM/oiLoKVQuyYJ6M="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/pillar-reel-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/pillar-reel-art.ts"
+    },
+    {
+      "name": "pillar-table-chart",
+      "type": "component",
+      "description": "fp-pillar-table-chart",
+      "files": [
+        {
+          "path": "files/components/pillar-table-chart.ts",
+          "target": "$components/pillar-table-chart.ts",
+          "integrity": "sha256-ukRn6XnsK3SnXQBSCxD6kqgMnw15ZKqbUbio3e33jyE="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/pillar-table-chart.css",
+          "target": "$components/pillar-table-chart.css",
+          "integrity": "sha256-UXmHQE34TgIYtydi5rK0OmfGXoSe8KDMTsM+h6vx4KA="
+        },
+        {
+          "path": "standalone/pillar-table-chart.ts",
+          "target": null,
+          "integrity": "sha256-ENMy0hoCKLLHfmMg7psEMWGlZAL7isL7hYbxHbQC22Y="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-accent-brand", "--fp-border-subtle"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/pillar-table-chart.ts"],
+        "tags": ["fp-pillar-table-chart"]
+      },
+      "standalone": "standalone/pillar-table-chart.ts"
+    },
+    {
+      "name": "popover",
+      "type": "component",
+      "description": "fp-popover",
+      "files": [
+        {
+          "path": "files/components/popover.ts",
+          "target": "$components/popover.ts",
+          "integrity": "sha256-bLaQhLtIIfZHKvoLW8AQ+8+lYGivgw/EcU9YAIbcvb0="
+        },
+        {
+          "path": "files/components/popover.css",
+          "target": "$components/popover.css",
+          "integrity": "sha256-Lyw8lPpRYUvdiiHqZprWYPZJNWB9UstHzOrd02Pq/mc="
+        },
+        {
+          "path": "standalone/popover.ts",
+          "target": null,
+          "integrity": "sha256-KvRlDLN5ZQzwZ8nriLzQkkTOjkEjDAmeaWW4azlqGfk="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/popover.ts"],
+        "tags": ["fp-popover"]
+      },
+      "standalone": "standalone/popover.ts"
+    },
+    {
+      "name": "power-search",
+      "type": "component",
+      "description": "fp-power-search",
+      "files": [
+        {
+          "path": "files/components/power-search.ts",
+          "target": "$components/power-search.ts",
+          "integrity": "sha256-yqXGui+NI3ZqzNlkopdPF50fMxKjRAQLbKZQ5rr/d0A="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "files/components/power-search.css",
+          "target": "$components/power-search.css",
+          "integrity": "sha256-ZYZ4GAIu0VueQRyg7dpg0h0hf/Vw2Der6KFcBSrTRQ0="
+        },
+        {
+          "path": "standalone/power-search.ts",
+          "target": null,
+          "integrity": "sha256-0111wKOEiG0xhapP7u2WnhIoA3XIOrIDTKVwEkN8wH0="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "tokenizer"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/power-search.ts"],
+        "tags": ["fp-power-search"]
+      },
+      "standalone": "standalone/power-search.ts"
+    },
+    {
+      "name": "progress-bar",
+      "type": "component",
+      "description": "fp-progress-bar",
+      "files": [
+        {
+          "path": "files/components/progress-bar.ts",
+          "target": "$components/progress-bar.ts",
+          "integrity": "sha256-F+bhvApTDBFUaMPa9h68OcIpUCLU4IinyV31xf+7rbY="
+        },
+        {
+          "path": "files/components/progress-bar.css",
+          "target": "$components/progress-bar.css",
+          "integrity": "sha256-zgYbwm68XwcSSdwAMp76Jozzt4w7KxYXQ/XRIlkTthE="
+        },
+        {
+          "path": "standalone/progress-bar.ts",
+          "target": null,
+          "integrity": "sha256-Et4kiyxulmzwilPIrqURe+W7FZL62r6SXzCQnclOmcY="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": ["--fp-border-subtle"],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/progress-bar.ts"],
+        "tags": ["fp-progress-bar"]
+      },
+      "standalone": "standalone/progress-bar.ts"
+    },
+    {
+      "name": "progress-steps",
+      "type": "component",
+      "description": "fp-progress-steps, fp-step",
+      "files": [
+        {
+          "path": "files/components/progress-steps.ts",
+          "target": "$components/progress-steps.ts",
+          "integrity": "sha256-Q5Sap/oy8GuPNrIbTNsAZ8yiIoY38zCv8ARl/gKq3cU="
+        },
+        {
+          "path": "files/components/progress-steps.css",
+          "target": "$components/progress-steps.css",
+          "integrity": "sha256-9Mutw0wB59jO0D0eXJFoGz7EEWgs7S4bskvkjPt4jL8="
+        },
+        {
+          "path": "standalone/progress-steps.ts",
+          "target": null,
+          "integrity": "sha256-sE4afjfnoK4zCbhlWOD4Dj5q6wcDjqBzrKNnyFAL83k="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [
+        "--fp-step-bar-size",
+        "--fp-step-connector-gap",
+        "--fp-step-gap",
+        "--fp-step-gutter",
+        "--fp-step-indicator-size",
+        "--fp-step-pad-block",
+        "--fp-step-pad-inline",
+        "--fp-step-rail-size"
+      ],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/progress-steps.ts"],
+        "tags": ["fp-progress-steps", "fp-step"]
+      },
+      "standalone": "standalone/progress-steps.ts"
+    },
+    {
+      "name": "prose",
+      "type": "component",
+      "description": "fp-prose",
+      "files": [
+        {
+          "path": "files/components/prose.ts",
+          "target": "$components/prose.ts",
+          "integrity": "sha256-E8spSPdEJUnBx32UfOty7kgNXzOQRGNdAGzFN6GaAU0="
+        },
+        {
+          "path": "files/components/prose.css",
+          "target": "$components/prose.css",
+          "integrity": "sha256-ccys+z8J3kijVWNKIhMknWpqZ2mbsY18YkvoW1ojrN8="
+        },
+        {
+          "path": "standalone/prose.ts",
+          "target": null,
+          "integrity": "sha256-ZrfxFBDdR3sB6gPIWYjtOXt1xE5O6QuCjZ9Bk9Gf2S0="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/prose.ts"],
+        "tags": ["fp-prose"]
+      },
+      "standalone": "standalone/prose.ts"
+    },
+    {
+      "name": "radio",
+      "type": "component",
+      "description": "fp-radio, fp-radio-group",
+      "files": [
+        {
+          "path": "files/components/radio.ts",
+          "target": "$components/radio.ts",
+          "integrity": "sha256-DLXFeO/crg2ufY1a5LbF6silOsx6xr9PRzGDBnihj3s="
+        },
+        {
+          "path": "files/components/choice.css",
+          "target": "$components/choice.css",
+          "integrity": "sha256-QXBTya6ixIh2FHRGbqFcGpwuiUE+rdvHNu1VQLkAqKA="
+        },
+        {
+          "path": "files/components/radio-group.css",
+          "target": "$components/radio-group.css",
+          "integrity": "sha256-cUB1oRpDUshkARiFsjp8AkLcRZvdsM5E7tAr6kPuBuQ="
+        },
+        {
+          "path": "standalone/radio.ts",
+          "target": null,
+          "integrity": "sha256-xzkbhdxGPPAalkqB6rYwhkX6rQYFHa44hypa6qve/tc="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/radio.ts"],
+        "tags": ["fp-radio", "fp-radio-group"]
+      },
+      "standalone": "standalone/radio.ts"
+    },
+    {
+      "name": "sankey-chart",
+      "type": "component",
+      "description": "fp-sankey-chart",
+      "files": [
+        {
+          "path": "files/components/sankey-chart.ts",
+          "target": "$components/sankey-chart.ts",
+          "integrity": "sha256-MM4DZHEXD+EYwhmy/gM4T4wOH85Wl3cVA6djgYzkL/4="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/sankey-chart.css",
+          "target": "$components/sankey-chart.css",
+          "integrity": "sha256-gsbC4uitnDETEKhPFaIQygIxI8SJ+eaGDxFljoI9aPU="
+        },
+        {
+          "path": "standalone/sankey-chart.ts",
+          "target": null,
+          "integrity": "sha256-9+r5J462RIqe60Tia1/P7b/E6dUSOSv1zbj098gJOWo="
+        }
+      ],
+      "registryDependencies": ["amount", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/sankey-chart.ts"],
+        "tags": ["fp-sankey-chart"]
+      },
+      "standalone": "standalone/sankey-chart.ts"
+    },
+    {
+      "name": "scatter-chart",
+      "type": "component",
+      "description": "fp-scatter-chart",
+      "files": [
+        {
+          "path": "files/components/scatter-chart.ts",
+          "target": "$components/scatter-chart.ts",
+          "integrity": "sha256-p8cPrbzyzfXgEuPioe4eVQyj2Nnl3TJHBKIBxKMaD3U="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/scatter-chart.css",
+          "target": "$components/scatter-chart.css",
+          "integrity": "sha256-19EQzD/aAiXFyRHrTgW2E/lMf//RbSbwAsvxtQF1reg="
+        },
+        {
+          "path": "standalone/scatter-chart.ts",
+          "target": null,
+          "integrity": "sha256-Y2vQABBk1g+Bci4Cda1JThHixb0j5ey2mN8HWZ4mXbA="
+        }
+      ],
+      "registryDependencies": ["option", "runtime", "select", "toggle-group"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/scatter-chart.ts"],
+        "tags": ["fp-scatter-chart"]
+      },
+      "standalone": "standalone/scatter-chart.ts"
+    },
+    {
+      "name": "search-box",
+      "type": "component",
+      "description": "fp-search-box",
+      "files": [
+        {
+          "path": "files/components/search-box.ts",
+          "target": "$components/search-box.ts",
+          "integrity": "sha256-ocm+8jFMJ4MTZPL0xl1guo6OsZuezQGEmRjHWm1THLk="
+        },
+        {
+          "path": "files/components/input.css",
+          "target": "$components/input.css",
+          "integrity": "sha256-uz+a1NWdLp3zSIbHYYrdBlzTBbLgCurHhJlDUVg58Is="
+        },
+        {
+          "path": "standalone/search-box.ts",
+          "target": null,
+          "integrity": "sha256-O7PjIXfAQowMebpFAyrUdBe1BrnZte9jE/tEY8edq/w="
+        }
+      ],
+      "registryDependencies": ["icon", "input", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/search-box.ts"],
+        "tags": ["fp-search-box"]
+      },
+      "standalone": "standalone/search-box.ts"
+    },
+    {
+      "name": "select",
+      "type": "component",
+      "description": "fp-select",
+      "files": [
+        {
+          "path": "files/components/select.ts",
+          "target": "$components/select.ts",
+          "integrity": "sha256-1zxzYqSTiJv0ybUoVm4HVojBvoJQEOjKQF0s47A07fc="
+        },
+        {
+          "path": "standalone/select.ts",
+          "target": null,
+          "integrity": "sha256-s/v/warYyrbltYzujKB0WRChZ+/0z1R0fqjsn1oTv78="
+        }
+      ],
+      "registryDependencies": ["icon", "option", "runtime", "tooltip"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/select.ts"],
+        "tags": ["fp-select"]
+      },
+      "standalone": "standalone/select.ts"
+    },
+    {
+      "name": "sensitive-input",
+      "type": "component",
+      "description": "fp-sensitive-input",
+      "files": [
+        {
+          "path": "files/components/sensitive-input.ts",
+          "target": "$components/sensitive-input.ts",
+          "integrity": "sha256-yxy/oe4/PMwizxqYIvKpPNUIfJwogn1rqAQ+FJcWatY="
+        },
+        {
+          "path": "files/components/input.css",
+          "target": "$components/input.css",
+          "integrity": "sha256-uz+a1NWdLp3zSIbHYYrdBlzTBbLgCurHhJlDUVg58Is="
+        },
+        {
+          "path": "files/components/sensitive-input.css",
+          "target": "$components/sensitive-input.css",
+          "integrity": "sha256-cr1jdQiSshD1jKGQTmVVd20XvchAKkSUWFsDeTZJt+Q="
+        },
+        {
+          "path": "standalone/sensitive-input.ts",
+          "target": null,
+          "integrity": "sha256-2nz/VHBmufNbVwtFaH6mBygpMgYzD4ZhQTCkMwMON7U="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "tooltip"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/sensitive-input.ts"],
+        "tags": ["fp-sensitive-input"]
+      },
+      "standalone": "standalone/sensitive-input.ts"
+    },
+    {
+      "name": "share-ring-chart",
+      "type": "component",
+      "description": "fp-share-ring-chart",
+      "files": [
+        {
+          "path": "files/components/share-ring-chart.ts",
+          "target": "$components/share-ring-chart.ts",
+          "integrity": "sha256-Ehun3TnAGaSu4xE1T17TjVcYGPA5pJAU7z2VhySghnc="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/share-ring-chart.css",
+          "target": "$components/share-ring-chart.css",
+          "integrity": "sha256-h5V4sCNrCgbPKvRybLisExCVqCfJGlv1vLSemH7J054="
+        },
+        {
+          "path": "standalone/share-ring-chart.ts",
+          "target": null,
+          "integrity": "sha256-w4txK6rYLTOXGiZHh4cgQHS+ROV2I1dAyjdG6jYrXSo="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/share-ring-chart.ts"],
+        "tags": ["fp-share-ring-chart"]
+      },
+      "standalone": "standalone/share-ring-chart.ts"
+    },
+    {
+      "name": "sidebar",
+      "type": "component",
+      "description": "fp-sidebar, fp-sidebar-item",
+      "files": [
+        {
+          "path": "files/components/sidebar.ts",
+          "target": "$components/sidebar.ts",
+          "integrity": "sha256-lJPaRVG+bR6U53+r2vSw10VtGZcIuEPPI8iMyCa88BM="
+        },
+        {
+          "path": "files/components/sidebar.css",
+          "target": "$components/sidebar.css",
+          "integrity": "sha256-CFajiwN/ZP9iLF9Rf49YItZDiH5mtQqsbGXFA7vg/SQ="
+        },
+        {
+          "path": "standalone/sidebar.ts",
+          "target": null,
+          "integrity": "sha256-ePom6wM3YLypKfqLh/LaA614EMJURYFl29itMz8KNsQ="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [
+        "--fp-sidebar-item-current",
+        "--fp-sidebar-item-disabled",
+        "--fp-sidebar-item-fg",
+        "--fp-sidebar-item-halo",
+        "--fp-sidebar-item-hover",
+        "--fp-sidebar-item-strong"
+      ],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/sidebar.ts"],
+        "tags": ["fp-sidebar", "fp-sidebar-item"]
+      },
+      "standalone": "standalone/sidebar.ts"
+    },
+    {
+      "name": "skeleton",
+      "type": "component",
+      "description": "fp-skeleton",
+      "files": [
+        {
+          "path": "files/components/skeleton.ts",
+          "target": "$components/skeleton.ts",
+          "integrity": "sha256-ce3D0v8hjZ4Cp8enMUFJvg1WLLKUuAnKhZG4IOq9XE0="
+        },
+        {
+          "path": "files/components/skeleton.css",
+          "target": "$components/skeleton.css",
+          "integrity": "sha256-m1JUePEsdaTJB3jvaaro6Hfcp8rdbFY5HiVGPIcNTs8="
+        },
+        {
+          "path": "standalone/skeleton.ts",
+          "target": null,
+          "integrity": "sha256-jAXQV32OjIEZ7Nq9bsw4nlEut1Ggl57jVQ3BC79U1ro="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/skeleton.ts"],
+        "tags": ["fp-skeleton"]
+      },
+      "standalone": "standalone/skeleton.ts"
+    },
+    {
+      "name": "slider",
+      "type": "component",
+      "description": "fp-slider",
+      "files": [
+        {
+          "path": "files/components/slider.ts",
+          "target": "$components/slider.ts",
+          "integrity": "sha256-Gm1EqLECwFNiL5g7ScNJEUbRGyc9fYBnkTnDBAIYXGQ="
+        },
+        {
+          "path": "files/components/slider.css",
+          "target": "$components/slider.css",
+          "integrity": "sha256-NxzAysjuPkWhJ/tipDbvgN05BqfX57X38+rdUCdrwGc="
+        },
+        {
+          "path": "standalone/slider.ts",
+          "target": null,
+          "integrity": "sha256-61Rc7HHQoOlbuJNtxP/WS9HHULQUyEPAtX+chBU8hWU="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/slider.ts"],
+        "tags": ["fp-slider"]
+      },
+      "standalone": "standalone/slider.ts"
+    },
+    {
+      "name": "sparkline-chart",
+      "type": "component",
+      "description": "fp-sparkline-chart",
+      "files": [
+        {
+          "path": "files/components/sparkline-chart.ts",
+          "target": "$components/sparkline-chart.ts",
+          "integrity": "sha256-s5pFfjdXg68ZhhYI0iGMxucUMTA3O4BW3Ctec95CyiQ="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/sparkline-chart.css",
+          "target": "$components/sparkline-chart.css",
+          "integrity": "sha256-JhgeyWRb2qvo7Zn9wBmIdBXYlxcze+vJDwURJmk1lDw="
+        },
+        {
+          "path": "standalone/sparkline-chart.ts",
+          "target": null,
+          "integrity": "sha256-Bp2Jg6Cv5J9Cc/ZBl8PQYIQzssHzgKxpjf4JEba/FoM="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/sparkline-chart.ts"],
+        "tags": ["fp-sparkline-chart"]
+      },
+      "standalone": "standalone/sparkline-chart.ts"
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "description": "fp-spinner",
+      "files": [
+        {
+          "path": "files/components/spinner.ts",
+          "target": "$components/spinner.ts",
+          "integrity": "sha256-gC12g0lNyAo2j1ep+OW1W3QjRpOtr8Cn/UepsFiCjeY="
+        },
+        {
+          "path": "files/components/spinner.css",
+          "target": "$components/spinner.css",
+          "integrity": "sha256-P0bIWLs6vth8CmhO3j3/O6JtHGLMwb+Y/JMxDmGJD/M="
+        },
+        {
+          "path": "standalone/spinner.ts",
+          "target": null,
+          "integrity": "sha256-5laPEDUcNQaI0vMHHG2lyP1mEWW8n81YPUcPVzhBP5U="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/spinner.ts"],
+        "tags": ["fp-spinner"]
+      },
+      "standalone": "standalone/spinner.ts"
+    },
+    {
+      "name": "stat-tile",
+      "type": "component",
+      "description": "fp-stat-tile",
+      "files": [
+        {
+          "path": "files/components/stat-tile.ts",
+          "target": "$components/stat-tile.ts",
+          "integrity": "sha256-Aw+PPk+bFgqveD3arbP6/Mhf8ZXoceur51turerZXNw="
+        },
+        {
+          "path": "files/components/stat-tile.css",
+          "target": "$components/stat-tile.css",
+          "integrity": "sha256-wpbwUUfYeILeiB90jj/7xTAllhH3FC0n7A6JsERE8/U="
+        },
+        {
+          "path": "standalone/stat-tile.ts",
+          "target": null,
+          "integrity": "sha256-YXiDYB2juIsGzZBCJ7wgioMzv5sDpTe6rmWTxl9XdrE="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/stat-tile.ts"],
+        "tags": ["fp-stat-tile"]
+      },
+      "standalone": "standalone/stat-tile.ts"
+    },
+    {
+      "name": "surface",
+      "type": "component",
+      "description": "fp-surface",
+      "files": [
+        {
+          "path": "files/components/surface.ts",
+          "target": "$components/surface.ts",
+          "integrity": "sha256-bgtXs1r1e2BejlKOzsu4xlSJmqySsuTairW+67qp5Aw="
+        },
+        {
+          "path": "files/components/surface.css",
+          "target": "$components/surface.css",
+          "integrity": "sha256-/WpmEWp7CLOLJPxDs2544yBECZCgx12sW495znEkyKI="
+        },
+        {
+          "path": "standalone/surface.ts",
+          "target": null,
+          "integrity": "sha256-8igs7IGaHaxi1WljRRd8gKFV7TLyjlESYtGFw3djHKQ="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/surface.ts"],
+        "tags": ["fp-surface"]
+      },
+      "standalone": "standalone/surface.ts"
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "description": "fp-switch",
+      "files": [
+        {
+          "path": "files/components/switch.ts",
+          "target": "$components/switch.ts",
+          "integrity": "sha256-9ZgHN9F+j/SdhorTMBa7mzUiknWfbbUb1nkt8X21AoA="
+        },
+        {
+          "path": "files/components/choice.css",
+          "target": "$components/choice.css",
+          "integrity": "sha256-QXBTya6ixIh2FHRGbqFcGpwuiUE+rdvHNu1VQLkAqKA="
+        },
+        {
+          "path": "standalone/switch.ts",
+          "target": null,
+          "integrity": "sha256-LKR8/EJaJVYan1iJAhjz+kuw7P1Abkn+mmQN4fz1A58="
+        }
+      ],
+      "registryDependencies": ["checkbox", "runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/switch.ts"],
+        "tags": ["fp-switch"]
+      },
+      "standalone": "standalone/switch.ts"
+    },
+    {
+      "name": "table",
+      "type": "component",
+      "description": "fp-table, fp-table-head-cell, fp-table-row",
+      "files": [
+        {
+          "path": "files/components/table.ts",
+          "target": "$components/table.ts",
+          "integrity": "sha256-JMfOiLCZwTUX+HtT3VzpGHTduJLWCBGW8e/iRmIkl34="
+        },
+        {
+          "path": "files/components/table.css",
+          "target": "$components/table.css",
+          "integrity": "sha256-4jc7x9O+kdrEuXwAvCltTLysKb2XLjsgkDH4zgtYekA="
+        },
+        {
+          "path": "standalone/table.ts",
+          "target": null,
+          "integrity": "sha256-sFv2bT8J1BjrXoq01BwOIMnY6xfa90e58hspYFjaRzQ="
+        }
+      ],
+      "registryDependencies": ["button", "icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/table.ts"],
+        "tags": ["fp-table", "fp-table-head-cell", "fp-table-row"]
+      },
+      "standalone": "standalone/table.ts"
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "description": "fp-tab, fp-tabs",
+      "files": [
+        {
+          "path": "files/components/tabs.ts",
+          "target": "$components/tabs.ts",
+          "integrity": "sha256-VtrFl9Y1xwghQ+Zcvnb6wDLVW7SE8l9MMD9chU3IMbk="
+        },
+        {
+          "path": "files/components/tabs.css",
+          "target": "$components/tabs.css",
+          "integrity": "sha256-ZFlU4pd9iDXqObDihtPYK34Eg7itkG2IKCVjLpH5uso="
+        },
+        {
+          "path": "standalone/tabs.ts",
+          "target": null,
+          "integrity": "sha256-rK/syvRnIbN9Wr5gVXJca67CQMJhGKBb2hOju3Jx83E="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [
+        "--fp-tab-count",
+        "--fp-tab-fg",
+        "--fp-tab-halo",
+        "--fp-tab-hover",
+        "--fp-tab-selected",
+        "--fp-tab-selected-fg"
+      ],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/tabs.ts"],
+        "tags": ["fp-tab", "fp-tabs"]
+      },
+      "standalone": "standalone/tabs.ts"
+    },
+    {
+      "name": "text",
+      "type": "component",
+      "description": "fp-text",
+      "files": [
+        {
+          "path": "files/components/text.ts",
+          "target": "$components/text.ts",
+          "integrity": "sha256-D//l2r+0/5dyUO49dSlve/qSfG0zyu63zMAilkg5PUk="
+        },
+        {
+          "path": "files/components/text.css",
+          "target": "$components/text.css",
+          "integrity": "sha256-tAYzIb1nte/cKOrpsrVBkg0tSoaEqxSABpq6t/ftiqw="
+        },
+        {
+          "path": "standalone/text.ts",
+          "target": null,
+          "integrity": "sha256-Adx+5NvuMa2NAk9rY2vxkcxyYgHDw0OrWpKfQhqJDa0="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/text.ts"],
+        "tags": ["fp-text"]
+      },
+      "standalone": "standalone/text.ts"
+    },
+    {
+      "name": "textarea",
+      "type": "component",
+      "description": "fp-textarea",
+      "files": [
+        {
+          "path": "files/components/textarea.ts",
+          "target": "$components/textarea.ts",
+          "integrity": "sha256-R3PFz9B4Pb4t2J8f/4ZsWH8w/NFxp/ZW18byU5iRdUE="
+        },
+        {
+          "path": "files/components/input.css",
+          "target": "$components/input.css",
+          "integrity": "sha256-uz+a1NWdLp3zSIbHYYrdBlzTBbLgCurHhJlDUVg58Is="
+        },
+        {
+          "path": "files/components/textarea.css",
+          "target": "$components/textarea.css",
+          "integrity": "sha256-2C9TpuIwJg+iwpxaHrmRzEYRObtmn/PNf0JR3c9wS2w="
+        },
+        {
+          "path": "standalone/textarea.ts",
+          "target": null,
+          "integrity": "sha256-WhLf51ASmw+qd4zTBJXSqTAVU+DDmUPIR6MeOBeSwpA="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "tooltip"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/textarea.ts"],
+        "tags": ["fp-textarea"]
+      },
+      "standalone": "standalone/textarea.ts"
+    },
+    {
+      "name": "thumbnail",
+      "type": "component",
+      "description": "fp-thumbnail",
+      "files": [
+        {
+          "path": "files/components/thumbnail.ts",
+          "target": "$components/thumbnail.ts",
+          "integrity": "sha256-M+VP88v+3gwb2HsdpVzasc57SAhdbxT2r7DJK/qei1A="
+        },
+        {
+          "path": "files/components/thumbnail.css",
+          "target": "$components/thumbnail.css",
+          "integrity": "sha256-J+ResE4qVmDjPoEiHLDIJY0W7zLBWvNeQ8hjvmDODNA="
+        },
+        {
+          "path": "standalone/thumbnail.ts",
+          "target": null,
+          "integrity": "sha256-xgs/jTcoWOF1QyTWlq7FZPrCFw94sa8xnE9M/HBQC98="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/thumbnail.ts"],
+        "tags": ["fp-thumbnail"]
+      },
+      "standalone": "standalone/thumbnail.ts"
+    },
+    {
+      "name": "time-input",
+      "type": "component",
+      "description": "fp-time-input",
+      "files": [
+        {
+          "path": "files/components/time-input.ts",
+          "target": "$components/time-input.ts",
+          "integrity": "sha256-XvhYShP4JsY+akvMFHg1yiOBfFfLZgCQQNdBm49MWj8="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "files/components/time-input.css",
+          "target": "$components/time-input.css",
+          "integrity": "sha256-O4SrR+7jZpDwNgLLkp+1LrTgLXdtYScxKVtgbjIPzks="
+        },
+        {
+          "path": "standalone/time-input.ts",
+          "target": null,
+          "integrity": "sha256-zMEZ1TA1Ef9RYOAZQpLW2sofcnKDQVsLxznONVhNMv8="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/time-input.ts"],
+        "tags": ["fp-time-input"]
+      },
+      "standalone": "standalone/time-input.ts"
+    },
+    {
+      "name": "time-series-chart",
+      "type": "component",
+      "description": "fp-time-series-chart",
+      "files": [
+        {
+          "path": "files/components/time-series-chart.ts",
+          "target": "$components/time-series-chart.ts",
+          "integrity": "sha256-1cQ4YmCBlnmtYzAmpDG+qhTVnJ89aRiMc24UzirMwi8="
+        },
+        {
+          "path": "files/components/time-series-chart.css",
+          "target": "$components/time-series-chart.css",
+          "integrity": "sha256-gyuSQnG2vyEJq1DlJFwFFy5xThztuGS+6zXm55aahkQ="
+        },
+        {
+          "path": "standalone/time-series-chart.ts",
+          "target": null,
+          "integrity": "sha256-DHrmUAeY67wrqRagZInlk/zdJqBsMunsmAFzXmjgtTA="
+        }
+      ],
+      "registryDependencies": ["runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/time-series-chart.ts"],
+        "tags": ["fp-time-series-chart"]
+      },
+      "standalone": "standalone/time-series-chart.ts"
+    },
+    {
+      "name": "timer",
+      "type": "component",
+      "description": "fp-timer",
+      "files": [
+        {
+          "path": "files/components/timer.ts",
+          "target": "$components/timer.ts",
+          "integrity": "sha256-UFk0CwfSYre3YJmgf2z5qlSnioUcSXI3Z+KVw1Pb5iM="
+        },
+        {
+          "path": "files/components/timer.css",
+          "target": "$components/timer.css",
+          "integrity": "sha256-70BvG/rxVzAOVkBmK2S+Tf/4mA+FoAZB9/mRARzP3pk="
+        },
+        {
+          "path": "standalone/timer.ts",
+          "target": null,
+          "integrity": "sha256-cmyiiIBXbDwEQ1uIa2OHhky9NS0PmfrxMETwpAtiXEo="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/timer.ts"],
+        "tags": ["fp-timer"]
+      },
+      "standalone": "standalone/timer.ts"
+    },
+    {
+      "name": "timestamp",
+      "type": "component",
+      "description": "fp-timestamp",
+      "files": [
+        {
+          "path": "files/components/timestamp.ts",
+          "target": "$components/timestamp.ts",
+          "integrity": "sha256-1uwe/2EGAjCwaLBHBszQ8K4bLJgrv/8mFc+bF4rxBoc="
+        },
+        {
+          "path": "files/components/timestamp.css",
+          "target": "$components/timestamp.css",
+          "integrity": "sha256-cN7HOnsr184YectYszgRUQDYm4Pbt84r92xo29Zin2Y="
+        },
+        {
+          "path": "standalone/timestamp.ts",
+          "target": null,
+          "integrity": "sha256-JPZ0IpnOe1FW6LC0+rJlQrQDm3/pr9E6PrZ+EHys8z8="
+        }
+      ],
+      "registryDependencies": ["runtime", "tooltip"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/timestamp.ts"],
+        "tags": ["fp-timestamp"]
+      },
+      "standalone": "standalone/timestamp.ts"
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "description": "fp-toast",
+      "files": [
+        {
+          "path": "files/components/toast.ts",
+          "target": "$components/toast.ts",
+          "integrity": "sha256-xB0Kvbakt74V54dmKYm6QJFOf7wTHBb8RCWyqWg/pTA="
+        },
+        {
+          "path": "files/components/toast.css",
+          "target": "$components/toast.css",
+          "integrity": "sha256-r6etliOqP75Kj+98c0DeJsziBb0wntuA313bGbDStoU="
+        },
+        {
+          "path": "standalone/toast.ts",
+          "target": null,
+          "integrity": "sha256-PlfYaTwZMApen+bW76M3f7qYn5twB8VGoi5gsYSWlTU="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime", "spinner"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/toast.ts"],
+        "tags": ["fp-toast"]
+      },
+      "standalone": "standalone/toast.ts"
+    },
+    {
+      "name": "toggle-group",
+      "type": "component",
+      "description": "fp-toggle-button, fp-toggle-group",
+      "files": [
+        {
+          "path": "files/components/toggle-group.ts",
+          "target": "$components/toggle-group.ts",
+          "integrity": "sha256-oRa8ERB+RaG4rhAIH9a4aJQkBOUmSrHDhTzEnibl/IQ="
+        },
+        {
+          "path": "files/components/toggle-group.css",
+          "target": "$components/toggle-group.css",
+          "integrity": "sha256-KjHAB3XRZazJixayhj8HOIt0+4htmyisNUq7P4xz+Dw="
+        },
+        {
+          "path": "standalone/toggle-group.ts",
+          "target": null,
+          "integrity": "sha256-hBxj0FG7qQO7l8jRdfS16cZLG1HefxRxE5RxH1qRFp8="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/toggle-group.ts"],
+        "tags": ["fp-toggle-button", "fp-toggle-group"]
+      },
+      "standalone": "standalone/toggle-group.ts"
+    },
+    {
+      "name": "tokenizer",
+      "type": "component",
+      "description": "fp-token, fp-tokenizer",
+      "files": [
+        {
+          "path": "files/components/tokenizer.ts",
+          "target": "$components/tokenizer.ts",
+          "integrity": "sha256-wvvTuSJSjV2G2vfFJa8fX9hjOsV42QB0OBlPexwlsxM="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "files/components/tokenizer.css",
+          "target": "$components/tokenizer.css",
+          "integrity": "sha256-y/jgM+elBBqstNkbiX0ueprvorGQApjxsXIBQfrUmg8="
+        },
+        {
+          "path": "standalone/tokenizer.ts",
+          "target": null,
+          "integrity": "sha256-3fptV9va3oCwM9R543UqXhPSezru50Lx8E0mxUNl4wU="
+        }
+      ],
+      "registryDependencies": ["icon", "option", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/tokenizer.ts"],
+        "tags": ["fp-token", "fp-tokenizer"]
+      },
+      "standalone": "standalone/tokenizer.ts"
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "description": "fp-tooltip",
+      "files": [
+        {
+          "path": "files/components/tooltip.ts",
+          "target": "$components/tooltip.ts",
+          "integrity": "sha256-16AQQd1NUyXH0+ZTQglBCPv2ZZoV42XdUKPpv2spIuk="
+        },
+        {
+          "path": "standalone/tooltip.ts",
+          "target": null,
+          "integrity": "sha256-YGe2dxV6ED4/r5e0Q5vVRxsk9ET7AEaeX+gpZgmx/rs="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": { "@elenajs/core": "1.0.1" },
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/tooltip.ts"],
+        "tags": ["fp-tooltip"]
+      },
+      "standalone": "standalone/tooltip.ts"
+    },
+    {
+      "name": "transfer-list",
+      "type": "component",
+      "description": "fp-transfer-list",
+      "files": [
+        {
+          "path": "files/components/transfer-list.ts",
+          "target": "$components/transfer-list.ts",
+          "integrity": "sha256-NzxJDIRxwNOr6HauBuor9VeKhOjRhF/4GrFamBD9HJ0="
+        },
+        {
+          "path": "files/components/field-shell.css",
+          "target": "$components/field-shell.css",
+          "integrity": "sha256-m26uEF9h7A0kRoGJUZvN+RXdrufwJg0dPoej3dt51PU="
+        },
+        {
+          "path": "files/components/transfer-list.css",
+          "target": "$components/transfer-list.css",
+          "integrity": "sha256-L0u3biweRtCRMCx6jMTSRyxPsUMC5Br8mAn3iaxUz4g="
+        },
+        {
+          "path": "standalone/transfer-list.ts",
+          "target": null,
+          "integrity": "sha256-ffwfGTraUuAkAW9e19iSBgBUTqKnS6YkiK16yI3iXdw="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/transfer-list.ts"],
+        "tags": ["fp-transfer-list"]
+      },
+      "standalone": "standalone/transfer-list.ts"
+    },
+    {
+      "name": "tree-list",
+      "type": "component",
+      "description": "fp-tree-item, fp-tree-list",
+      "files": [
+        {
+          "path": "files/components/tree-list.ts",
+          "target": "$components/tree-list.ts",
+          "integrity": "sha256-eXDxSK8NIittpEcn3LKDMuYpEhex26H5ObO5Knewv7o="
+        },
+        {
+          "path": "files/components/tree-list.css",
+          "target": "$components/tree-list.css",
+          "integrity": "sha256-VlP0BrHA3N1jaWwP8XplArd+1fOatCFvnNnBJFN9dPM="
+        },
+        {
+          "path": "standalone/tree-list.ts",
+          "target": null,
+          "integrity": "sha256-Qg89Eyvt1ySNGDttIHWgDyTowJz4i9v3lXKKAPycd2k="
+        }
+      ],
+      "registryDependencies": ["icon", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/tree-list.ts"],
+        "tags": ["fp-tree-item", "fp-tree-list"]
+      },
+      "standalone": "standalone/tree-list.ts"
+    },
+    {
+      "name": "treemap-chart",
+      "type": "component",
+      "description": "fp-treemap-chart",
+      "files": [
+        {
+          "path": "files/components/treemap-chart.ts",
+          "target": "$components/treemap-chart.ts",
+          "integrity": "sha256-LeUOmngVtEkwQSiFFT+i33hRqbLniFzAUZ9RdmmGcCM="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/treemap-chart.css",
+          "target": "$components/treemap-chart.css",
+          "integrity": "sha256-phnULsx0WeeJ+EO7m5Qj9Sd2bIyUCpHom+XH+cRcZ8M="
+        },
+        {
+          "path": "standalone/treemap-chart.ts",
+          "target": null,
+          "integrity": "sha256-TcjO/e3e609S8SXeUNUK/nZzllhazzNbuaMiLZpmXwY="
+        }
+      ],
+      "registryDependencies": ["amount", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/treemap-chart.ts"],
+        "tags": ["fp-treemap-chart"]
+      },
+      "standalone": "standalone/treemap-chart.ts"
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "component",
+      "description": "fp-waterfall-chart",
+      "files": [
+        {
+          "path": "files/components/waterfall-chart.ts",
+          "target": "$components/waterfall-chart.ts",
+          "integrity": "sha256-cIuL+3i4lJ7sbB1zGPdenT46bqcT25wThT51Pc9joYE="
+        },
+        {
+          "path": "files/components/chart-shell.css",
+          "target": "$components/chart-shell.css",
+          "integrity": "sha256-7hvaTCZd9S0xVpUHu5YYthTX3biqWPRqJAv3aFGKVWs="
+        },
+        {
+          "path": "files/components/waterfall-chart.css",
+          "target": "$components/waterfall-chart.css",
+          "integrity": "sha256-UrY6g/zu9imtbkmQzTfrejmnzpBTVbWrMkwNMjydBYs="
+        },
+        {
+          "path": "standalone/waterfall-chart.ts",
+          "target": null,
+          "integrity": "sha256-2JDoYo7zE45zxE2x2C/JZ9auzvNmwmtT+QN+p11aYcE="
+        }
+      ],
+      "registryDependencies": ["amount", "icon-button", "popover", "runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/waterfall-chart.ts"],
+        "tags": ["fp-waterfall-chart"]
+      },
+      "standalone": "standalone/waterfall-chart.ts"
+    },
+    {
+      "name": "zts",
+      "type": "component",
+      "description": "fp-zts",
+      "files": [
+        {
+          "path": "files/components/zts.ts",
+          "target": "$components/zts.ts",
+          "integrity": "sha256-KCoo4hUKbKtQFow2oabzHbFTXPCrF80+Sgy4+QKqY1c="
+        },
+        {
+          "path": "files/components/zts.css",
+          "target": "$components/zts.css",
+          "integrity": "sha256-2dr9JhbvlIPJ6BoVqGUx6WCvKNiw/Dtr3PBILaUjhRc="
+        },
+        {
+          "path": "standalone/zts.ts",
+          "target": null,
+          "integrity": "sha256-7npaq/GkjNvNcj/x5QJlFpqtkCXdqqN2xim5vsZWUgw="
+        }
+      ],
+      "registryDependencies": ["runtime", "zts-art"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/zts.ts"],
+        "tags": ["fp-zts"]
+      },
+      "standalone": "standalone/zts.ts"
+    },
+    {
+      "name": "zts-art",
+      "type": "component",
+      "description": "zts-art",
+      "files": [
+        {
+          "path": "files/components/zts-art.ts",
+          "target": "$components/zts-art.ts",
+          "integrity": "sha256-Ub/dkJ8eBitRn9D0nsaSCIVkvrHLbnuvxRqTfcFVQQk="
+        },
+        {
+          "path": "standalone/zts-art.ts",
+          "target": null,
+          "integrity": "sha256-Ub/dkJ8eBitRn9D0nsaSCIVkvrHLbnuvxRqTfcFVQQk="
+        }
+      ],
+      "registryDependencies": ["runtime"],
+      "npmDependencies": {},
+      "css": ["files/styles/plasma.css"],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/components.json",
+        "modules": ["src/components/zts-art.ts"],
+        "tags": []
+      },
+      "standalone": "standalone/zts-art.ts"
+    },
+    {
+      "name": "icon",
+      "type": "iconography",
+      "description": "fp-icon — inline SVG icon element; import icon/all.ts for the whole Phosphor-derived and Zenon set (see NOTICE)",
+      "files": [
+        {
+          "path": "files/icon/fp-icon.ts",
+          "target": "$components/icon/fp-icon.ts",
+          "integrity": "sha256-YqM4Gso+mvdtPU0lEt2u+PMJLbFCwIkTwz69rA2e9TA="
+        },
+        {
+          "path": "files/icon/all.ts",
+          "target": "$components/icon/all.ts",
+          "integrity": "sha256-xvNYzjVGu9CkUwUoN/S2Mtw1a/5bfRQcfG+o9MSyJpo="
+        },
+        {
+          "path": "files/icon/registry.ts",
+          "target": "$components/icon/registry.ts",
+          "integrity": "sha256-96mozr5klF480J1gl6WB1IqIN201JcXF9vbXt2bZSKg="
+        },
+        {
+          "path": "files/icon/icons/arrow-counter-clockwise.ts",
+          "target": "$components/icon/icons/arrow-counter-clockwise.ts",
+          "integrity": "sha256-odr8wfn6+v6aSPVZuqAMB5kh+rUECZC0yLBlKNd6Ozg="
+        },
+        {
+          "path": "files/icon/icons/arrow-down.ts",
+          "target": "$components/icon/icons/arrow-down.ts",
+          "integrity": "sha256-Mx4l45txnvIkJHbc9AvliVEvKRq+xn7MQ9PIuEKzC20="
+        },
+        {
+          "path": "files/icon/icons/arrow-up.ts",
+          "target": "$components/icon/icons/arrow-up.ts",
+          "integrity": "sha256-UCR4Cq5E925VabVkpufHjqqzT/f3e0aPiSlephGmfk0="
+        },
+        {
+          "path": "files/icon/icons/arrows-out.ts",
+          "target": "$components/icon/icons/arrows-out.ts",
+          "integrity": "sha256-ZyADeojVNrX7dZOYYSvjO07tO0cvkMNqcF6R9/S+7WM="
+        },
+        {
+          "path": "files/icon/icons/bell.ts",
+          "target": "$components/icon/icons/bell.ts",
+          "integrity": "sha256-6puHrH6IlPI4qHjgvdkBjSFEBlkycRpRTmmqNxSXK6I="
+        },
+        {
+          "path": "files/icon/icons/calendar-blank.ts",
+          "target": "$components/icon/icons/calendar-blank.ts",
+          "integrity": "sha256-jyoaCBjcVHEQ1pyLaK84eTMQ7lxOZ7KHbdq76YCJiwM="
+        },
+        {
+          "path": "files/icon/icons/caret-down.ts",
+          "target": "$components/icon/icons/caret-down.ts",
+          "integrity": "sha256-HJPZExmMPwaf1eKWKjfYTX5FfLzucuau4i3TrtO6Cr4="
+        },
+        {
+          "path": "files/icon/icons/caret-left.ts",
+          "target": "$components/icon/icons/caret-left.ts",
+          "integrity": "sha256-3SOHNjJSs8RYkUcwXpfSPuGZqTgIhuLg3zVal4ErPdE="
+        },
+        {
+          "path": "files/icon/icons/caret-right.ts",
+          "target": "$components/icon/icons/caret-right.ts",
+          "integrity": "sha256-J8+GdoNc6t3N3scS/RlghsdHx0Y+VMzAv740RjitBPU="
+        },
+        {
+          "path": "files/icon/icons/caret-up.ts",
+          "target": "$components/icon/icons/caret-up.ts",
+          "integrity": "sha256-VL5X40LxyMZN/Yd7kdSa4JIlD0wW0y4kseWKWONwVPo="
+        },
+        {
+          "path": "files/icon/icons/chat-circle.ts",
+          "target": "$components/icon/icons/chat-circle.ts",
+          "integrity": "sha256-t5ui6IJIjjjxH7IS5mil+bpmMNgrP8bk3NwcyDK9oFU="
+        },
+        {
+          "path": "files/icon/icons/check-circle.ts",
+          "target": "$components/icon/icons/check-circle.ts",
+          "integrity": "sha256-qE9mxPx3FPVcwIPozxwztRgHpsGtEo5ug+lxMdILyLk="
+        },
+        {
+          "path": "files/icon/icons/check.ts",
+          "target": "$components/icon/icons/check.ts",
+          "integrity": "sha256-vaEFARy1BBGy/XiCxyfC/AbNEz5rmrwoQpgb9ZrvK4c="
+        },
+        {
+          "path": "files/icon/icons/clock.ts",
+          "target": "$components/icon/icons/clock.ts",
+          "integrity": "sha256-O3Dq2N2O0crE8zUIAtqBia2a/dg5HO2+Q6tv22h6C8A="
+        },
+        {
+          "path": "files/icon/icons/code.ts",
+          "target": "$components/icon/icons/code.ts",
+          "integrity": "sha256-3yAQcaDROXx/KSpzXgJ5UKBTO8ORx9LLHR7AecF5vDQ="
+        },
+        {
+          "path": "files/icon/icons/copy.ts",
+          "target": "$components/icon/icons/copy.ts",
+          "integrity": "sha256-DMN07gweSc6DR0HFzgP9DrOR1juWxscr2FCCQ8O1do0="
+        },
+        {
+          "path": "files/icon/icons/cube.ts",
+          "target": "$components/icon/icons/cube.ts",
+          "integrity": "sha256-OkGUvfAxbQVvQkTtIkXT0bzAFVx06dL+9Npdq4sEKmU="
+        },
+        {
+          "path": "files/icon/icons/dots-three-vertical.ts",
+          "target": "$components/icon/icons/dots-three-vertical.ts",
+          "integrity": "sha256-L97dYZYTSRZvI6dHPz1dfes1uvaQhKD4rZt8SIxb+xI="
+        },
+        {
+          "path": "files/icon/icons/eye-slash.ts",
+          "target": "$components/icon/icons/eye-slash.ts",
+          "integrity": "sha256-4+y1cUMA9r/wOtISgFI+Zd9W05bj175Y2S+Q1ghqBwc="
+        },
+        {
+          "path": "files/icon/icons/eye.ts",
+          "target": "$components/icon/icons/eye.ts",
+          "integrity": "sha256-HcS+lGuJHaugZerWox3T/UNgDATcpExeWtlIstA9O78="
+        },
+        {
+          "path": "files/icon/icons/file.ts",
+          "target": "$components/icon/icons/file.ts",
+          "integrity": "sha256-XTSnCaYWVEBJhE/H2LaKyUYYly0Ld0Vr254qjeYhzHc="
+        },
+        {
+          "path": "files/icon/icons/fluid-plasma.ts",
+          "target": "$components/icon/icons/fluid-plasma.ts",
+          "integrity": "sha256-+k8wAZS5NXbTw/JBXyGnnOfhu+BlHGMFC0MoUhgfqYE="
+        },
+        {
+          "path": "files/icon/icons/folder.ts",
+          "target": "$components/icon/icons/folder.ts",
+          "integrity": "sha256-qkR1seB/Qw83aE5Jft/+lCLrXZHyozT3O8GeFGczUGM="
+        },
+        {
+          "path": "files/icon/icons/fp-article.ts",
+          "target": "$components/icon/icons/fp-article.ts",
+          "integrity": "sha256-PSjWizFQuDuyeTrYUoRmHEm7QII2rxntwcxESRSOGN4="
+        },
+        {
+          "path": "files/icon/icons/fp-bar-chart.ts",
+          "target": "$components/icon/icons/fp-bar-chart.ts",
+          "integrity": "sha256-Uo96BLCTsLsshXWSFp81S2Pni/+C4vRnZ1cQK6nA1mM="
+        },
+        {
+          "path": "files/icon/icons/fp-bell.ts",
+          "target": "$components/icon/icons/fp-bell.ts",
+          "integrity": "sha256-KShu48IMiRigDeQEqhhwWOVWrvTyVYR/C0C26p+UmUs="
+        },
+        {
+          "path": "files/icon/icons/fp-calendar.ts",
+          "target": "$components/icon/icons/fp-calendar.ts",
+          "integrity": "sha256-mDrYccJrV2SNcAq6gIqNaUYvcm4zIN76Quenwu7awWc="
+        },
+        {
+          "path": "files/icon/icons/fp-checkbox.ts",
+          "target": "$components/icon/icons/fp-checkbox.ts",
+          "integrity": "sha256-No3CB/tDg32toWRlHS77puib4iv2QzZmCCzezcL4JKQ="
+        },
+        {
+          "path": "files/icon/icons/fp-compass.ts",
+          "target": "$components/icon/icons/fp-compass.ts",
+          "integrity": "sha256-S9GViWZ3QfI/ONstlRn2fyqld3PqqJe4+HX6405G4+o="
+        },
+        {
+          "path": "files/icon/icons/fp-cube.ts",
+          "target": "$components/icon/icons/fp-cube.ts",
+          "integrity": "sha256-vNOsptBYoRppaPzAP+EZ3ERLhOQTQD1FaMsfb8WK86E="
+        },
+        {
+          "path": "files/icon/icons/fp-cursor-click.ts",
+          "target": "$components/icon/icons/fp-cursor-click.ts",
+          "integrity": "sha256-pNOkZQhPGbrFINqCcDuWnsDFw+DD1Ng+OrVgRzxVcjk="
+        },
+        {
+          "path": "files/icon/icons/fp-database.ts",
+          "target": "$components/icon/icons/fp-database.ts",
+          "integrity": "sha256-z6NQ61MlY4Gv7QrwDi3BG+RVRXZ1XjA5/FmfgqZUAGw="
+        },
+        {
+          "path": "files/icon/icons/fp-layers.ts",
+          "target": "$components/icon/icons/fp-layers.ts",
+          "integrity": "sha256-7OuwPQesg/sVv9sTMf9Cpc04zi7R2H1KwNDMgXEDHk0="
+        },
+        {
+          "path": "files/icon/icons/fp-page-layout.ts",
+          "target": "$components/icon/icons/fp-page-layout.ts",
+          "integrity": "sha256-EaKq7L1E7N82sKpUL2oeYNSANKAAJOhZU9I7KFsvDr4="
+        },
+        {
+          "path": "files/icon/icons/fp-shapes.ts",
+          "target": "$components/icon/icons/fp-shapes.ts",
+          "integrity": "sha256-HRysHu2vvdXqXRS2aKXD3l2AF0jGy2uxRxNDiOg/Sdo="
+        },
+        {
+          "path": "files/icon/icons/fp-swatches.ts",
+          "target": "$components/icon/icons/fp-swatches.ts",
+          "integrity": "sha256-MptQ8VojnXTjL1Bb9bsQK2cz91/2NlUtni58qyAYkK0="
+        },
+        {
+          "path": "files/icon/icons/fp-text-field.ts",
+          "target": "$components/icon/icons/fp-text-field.ts",
+          "integrity": "sha256-uyRc9AZLhNYKkmIwNRldI2MKXDKIGCezB6PyXdofZnw="
+        },
+        {
+          "path": "files/icon/icons/fp-windows.ts",
+          "target": "$components/icon/icons/fp-windows.ts",
+          "integrity": "sha256-5v2N9gRPse+6kGGx/muqmAwya2da247d0Emt1XohlUk="
+        },
+        {
+          "path": "files/icon/icons/funnel.ts",
+          "target": "$components/icon/icons/funnel.ts",
+          "integrity": "sha256-Cg8tk4qCoC3Xxy9nHlkM5B9KiII0VZOA7UHQL8cHu6g="
+        },
+        {
+          "path": "files/icon/icons/grid-four.ts",
+          "target": "$components/icon/icons/grid-four.ts",
+          "integrity": "sha256-9M/Rtn5BD4knAI1G3aa3a4fO2swmySsW2eLNigCnOdM="
+        },
+        {
+          "path": "files/icon/icons/image.ts",
+          "target": "$components/icon/icons/image.ts",
+          "integrity": "sha256-SfRyUX1ZirF7JX/Vc4rCLQalJdFLOjhoPnKDSG6R0mI="
+        },
+        {
+          "path": "files/icon/icons/info.ts",
+          "target": "$components/icon/icons/info.ts",
+          "integrity": "sha256-5Ty28kq6nKwmHNyaBaKyGCTFTtDUCGRVIcuVWPkmFD4="
+        },
+        {
+          "path": "files/icon/icons/key.ts",
+          "target": "$components/icon/icons/key.ts",
+          "integrity": "sha256-NcFJHX4sU6nnJrDDLfJB64zTiz0YsQKCTDy/8UnDIJk="
+        },
+        {
+          "path": "files/icon/icons/lightning.ts",
+          "target": "$components/icon/icons/lightning.ts",
+          "integrity": "sha256-r6YwahTXZGZH8jnGWkCIdMrupyhkd8Ch8M4i3IkESvs="
+        },
+        {
+          "path": "files/icon/icons/link.ts",
+          "target": "$components/icon/icons/link.ts",
+          "integrity": "sha256-C+mMWs1BQjZiMLzP0HoWjizM2N7IVKT1TxVyz8iJJ2s="
+        },
+        {
+          "path": "files/icon/icons/list.ts",
+          "target": "$components/icon/icons/list.ts",
+          "integrity": "sha256-sIyIi7i7757dVk2henZJC5cHT1rhdBKbNtobOJBQiq4="
+        },
+        {
+          "path": "files/icon/icons/magnifying-glass-minus.ts",
+          "target": "$components/icon/icons/magnifying-glass-minus.ts",
+          "integrity": "sha256-AWa4tsMTaj2sm0155G8D7DCbAW8ZkvR8WwJvpwvGK64="
+        },
+        {
+          "path": "files/icon/icons/magnifying-glass-plus.ts",
+          "target": "$components/icon/icons/magnifying-glass-plus.ts",
+          "integrity": "sha256-IhPLaGvlZIwP0/ihE/jyk8ABO7//oxoxHx9wBCuVR90="
+        },
+        {
+          "path": "files/icon/icons/magnifying-glass.ts",
+          "target": "$components/icon/icons/magnifying-glass.ts",
+          "integrity": "sha256-zrvXtgbzP84iIMg8hBHAxjtSEfKSwt7eQbA2gysA/+A="
+        },
+        {
+          "path": "files/icon/icons/microphone.ts",
+          "target": "$components/icon/icons/microphone.ts",
+          "integrity": "sha256-+6QcDMmeQ0Tim2iUZ+jRIbJL/v8b4KllhEkcyU0Mur8="
+        },
+        {
+          "path": "files/icon/icons/minus.ts",
+          "target": "$components/icon/icons/minus.ts",
+          "integrity": "sha256-ARuOUDT06I+f+MRDGM0gV1YjxxVB58xuEDXFZkPE33o="
+        },
+        {
+          "path": "files/icon/icons/moon.ts",
+          "target": "$components/icon/icons/moon.ts",
+          "integrity": "sha256-AsTrPLXDLjKBvOvtzayiDNEapcRwq4wPn6TnC8CI+j0="
+        },
+        {
+          "path": "files/icon/icons/paper-plane-tilt.ts",
+          "target": "$components/icon/icons/paper-plane-tilt.ts",
+          "integrity": "sha256-iVzvq4SitDZuAt6V4OrpeYaaRrC0Hlxs39eTuiNySqY="
+        },
+        {
+          "path": "files/icon/icons/paperclip.ts",
+          "target": "$components/icon/icons/paperclip.ts",
+          "integrity": "sha256-RGwMYe709cI9T/Ru9OnTdNXLm/i43cdD/tmnMuRhJo8="
+        },
+        {
+          "path": "files/icon/icons/pause.ts",
+          "target": "$components/icon/icons/pause.ts",
+          "integrity": "sha256-1XcvfaWeFaf9fSKv8jYxD5EZ8Jm/vGLRNRU3oNYamVc="
+        },
+        {
+          "path": "files/icon/icons/pencil-simple.ts",
+          "target": "$components/icon/icons/pencil-simple.ts",
+          "integrity": "sha256-LRRp1YWTtC2Yvzclux1lvJYhDKP/TK7iVh+PQct+vHg="
+        },
+        {
+          "path": "files/icon/icons/plus.ts",
+          "target": "$components/icon/icons/plus.ts",
+          "integrity": "sha256-yx2yrUgPzKzI8emrg+xISmENV5uMJ9secmUra4rue7I="
+        },
+        {
+          "path": "files/icon/icons/question.ts",
+          "target": "$components/icon/icons/question.ts",
+          "integrity": "sha256-tVvVFo0VhcbEE+fQmf7Qa69VS++WtFrFlofRfsBlJWc="
+        },
+        {
+          "path": "files/icon/icons/rocket-launch.ts",
+          "target": "$components/icon/icons/rocket-launch.ts",
+          "integrity": "sha256-T7T5/bWK9Tjshrzh81TWK9h0wnJLxgtDvXgP82ocyNg="
+        },
+        {
+          "path": "files/icon/icons/shield-check.ts",
+          "target": "$components/icon/icons/shield-check.ts",
+          "integrity": "sha256-rRCcLNVs4871EC4WmYXXVdv1sD5PDASRfHeznFU4X+U="
+        },
+        {
+          "path": "files/icon/icons/sidebar-simple.ts",
+          "target": "$components/icon/icons/sidebar-simple.ts",
+          "integrity": "sha256-SY4/Z20CUlYxMM1C6l2HRbGV4LevwM179ROT94Zyv+8="
+        },
+        {
+          "path": "files/icon/icons/speaker-high.ts",
+          "target": "$components/icon/icons/speaker-high.ts",
+          "integrity": "sha256-f+Sd88Y8IaQ99pfddHyTqFu3mKcJICRP9BcSWXccALk="
+        },
+        {
+          "path": "files/icon/icons/speaker-slash.ts",
+          "target": "$components/icon/icons/speaker-slash.ts",
+          "integrity": "sha256-N2I6OWpNsz19swoTfzz6FnQQLUB+bYVAjVy0uYw/P5s="
+        },
+        {
+          "path": "files/icon/icons/star.ts",
+          "target": "$components/icon/icons/star.ts",
+          "integrity": "sha256-EnFnT6l44NIO3a2IpO0iCNhx3G8S33VrMopZNFBlaSg="
+        },
+        {
+          "path": "files/icon/icons/stop.ts",
+          "target": "$components/icon/icons/stop.ts",
+          "integrity": "sha256-XuaBTeFnr9+a7XgHtfbfmFkh1+07HnbQupZNwWAeJy0="
+        },
+        {
+          "path": "files/icon/icons/sun.ts",
+          "target": "$components/icon/icons/sun.ts",
+          "integrity": "sha256-nl8dghwuNZ2Z7tLsHxirHWaqnT31haEZQJh3NibLz1c="
+        },
+        {
+          "path": "files/icon/icons/upload-simple.ts",
+          "target": "$components/icon/icons/upload-simple.ts",
+          "integrity": "sha256-sz5uLezNrzrrDsQcXh5AvhgsL44/aIRI4+uXUR1pZQ0="
+        },
+        {
+          "path": "files/icon/icons/user.ts",
+          "target": "$components/icon/icons/user.ts",
+          "integrity": "sha256-asOdG5U/zAwqEVwNT6FX5ADMfbekId3V1zidS/vIaY8="
+        },
+        {
+          "path": "files/icon/icons/warning-circle.ts",
+          "target": "$components/icon/icons/warning-circle.ts",
+          "integrity": "sha256-Ho0skfNOvzj2e4w/ieSVb6ZRF++gJxRAAbwI9PmmLAI="
+        },
+        {
+          "path": "files/icon/icons/warning.ts",
+          "target": "$components/icon/icons/warning.ts",
+          "integrity": "sha256-S+wMMQBLf3Wg8GnG6a/BAUG1Y8MgjNoTSv6+YDpH9gY="
+        },
+        {
+          "path": "files/icon/icons/x-circle.ts",
+          "target": "$components/icon/icons/x-circle.ts",
+          "integrity": "sha256-GOdzpzBa513ha3kk6p0hWk0Uixi3nwnFMOrzMC2ukwg="
+        },
+        {
+          "path": "files/icon/icons/x.ts",
+          "target": "$components/icon/icons/x.ts",
+          "integrity": "sha256-nfwrHp0EdKqfpL9doe1IKio2jskf60BrrsHOZuIhM60="
+        },
+        {
+          "path": "files/icon/icons/zenon-accelerator-z.ts",
+          "target": "$components/icon/icons/zenon-accelerator-z.ts",
+          "integrity": "sha256-LlIS/leDy45RED1aVSYO1BZ/ObFhtCd+2rZOWvAMkos="
+        },
+        {
+          "path": "files/icon/icons/zenon-account-chain.ts",
+          "target": "$components/icon/icons/zenon-account-chain.ts",
+          "integrity": "sha256-891gIzdZ8wyIHFES3dkrOJXhPclK5MfuZb8Z2dDv4i0="
+        },
+        {
+          "path": "files/icon/icons/zenon-account-identicon.ts",
+          "target": "$components/icon/icons/zenon-account-identicon.ts",
+          "integrity": "sha256-WM3kh+F7+6Dqe9D1wwzFVHQVDBMKNS73QGk3LYapFdc="
+        },
+        {
+          "path": "files/icon/icons/zenon-account.ts",
+          "target": "$components/icon/icons/zenon-account.ts",
+          "integrity": "sha256-0XeRtCiOuaVq7062yV1Ane4wGPO3/hygpVeKufVSVDE="
+        },
+        {
+          "path": "files/icon/icons/zenon-bridge.ts",
+          "target": "$components/icon/icons/zenon-bridge.ts",
+          "integrity": "sha256-GEDDR6IPxKfNX0wVI+pgZNWArmFicW2pVMrWYA4Dp3U="
+        },
+        {
+          "path": "files/icon/icons/zenon-chat.ts",
+          "target": "$components/icon/icons/zenon-chat.ts",
+          "integrity": "sha256-EkBdX4Zrgzh+47qS0q7xkmjao3fbbHzWSftufGouRjs="
+        },
+        {
+          "path": "files/icon/icons/zenon-copy.ts",
+          "target": "$components/icon/icons/zenon-copy.ts",
+          "integrity": "sha256-aTWxgathbZa2blCyDPCf8W75YWw/Q7HCFutwiGsdGf8="
+        },
+        {
+          "path": "files/icon/icons/zenon-epoch.ts",
+          "target": "$components/icon/icons/zenon-epoch.ts",
+          "integrity": "sha256-eqjI9xdBrRjpwcTQW3eIo5Y3juUS+gwVDtGGONBlM1A="
+        },
+        {
+          "path": "files/icon/icons/zenon-explore.ts",
+          "target": "$components/icon/icons/zenon-explore.ts",
+          "integrity": "sha256-ahBQyfz7X3tSelAMXuFG+nvgOUtH1gFP7Dzk0Hapj8s="
+        },
+        {
+          "path": "files/icon/icons/zenon-fused-qsr.ts",
+          "target": "$components/icon/icons/zenon-fused-qsr.ts",
+          "integrity": "sha256-L6/qPRAoxiWwmkNKfvQbAlUICqv6E3icC35lFGPa3FA="
+        },
+        {
+          "path": "files/icon/icons/zenon-htlc.ts",
+          "target": "$components/icon/icons/zenon-htlc.ts",
+          "integrity": "sha256-Pk6wz6+DCIILuNeICCrgO0kbsg5uRMg5CGFhfqHDq14="
+        },
+        {
+          "path": "files/icon/icons/zenon-liquidity.ts",
+          "target": "$components/icon/icons/zenon-liquidity.ts",
+          "integrity": "sha256-Xc4yhQRRmQ80Ez5Z6Ya2f0cPTAbRgvjtOIJKH2laYOg="
+        },
+        {
+          "path": "files/icon/icons/zenon-momentum-time.ts",
+          "target": "$components/icon/icons/zenon-momentum-time.ts",
+          "integrity": "sha256-lIFHYkIRDcpxGI5AfJFcZlP6t+y9tVWJsdah4EYmzwE="
+        },
+        {
+          "path": "files/icon/icons/zenon-momentum.ts",
+          "target": "$components/icon/icons/zenon-momentum.ts",
+          "integrity": "sha256-MQo2Yf+euFtPvzdKQ3jz8uG48etDvjIQLZNWT/1l+SY="
+        },
+        {
+          "path": "files/icon/icons/zenon-new-token.ts",
+          "target": "$components/icon/icons/zenon-new-token.ts",
+          "integrity": "sha256-/9xYHkStBFPrQPxRts34kntfaw8LlifkbZkR8REEjsM="
+        },
+        {
+          "path": "files/icon/icons/zenon-nodes.ts",
+          "target": "$components/icon/icons/zenon-nodes.ts",
+          "integrity": "sha256-eWgEEFBinAXM34TSzMebD78GlmVUVYdWrDoG/9FAZGE="
+        },
+        {
+          "path": "files/icon/icons/zenon-overview.ts",
+          "target": "$components/icon/icons/zenon-overview.ts",
+          "integrity": "sha256-P+23jVCxATUEvT1xeX5zbrRW91kTnhnSZdAjTSPf7Sc="
+        },
+        {
+          "path": "files/icon/icons/zenon-pillar.ts",
+          "target": "$components/icon/icons/zenon-pillar.ts",
+          "integrity": "sha256-wNwhfSb09OwWqjAlmXLFdGR6J6sI4WVvFO5k0pSGNBo="
+        },
+        {
+          "path": "files/icon/icons/zenon-plasma.ts",
+          "target": "$components/icon/icons/zenon-plasma.ts",
+          "integrity": "sha256-9OgQZ9iB5E5rZjItZHJmLkfQU60XJufMYHgY6NbmHiI="
+        },
+        {
+          "path": "files/icon/icons/zenon-qsr.ts",
+          "target": "$components/icon/icons/zenon-qsr.ts",
+          "integrity": "sha256-B5SYQjsqms3dUWYqs5F0qyVm6V5pCJQUztwEsKHZpDE="
+        },
+        {
+          "path": "files/icon/icons/zenon-sentinel.ts",
+          "target": "$components/icon/icons/zenon-sentinel.ts",
+          "integrity": "sha256-MVQdYIyZex9+xxq1I/bveiqiOluoW5q2IkIhhQN5dYk="
+        },
+        {
+          "path": "files/icon/icons/zenon-sentry.ts",
+          "target": "$components/icon/icons/zenon-sentry.ts",
+          "integrity": "sha256-T9twBpKKgBsrzyz4FuZ0/6MIhZ674Qii9xVJvFwDnOk="
+        },
+        {
+          "path": "files/icon/icons/zenon-settings.ts",
+          "target": "$components/icon/icons/zenon-settings.ts",
+          "integrity": "sha256-kUc3qJjXfdmcuVCpkEV+43p5h6luz2FnmYQfBGdD/Hc="
+        },
+        {
+          "path": "files/icon/icons/zenon-sidebar-collapse.ts",
+          "target": "$components/icon/icons/zenon-sidebar-collapse.ts",
+          "integrity": "sha256-+VWG/GW+BWaD5UfTcw7mCCx3GWF/wXERJFTO7wxgF9c="
+        },
+        {
+          "path": "files/icon/icons/zenon-spork.ts",
+          "target": "$components/icon/icons/zenon-spork.ts",
+          "integrity": "sha256-VsF+kQaOYx982wzxRlgizY/SgZAh0GU4PLHrlw2cMEQ="
+        },
+        {
+          "path": "files/icon/icons/zenon-stake.ts",
+          "target": "$components/icon/icons/zenon-stake.ts",
+          "integrity": "sha256-lbNs0ITSn/5qBp6sM0E0rMGT+I0xHbUA5QSQzLrq65Q="
+        },
+        {
+          "path": "files/icon/icons/zenon-staked-znn.ts",
+          "target": "$components/icon/icons/zenon-staked-znn.ts",
+          "integrity": "sha256-6zDgazYCGIQz7Fq/H6QK3oVP4HBpsfCV6H5kETROnFM="
+        },
+        {
+          "path": "files/icon/icons/zenon-swap.ts",
+          "target": "$components/icon/icons/zenon-swap.ts",
+          "integrity": "sha256-noZIevj+vCfNKSf7XWLH5Rvs9GEJD5gU38kORlQoql4="
+        },
+        {
+          "path": "files/icon/icons/zenon-syrius.ts",
+          "target": "$components/icon/icons/zenon-syrius.ts",
+          "integrity": "sha256-3USk2rKFB0IUeXz9QQDwYnr9ZnaibsxbL6JTjioKu1g="
+        },
+        {
+          "path": "files/icon/icons/zenon-tokens.ts",
+          "target": "$components/icon/icons/zenon-tokens.ts",
+          "integrity": "sha256-Rj6NOs+nTX46OllSeSS6R/gBoW0TQVJdoMnuGU+XnoI="
+        },
+        {
+          "path": "files/icon/icons/zenon-transaction.ts",
+          "target": "$components/icon/icons/zenon-transaction.ts",
+          "integrity": "sha256-s9AVPh/HqgF4woMw6h/VjHatfzqVO60LtsJ0KF7rEns="
+        },
+        {
+          "path": "files/icon/icons/zenon-znn.ts",
+          "target": "$components/icon/icons/zenon-znn.ts",
+          "integrity": "sha256-uokENAOpI8icZ5Qjn3SFH2/VN19wqmVsahxl7rKfdjY="
+        },
+        {
+          "path": "files/icon/icons/zenon-zts.ts",
+          "target": "$components/icon/icons/zenon-zts.ts",
+          "integrity": "sha256-mpgPdgcn9Eac6ELxdGpv8hubFesxd5cUR2iA5Tlpv/M="
+        },
+        {
+          "path": "files/icon/color/index.ts",
+          "target": "$components/icon/color/index.ts",
+          "integrity": "sha256-Qu1ksSXu68xlMe452IszpMPpdXGlEuMWeH7p0B55x1k="
+        },
+        {
+          "path": "files/icon/NOTICE",
+          "target": "$components/icon/NOTICE",
+          "integrity": "sha256-xXXg4+jmFmhSNv1DuTAZp+wLNDXVUkhMLzkIAhWxQ+w="
+        },
+        {
+          "path": "standalone/icon.ts",
+          "target": null,
+          "integrity": "sha256-IFSV8wMwbM00naoeS0qlCcDBF8ZQfi5FNNlIAtb7yh4="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": {
+        "manifest": "manifests/icons.json",
+        "modules": ["src/fp-icon.ts"],
+        "tags": ["fp-icon"]
+      },
+      "standalone": "standalone/icon.ts"
+    },
+    {
+      "name": "brand",
+      "type": "iconography",
+      "description": "Zenon brand marks (logomarks and wordmarks) with the brandSvg helper",
+      "files": [
+        {
+          "path": "files/brand/index.ts",
+          "target": "$components/brand/index.ts",
+          "integrity": "sha256-Rtzg36BCwWJe80eDZU/Szhuduvs4t2QyQmL0kY8YRDU="
+        },
+        {
+          "path": "files/brand/network-of-momentum-wordmark.ts",
+          "target": "$components/brand/network-of-momentum-wordmark.ts",
+          "integrity": "sha256-pIBsO+qDWWEBEH66yZNqsGU99yaWV72ZrIMGoihT7II="
+        },
+        {
+          "path": "files/brand/nom-wordmark.ts",
+          "target": "$components/brand/nom-wordmark.ts",
+          "integrity": "sha256-vnzN5KJtxnQGWAE+Ay22zceymi7SLCin+rtYxh/A+nI="
+        },
+        {
+          "path": "files/brand/qsr-logomark.ts",
+          "target": "$components/brand/qsr-logomark.ts",
+          "integrity": "sha256-vB7B8PFtoqdjn/phyk8xUgv76kTe1MU6Bf4DRyTK97g="
+        },
+        {
+          "path": "files/brand/svg.ts",
+          "target": "$components/brand/svg.ts",
+          "integrity": "sha256-Wr54+aNrVQvDMWjPMDqtyyhRbRP0eSUjMmRlt78HsJ0="
+        },
+        {
+          "path": "files/brand/zenon-logomark.ts",
+          "target": "$components/brand/zenon-logomark.ts",
+          "integrity": "sha256-2GrFWfX6Y3+759KgIsPlCBvzfLT1dJDbY6RdEiwgyVo="
+        },
+        {
+          "path": "files/brand/zenon-wordmark.ts",
+          "target": "$components/brand/zenon-wordmark.ts",
+          "integrity": "sha256-8O/hcmnyMFlaHWd2+SaEfXF/g6MWqCvIfwG8iS7ApXk="
+        }
+      ],
+      "registryDependencies": [],
+      "npmDependencies": {},
+      "css": [],
+      "tokens": [],
+      "cem": null,
+      "standalone": null
+    }
+  ]
+}

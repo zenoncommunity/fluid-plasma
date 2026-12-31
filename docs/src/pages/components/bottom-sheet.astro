@@ -1,0 +1,124 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Openers from "../../components/Openers.astro";
+
+const details = `  <fp-key-value-list>
+    <fp-key-value-row><span slot="key">Amount</span><span>${tokenAmount("120")}</span></fp-key-value-row>
+    <fp-key-value-row><span slot="key">From</span><span>z1qzal6…xp4s</span></fp-key-value-row>
+    <fp-key-value-row><span slot="key">To</span><span>z1qpq8d…m3ke</span></fp-key-value-row>
+  </fp-key-value-list>`;
+const sheet = (attributes: string, body = details) =>
+  `<fp-bottom-sheet ${attributes}>
+${body}
+</fp-bottom-sheet>`;
+const wallet = `  <fp-menu label="Wallet actions">
+    <fp-menu-item icon="copy">Copy address</fp-menu-item>
+    <fp-menu-item icon="pencil-simple">Rename</fp-menu-item>
+    <fp-menu-item icon="x" tone="danger">Remove</fp-menu-item>
+  </fp-menu>`;
+
+const anatomy: [string, string, string][] = [
+  ["Grip", "Resize", "Drags the sheet between heights. Hidden when inline."],
+  ["Heading", "Title", "Names the sheet. It also drags."],
+  ["Close", "Dismiss", "Hidden when inline."],
+  ["(default)", "Body", "The sheet content."],
+  ["slot=actions", "Buttons", "Pinned to the bottom."],
+];
+---
+
+<ComponentDoc
+  title="Bottom sheet"
+  lede="A sheet that rises from the bottom of a narrow screen."
+  hero={sheet(`inline snap="auto" heading="Wallet 1"`, wallet)}
+  preview={`<fp-button data-open="playground-sheet">Open sheet</fp-button>
+${sheet(`id="playground-sheet" inline heading="Transaction" data-playground-target`)}`}
+  api={[{ tag: "fp-bottom-sheet", omit: ["text"], note: "Turn inline off to try open and snap." }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: sheet(`inline snap="auto" heading="Wallet 1"`, wallet),
+        text: "Offer a short list of choices within thumb reach.",
+      },
+      bad: {
+        html: sheet(
+          `inline snap="auto" heading="Terms"`,
+          "  <p>These terms cover your use of the wallet. You keep your own keys and phrase. Nobody can restore them for you. Transfers cannot be reversed. Fees are not refunded. Read each section before you continue.</p>",
+        ),
+        text: "Put long reading in a sheet.",
+      },
+    },
+    {
+      good: {
+        html: sheet(
+          `inline snap="auto" heading="Add a node"`,
+          `  <fp-input label="Address" placeholder="wss://node.example"></fp-input>
+  <fp-button slot="actions">Add node</fp-button>`,
+        ),
+        text: "Put the main button in the actions slot.",
+      },
+      bad: {
+        html: sheet(
+          `inline snap="auto" heading="Add a node"`,
+          `  <fp-button>Add node</fp-button>
+  <fp-input label="Address" placeholder="wss://node.example"></fp-input>`,
+        ),
+        text: "Put the button above the field it sends.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Bottom sheet</strong> on narrow screens for choices or details within reach of a
+      thumb. On wide screens, use <a href="/components/drawer">Drawer</a> or{" "}
+      <a href="/components/dialog">Dialog</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="heights">Resting heights</h3>
+  <p>Drag the grip or the title between heights, or flick down to dismiss.</p>
+  <Demo
+    html={`<fp-button variant="secondary" data-open="docs-sheet-peek">Open peek</fp-button>
+<fp-button variant="secondary" data-open="docs-sheet-half">Open half</fp-button>
+<fp-button variant="secondary" data-open="docs-sheet-full">Open full</fp-button>
+${sheet(`id="docs-sheet-peek" snap="peek" heading="Transaction"`)}
+${sheet(`id="docs-sheet-half" snap="half" heading="Transaction"`)}
+${sheet(`id="docs-sheet-full" snap="full" heading="Transaction"`)}`}
+  />
+
+  <h3 id="content">Actions and forms</h3>
+  <Demo
+    layout="stack"
+    html={`${sheet(`inline snap="auto" heading="Wallet 1"`, wallet)}
+<fp-bottom-sheet inline snap="auto" heading="Add a node">
+  <fp-input label="Name"></fp-input>
+  <fp-input label="Address" placeholder="wss://node.example"></fp-input>
+  <fp-button slot="actions">Add node</fp-button>
+</fp-bottom-sheet>`}
+  />
+  <Openers />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The sheet is a native dialog named by <code>heading</code>.
+      </li>
+      <li>Focus moves to the grip on open and returns to the opener on close.</li>
+      <li>
+        The grip is a button named Resize sheet. Enter switches height. The up arrow raises the
+        sheet. The down arrow lowers it, then closes it.
+      </li>
+      <li>Escape, the scrim, the close button and a swipe ask to close it.</li>
+      <li>With reduced motion it moves at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  [data-playground-stage] > [data-open]:has(+ [inline]) {
+    display: none;
+  }
+</style>

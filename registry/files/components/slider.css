@@ -1,0 +1,142 @@
+/**
+ * design/fluid-plasma.figcraft: "02.16 Slider". A 6px pill track with drop
+ * thumbs; layout from spikes/fluid-button/demo.css. The drops, halos and focus
+ * ring are drawn on the canvas.
+ */
+@scope (fp-slider) {
+  :scope {
+    display: grid;
+    gap: 0.625rem;
+    min-inline-size: 10rem;
+    padding-block-end: 1.75rem;
+    overflow-x: clip;
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-body);
+  }
+
+  [data-fp-part="head"] {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+  }
+
+  [data-fp-part="label"] {
+    color: var(--fp-text-muted);
+  }
+
+  [data-fp-part="output"] {
+    font-family: var(--fp-font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :scope[data-off] [data-fp-part="output"] {
+    color: var(--fp-text-inactive);
+  }
+
+  [data-fp-part="rail"] {
+    position: relative;
+    direction: ltr;
+    block-size: 1.5rem;
+    margin-inline: 0.875rem;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :scope[data-off] [data-fp-part="rail"] {
+    cursor: default;
+  }
+
+  [data-fp-part="track"],
+  [data-fp-part="fill"] {
+    position: absolute;
+    inset-block-start: 9px;
+    block-size: 6px;
+    border-radius: var(--fp-radius-pill);
+  }
+
+  [data-fp-part="track"] {
+    inset-inline: 0;
+    background: var(--fp-button-disabled);
+  }
+
+  [data-fp-part="fill"] {
+    background: var(--fp-accent-brand);
+  }
+
+  :scope[tone="quasar"] [data-fp-part="fill"] {
+    background: var(--fp-accent-secondary-brand);
+  }
+
+  :scope[data-off] [data-fp-part="fill"] {
+    background: var(--fp-text-inactive);
+  }
+
+  [data-fp-part="drops"] {
+    position: absolute;
+    inset-block-start: -14px;
+    inset-inline-start: -26px;
+    block-size: 52px;
+    pointer-events: none;
+  }
+
+  [role="slider"] {
+    position: absolute;
+    inset-block-start: -2px;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-inline-start: -0.875rem;
+    border-radius: var(--fp-radius-pill);
+    outline: 2px solid transparent;
+    touch-action: none;
+  }
+
+  [data-fp-part="bubble"] {
+    position: absolute;
+    inset-block-start: 2.125rem;
+    translate: -50% -4px;
+    min-inline-size: 2.75rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font: 500 var(--fp-ui-fsize-caption) / 1.45 var(--fp-font-mono);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--fp-motion-fast),
+      translate var(--fp-motion-fast);
+  }
+
+  [data-fp-part="bubble"][data-on] {
+    translate: -50% 0;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="bubble"] {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-slider) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="bubble"] {
+      transition:
+        opacity 160ms var(--fp-motion-ease-snap),
+        translate 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="output"] {
+      transition: color 120ms ease;
+    }
+  }
+}

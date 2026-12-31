@@ -1,0 +1,109 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Openers from "../../components/Openers.astro";
+
+const gallery = `  <figure><img src="/hal/running.jpg" alt="Hal Finney running a road race" /><figcaption>Running bitcoin</figcaption></figure>
+  <img src="/hal/math.jpg" alt="A young Hal Finney pointing at a written fraction" data-caption="Hal Finney, 1972" />`;
+const lightbox = (attributes: string, pictures = gallery) =>
+  `<fp-lightbox ${attributes}>
+${pictures}
+</fp-lightbox>`;
+
+const anatomy: [string, string, string][] = [
+  ["(default)", "Pictures", "Each child is an img, or a figure with an img and a figcaption."],
+  ["Previous and next", "Step", "Hidden at the ends and while zoomed."],
+  ["Zoom", "Magnify", "Switches between fitted and magnified."],
+  ["Caption", "Words", "Taken from data-caption or figcaption."],
+  ["Count", "Position", "Shown when there is more than one picture."],
+  ["Close", "Dismiss", "Hidden when inline."],
+];
+---
+
+<ComponentDoc
+  title="Lightbox"
+  lede="Pictures at full size over a dark backdrop."
+  hero={lightbox(`inline label="Node pictures"`)}
+  heroLayout="stack"
+  preview={`<fp-button data-open="playground-lightbox">View pictures</fp-button>
+${lightbox(`id="playground-lightbox" inline label="Node pictures" data-playground-target`)}`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-lightbox",
+      omit: ["text"],
+      options: { index: ["0", "1"] },
+      note: "Turn inline off to try open.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: lightbox(
+          `inline label="Captioned picture"`,
+          `  <img src="/hal/running.jpg" alt="Hal Finney running a road race" data-caption="Running bitcoin" />`,
+        ),
+        text: "Caption each picture and write its alt text.",
+      },
+      bad: {
+        html: lightbox(`inline label="Picture"`, `  <img src="/hal/running.jpg" alt="" />`),
+        text: "Show a picture with nothing to say what it is.",
+      },
+    },
+    {
+      good: {
+        html: lightbox(
+          `inline label="Short caption"`,
+          `  <img src="/hal/running.jpg" alt="Hal Finney running" data-caption="Running bitcoin" />`,
+        ),
+        text: "Keep the caption to one line.",
+      },
+      bad: {
+        html: lightbox(
+          `inline label="Long caption"`,
+          `  <img src="/hal/running.jpg" alt="Hal Finney running" data-caption="This is Hal Finney running a road race on a street in the afternoon, passing a house, two parked cars and a hedge while smiling at the camera." />`,
+        ),
+        text: "Write a paragraph under the picture.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Lightbox</strong> to look closely at pictures. For a small preview in a list, use{" "}
+      <a href="/components/thumbnail">Thumbnail</a>. For pictures that stay in the page, use{" "}
+      <a href="/components/carousel">Carousel</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="gallery">Gallery</h3>
+  <Demo
+    html={`<fp-button variant="secondary" icon="image" data-open="docs-lightbox">View pictures</fp-button>
+${lightbox(`id="docs-lightbox"`)}`}
+  />
+
+  <h3 id="inline">In the page</h3>
+  <Demo layout="stack" html={lightbox(`inline label="Node pictures"`)} />
+  <Openers />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The viewer is a native dialog named by <code>label</code>. Focus moves to the close button
+        on open and returns to the opener on close.
+      </li>
+      <li>
+        Arrow keys, Home and End move between pictures. <code>+</code> and <code>-</code> zoom, and
+        the arrows pan a zoomed picture.
+      </li>
+      <li>Escape closes it. The count is announced when the picture changes.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  [data-playground-stage] > [data-open]:has(+ [inline]) {
+    display: none;
+  }
+</style>

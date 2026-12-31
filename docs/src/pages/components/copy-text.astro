@@ -1,0 +1,86 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const address = "z1qzal6c5s9rjnnxd2z7dvdxpwrtkh6vp7xp4s";
+---
+
+<ComponentDoc
+  title="Copy text"
+  lede="Copies a value the reader should not retype."
+  hero={`<fp-copy-text type="field" value="${address}" display="z1qzal6…xp4s" label="Copy wallet address"></fp-copy-text>`}
+  preview={`<fp-copy-text data-playground-target>${address}</fp-copy-text>`}
+  api={[{ tag: "fp-copy-text" }]}
+  rules={[
+    {
+      good: {
+        html: `<fp-copy-text value="${address}" display="z1qzal6…xp4s"></fp-copy-text>`,
+        text: "Shorten a long value. The full value is still copied.",
+      },
+      bad: {
+        html: `<fp-copy-text value="${address}"></fp-copy-text>`,
+        text: "Spell out a long value in running text.",
+      },
+    },
+    {
+      good: {
+        html: `<span>Send rewards to</span><fp-copy-text value="${address}" display="z1qzal6…xp4s"></fp-copy-text>`,
+        text: "Use it for a value people paste somewhere else.",
+      },
+      bad: {
+        html: `<fp-copy-text value="Send rewards"></fp-copy-text><span>to your wallet</span>`,
+        text: "Use it for words the reader can simply read.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-copy-text type="masked" value="9f2c4b7a1e8d4c6fa3b5"></fp-copy-text>`,
+        text: "Mask a secret.",
+      },
+      bad: {
+        html: `<fp-copy-text type="field" value="9f2c4b7a1e8d4c6fa3b5"></fp-copy-text>`,
+        text: "Leave a secret on screen.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Copy text</strong> for addresses, hashes and keys. To copy from an action that
+      shows no value, use an <a href="/components/icon-button">Icon button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="types">Types</h3>
+  <p>
+    <code>inline</code> sits in running text. <code>field</code> is a field with its own button.
+    <code>masked</code> hides all but the last four characters.
+  </p>
+  <Demo
+    html={`<fp-copy-text value="${address}" display="z1qzal6…xp4s"></fp-copy-text>
+<fp-copy-text type="field" value="${address}" display="z1qzal6…xp4s"></fp-copy-text>
+<fp-copy-text type="masked" value="${address}"></fp-copy-text>`}
+  />
+
+  <h3 id="outcomes">Outcomes</h3>
+  <p>
+    The outcome clears after <code>duration</code>. Set <code>status</code> yourself when you cancel
+    <code>text-copy</code> and copy another way.
+  </p>
+  <Demo
+    html={`<fp-copy-text type="field" value="8f3a91c04e6a" status="copied" duration="600000"></fp-copy-text>
+<fp-copy-text type="field" value="8f3a91c04e6a" status="failed" duration="600000"></fp-copy-text>
+<fp-copy-text type="field" value="8f3a91c04e6a" disabled></fp-copy-text>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The control is a native button. <code>label</code> sets its name. Without it the name is
+        "Copy" followed by the text shown.
+      </li>
+      <li>The outcome is announced as a status.</li>
+      <li>A masked value is named by its last four characters only.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

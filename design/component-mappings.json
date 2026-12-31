@@ -1,0 +1,1585 @@
+{
+  "source": "design/fluid-plasma.figcraft",
+  "components": [
+    {
+      "tag": "fp-avatar",
+      "import": "@znn/fp/components/avatar.ts",
+      "figcraft": {
+        "nodeId": 28838,
+        "guid": "b1cb8c9f207205e05df8eb4d54943bec",
+        "name": "Avatar",
+        "type": "componentSet",
+        "board": "11.09 Avatar"
+      }
+    },
+    {
+      "tag": "fp-badge",
+      "import": "@znn/fp/components/badge.ts",
+      "figcraft": {
+        "nodeId": 28436,
+        "guid": "4d06972432408e9dd2582ca057cbc9dd",
+        "name": "Badge",
+        "type": "componentSet",
+        "board": "09.02 Badge"
+      }
+    },
+    {
+      "tag": "fp-button",
+      "import": "@znn/fp/components/button.ts",
+      "figcraft": {
+        "nodeId": 26880,
+        "guid": "2134f00d974138114e7816ad42a0ce40",
+        "name": "Button",
+        "type": "componentSet",
+        "board": "01.02 Button"
+      }
+    },
+    {
+      "tag": "fp-card",
+      "import": "@znn/fp/components/card.ts",
+      "figcraft": {
+        "nodeId": 29450,
+        "guid": "fd4c3c17202288136ce8ac3f27fd59ae",
+        "name": "Card",
+        "type": "componentSet",
+        "board": "10.02 Card"
+      }
+    },
+    {
+      "tag": "fp-checkbox",
+      "import": "@znn/fp/components/checkbox.ts",
+      "figcraft": {
+        "nodeId": 18226,
+        "guid": "6a275f2723f1b6588aa515c1e261420e",
+        "name": "Checkbox",
+        "type": "componentSet",
+        "board": "03.01 Checkbox"
+      }
+    },
+    {
+      "tag": "fp-code",
+      "import": "@znn/fp/components/code.ts",
+      "figcraft": {
+        "nodeId": 30161,
+        "guid": "8373660b53d9d14b9aa5d9eeef2bdae6",
+        "name": "Code",
+        "type": "componentSet",
+        "board": "11.05 Code"
+      }
+    },
+    {
+      "tag": "fp-divider",
+      "import": "@znn/fp/components/divider.ts",
+      "figcraft": {
+        "nodeId": 56037,
+        "guid": "0e79b3213aa6b171680ab1e87f551632",
+        "name": "Divider",
+        "type": "componentSet",
+        "board": "07.04 Divider"
+      }
+    },
+    {
+      "tag": "fp-field",
+      "import": "@znn/fp/components/field.ts",
+      "figcraft": null,
+      "composedIn": [
+        {
+          "nodeId": 12446,
+          "guid": "59493cb2edd7f4d7d16ac160569559c7",
+          "name": "Input",
+          "type": "componentSet",
+          "board": "02.01 Input"
+        },
+        {
+          "nodeId": 12829,
+          "guid": "fdbd774070ad59ea877d8d4338252572",
+          "name": "Textarea",
+          "type": "componentSet",
+          "board": "02.02 Textarea"
+        },
+        {
+          "nodeId": 16480,
+          "guid": "7944445a9def53de5cf1e4f156bf354c",
+          "name": "Select",
+          "type": "componentSet",
+          "board": "02.11 Select"
+        }
+      ],
+      "note": "No Field component set. The label, help and error layers sit inside these sets."
+    },
+    {
+      "tag": "fp-header",
+      "import": "@znn/fp/components/header.ts",
+      "figcraft": {
+        "nodeId": 32998,
+        "guid": "9a51d10f34b540684d7d029a259b7989",
+        "name": "Header desktop",
+        "type": "componentSet",
+        "board": "07.01 Header desktop"
+      },
+      "composedIn": [
+        {
+          "nodeId": 33297,
+          "guid": "05abebd563ebe1710140402c2c77d5bb",
+          "name": "Header mobile",
+          "type": "componentSet",
+          "board": "07.02 Header mobile"
+        }
+      ],
+      "note": "One element. Desktop from 07.01, narrow screens from 07.02."
+    },
+    {
+      "tag": "fp-icon-button",
+      "import": "@znn/fp/components/icon-button.ts",
+      "figcraft": {
+        "nodeId": 24745,
+        "guid": "97741009ef86d95db69d4fb01c5f605f",
+        "name": "Icon button",
+        "type": "componentSet",
+        "board": "01.04 Icon button"
+      }
+    },
+    {
+      "tag": "fp-input",
+      "import": "@znn/fp/components/input.ts",
+      "figcraft": {
+        "nodeId": 12446,
+        "guid": "59493cb2edd7f4d7d16ac160569559c7",
+        "name": "Input",
+        "type": "componentSet",
+        "board": "02.01 Input"
+      }
+    },
+    {
+      "tag": "fp-input-group",
+      "import": "@znn/fp/components/input-group.ts",
+      "figcraft": {
+        "nodeId": 14060,
+        "guid": "910d769696f570848d0d9d1a958ce2ef",
+        "name": "Input group",
+        "type": "componentSet",
+        "board": "02.07 Input group"
+      }
+    },
+    {
+      "tag": "fp-label",
+      "import": "@znn/fp/components/label.ts",
+      "figcraft": null,
+      "composedIn": [
+        {
+          "nodeId": 12446,
+          "guid": "59493cb2edd7f4d7d16ac160569559c7",
+          "name": "Input",
+          "type": "componentSet",
+          "board": "02.01 Input"
+        },
+        {
+          "nodeId": 12829,
+          "guid": "fdbd774070ad59ea877d8d4338252572",
+          "name": "Textarea",
+          "type": "componentSet",
+          "board": "02.02 Textarea"
+        },
+        {
+          "nodeId": 16480,
+          "guid": "7944445a9def53de5cf1e4f156bf354c",
+          "name": "Select",
+          "type": "componentSet",
+          "board": "02.11 Select"
+        }
+      ],
+      "note": "No Label component set. The `Label row` layer sits inside these sets."
+    },
+    {
+      "tag": "fp-option",
+      "import": "@znn/fp/components/option.ts",
+      "figcraft": null,
+      "composedIn": [
+        {
+          "nodeId": 14368,
+          "guid": "99b8dbec4c303f2ad270afc487515c60",
+          "name": "Menu item",
+          "type": "componentSet",
+          "board": "05.01 Menu item"
+        }
+      ],
+      "note": "No Option component set. The open Select variants compose `Menu item`."
+    },
+    {
+      "tag": "fp-outline",
+      "import": "@znn/fp/components/outline.ts",
+      "figcraft": {
+        "nodeId": 67687,
+        "guid": "7447cef50f49ec7bde8687971547a6f5",
+        "name": "Outline",
+        "type": "componentSet",
+        "board": "06.17 Outline"
+      }
+    },
+    {
+      "tag": "fp-page-title",
+      "import": "@znn/fp/components/page-title.ts",
+      "figcraft": {
+        "nodeId": 33688,
+        "guid": "c9e8d853b4a6df5a94f632bcfee92835",
+        "name": "Page title",
+        "type": "componentSet",
+        "board": "07.03 Page title"
+      }
+    },
+    {
+      "tag": "fp-prose",
+      "import": "@znn/fp/components/prose.ts",
+      "figcraft": {
+        "nodeId": 30824,
+        "guid": "95fa0bc78750f7f59c3cfb4302f98a32",
+        "name": "Prose",
+        "type": "component",
+        "board": "11.02 Prose"
+      }
+    },
+    {
+      "tag": "fp-radio",
+      "import": "@znn/fp/components/radio.ts",
+      "figcraft": {
+        "nodeId": 18402,
+        "guid": "250073769ae0d54c5a4b092a0ac50713",
+        "name": "Radio",
+        "type": "componentSet",
+        "board": "03.03 Radio"
+      }
+    },
+    {
+      "tag": "fp-radio-group",
+      "import": "@znn/fp/components/radio.ts",
+      "figcraft": {
+        "nodeId": 18818,
+        "guid": "2eca969123e7feb4f036b690036a6bd2",
+        "name": "Radio group",
+        "type": "componentSet",
+        "board": "03.04 Radio group"
+      }
+    },
+    {
+      "tag": "fp-search-box",
+      "import": "@znn/fp/components/search-box.ts",
+      "figcraft": {
+        "nodeId": 13166,
+        "guid": "bbff99342ac990bc4986eefbef662301",
+        "name": "Search box",
+        "type": "componentSet",
+        "board": "02.03 Search box"
+      }
+    },
+    {
+      "tag": "fp-select",
+      "import": "@znn/fp/components/select.ts",
+      "figcraft": {
+        "nodeId": 16480,
+        "guid": "7944445a9def53de5cf1e4f156bf354c",
+        "name": "Select",
+        "type": "componentSet",
+        "board": "02.11 Select"
+      }
+    },
+    {
+      "tag": "fp-sidebar",
+      "import": "@znn/fp/components/sidebar.ts",
+      "figcraft": {
+        "nodeId": 32368,
+        "guid": "69f93bbf59817679bb9b39bfa2f6f9c1",
+        "name": "Sidebar",
+        "type": "componentSet",
+        "board": "06.12 Sidebar"
+      }
+    },
+    {
+      "tag": "fp-sidebar-item",
+      "import": "@znn/fp/components/sidebar.ts",
+      "figcraft": {
+        "nodeId": 32220,
+        "guid": "e33df74ac1356855d081901f641b4c82",
+        "name": "Sidebar item",
+        "type": "componentSet",
+        "board": "06.11 Sidebar item"
+      }
+    },
+    {
+      "tag": "fp-spinner",
+      "import": "@znn/fp/components/spinner.ts",
+      "figcraft": {
+        "nodeId": 41022,
+        "guid": "cc7c11a31e50cffa23f594adea74fc1c",
+        "name": "Spinner",
+        "type": "componentSet",
+        "board": "09.03 Spinner"
+      }
+    },
+    {
+      "tag": "fp-surface",
+      "import": "@znn/fp/components/surface.ts",
+      "figcraft": {
+        "nodeId": 29674,
+        "guid": "13ae869b05a197ba7365a371f1ea784c",
+        "name": "Surface",
+        "type": "componentSet",
+        "board": "10.03 Surface"
+      }
+    },
+    {
+      "tag": "fp-switch",
+      "import": "@znn/fp/components/switch.ts",
+      "figcraft": {
+        "nodeId": 19256,
+        "guid": "3837cefacc02925bd39ac86f904f8151",
+        "name": "Switch",
+        "type": "componentSet",
+        "board": "03.07 Switch"
+      }
+    },
+    {
+      "tag": "fp-tab",
+      "import": "@znn/fp/components/tabs.ts",
+      "figcraft": {
+        "nodeId": 30931,
+        "guid": "74a92ad706195c519b323a17c0b02f33",
+        "name": "Tab",
+        "type": "componentSet",
+        "board": "06.01 Tab"
+      }
+    },
+    {
+      "tag": "fp-tabs",
+      "import": "@znn/fp/components/tabs.ts",
+      "figcraft": {
+        "nodeId": 31149,
+        "guid": "6ba38c532a7a7d6f9dda35e4dad4f87b",
+        "name": "Tabs",
+        "type": "componentSet",
+        "board": "06.02 Tabs"
+      }
+    },
+    {
+      "tag": "fp-text",
+      "import": "@znn/fp/components/text.ts",
+      "figcraft": {
+        "nodeId": 30716,
+        "guid": "907c130783b06cede51032b3823c1023",
+        "name": "Text",
+        "type": "componentSet",
+        "board": "11.01 Text"
+      }
+    },
+    {
+      "tag": "fp-textarea",
+      "import": "@znn/fp/components/textarea.ts",
+      "figcraft": {
+        "nodeId": 12829,
+        "guid": "fdbd774070ad59ea877d8d4338252572",
+        "name": "Textarea",
+        "type": "componentSet",
+        "board": "02.02 Textarea"
+      }
+    },
+    {
+      "tag": "fp-tooltip",
+      "import": "@znn/fp/components/tooltip.ts",
+      "figcraft": {
+        "nodeId": 29216,
+        "guid": "b21c76b4bb2e76559f230f0d3abd0b3c",
+        "name": "Tooltip",
+        "type": "componentSet",
+        "board": "08.01 Tooltip"
+      }
+    },
+    {
+      "tag": "fp-icon",
+      "import": "@znn/fp-icons",
+      "figcraft": null,
+      "note": "Each icon is its own component named `icon/<name>`. `name` takes the part after the slash.",
+      "board": {
+        "nodeId": 2041,
+        "guid": "dc05f01e7d5148fea5522e2bfdaf6e98",
+        "name": "14.01 Icons"
+      },
+      "icons": {
+        "arrow-down": 1823,
+        "arrow-left": 2092,
+        "arrow-right": 2094,
+        "arrow-up": 1441,
+        "arrows-clockwise": 2096,
+        "arrows-counter-clockwise": 2098,
+        "arrows-out": 51085,
+        "bell": 2100,
+        "calendar-blank": 2102,
+        "caret-down": 2104,
+        "caret-left": 2106,
+        "caret-right": 2108,
+        "caret-up": 2110,
+        "chat-circle": 2112,
+        "check": 1443,
+        "check-circle": 2114,
+        "clock": 2116,
+        "copy": 2118,
+        "cube": 2120,
+        "dots-three-vertical": 2122,
+        "envelope": 2124,
+        "eye": 2126,
+        "eye-slash": 2128,
+        "file": 2130,
+        "folder": 2132,
+        "funnel": 2134,
+        "gear": 2136,
+        "globe": 2138,
+        "heart": 2140,
+        "house": 2142,
+        "image": 2144,
+        "info": 2146,
+        "key": 2148,
+        "lightning": 57417,
+        "link": 2150,
+        "list": 2152,
+        "lock": 2154,
+        "lock-open": 2156,
+        "magnifying-glass": 2158,
+        "magnifying-glass-minus": 51087,
+        "magnifying-glass-plus": 2160,
+        "microphone": 60913,
+        "minus": 2162,
+        "moon": 2164,
+        "paper-plane-tilt": 60911,
+        "paperclip": 60915,
+        "pause": 2166,
+        "pencil-simple": 2168,
+        "play": 2170,
+        "plus": 2172,
+        "question": 2174,
+        "rocket-launch": 2176,
+        "shield-check": 2178,
+        "sidebar-simple": 58471,
+        "star": 2180,
+        "stop": 60917,
+        "sun": 2182,
+        "trash": 2184,
+        "upload-simple": 42209,
+        "user": 2186,
+        "users": 2188,
+        "wallet": 57415,
+        "warning": 2190,
+        "warning-circle": 2192,
+        "x": 2194,
+        "x-circle": 2196
+      }
+    },
+    {
+      "tag": "fp-breadcrumbs",
+      "import": "@znn/fp/components/breadcrumbs.ts",
+      "figcraft": {
+        "nodeId": 32621,
+        "guid": "fd1d7b171404825fdb3ba154d03c0aed",
+        "name": "Breadcrumbs",
+        "type": "componentSet",
+        "board": "06.06 Breadcrumbs"
+      }
+    },
+    {
+      "tag": "fp-crumb",
+      "import": "@znn/fp/components/breadcrumbs.ts",
+      "figcraft": {
+        "nodeId": 32493,
+        "guid": "a40b2559a9388679ed3b9805ff626d4a",
+        "name": "Crumb",
+        "type": "componentSet",
+        "board": "06.05 Crumb"
+      }
+    },
+    {
+      "tag": "fp-footer",
+      "import": "@znn/fp/components/footer.ts",
+      "figcraft": {
+        "nodeId": 33499,
+        "guid": "bf0ae5b184b65f818ef4b36d081a40a9",
+        "name": "Footer",
+        "type": "componentSet",
+        "board": "07.05 Footer"
+      }
+    },
+    {
+      "tag": "fp-link",
+      "import": "@znn/fp/components/link.ts",
+      "figcraft": {
+        "nodeId": 25143,
+        "guid": "a790c74c78cefc50d68ff9b2be4a5e4a",
+        "name": "Link",
+        "type": "componentSet",
+        "board": "01.08 Link"
+      }
+    },
+    {
+      "tag": "fp-mega-menu",
+      "import": "@znn/fp/components/mega-menu.ts",
+      "figcraft": {
+        "nodeId": 70691,
+        "guid": "58769a75a0360f4e603535dd0cacdeb3",
+        "name": "Mega menu",
+        "type": "componentSet",
+        "board": "06.14 Mega menu"
+      }
+    },
+    {
+      "tag": "fp-mega-menu-bento",
+      "import": "@znn/fp/components/mega-menu-bento.ts",
+      "figcraft": {
+        "nodeId": 74932,
+        "guid": "09b1a7cf49c1d7eb6831e4d82e6f350b",
+        "name": "Mega menu bento",
+        "type": "componentSet",
+        "board": "06.15 Mega menu bento"
+      }
+    },
+    {
+      "tag": "fp-menu-bar",
+      "import": "@znn/fp/components/menu-bar.ts",
+      "figcraft": {
+        "nodeId": 32097,
+        "guid": "9c60534ac461652cfef1dbe7adde8c75",
+        "name": "Menu bar and toolbar",
+        "type": "componentSet",
+        "board": "06.10 Menu bar and toolbar"
+      }
+    },
+    {
+      "tag": "fp-menu-bar-item",
+      "import": "@znn/fp/components/menu-bar.ts",
+      "figcraft": {
+        "nodeId": 31992,
+        "guid": "355fa81d5a3adfdb7d54487f8d138f62",
+        "name": "Menu bar item",
+        "type": "componentSet",
+        "board": "06.09 Menu bar item"
+      }
+    },
+    {
+      "tag": "fp-mobile-nav",
+      "import": "@znn/fp/components/mobile-nav.ts",
+      "figcraft": {
+        "nodeId": 66963,
+        "guid": "3cf36da621f7a8cb1ae5481903ae999d",
+        "name": "Mobile nav",
+        "type": "componentSet",
+        "board": "06.16 Mobile nav"
+      }
+    },
+    {
+      "tag": "fp-nav-icon",
+      "import": "@znn/fp/components/nav-icon.ts",
+      "figcraft": {
+        "nodeId": 58713,
+        "guid": "e1e109f0e609a83c5a1144b0819bb9cb",
+        "name": "Nav icon",
+        "type": "componentSet",
+        "board": "06.07 Nav icon"
+      }
+    },
+    {
+      "tag": "fp-nav-item",
+      "import": "@znn/fp/components/nav-item.ts",
+      "figcraft": {
+        "nodeId": 32758,
+        "guid": "f15fb235f77378e2b8275fbbe6cb9757",
+        "name": "Nav item",
+        "type": "componentSet",
+        "board": "06.08 Nav item"
+      }
+    },
+    {
+      "tag": "fp-tree-item",
+      "import": "@znn/fp/components/tree-list.ts",
+      "figcraft": {
+        "nodeId": 59078,
+        "guid": "0226ec24fdb946d418a245db50775276",
+        "name": "Tree list",
+        "type": "componentSet",
+        "board": "06.13 Tree list"
+      }
+    },
+    {
+      "tag": "fp-tree-list",
+      "import": "@znn/fp/components/tree-list.ts",
+      "figcraft": {
+        "nodeId": 59078,
+        "guid": "0226ec24fdb946d418a245db50775276",
+        "name": "Tree list",
+        "type": "componentSet",
+        "board": "06.13 Tree list"
+      }
+    },
+    {
+      "tag": "fp-copy-text",
+      "import": "@znn/fp/components/copy-text.ts",
+      "figcraft": {
+        "nodeId": 25372,
+        "guid": "b1db0b84c70aec522884d9747947551d",
+        "name": "Copy text",
+        "type": "componentSet",
+        "board": "01.09 Copy text"
+      }
+    },
+    {
+      "tag": "fp-key-value-list",
+      "import": "@znn/fp/components/key-value-list.ts",
+      "figcraft": {
+        "nodeId": 39715,
+        "guid": "f8f90b7a0b4725b36e504e7cbddec19e",
+        "name": "Key value list",
+        "type": "componentSet",
+        "board": "12.02 Key value list"
+      }
+    },
+    {
+      "tag": "fp-key-value-row",
+      "import": "@znn/fp/components/key-value-list.ts",
+      "figcraft": {
+        "nodeId": 39511,
+        "guid": "fa9d3de566aa0b9dae3680deaff83228",
+        "name": "Key value row",
+        "type": "componentSet",
+        "board": "12.01 Key value row"
+      }
+    },
+    {
+      "tag": "fp-list",
+      "import": "@znn/fp/components/list.ts",
+      "figcraft": {
+        "nodeId": 63669,
+        "guid": "a7512c3cdf3f83ae8ed257e1f4bceefb",
+        "name": "List",
+        "type": "componentSet",
+        "board": "12.05 List"
+      }
+    },
+    {
+      "tag": "fp-list-item",
+      "import": "@znn/fp/components/list.ts",
+      "figcraft": {
+        "nodeId": 63353,
+        "guid": "612d3b10c02ccf2e7a34989c27c429f9",
+        "name": "List item",
+        "type": "componentSet",
+        "board": "12.04 List item"
+      }
+    },
+    {
+      "tag": "fp-mobile-list-row",
+      "import": "@znn/fp/components/mobile-list-row.ts",
+      "figcraft": {
+        "nodeId": 39219,
+        "guid": "3990c0af23432b1d9296e7d050658923",
+        "name": "Mobile list row",
+        "type": "componentSet",
+        "board": "12.10 Mobile list row"
+      }
+    },
+    {
+      "tag": "fp-operation",
+      "import": "@znn/fp/components/operation-list.ts",
+      "figcraft": {
+        "nodeId": 40065,
+        "guid": "480793563a26d3cf58f03fc01d7d801a",
+        "name": "Operation",
+        "type": "componentSet",
+        "board": "12.11 Operation"
+      }
+    },
+    {
+      "tag": "fp-operation-list",
+      "import": "@znn/fp/components/operation-list.ts",
+      "figcraft": {
+        "nodeId": 40145,
+        "guid": "8583e8e506cf66004177db57450df564",
+        "name": "Operation list",
+        "type": "componentSet",
+        "board": "12.12 Operation list"
+      }
+    },
+    {
+      "tag": "fp-overflow-list",
+      "import": "@znn/fp/components/overflow-list.ts",
+      "figcraft": {
+        "nodeId": 60039,
+        "guid": "906f9f0cd334f3c144d91ae37e591e15",
+        "name": "Overflow list",
+        "type": "componentSet",
+        "board": "12.06 Overflow list"
+      }
+    },
+    {
+      "tag": "fp-page-button",
+      "import": "@znn/fp/components/pagination.ts",
+      "figcraft": {
+        "nodeId": 31365,
+        "guid": "033bde6ac418000dc91dd9e8109796b9",
+        "name": "Page button",
+        "type": "componentSet",
+        "board": "06.03 Page button"
+      }
+    },
+    {
+      "tag": "fp-pagination",
+      "import": "@znn/fp/components/pagination.ts",
+      "figcraft": {
+        "nodeId": 31573,
+        "guid": "ce5cee1d84fd4548474b562e71e5cde2",
+        "name": "Pagination",
+        "type": "componentSet",
+        "board": "06.04 Pagination"
+      }
+    },
+    {
+      "tag": "fp-stat-tile",
+      "import": "@znn/fp/components/stat-tile.ts",
+      "figcraft": {
+        "nodeId": 39913,
+        "guid": "4fce7fe23c080094483ca737adf7f4b0",
+        "name": "Stat tile",
+        "type": "componentSet",
+        "board": "12.03 Stat tile"
+      }
+    },
+    {
+      "tag": "fp-table",
+      "import": "@znn/fp/components/table.ts",
+      "figcraft": {
+        "nodeId": 38620,
+        "guid": "85b6ab3102ce97b316a3f92b2ecc55f7",
+        "name": "Table",
+        "type": "componentSet",
+        "board": "12.09 Table"
+      }
+    },
+    {
+      "tag": "fp-table-head-cell",
+      "import": "@znn/fp/components/table.ts",
+      "figcraft": {
+        "nodeId": 37809,
+        "guid": "82e9ecdff1c14fe2dda02ee598b74cf4",
+        "name": "Table head cell",
+        "type": "componentSet",
+        "board": "12.07 Table head cell"
+      }
+    },
+    {
+      "tag": "fp-table-row",
+      "import": "@znn/fp/components/table.ts",
+      "figcraft": {
+        "nodeId": 38013,
+        "guid": "cb44300bb25513c1241f69144bb24e7e",
+        "name": "Table row",
+        "type": "componentSet",
+        "board": "12.08 Table row"
+      }
+    },
+    {
+      "tag": "fp-toast",
+      "import": "@znn/fp/components/toast.ts",
+      "figcraft": {
+        "nodeId": 35967,
+        "guid": "cedacd29b11892756e19fec7716a6e72",
+        "name": "Toast",
+        "type": "componentSet",
+        "board": "08.10 Toast"
+      }
+    },
+    {
+      "tag": "fp-banner",
+      "import": "@znn/fp/components/banner.ts",
+      "figcraft": {
+        "nodeId": 36530,
+        "guid": "dc4db4f889bd6ad700ac41da4e7f6d35",
+        "name": "Banner",
+        "type": "componentSet",
+        "board": "09.01 Banner"
+      }
+    },
+    {
+      "tag": "fp-skeleton",
+      "import": "@znn/fp/components/skeleton.ts",
+      "figcraft": {
+        "nodeId": 37019,
+        "guid": "76382520983be1adbbf34b01faa2c524",
+        "name": "Skeleton",
+        "type": "componentSet",
+        "board": "09.04 Skeleton"
+      }
+    },
+    {
+      "tag": "fp-empty",
+      "import": "@znn/fp/components/empty.ts",
+      "figcraft": {
+        "nodeId": 36834,
+        "guid": "a9541a1dde139526746b280ef755284f",
+        "name": "Empty",
+        "type": "componentSet",
+        "board": "09.05 Empty"
+      }
+    },
+    {
+      "tag": "fp-meter",
+      "import": "@znn/fp/components/meter.ts",
+      "figcraft": {
+        "nodeId": 37139,
+        "guid": "a431cc5d59f0b5850a2e82a363747218",
+        "name": "Meter",
+        "type": "componentSet",
+        "board": "09.06 Meter"
+      }
+    },
+    {
+      "tag": "fp-progress-bar",
+      "import": "@znn/fp/components/progress-bar.ts",
+      "figcraft": {
+        "nodeId": 68493,
+        "guid": "4166672db5c80f986d5a1c99e9a0f026",
+        "name": "Progress bar",
+        "type": "componentSet",
+        "board": "09.07 Progress bar"
+      }
+    },
+    {
+      "tag": "fp-step",
+      "import": "@znn/fp/components/progress-steps.ts",
+      "figcraft": {
+        "nodeId": 37219,
+        "guid": "b0744adc5f084cfebf0309d2aae176de",
+        "name": "Step",
+        "type": "componentSet",
+        "board": "09.08 Step"
+      }
+    },
+    {
+      "tag": "fp-progress-steps",
+      "import": "@znn/fp/components/progress-steps.ts",
+      "figcraft": {
+        "nodeId": 37433,
+        "guid": "4dc363cb4a471a3208a191d513672bcd",
+        "name": "Progress steps",
+        "type": "componentSet",
+        "board": "09.09 Progress steps"
+      }
+    },
+    {
+      "tag": "fp-freshness-line",
+      "import": "@znn/fp/components/freshness-line.ts",
+      "figcraft": {
+        "nodeId": 37755,
+        "guid": "9917062ed6ad378ddec3cf96a74ee8e0",
+        "name": "Freshness line",
+        "type": "componentSet",
+        "board": "09.10 Freshness line"
+      }
+    },
+    {
+      "tag": "fp-bar-chart",
+      "import": "@znn/fp/components/bar-chart.ts",
+      "figcraft": {
+        "nodeId": 40277,
+        "guid": "5a7c9a6933a2c8900840bf1ce7cdddae",
+        "name": "Bar chart",
+        "type": "componentSet",
+        "board": "12.13 Bar chart"
+      }
+    },
+    {
+      "tag": "fp-time-series-chart",
+      "import": "@znn/fp/components/time-series-chart.ts",
+      "figcraft": {
+        "nodeId": 40475,
+        "guid": "87e43414de170aa1e50be93c7c88cdb5",
+        "name": "Time series chart",
+        "type": "componentSet",
+        "board": "12.14 Time series chart"
+      }
+    },
+    {
+      "tag": "fp-menu",
+      "import": "@znn/fp/components/menu.ts",
+      "figcraft": {
+        "nodeId": 14615,
+        "guid": "21e5902cb8d56aa77d7c2b5be7672525",
+        "name": "Menu",
+        "type": "componentSet",
+        "board": "05.03 Menu"
+      }
+    },
+    {
+      "tag": "fp-menu-item",
+      "import": "@znn/fp/components/menu.ts",
+      "figcraft": {
+        "nodeId": 14368,
+        "guid": "99b8dbec4c303f2ad270afc487515c60",
+        "name": "Menu item",
+        "type": "componentSet",
+        "board": "05.01 Menu item"
+      }
+    },
+    {
+      "tag": "fp-menu-label",
+      "import": "@znn/fp/components/menu.ts",
+      "figcraft": {
+        "nodeId": 14474,
+        "guid": "b35e3736075bd09c425ed0e460a44cd3",
+        "name": "Menu label",
+        "type": "componentSet",
+        "board": "05.02 Menu label"
+      }
+    },
+    {
+      "tag": "fp-context-menu",
+      "import": "@znn/fp/components/context-menu.ts",
+      "figcraft": {
+        "nodeId": 53315,
+        "guid": "0c3adcf4d592c83e766c2bf00fdf4767",
+        "name": "Context menu",
+        "type": "componentSet",
+        "board": "05.04 Context menu"
+      }
+    },
+    {
+      "tag": "fp-more-menu",
+      "import": "@znn/fp/components/more-menu.ts",
+      "figcraft": {
+        "nodeId": 53607,
+        "guid": "67886571028719cf66a78fea0627d4e6",
+        "name": "More menu",
+        "type": "componentSet",
+        "board": "05.05 More menu"
+      }
+    },
+    {
+      "tag": "fp-command-palette",
+      "import": "@znn/fp/components/command-palette.ts",
+      "figcraft": {
+        "nodeId": 33886,
+        "guid": "b372c97db4e9291a72b076c007cb759b",
+        "name": "Command palette",
+        "type": "componentSet",
+        "board": "05.06 Command palette"
+      }
+    },
+    {
+      "tag": "fp-info-tip",
+      "import": "@znn/fp/components/info-tip.ts",
+      "figcraft": {
+        "nodeId": 57321,
+        "guid": "fe0e2cb7f06a231b900d899c4a9d7c3e",
+        "name": "Info tip",
+        "type": "componentSet",
+        "board": "08.02 Info tip"
+      }
+    },
+    {
+      "tag": "fp-popover",
+      "import": "@znn/fp/components/popover.ts",
+      "figcraft": {
+        "nodeId": 35543,
+        "guid": "261d41a191498d5e7eba380a0ffcf366",
+        "name": "Popover",
+        "type": "componentSet",
+        "board": "08.03 Popover"
+      }
+    },
+    {
+      "tag": "fp-hover-card",
+      "import": "@znn/fp/components/hover-card.ts",
+      "figcraft": {
+        "nodeId": 57945,
+        "guid": "09b523f197a65aca776988867a2809e8",
+        "name": "Hover card",
+        "type": "componentSet",
+        "board": "08.04 Hover card"
+      }
+    },
+    {
+      "tag": "fp-dialog",
+      "import": "@znn/fp/components/dialog.ts",
+      "figcraft": {
+        "nodeId": 34734,
+        "guid": "4375134a278aaea62aef0862269793c9",
+        "name": "Dialog",
+        "type": "componentSet",
+        "board": "08.05 Dialog"
+      }
+    },
+    {
+      "tag": "fp-drawer",
+      "import": "@znn/fp/components/drawer.ts",
+      "figcraft": {
+        "nodeId": 51813,
+        "guid": "41a86f44f141de814ab522229352497f",
+        "name": "Drawer",
+        "type": "componentSet",
+        "board": "08.06 Drawer"
+      }
+    },
+    {
+      "tag": "fp-bottom-sheet",
+      "import": "@znn/fp/components/bottom-sheet.ts",
+      "figcraft": {
+        "nodeId": 57617,
+        "guid": "43abfbd369b8761890dbba50a7bcc930",
+        "name": "Bottom sheet",
+        "type": "componentSet",
+        "board": "08.07 Bottom sheet"
+      }
+    },
+    {
+      "tag": "fp-lightbox",
+      "import": "@znn/fp/components/lightbox.ts",
+      "figcraft": {
+        "nodeId": 66426,
+        "guid": "301a94a112c9d285ae2b27eaa2192399",
+        "name": "Lightbox",
+        "type": "componentSet",
+        "board": "08.08 Lightbox"
+      }
+    },
+    {
+      "tag": "fp-overlay",
+      "import": "@znn/fp/components/overlay.ts",
+      "figcraft": {
+        "nodeId": 66651,
+        "guid": "5682496c8703672d3700273da0ba8d93",
+        "name": "Overlay",
+        "type": "componentSet",
+        "board": "08.09 Overlay"
+      }
+    },
+    {
+      "tag": "fp-action-button",
+      "import": "@znn/fp/components/action-button.ts",
+      "figcraft": {
+        "nodeId": 1598,
+        "guid": "60d6cc53a18433fab5b560c469ac4b4a",
+        "name": "Action button",
+        "type": "componentSet",
+        "board": "01.01 Action button"
+      }
+    },
+    {
+      "tag": "fp-button-group",
+      "import": "@znn/fp/components/button-group.ts",
+      "figcraft": {
+        "nodeId": 27950,
+        "guid": "7ce8b45d0804c3ec8e9cdb5f0eb12a56",
+        "name": "Button group",
+        "type": "componentSet",
+        "board": "01.05 Button group"
+      }
+    },
+    {
+      "tag": "fp-toggle-button",
+      "import": "@znn/fp/components/toggle-group.ts",
+      "figcraft": {
+        "nodeId": 48593,
+        "guid": "8297bd9f1fada20dac5e9f0c439fc654",
+        "name": "Toggle button",
+        "type": "componentSet",
+        "board": "01.06 Toggle button"
+      }
+    },
+    {
+      "tag": "fp-toggle-group",
+      "import": "@znn/fp/components/toggle-group.ts",
+      "figcraft": {
+        "nodeId": 48997,
+        "guid": "48e919da4fff5937c3bd77bc97446f6e",
+        "name": "Toggle group",
+        "type": "componentSet",
+        "board": "01.07 Toggle group"
+      }
+    },
+    {
+      "tag": "fp-sensitive-input",
+      "import": "@znn/fp/components/sensitive-input.ts",
+      "figcraft": {
+        "nodeId": 20429,
+        "guid": "d3b82117a8e05500022d54cf25bd95f8",
+        "name": "Sensitive input",
+        "type": "componentSet",
+        "board": "02.04 Sensitive input"
+      }
+    },
+    {
+      "tag": "fp-number-input",
+      "import": "@znn/fp/components/number-input.ts",
+      "figcraft": {
+        "nodeId": 42487,
+        "guid": "79a3e33b54832d1ec4318fa9be23b657",
+        "name": "Number input",
+        "type": "componentSet",
+        "board": "02.05 Number input"
+      }
+    },
+    {
+      "tag": "fp-file-input",
+      "import": "@znn/fp/components/file-input.ts",
+      "figcraft": {
+        "nodeId": 65626,
+        "guid": "b2209c7d91e2e05a401fdf930038bb27",
+        "name": "File input",
+        "type": "componentSet",
+        "board": "02.06 File input"
+      }
+    },
+    {
+      "tag": "fp-combobox",
+      "import": "@znn/fp/components/combobox.ts",
+      "figcraft": {
+        "nodeId": 20761,
+        "guid": "4c2fe4c7a5e64daf224b83fd6a78fa94",
+        "name": "Combobox",
+        "type": "componentSet",
+        "board": "02.12 Combobox"
+      }
+    },
+    {
+      "tag": "fp-slider",
+      "import": "@znn/fp/components/slider.ts",
+      "figcraft": {
+        "nodeId": 21079,
+        "guid": "8c4de1b1b0d2ff3b28d167bdd8dbf6fd",
+        "name": "Slider",
+        "type": "componentSet",
+        "board": "02.16 Slider"
+      }
+    },
+    {
+      "tag": "fp-choice-card",
+      "import": "@znn/fp/components/choice-card.ts",
+      "figcraft": {
+        "nodeId": 19021,
+        "guid": "1f5739bf872ac71139014d1ab5ba72b2",
+        "name": "Choice card",
+        "type": "componentSet",
+        "board": "03.05 Choice card"
+      }
+    },
+    {
+      "tag": "fp-selectable-card-group",
+      "import": "@znn/fp/components/choice-card.ts",
+      "figcraft": {
+        "nodeId": 62455,
+        "guid": "e149a2cc17ee95e5d153b5668b24b9f4",
+        "name": "Selectable card group",
+        "type": "componentSet",
+        "board": "03.06 Selectable card group"
+      }
+    },
+    {
+      "tag": "fp-asset-card",
+      "import": "@znn/fp/components/asset-card.ts",
+      "figcraft": {
+        "nodeId": 4128,
+        "guid": "d5f0f9223cb3146593f789209b4c0182",
+        "name": "Asset card",
+        "type": "componentSet",
+        "board": "10.01 Asset card"
+      }
+    },
+    {
+      "tag": "fp-asset-card-stack",
+      "import": "@znn/fp/components/asset-card.ts",
+      "figcraft": {
+        "nodeId": 4131,
+        "guid": "0e5ca64087ae961872356f98e37dbd9b",
+        "name": "Asset card stack",
+        "type": "component",
+        "board": "10.01 Asset card"
+      }
+    },
+    {
+      "tag": "fp-collapsible",
+      "import": "@znn/fp/components/collapsible.ts",
+      "figcraft": {
+        "nodeId": 37672,
+        "guid": "8dd903c0cb38ad32823fbb52b9ca8e39",
+        "name": "Collapsible",
+        "type": "componentSet",
+        "board": "10.04 Collapsible"
+      }
+    },
+    {
+      "tag": "fp-carousel",
+      "import": "@znn/fp/components/carousel.ts",
+      "figcraft": {
+        "nodeId": 55932,
+        "guid": "573b8ebc7239c247a36ebd4035df49b0",
+        "name": "Carousel",
+        "type": "componentSet",
+        "board": "10.05 Carousel"
+      }
+    },
+    {
+      "tag": "fp-calendar-day",
+      "import": "@znn/fp/components/calendar.ts",
+      "figcraft": {
+        "nodeId": 21224,
+        "guid": "ff82a96b7131630afbd539e42cba293a",
+        "name": "Calendar day",
+        "type": "componentSet",
+        "board": "04.01 Calendar day"
+      }
+    },
+    {
+      "tag": "fp-calendar",
+      "import": "@znn/fp/components/calendar.ts",
+      "figcraft": {
+        "nodeId": 21488,
+        "guid": "808c7adfda04c887a794ceba4f5bc6ca",
+        "name": "Calendar",
+        "type": "componentSet",
+        "board": "04.02 Calendar"
+      }
+    },
+    {
+      "tag": "fp-date-picker",
+      "import": "@znn/fp/components/date-picker.ts",
+      "figcraft": {
+        "nodeId": 22106,
+        "guid": "bfb24d19a5fde2e602964d1aabf60ef5",
+        "name": "Date picker",
+        "type": "componentSet",
+        "board": "04.03 Date picker"
+      }
+    },
+    {
+      "tag": "fp-time-input",
+      "import": "@znn/fp/components/time-input.ts",
+      "figcraft": {
+        "nodeId": 43548,
+        "guid": "4f13869b5bd01a1c040304299ef30237",
+        "name": "Time input",
+        "type": "componentSet",
+        "board": "04.04 Time input"
+      }
+    },
+    {
+      "tag": "fp-date-time-input",
+      "import": "@znn/fp/components/date-time-input.ts",
+      "figcraft": {
+        "nodeId": 44038,
+        "guid": "9a3aae3fee2275319d863bc90f8fa6e7",
+        "name": "Date time input",
+        "type": "componentSet",
+        "board": "04.05 Date time input"
+      }
+    },
+    {
+      "tag": "fp-timestamp",
+      "import": "@znn/fp/components/timestamp.ts",
+      "figcraft": {
+        "nodeId": 56427,
+        "guid": "bd65e10a541370791b6f82828a45428d",
+        "name": "Timestamp",
+        "type": "componentSet",
+        "board": "04.06 Timestamp"
+      }
+    },
+    {
+      "tag": "fp-timer",
+      "import": "@znn/fp/components/timer.ts",
+      "figcraft": {
+        "nodeId": 64831,
+        "guid": "fab4b2bf7152da22dce18b80ecc2e314",
+        "name": "Timer",
+        "type": "componentSet",
+        "board": "04.07 Timer"
+      }
+    },
+    {
+      "tag": "fp-list-input",
+      "import": "@znn/fp/components/list-input.ts",
+      "figcraft": {
+        "nodeId": 44610,
+        "guid": "ee3b3a3f1e5d2cae848d6cda1f7dde31",
+        "name": "List input",
+        "type": "componentSet",
+        "board": "02.08 List input"
+      }
+    },
+    {
+      "tag": "fp-token",
+      "import": "@znn/fp/components/tokenizer.ts",
+      "figcraft": {
+        "nodeId": 45117,
+        "guid": "97b1861326146a3b112e951178b622fd",
+        "name": "Token",
+        "type": "componentSet",
+        "board": "02.09 Token"
+      }
+    },
+    {
+      "tag": "fp-tokenizer",
+      "import": "@znn/fp/components/tokenizer.ts",
+      "figcraft": {
+        "nodeId": 48049,
+        "guid": "19e703badc17b3034899ef73c6cd8593",
+        "name": "Tokenizer",
+        "type": "componentSet",
+        "board": "02.10 Tokenizer"
+      }
+    },
+    {
+      "tag": "fp-complex-selector",
+      "import": "@znn/fp/components/complex-selector.ts",
+      "figcraft": {
+        "nodeId": 66037,
+        "guid": "b62009b72f543176449efd870dcbf82a",
+        "name": "Complex selector",
+        "type": "componentSet",
+        "board": "02.13 Complex selector"
+      }
+    },
+    {
+      "tag": "fp-transfer-list",
+      "import": "@znn/fp/components/transfer-list.ts",
+      "figcraft": {
+        "nodeId": 46772,
+        "guid": "bd2c6221d8d5110db255a77f1d08ec48",
+        "name": "Transfer list",
+        "type": "componentSet",
+        "board": "02.14 Transfer list"
+      }
+    },
+    {
+      "tag": "fp-power-search",
+      "import": "@znn/fp/components/power-search.ts",
+      "figcraft": {
+        "nodeId": 50786,
+        "guid": "71e2a3bf1241d09396860e1a0b53b9f5",
+        "name": "Power search",
+        "type": "componentSet",
+        "board": "02.15 Power search"
+      }
+    },
+    {
+      "tag": "fp-markdown",
+      "import": "@znn/fp/components/markdown.ts",
+      "figcraft": {
+        "nodeId": 56295,
+        "guid": "39e8e1292ded081c270af50ea0304271",
+        "name": "Markdown",
+        "type": "componentSet",
+        "board": "11.03 Markdown"
+      }
+    },
+    {
+      "tag": "fp-blockquote",
+      "import": "@znn/fp/components/blockquote.ts",
+      "figcraft": {
+        "nodeId": 57228,
+        "guid": "a0eaafe99b0e7ea7f665ac3e7f66cf9a",
+        "name": "Blockquote",
+        "type": "componentSet",
+        "board": "11.04 Blockquote"
+      }
+    },
+    {
+      "tag": "fp-code-diff",
+      "import": "@znn/fp/components/code-diff.ts",
+      "figcraft": {
+        "nodeId": 57097,
+        "guid": "dd62dde8c3c710d4c8d92a0bde8f8956",
+        "name": "Code diff",
+        "type": "componentSet",
+        "board": "11.06 Code diff"
+      }
+    },
+    {
+      "tag": "fp-kbd",
+      "import": "@znn/fp/components/kbd.ts",
+      "figcraft": {
+        "nodeId": 56129,
+        "guid": "3b9684d09397ae2262468dde80b70079",
+        "name": "Keyboard key",
+        "type": "componentSet",
+        "board": "11.07 Keyboard key"
+      }
+    },
+    {
+      "tag": "fp-citation",
+      "import": "@znn/fp/components/citation.ts",
+      "figcraft": {
+        "nodeId": 55559,
+        "guid": "4b22fa9b46d4d6ad6b997d717d4fa175",
+        "name": "Citation",
+        "type": "componentSet",
+        "board": "11.08 Citation"
+      }
+    },
+    {
+      "tag": "fp-avatar-group",
+      "import": "@znn/fp/components/avatar-group.ts",
+      "figcraft": {
+        "nodeId": 56744,
+        "guid": "7ea1eddcacffc6a83360f66b14379a7f",
+        "name": "Avatar group",
+        "type": "componentSet",
+        "board": "11.10 Avatar group"
+      }
+    },
+    {
+      "tag": "fp-thumbnail",
+      "import": "@znn/fp/components/thumbnail.ts",
+      "figcraft": {
+        "nodeId": 55394,
+        "guid": "6768b5613eac1d62fb3b3705c343288c",
+        "name": "Thumbnail",
+        "type": "componentSet",
+        "board": "11.11 Thumbnail"
+      }
+    },
+    {
+      "tag": "fp-chat-composer",
+      "import": "@znn/fp/components/chat-composer.ts",
+      "figcraft": {
+        "nodeId": 63950,
+        "guid": "fc0bb2736937bba768aae6ba3a4a37f2",
+        "name": "Chat composer",
+        "type": "componentSet",
+        "board": "13.01 Chat composer"
+      }
+    },
+    {
+      "tag": "fp-chat-message",
+      "import": "@znn/fp/components/chat-message.ts",
+      "figcraft": {
+        "nodeId": 64282,
+        "guid": "873e21e9f3a5d2345ad5ad018733a785",
+        "name": "Chat message",
+        "type": "componentSet",
+        "board": "13.02 Chat message"
+      }
+    },
+    {
+      "tag": "fp-chat-message-list",
+      "import": "@znn/fp/components/chat-message-list.ts",
+      "figcraft": {
+        "nodeId": 64529,
+        "guid": "a820e517607d6a9d5d478c758dec3513",
+        "name": "Chat message list",
+        "type": "componentSet",
+        "board": "13.03 Chat message list"
+      }
+    },
+    {
+      "tag": "fp-chat-system-message",
+      "import": "@znn/fp/components/chat-system-message.ts",
+      "figcraft": {
+        "nodeId": 61753,
+        "guid": "8001afbd84aae0cfbaedc1b0dc3bc0b4",
+        "name": "Chat system message",
+        "type": "componentSet",
+        "board": "13.04 Chat system message"
+      }
+    },
+    {
+      "tag": "fp-chat-tool-calls",
+      "import": "@znn/fp/components/chat-tool-calls.ts",
+      "figcraft": {
+        "nodeId": 66258,
+        "guid": "4fd1aa650cb8686fdf6951e63bbc6fa6",
+        "name": "Chat tool calls",
+        "type": "componentSet",
+        "board": "13.05 Chat tool calls"
+      }
+    },
+    {
+      "tag": "fp-comment-pin",
+      "import": "@znn/fp/components/comment-pin.ts",
+      "figcraft": {
+        "nodeId": 62107,
+        "guid": "86806cd38a069ce66ed3b865e88b6762",
+        "name": "Comment pin",
+        "type": "componentSet",
+        "board": "13.06 Comment pin"
+      }
+    },
+    {
+      "tag": "fp-amount",
+      "import": "@znn/fp/components/amount.ts",
+      "figcraft": {
+        "nodeId": 84107,
+        "guid": "9345744d026bd4e4de9688140db9441e",
+        "name": "Amount",
+        "type": "componentSet",
+        "board": "12.15 Amount"
+      }
+    },
+    {
+      "tag": "fp-dot",
+      "import": "@znn/fp/components/dot.ts",
+      "figcraft": {
+        "nodeId": 84006,
+        "guid": "e6aae47ad529f285e7fc6c0d3f654089",
+        "name": "Dot",
+        "type": "componentSet",
+        "board": "09.11 Dot"
+      }
+    },
+    {
+      "tag": "fp-momentum",
+      "import": "@znn/fp/components/momentum.ts",
+      "figcraft": {
+        "nodeId": 78464,
+        "guid": "e39f5b6d9a28f9b1378711ad70ca5f11",
+        "name": "Momentum",
+        "type": "componentSet",
+        "board": "16.01 Momentum"
+      }
+    },
+    {
+      "tag": "fp-momentum-stack",
+      "import": "@znn/fp/components/momentum-stack.ts",
+      "figcraft": {
+        "nodeId": 79519,
+        "guid": "4d314096734fe8fe45d847b8a49f0087",
+        "name": "Momentum stack",
+        "type": "componentSet",
+        "board": "16.02 Momentum stack"
+      }
+    },
+    {
+      "tag": "fp-pillar-reel",
+      "import": "@znn/fp/components/pillar-reel.ts",
+      "figcraft": {
+        "nodeId": 81837,
+        "guid": "03b85e21808356ea9e715a874fc17af9",
+        "name": "Pillar reel",
+        "type": "componentSet",
+        "board": "16.03 Pillar reel"
+      }
+    },
+    {
+      "tag": "fp-zts",
+      "import": "@znn/fp/components/zts.ts",
+      "figcraft": {
+        "nodeId": 77244,
+        "guid": "bf8f864e05d6d3d7d5ff706b0e7d850f",
+        "name": "Token mark",
+        "type": "componentSet",
+        "board": "16.04 Token mark"
+      },
+      "composedIn": [
+        {
+          "nodeId": 77665,
+          "guid": "bf9c6a9d1a97d5650f0bbc138604249d",
+          "name": "Staked token",
+          "type": "componentSet",
+          "board": "16.04 Token mark"
+        }
+      ],
+      "note": "One element. Token mark and Staked token sit on one board."
+    }
+  ]
+}

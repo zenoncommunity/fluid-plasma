@@ -1,0 +1,67 @@
+/**
+ * A number in the code face, its ticker after it, and for tables that mix
+ * tokens a mark after that. A name puts the mark first.
+ */
+@scope (fp-amount) {
+  :scope {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  [data-fp-part="number"] {
+    position: relative;
+    display: inline-block;
+    font-family: var(--fp-font-code);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-fp-part="digits"] {
+    display: inline-block;
+  }
+
+  [data-fp-part="exact"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [data-fp-part="token"] {
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count, 0.6875rem);
+  }
+
+  :scope > fp-zts[size] {
+    --_mark: 1.2em;
+
+    inline-size: var(--_mark);
+    vertical-align: calc((1cap - var(--_mark)) / 2);
+  }
+
+  :scope > fp-zts > svg {
+    display: block;
+  }
+}
+
+:where(fp-table-row, tr, [role="row"]) fp-amount[mark]:not([value=""]) > [data-fp-part="name"] {
+  display: inline-grid;
+  min-inline-size: var(--fp-amount-name-width, 2.5em);
+  text-align: start;
+}
+
+:where(fp-table-row, tr, [role="row"])
+  fp-amount[mark]:not([value=""])
+  > [data-fp-part="name"]
+  > [data-fp-part="token"] {
+  display: flex;
+  justify-content: flex-end;
+  justify-self: end;
+  inline-size: 0;
+  line-height: 1.2;
+}
+
+:where(fp-table-row, tr, [role="row"]) fp-amount[mark]:not([value=""]) [data-fp-part="gap"] {
+  display: none;
+}

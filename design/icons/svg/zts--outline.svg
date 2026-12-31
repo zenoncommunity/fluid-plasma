@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>23 zts / outline</title>
+  <g id="_23-zts-outline" data-name="23-zts-outline">
+    <circle cx="128" cy="128" r="104" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 168 L72 88 L88 88 C120 88 120 136 88 136 L72 136 M144 168 L144 88 L160 88 C192 88 192 136 160 136 L144 136" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

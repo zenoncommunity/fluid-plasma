@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-3">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-5">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-6">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-7">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-8">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-9">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-10">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-11">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+    <clipPath id="clip-path-12">
+      <path d="M17.96 17.96 L238.04 17.96 L238.04 238.04 L17.96 238.04 Z" />
+    </clipPath>
+  </defs>
+  <title>08 sentinel / color</title>
+  <g id="_08-sentinel-color" data-name="08-sentinel-color">
+    <g>
+      <g clip-path="url(#clip-path-1)">
+        <path d="M231.166 128 C231.166 184.975 184.975 231.166 128 231.166 C71.025 231.166 24.834 184.975 24.834 128 C24.834 71.025 71.025 24.834 128 24.834 C184.975 24.834 231.166 71.025 231.166 128 Z" fill="#59635b" />
+      </g>
+      <g clip-path="url(#clip-path-2)">
+        <path d="M220.848 121.126 C220.848 170.501 179.279 210.543 128 210.543 C76.721 210.543 35.152 170.501 35.152 121.126 C35.152 71.75 76.721 31.721 128 31.721 C179.279 31.721 220.848 71.75 220.848 121.126 Z" fill="#778278" />
+      </g>
+      <g clip-path="url(#clip-path-3)">
+        <rect x="122.848" y="28.278" width="10.317" height="199.444" fill="#3a423c" />
+      </g>
+      <g clip-path="url(#clip-path-4)">
+        <rect x="28.278" y="122.848" width="199.444" height="10.317" fill="#3a423c" />
+      </g>
+      <g clip-path="url(#clip-path-5)">
+        <rect x="121.126" y="35.152" width="13.761" height="34.384" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-6)">
+        <rect x="121.126" y="186.464" width="13.761" height="34.384" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-7)">
+        <rect x="35.152" y="121.126" width="34.384" height="13.761" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-8)">
+        <rect x="186.464" y="121.126" width="34.384" height="13.761" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-9)">
+        <path d="M183.02 128 C183.02 158.384 158.384 183.02 128 183.02 C97.616 183.02 72.98 158.384 72.98 128 C72.98 97.616 97.616 72.98 128 72.98 C158.384 72.98 183.02 97.616 183.02 128 Z" fill="#2b322d" />
+      </g>
+      <g clip-path="url(#clip-path-10)">
+        <path d="M165.828 128 C165.828 148.895 148.895 165.828 128 165.828 C107.105 165.828 90.172 148.895 90.172 128 C90.172 107.105 107.105 90.172 128 90.172 C148.895 90.172 165.828 107.105 165.828 128 Z" fill="#465048" />
+      </g>
+      <g clip-path="url(#clip-path-11)">
+        <path d="M152.079 128 C152.079 141.295 141.295 152.079 128 152.079 C114.705 152.079 103.934 141.295 103.934 128 C103.934 114.705 114.705 103.934 128 103.934 C141.295 103.934 152.079 114.705 152.079 128 Z" fill="#73eb48" />
+      </g>
+      <g clip-path="url(#clip-path-12)">
+        <path d="M128 119.404 C128 124.155 124.155 128 119.404 128 C114.653 128 110.808 124.155 110.808 119.404 C110.808 114.653 114.653 110.808 119.404 110.808 C124.155 110.808 128 114.653 128 119.404 Z" fill="#c2ff9e" />
+      </g>
+    </g>
+  </g>
+  </svg>

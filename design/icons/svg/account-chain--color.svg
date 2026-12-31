@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>05 account-chain / color</title>
+  <g id="_05-account-chain-color" data-name="05-account-chain-color">
+    <polygon points="65.65,40.172 110.585,66.188 65.65,92.095 20.715,66.188" fill="#c3c8cd" />
+    <polygon points="20.715,66.188 65.65,92.095 65.65,144.017 20.715,118.002" fill="#9aa0a6" />
+    <polygon points="65.65,92.095 110.585,66.188 110.585,118.002 65.65,144.017" fill="#5b6066" />
+    <polygon points="190.35,111.982 235.285,137.998 190.35,163.905 145.415,137.998" fill="#c3c8cd" />
+    <polygon points="145.415,137.998 190.35,163.905 190.35,215.827 145.415,189.812" fill="#9aa0a6" />
+    <polygon points="190.35,163.905 235.285,137.998 235.285,189.812 190.35,215.827" fill="#5b6066" />
+    <line x1="88.118" y1="104.995" x2="145.415" y2="137.998" fill="none" stroke="#73eb48" stroke-width="12.9" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  </svg>

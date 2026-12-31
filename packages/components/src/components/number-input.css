@@ -1,0 +1,105 @@
+/**
+ * design/fluid-plasma.figcraft: "02.05 Number input". 33px steppers with a 10px
+ * squircle on ink-line; press motion from spikes/fluid-button/parts.css.
+ */
+@scope (fp-number-input) {
+  .field {
+    position: relative;
+    padding-inline-end: 0.375rem;
+  }
+
+  input {
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+
+  .affix {
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: 600;
+  }
+
+  .steppers {
+    display: flex;
+    flex: none;
+    gap: 0.125rem;
+  }
+
+  .stepper {
+    display: grid;
+    place-items: center;
+    inline-size: 2.0625rem;
+    block-size: 2.0625rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--fp-radius-m) * 0.625);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    transition:
+      transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+      background-color var(--fp-motion-fast);
+  }
+
+  :scope[size="s"] .stepper {
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+  }
+
+  .stepper:hover {
+    background: var(--fp-ink-raised);
+  }
+
+  .stepper[data-down] {
+    transform: scale(0.88);
+  }
+
+  .stepper:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  .stepper:disabled {
+    background: var(--fp-ink-line);
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  :scope[readonly] .steppers {
+    display: none;
+  }
+
+  :scope[data-out-of-range] .field {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stepper {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-number-input) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope .stepper {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        background-color 120ms ease,
+        opacity 120ms ease;
+    }
+
+    :scope .stepper:active,
+    :scope .stepper[data-down] {
+      transform: scale(0.93);
+    }
+  }
+}

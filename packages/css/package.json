@@ -1,0 +1,22 @@
+{
+  "name": "@znn/fp-css",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Fluid Plasma reset, theme, layout and surface CSS",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme-plasma.css": "./theme-plasma.css",
+    "./layout.css": "./layout.css",
+    "./reset.css": "./reset.css",
+    "./plasma.css": "./plasma.css",
+    "./surfaces.css": "./surfaces.css"
+  },
+  "dependencies": {
+    "@znn/fp-fonts": "0.1.0",
+    "@znn/fp-tokens": "0.1.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}

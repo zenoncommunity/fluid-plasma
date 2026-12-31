@@ -1,0 +1,80 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-number-input label="Send amount" value="37" max="100000" units="ZNN"></fp-number-input>`,
+      ),
+      text: "Let people type an exact amount.",
+    },
+    bad: {
+      html: fill(`<fp-slider label="Send amount" value="37" max="100000" unit="ZNN"></fp-slider>`),
+      text: "Ask for an exact amount with a slider.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-slider label="Fused" value="60" unit="QSR" tone="quasar"></fp-slider>`),
+      text: "Name the unit beside the value.",
+    },
+    bad: {
+      html: fill(`<fp-slider label="Fused" value="60" tone="quasar"></fp-slider>`),
+      text: "Show a number with no unit.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Slider"
+  lede="Picks a value or a range along a line."
+  hero={column(`<fp-slider label="Stake" value="60" unit="ZNN"></fp-slider>
+<fp-slider label="Fuse range" value="20,60" unit="QSR" tone="quasar"></fp-slider>`)}
+  heroLayout="stack"
+  preview={`<fp-slider data-playground-target label="Amount" value="60" unit="ZNN"></fp-slider>`}
+  previewLayout="stack"
+  api={[{ tag: "fp-slider", omit: ["text"] }]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Slider</strong> where a rough value is enough. For an exact amount use{" "}
+      <a href="/components/number-input">Number input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="single">Single</h3>
+  <Demo layout="stack" html={`<fp-slider label="Amount" value="60" unit="ZNN"></fp-slider>`} />
+
+  <h3 id="range">Range</h3>
+  <p>
+    Give <code>value</code> two numbers for a range. Bring the thumbs together and they neck into
+    one body.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-slider label="Range" value="20,60" unit="QSR" tone="quasar"></fp-slider>
+<fp-slider label="Range" value="44,52" unit="ZNN"></fp-slider>`}
+  />
+
+  <h3 id="disabled">Disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-slider label="Amount" value="40" unit="ZNN" disabled></fp-slider>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Each thumb is a slider named after the label and reads its value with the unit.</li>
+      <li>The thumbs of a range are named minimum and maximum.</li>
+      <li>Arrow keys step by one step, Page keys by ten. Home and End jump to the ends.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,170 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const hero =
+  column(`<fp-input label="Recipient" placeholder="z1q…" help="Zenon addresses start with z1."></fp-input>
+<fp-input label="Amount" type="number" inputmode="decimal" value="120" trailing="ZNN" help="Balance 840 ZNN"></fp-input>`);
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-input label="Amount" trailing="ZNN" placeholder="0.00"></fp-input>`),
+      text: "Show a label that stays while people type.",
+    },
+    bad: {
+      html: fill(`<fp-input aria-label="Amount" trailing="ZNN" placeholder="Amount"></fp-input>`),
+      text: "Use the placeholder as the only label.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-input label="Amount" value="120" trailing="ZNN"></fp-input>`),
+      text: "Keep the unit beside the value.",
+    },
+    bad: {
+      html: fill(`<fp-input label="Amount" value="120"></fp-input>`),
+      text: "Leave people to guess the unit.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-input label="Amount" value="1200" trailing="ZNN" error="You have 840 ZNN available."></fp-input>`,
+      ),
+      text: "Say what is wrong and what fits.",
+    },
+    bad: {
+      html: fill(
+        `<fp-input label="Amount" value="1200" trailing="ZNN" error="Invalid value."></fp-input>`,
+      ),
+      text: "Show an error that gives no way forward.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Input"
+  lede="Takes one line of text."
+  hero={hero}
+  heroLayout="stack"
+  preview={`<fp-input data-playground-target label="Recipient" placeholder="z1q…"></fp-input>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-input",
+      omit: ["text"],
+      options: {
+        type: ["text", "email", "number", "password"],
+        autocomplete: ["none", "off", "email", "one-time-code"],
+        inputmode: ["none", "numeric", "decimal", "email"],
+      },
+    },
+  ]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Input</strong> for short free text such as an address, a name or a memo. The
+      native input inside it takes part in forms and validation. For several lines use{" "}
+      <a href="/components/textarea">Textarea</a>. For a stepped amount use{" "}
+      <a href="/components/number-input">Number input</a>. For a secret use{" "}
+      <a href="/components/sensitive-input">Sensitive input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Label and help</h3>
+  <p>
+    Always give an input a <code>label</code>. Put formatting hints in <code>help</code>, not in the
+    placeholder, because the placeholder disappears as soon as the user types.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Address" placeholder="z1q…" help="Zenon addresses start with z1."></fp-input>`}
+  />
+
+  <h3 id="affixes">Leading and trailing text</h3>
+  <p>
+    Use <code>leading</code> and <code>trailing</code> for units and currencies so they stay visible
+    while the value changes.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Amount" type="number" inputmode="decimal" trailing="ZNN" value="120"></fp-input>
+<fp-input label="Fee" leading="≈" trailing="QSR" readonly value="0"></fp-input>`}
+  />
+
+  <h3 id="validation">Validation</h3>
+  <p>
+    Native constraints such as <code>required</code>, <code>pattern</code> and <code>min</code> work
+    as usual. The field turns red only after the user has interacted with it. Set <code>error</code>{" "}
+    for messages that come from your own checks. It also blocks form submission.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Amount" trailing="ZNN" value="1200" error="You have 840 ZNN available."></fp-input>
+<fp-input label="Email" type="email" required help="Required."></fp-input>`}
+  />
+
+  <h3 id="disabled">Disabled and read-only</h3>
+  <p>
+    Use <code>readonly</code> for values people should see and copy but not change.{" "}
+    <code>disabled</code> also leaves the value out of the form.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Node URL" value="wss://node.zenon.network" readonly></fp-input>
+<fp-input label="Delegation" value="12N11" disabled></fp-input>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Small" size="s" placeholder="z1q…"></fp-input>
+<fp-input label="Medium" placeholder="z1q…"></fp-input>
+<fp-input label="Large" size="l" placeholder="z1q…"></fp-input>`}
+  />
+
+  <h3 id="label">Label options</h3>
+  <p>
+    <code>optional</code> marks a field people may skip. <code>info</code> adds a button beside the
+    label that opens a tooltip. <code>hide-label</code> keeps the label for screen readers only.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-input label="Memo" optional></fp-input>
+<fp-input label="Plasma" info="Fused QSR generates Plasma."></fp-input>
+<fp-input label="Recipient address" hide-label placeholder="Recipient address"></fp-input>`}
+  />
+
+  <h3 id="fieldset">Disabled fieldset</h3>
+  <p>A disabled fieldset disables the inputs inside it.</p>
+  <Demo
+    layout="stack"
+    html={`<fieldset class="demo-fieldset" disabled>
+  <legend>Wallet locked</legend>
+  <fp-input label="Recipient" placeholder="z1q…"></fp-input>
+</fieldset>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> renders a native <code>&lt;label for&gt;</code>. Without it, set{" "}
+        <code>aria-label</code> on the element.
+      </li>
+      <li>
+        Help and error text are linked with <code>aria-describedby</code>. An error takes the place
+        of the help text and sets <code>aria-invalid</code>.
+      </li>
+      <li>
+        The <code>info</code> button is named after the label.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

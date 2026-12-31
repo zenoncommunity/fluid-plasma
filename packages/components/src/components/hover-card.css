@@ -1,0 +1,45 @@
+/**
+ * design/fluid-plasma.figcraft: "08.04 Hover card". A 280px ink card with a
+ * 22px radius, 16px of padding and a 10px rhythm.
+ */
+@scope (fp-hover-card) {
+  :scope {
+    --fp-popover-inline-size: 17.5rem;
+    --fp-popover-radius: 22px;
+  }
+
+  [data-fp-part="body"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  [data-fp-part="body"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="body"] strong {
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="loading"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  [data-fp-part="loading"] > span {
+    block-size: 0.75rem;
+    inline-size: 10rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="loading"] > [data-fp-part="second"] {
+    inline-size: 13.75rem;
+  }
+
+  [data-fp-part="loading"] > [data-fp-part="third"] {
+    inline-size: 7.5rem;
+  }
+}

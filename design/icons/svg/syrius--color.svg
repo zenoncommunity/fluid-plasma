@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>20 syrius / color</title>
+  <g id="_20-syrius-color" data-name="20-syrius-color">
+    <polygon points="128,16 63.339,53.333 63.339,90.667 128,128" fill="#1fae14" />
+    <polygon points="128,16 81.445,73.867 128,128" fill="#4be02c" />
+    <polygon points="128,16 192.661,53.333 128,90.667" fill="#9bff6e" />
+    <polygon points="128,240 192.661,202.667 192.661,165.333 128,128" fill="#1a63d6" />
+    <polygon points="128,240 174.555,182.133 128,128" fill="#2f86ff" />
+    <polygon points="128,240 63.339,202.667 128,165.333" fill="#7cc0ff" />
+  </g>
+  </svg>

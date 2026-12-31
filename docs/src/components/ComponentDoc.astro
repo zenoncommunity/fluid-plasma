@@ -1,0 +1,198 @@
+---
+import registry from "../../../registry/registry.json";
+import ReferenceDoc from "./ReferenceDoc.astro";
+import { componentGroups } from "../data/nav.js";
+import { apiDeclaration } from "../lib/cem.js";
+import ApiList from "./ApiList.astro";
+import Compare from "./Compare.astro";
+
+type Layout = "center" | "stack";
+
+interface Example {
+  html: string;
+  text: string;
+}
+
+interface Api {
+  tag: string;
+  omit?: string[];
+  options?: Record<string, string[]>;
+  note?: string;
+  reference?: boolean;
+}
+
+interface Props {
+  title: string;
+  lede: string;
+  hero: string;
+  heroLayout?: Layout;
+  preview: string;
+  previewLayout?: Layout;
+  api: Api[];
+  rules: { good: Example; bad: Example }[];
+  anatomy?: [part: string, role: string, responsibility: string][];
+  item?: string;
+  importPath?: string;
+}
+
+const {
+  title,
+  lede,
+  hero,
+  heroLayout = "center",
+  preview: previewMarkup,
+  previewLayout = "center",
+  api,
+  rules,
+  anatomy = [],
+} = Astro.props;
+
+const slug = Astro.url.pathname.replace(/\/$/, "").split("/").at(-1) ?? "";
+const { item = slug, importPath = `@znn/fp/components/${item}.ts` } = Astro.props;
+const group = componentGroups.find((entry) =>
+  entry.links.some((link: { path: string }) => link.path === `/components/${slug}`),
+);
+
+const fail = (message: string): never => {
+  throw new Error(`[docs] /components/${slug}: ${message}`);
+};
+if (!group) fail("missing from docs/src/data/nav.js");
+if (!registry.items.some((entry: { name: string }) => entry.name === item)) {
+  fail(`"${item}" is not a registry item, set the item prop`);
+}
+if (rules.length < 2) fail("needs at least two do and don't rules");
+
+const declarations = api.map(({ tag, omit = [], options = {}, reference = false }) => {
+  const declaration = apiDeclaration(tag);
+  const names = declaration.attributes.map((a: { name: string }) => a.name);
+  for (const name of [...omit, ...Object.keys(options)]) {
+    if (!names.includes(name)) fail(`<${tag}> has no attribute "${name}"`);
+  }
+  const attributes = names.filter((name: string) => !omit.includes(name));
+  const marked = new RegExp(`<${tag}(?=[\\s>])[^>]*\\sdata-playground-target`).test(previewMarkup);
+  if (!reference && attributes.length > 0 && !marked) {
+    fail(`the preview needs a <${tag} data-playground-target>`);
+  }
+  return { ...declaration, attributes };
+});
+const apiCount = declarations.reduce(
+  (count, entry) =>
+    count +
+    entry.attributes.length +
+    entry.events.length +
+    entry.methods.length +
+    entry.slots.length +
+    entry.cssProperties.length,
+  0,
+);
+const apiEvents = [
+  ...new Set(declarations.flatMap((entry) => entry.events.map((e: { name: string }) => e.name))),
+].join(" ");
+let previewKey = 0;
+const preview = previewMarkup.replace(
+  new RegExp(`<(?:${api.map((entry) => entry.tag).join("|")})(?=[\\s>])`, "g"),
+  (tag) => `${tag} data-playground-key="${previewKey++}"`,
+);
+---
+
+<ReferenceDoc
+  title={title}
+  lede={lede}
+  parents={[
+    { label: "Components", href: "/components" },
+    { label: group!.label, href: `/components/${group!.slug}` },
+  ]}
+  hero={hero}
+  heroLayout={heroLayout}
+  preview={preview}
+  previewLayout={previewLayout}
+  apiCount={apiCount}
+  apiEvents={apiEvents}
+  actions={{
+    page:
+      slug === "input-group"
+        ? "docs/src/pages/components/input-group/index.astro"
+        : `docs/src/pages/components/${slug}.astro`,
+    source:
+      item === "icon"
+        ? "packages/iconography/src/fp-icon.ts"
+        : `packages/components/src/components/${item}.ts`,
+  }}
+>
+  <h2 id="usage">Usage</h2>
+  <slot name="usage" />
+  <div class="doc-install">
+    <div class="doc-install-item">
+      <span class="doc-label">Install</span>
+      <fp-code type="single" language="sh">{`fp add ${item}`}</fp-code>
+    </div>
+    <div class="doc-install-item">
+      <span class="doc-label">Import</span>
+      <fp-code type="single" language="ts">{`import "${importPath}";`}</fp-code>
+    </div>
+  </div>
+
+  {anatomy.length > 0 && (
+    <>
+      <h2 id="anatomy">Anatomy</h2>
+      <slot name="anatomy" />
+      <fp-table class="docs-table" label={`${title} anatomy`} wrap>
+        <fp-table-head-cell width="12rem" mono>
+          Part
+        </fp-table-head-cell>
+        <fp-table-head-cell width="11rem">Role</fp-table-head-cell>
+        <fp-table-head-cell>Responsibility</fp-table-head-cell>
+        {anatomy.map(([part, role, responsibility]) => (
+          <fp-table-row>
+            <code>{part}</code>
+            <span>{role}</span>
+            <span>{responsibility}</span>
+          </fp-table-row>
+        ))}
+      </fp-table>
+    </>
+  )}
+
+  <h2 id="dos-and-donts" class="doc-hidden-title">
+    Do's and Don'ts
+  </h2>
+  <Compare rules={rules} />
+
+  <h2 id="examples">Examples</h2>
+  <slot />
+
+  <h2 id="accessibility">Accessibility</h2>
+  <slot name="accessibility" />
+  <slot name="preview-actions" slot="preview-actions" />
+  <Fragment slot="api">
+    {api.map((entry) => (
+      <ApiList
+        tag={entry.tag}
+        omit={entry.omit}
+        options={entry.options}
+        note={entry.note}
+        reference={entry.reference}
+      />
+    ))}
+  </Fragment>
+</ReferenceDoc>
+<style>
+  .doc-install {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fp-space-m);
+    margin-block: var(--fp-space-m) var(--fp-space-l);
+  }
+
+  @media (width >= 48rem) {
+    .doc-install {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .doc-install-item {
+    display: grid;
+    gap: var(--fp-space-2xs);
+    min-inline-size: 0;
+  }
+</style>

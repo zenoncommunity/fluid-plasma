@@ -1,0 +1,29 @@
+---
+import { componentGroups } from "../data/nav.js";
+
+interface Props {
+  uses: string[];
+  class?: string;
+}
+
+const labelBySlug = new Map(
+  componentGroups
+    .flatMap((group) => group.links)
+    .map((item) => [item.path.split("/").at(-1)!, item.label]),
+);
+
+const { uses, class: extra } = Astro.props;
+const parts = uses.map((slug) => ({
+  href: `/components/${slug}`,
+  label: labelBySlug.get(slug)!,
+}));
+---
+
+<div class:list={["block-part", extra]}>
+  <p class="block-uses">
+    {parts.map((part) => (
+      <a href={part.href}>{part.label}</a>
+    ))}
+  </p>
+  <slot />
+</div>

@@ -1,0 +1,103 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const days = JSON.stringify(
+  [40, 62, 55, 90, 74, 118, 96, 130, 84, 142, 108, 150].map((value, index) => ({
+    label: `Dec ${index + 13}`,
+    value,
+  })),
+);
+const week = JSON.stringify([
+  { label: "Mon", value: 40 },
+  { label: "Tue", value: 90 },
+  { label: "Wed", value: 64 },
+]);
+const run = [3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 9, 10, 9, 11, 12];
+const minutes = JSON.stringify(
+  run.map((value, index) => ({ label: `00:${String(index).padStart(2, "0")}`, value })),
+);
+const points = JSON.stringify(
+  run.map((znn, index) => ({ label: `00:${String(index).padStart(2, "0")}`, znn })),
+);
+const small = (html: string) => `<div style="inline-size: 17rem">${html}</div>`;
+---
+
+<ComponentDoc
+  title="Bar chart"
+  lede="Compares amounts by category."
+  hero={`<fp-bar-chart label="Transactions per day" summary="150 today" data='${days}'></fp-bar-chart>`}
+  preview={`<fp-bar-chart label="Transactions per day" summary="150 today" data='${days}' data-playground-target></fp-bar-chart>`}
+  api={[{ tag: "fp-bar-chart", omit: ["text"] }]}
+  anatomy={[
+    ["title", "Name", "What is counted, from label."],
+    ["readout", "Value", "The summary, or the value of the bar being read."],
+    ["plot", "Bars", "One bar for each entry in data."],
+    ["bubble", "Reading", "Category and value of the bar being read."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: small(`<fp-bar-chart label="Transactions per day" data='${week}'></fp-bar-chart>`),
+        text: "Name what is counted.",
+      },
+      bad: {
+        html: small(`<fp-bar-chart label="Values" data='${week}'></fp-bar-chart>`),
+        text: "Use a title that could mean anything.",
+      },
+    },
+    {
+      good: {
+        html: small(
+          `<fp-time-series-chart label="Transactions per minute" series='[{"key":"znn","label":"ZNN"}]' data='${points}'></fp-time-series-chart>`,
+        ),
+        text: "Draw a long run of time as a line.",
+      },
+      bad: {
+        html: small(
+          `<fp-bar-chart label="Transactions per minute" data='${minutes}'></fp-bar-chart>`,
+        ),
+        text: "Draw a long run of time as bars.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Bar chart</strong> to compare amounts across a few categories. To follow values
+      over time, use <a href="/components/time-series-chart">Time series chart</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="default">Default</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-bar-chart label="Transactions per day" summary="150 today" data='${days}'></fp-bar-chart>`}
+  />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    html={`<fp-bar-chart label="Transactions per day" loading></fp-bar-chart>
+<fp-bar-chart label="Transactions per day"></fp-bar-chart>`}
+  />
+
+  <h3 id="data">Data</h3>
+  <p>
+    Set <code>data</code> to an array of <code>{"{ label, value }"}</code>, as a property or a JSON
+    attribute.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The chart is a figure named by <code>label</code>.
+      </li>
+      <li>
+        Tab moves to the chart. Arrow keys, Home and End move between bars, and Escape clears the
+        reading.
+      </li>
+      <li>Each bar is named with its category and value.</li>
+      <li>The loading and empty messages are status messages.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

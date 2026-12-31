@@ -1,0 +1,80 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const article = `<fp-prose>
+  <h2>How Plasma works</h2>
+  <p>Zenon has no transaction fees. Instead, you <strong>fuse QSR</strong> to generate Plasma, which lets you send transactions for free.</p>
+  <ul>
+    <li>Fused QSR stays yours and can be unfused later.</li>
+    <li>More Plasma means faster confirmation.</li>
+  </ul>
+  <p>Read the <a href="#">network docs</a> or run <code>znn-cli plasma.fuse</code>.</p>
+  <h3>Fuse from the terminal</h3>
+  <pre><code>znn-cli plasma.fuse z1q… 10</code></pre>
+  <blockquote>Plasma is generated, not spent.</blockquote>
+</fp-prose>`;
+const body = `<h3>Fused QSR</h3><p>Fuse QSR to get <strong>Plasma</strong>.</p><ul><li>Your QSR stays yours.</li><li>You can unfuse it later.</li></ul>`;
+---
+
+<ComponentDoc
+  title="Prose"
+  lede="Styles plain HTML for reading."
+  hero={article}
+  heroLayout="stack"
+  preview={`<fp-prose data-playground-target>${body}</fp-prose>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-prose",
+      omit: ["text"],
+      note: "Prose has no attributes. Wrap your HTML in it.",
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-prose><p>Read the <a href="#">Plasma guide</a> before you fuse.</p></fp-prose>`,
+        text: "Name where a link goes.",
+      },
+      bad: {
+        html: `<fp-prose><p>To read about Plasma before you fuse, click <a href="#">here</a>.</p></fp-prose>`,
+        text: "Use a link that only says here.",
+      },
+    },
+    {
+      good: { html: `<fp-prose>${body}</fp-prose>`, text: "Mark up headings and lists as HTML." },
+      bad: {
+        html: `<fp-prose><p>Fused QSR<br />Fuse QSR to get Plasma.<br />Your QSR stays yours.<br />You can unfuse it later.</p></fp-prose>`,
+        text: "Fake structure with line breaks.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Prose</strong> for articles, release notes and other long HTML. Do not wrap
+      controls or app layout in it. For one short line of interface text, use{" "}
+      <a href="/components/text">Text</a>. To render a Markdown string, use{" "}
+      <a href="/components/markdown">Markdown</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="example">Example</h3>
+  <p>Nothing inside needs classes.</p>
+  <Demo layout="stack" html={article} />
+
+  <h3 id="rhythm">Rhythm</h3>
+  <p>
+    <code>--fp-prose-flow</code> (1em) sets the space between blocks, with 1.4 times that before
+    headings. The line height is 1.65 from <code>--fp-prose-leading</code>. Override the tokens on
+    the element to tighten or loosen it.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Prose adds no roles and never changes your markup.</li>
+      <li>Headings, lists and links are read as the HTML you wrote.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

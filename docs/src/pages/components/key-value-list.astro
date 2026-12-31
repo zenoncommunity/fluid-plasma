@@ -1,0 +1,102 @@
+---
+import { tokenAmount, tokenName } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const rows = `  <fp-key-value-row label="Hash" value="8f3a91c0…4e6a" full="8f3a91c04e6a" copy></fp-key-value-row>
+  <fp-key-value-row label="From" value="z1qzal6…xp4s" href="#from"></fp-key-value-row>
+  <fp-key-value-row label="Momentum" value="9120441" footnote="Confirmed by 12 momentums"></fp-key-value-row>
+  <fp-key-value-row label="Fused plasma" unavailable></fp-key-value-row>
+  <fp-key-value-row label="Data" loading></fp-key-value-row>`;
+const list = (attributes: string, body = rows) =>
+  `<fp-key-value-list${attributes}>\n${body}\n</fp-key-value-list>`;
+const row = (label: string, value: string) =>
+  `<fp-key-value-row label="${label}" value="${value}"></fp-key-value-row>`;
+const balances = [
+  ["12N11", "120 ZNN"],
+  ["0x3639.com", "40 ZNN"],
+  ["edgepillar.com", "8 ZNN"],
+];
+const table = `<fp-table label="Balances"><fp-table-head-cell>Pillar</fp-table-head-cell><fp-table-head-cell align="end">Stake ${tokenName("ZNN")}</fp-table-head-cell>${balances
+  .map(
+    ([name, stake]) =>
+      `<fp-table-row><span>${name}</span><span>${tokenAmount(stake!.replace(" ZNN", ""), "ZNN", " bare")}</span></fp-table-row>`,
+  )
+  .join("")}</fp-table>`;
+---
+
+<ComponentDoc
+  title="Key value list"
+  lede="Sets out the facts of one record."
+  hero={list("")}
+  heroLayout="stack"
+  preview={`<fp-key-value-list data-playground-target>
+  <fp-key-value-row label="Hash" value="8f3a91c0…4e6a" full="8f3a91c04e6a" copy data-playground-target></fp-key-value-row>
+  <fp-key-value-row label="From" value="z1qzal6…xp4s"></fp-key-value-row>
+</fp-key-value-list>`}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-key-value-list", omit: ["text"] },
+    {
+      tag: "fp-key-value-row",
+      omit: ["text"],
+      note: "These controls edit the Hash row in the preview. A row with copy does not link.",
+    },
+  ]}
+  anatomy={[
+    ["fp-key-value-list", "Root", "Gives every row the same layout."],
+    ["fp-key-value-row", "Row", "One term and its value."],
+    ["key", "Term", 'From label, or a child with slot="key".'],
+    ["value", "Value", "Text, link, copy control or your own content."],
+    ["footnote", "Note", "Sits under the value."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: table,
+        text: "Compare many records in a table.",
+      },
+      bad: {
+        html: list("", balances.map(([name, stake]) => row(name, stake)).join("")),
+        text: "Compare many records in a key value list.",
+      },
+    },
+    {
+      good: {
+        html: list("", row("Momentum", "9120441") + row("From", "z1qzal6…xp4s")),
+        text: "Keep each term short.",
+      },
+      bad: {
+        html: list(
+          "",
+          row("The momentum that holds this transaction", "9120441") +
+            row("The address that sent these funds", "z1qzal6…xp4s"),
+        ),
+        text: "Write a sentence as a term.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Key value list</strong> for the facts of one record, such as a transaction. To
+      compare many records, use <a href="/components/table">Table</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="inline">Inline</h3>
+  <Demo layout="stack" html={list("")} />
+
+  <h3 id="stacked">Stacked</h3>
+  <Demo layout="stack" html={list(` layout="stacked"`)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Each row is a description list, so a term is read with its value.</li>
+      <li>
+        The copy control is named "Copy" followed by the <code>label</code>.
+      </li>
+      <li>A loading value is marked busy and named "Loading".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

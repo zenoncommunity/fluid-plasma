@@ -1,0 +1,86 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const key = "0123456789abcdef0123";
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-sensitive-input label="Private key" value="${key}"></fp-sensitive-input>`),
+      text: "Mask a secret until the reader asks to see it.",
+    },
+    bad: {
+      html: fill(`<fp-input label="Private key" value="${key}"></fp-input>`),
+      text: "Print a secret in a plain field.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-sensitive-input label="Private key" value="${key}" copyable></fp-sensitive-input>`,
+      ),
+      text: "Offer copy for a long key.",
+    },
+    bad: {
+      html: fill(`<fp-sensitive-input label="Private key" value="${key}"></fp-sensitive-input>`),
+      text: "Make people reveal a long key to copy it.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Sensitive input"
+  lede="Keeps a secret masked until asked for."
+  hero={column(
+    `<fp-sensitive-input label="Recovery phrase" value="orbit cactus lumber ferry" help="Never share this phrase" copyable></fp-sensitive-input>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-sensitive-input data-playground-target label="Private key" value="${key}" copyable></fp-sensitive-input>`}
+  previewLayout="stack"
+  api={[
+    {
+      tag: "fp-sensitive-input",
+      omit: ["text"],
+      options: { autocomplete: ["off", "current-password", "new-password"] },
+    },
+  ]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Sensitive input</strong> for a password, a key or a recovery phrase. For text that
+      is safe to show use <a href="/components/input">Input</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    <code>copyable</code> adds a copy button. A <code>copy</code> event fires when the value reaches
+    the clipboard.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-sensitive-input label="Recovery phrase" value="orbit cactus lumber ferry" help="Never share this phrase" copyable></fp-sensitive-input>`}
+  />
+
+  <h3 id="states">Error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-sensitive-input label="Password" value="hunter2" error="Phrase does not match"></fp-sensitive-input>
+<fp-sensitive-input label="Password" value="hunter2" disabled></fp-sensitive-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The reveal button is a toggle named after the label. It says whether the value shows.</li>
+      <li>The copy button is named after the label. Success and failure are both announced.</li>
+      <li>The value is masked again when the field leaves the page.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

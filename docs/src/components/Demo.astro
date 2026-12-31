@@ -1,0 +1,25 @@
+---
+interface Props {
+  html: string;
+  layout?: "row" | "stack" | "center";
+  label?: string;
+  code?: string;
+}
+
+const { html, layout = "row", label, code } = Astro.props;
+const markup = html.trim();
+const source = code?.trim() ?? markup;
+---
+
+<figure class="demo" aria-label={label}>
+  <div class="demo-stage" data-layout={layout} data-outline-skip set:html={markup} />
+  <details class="demo-code">
+    <summary>
+      <span class="when-closed">Show code</span>
+      <span class="when-open">Hide code</span>
+    </summary>
+    <fp-code language="html" numbered>
+      {source}
+    </fp-code>
+  </details>
+</figure>

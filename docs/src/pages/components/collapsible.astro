@@ -1,0 +1,77 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const collapsible = (attributes: string, body = `  "height": 9120441<br />"confirmations": 12`) =>
+  `<fp-collapsible ${attributes}>
+${body}
+</fp-collapsible>`;
+const wide = (content: string) =>
+  `<div style="display: grid; gap: var(--fp-space-2xs); inline-size: min(100%, 22rem)">${content}</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["Trigger", "Heading", "A button with the heading and a caret."],
+  ["(default)", "Content", "Hidden until the section opens."],
+];
+---
+
+<ComponentDoc
+  title="Collapsible"
+  lede="Detail that opens under its heading."
+  hero={wide(`${collapsible(`heading="Raw data" open`)}
+${collapsible(`heading="Signature"`, "  0x8f3a91c04e6a")}`)}
+  preview={wide(collapsible(`heading="Raw data" open data-playground-target`))}
+  api={[{ tag: "fp-collapsible", omit: ["text"] }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: wide(collapsible(`heading="Raw data" open`, "  Height 9120441")),
+        text: "Tuck away detail that few readers need.",
+      },
+      bad: {
+        html: wide(collapsible(`heading="Amount to send"`, `  ${tokenAmount("120")}`)),
+        text: "Hide what the reader must check before acting.",
+      },
+    },
+    {
+      good: {
+        html: wide(collapsible(`heading="Raw data"`)),
+        text: "Name what is inside.",
+      },
+      bad: {
+        html: wide(collapsible(`heading="More"`)),
+        text: "Use a heading that gives no clue.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Collapsible</strong> for one section that most readers can skip. To switch between
+      views of equal weight, use <a href="/components/tabs">Tabs</a>. For a short note on a term,
+      use <a href="/components/info-tip">Info tip</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`${collapsible(`heading="Raw data"`)}
+${collapsible(`heading="Raw data" open`)}
+<fp-collapsible heading="Raw data" disabled></fp-collapsible>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The trigger is a button with <code>aria-expanded</code>. It is not a heading, so add one
+        around it if the page outline needs it.
+      </li>
+      <li>The content is a region named by the trigger. Closed content cannot take focus.</li>
+      <li>Enter and Space open and close it.</li>
+      <li>With reduced motion it opens at once.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

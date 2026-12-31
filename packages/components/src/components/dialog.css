@@ -1,0 +1,161 @@
+/**
+ * design/fluid-plasma.figcraft: "08.05 Dialog". A 340, 440 or 600px ink panel
+ * with a 32px radius, 24px of padding, a 12px rhythm and actions at the end.
+ */
+@scope (fp-dialog) {
+  :scope {
+    display: contents;
+  }
+
+  [data-fp-part="dialog"] {
+    box-sizing: border-box;
+    inline-size: min(27.5rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    padding: 1.5rem;
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--fp-radius-xl);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    font-family: var(--fp-font-body);
+    text-align: start;
+  }
+
+  :scope[size="s"] [data-fp-part="dialog"] {
+    inline-size: min(21.25rem, calc(100vw - 2rem));
+  }
+
+  :scope[size="l"] [data-fp-part="dialog"] {
+    inline-size: min(37.5rem, calc(100vw - 2rem));
+  }
+
+  [data-fp-part="dialog"][open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  [data-fp-part="dialog"]:modal {
+    position: fixed;
+    transition: opacity var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  @starting-style {
+    [data-fp-part="dialog"]:modal {
+      opacity: 0;
+    }
+  }
+
+  [data-fp-part="dialog"]::backdrop {
+    background: color-mix(in srgb, var(--fp-ink) 45%, transparent);
+  }
+
+  :scope[inline] [data-fp-part="dialog"] {
+    position: static;
+    inline-size: min(27.5rem, 100%);
+    margin: 0;
+  }
+
+  :scope[inline][size="s"] [data-fp-part="dialog"] {
+    inline-size: min(21.25rem, 100%);
+  }
+
+  :scope[inline][size="l"] [data-fp-part="dialog"] {
+    inline-size: min(37.5rem, 100%);
+  }
+
+  [data-fp-part="head"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="title"] {
+    margin: 0;
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-label);
+    font-size: 1.25rem;
+    font-weight: var(--fp-weight-semibold);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="close"] {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-ink-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  [data-fp-part="close"]:hover {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="close"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="close"]:disabled {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: default;
+  }
+
+  [data-fp-part="body"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  [data-fp-part="body"] > p {
+    margin: 0;
+  }
+
+  [data-fp-part="error"] {
+    margin: 0;
+    color: var(--fp-ink-error);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  [data-fp-part="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+
+  [data-fp-part="actions"][hidden] {
+    display: none;
+  }
+
+  [data-fp-part="actions"] > :is(fp-button, fp-icon-button)[variant] {
+    --_light: var(--fp-top-light);
+    --_height: 1.9375rem;
+    --_radius: var(--fp-radius-s);
+    --_shape: var(--fp-corner-shape);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="dialog"]:modal {
+      transition: none;
+    }
+  }
+}

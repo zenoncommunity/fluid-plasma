@@ -1,0 +1,87 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const stack = (content: string) =>
+  `<div style="display: grid; gap: var(--fp-space-2xs); inline-size: 100%">${content}</div>`;
+---
+
+<ComponentDoc
+  title="Divider"
+  lede="A hairline between groups of content, with an optional label."
+  heroLayout="stack"
+  hero={`<div class="fp-ink-surface fp-squircle-l" style="display: grid; gap: var(--fp-space-2xs); padding: var(--fp-space-s); inline-size: 100%">
+  <span>Momentum 8 421 907</span>
+  <span>Momentum 8 421 906</span>
+  <fp-divider surface="ink">Older momentums</fp-divider>
+  <span>Momentum 8 400 112</span>
+</div>`}
+  previewLayout="stack"
+  preview={`<fp-divider data-playground-target>Older momentums</fp-divider>`}
+  api={[{ tag: "fp-divider", omit: ["text"] }]}
+  rules={[
+    {
+      good: {
+        html: stack(
+          `<span>ZNN</span><span>QSR</span><fp-divider>Test tokens</fp-divider><span>tZNN</span>`,
+        ),
+        text: "Separate groups that differ.",
+      },
+      bad: {
+        html: stack(
+          `<span>ZNN</span><fp-divider></fp-divider><span>QSR</span><fp-divider></fp-divider><span>tZNN</span>`,
+        ),
+        text: "Rule off every row.",
+      },
+    },
+    {
+      good: { html: stack(`<fp-divider>Older</fp-divider>`), text: "Label it with a word or two." },
+      bad: {
+        html: stack(`<fp-divider>Everything below this line happened before today</fp-divider>`),
+        text: "Write a sentence on the line.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Divider</strong> when space alone does not show where a group ends. In a
+      conversation, use a divider <a href="/components/chat-system-message">Chat system message</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="horizontal">Horizontal</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-divider></fp-divider>
+<fp-divider>Older momentums</fp-divider>
+<fp-divider align="start">Older momentums</fp-divider>`}
+  />
+
+  <h3 id="vertical">Vertical</h3>
+  <Demo
+    html={`<span>Pillars</span>
+<fp-divider orientation="vertical"></fp-divider>
+<span>Sentinels</span>`}
+  />
+
+  <h3 id="ink">On ink</h3>
+  <p>
+    Use <code>surface="ink"</code> on a dark surface.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<div class="fp-ink-surface fp-squircle-l" style="padding: var(--fp-space-s)">
+  <fp-divider surface="ink">Network</fp-divider>
+</div>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The element is a separator and reports its <code>aria-orientation</code>.
+      </li>
+      <li>The label text becomes its name.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

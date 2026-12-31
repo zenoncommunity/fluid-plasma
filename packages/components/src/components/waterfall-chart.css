@@ -1,0 +1,15 @@
+@scope (fp-waterfall-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-bar {
+    fill: var(--_bar);
+  }
+
+  .ct-connector {
+    stroke: var(--fp-border-strong);
+    stroke-dasharray: 2 2;
+    pointer-events: none;
+  }
+}

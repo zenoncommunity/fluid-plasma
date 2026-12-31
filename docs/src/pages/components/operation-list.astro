@@ -1,0 +1,122 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const operation = (method: string, summary: string, extra = "") =>
+  `  <fp-operation method="${method}" summary="${summary}"${extra}></fp-operation>`;
+const list = (attributes: string, body: string[]) =>
+  `<fp-operation-list${attributes}>\n${body.join("\n")}\n</fp-operation-list>`;
+const momentum = operation("ledger.getFrontierMomentum", "Latest momentum", " selected");
+const account = operation("ledger.getAccountInfoByAddress", "Balances of an address");
+const sync = operation("stats.syncInfo", "Sync state");
+const methods = list(` label="Node methods"`, [
+  "  <span>Ledger</span>",
+  momentum,
+  account,
+  "  <span>Stats</span>",
+  sync,
+]);
+---
+
+<ComponentDoc
+  title="Operation list"
+  lede="Picks a method to call."
+  hero={methods}
+  preview={list(` label="Node methods" data-playground-target`, [
+    "  <span>Ledger</span>",
+    operation("ledger.getFrontierMomentum", "Latest momentum", " selected data-playground-target"),
+    account,
+  ])}
+  api={[
+    { tag: "fp-operation-list", omit: ["text"] },
+    {
+      tag: "fp-operation",
+      omit: ["text"],
+      note: "These controls edit the first operation in the preview.",
+    },
+  ]}
+  anatomy={[
+    ["fp-operation-list", "Root", "The panel, with its loading and empty states."],
+    ["heading", "Group title", "Any child element that is not an operation."],
+    ["fp-operation", "Row", "One method and its summary."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: list(` label="With summaries"`, [momentum, sync]),
+        text: "Say what each method returns.",
+      },
+      bad: {
+        html: list(` label="Without summaries"`, [
+          operation("ledger.getFrontierMomentum", "", " selected"),
+          operation("stats.syncInfo", ""),
+        ]),
+        text: "List method names with no summary.",
+      },
+    },
+    {
+      good: {
+        html: list(` label="Grouped"`, [
+          "  <span>Ledger</span>",
+          account,
+          "  <span>Stats</span>",
+          sync,
+        ]),
+        text: "Group methods under a heading.",
+      },
+      bad: {
+        html: list(` label="Ungrouped"`, [account, sync]),
+        text: "Mix namespaces in one run.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Operation list</strong> to choose a method from an API. For other items to pick
+      from, use <a href="/components/list">List</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="methods">Methods</h3>
+  <Demo html={methods} />
+
+  <h3 id="states">Loading and empty</h3>
+  <Demo
+    html={`<fp-operation-list loading></fp-operation-list>\n<fp-operation-list></fp-operation-list>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The panel is a group named by <code>label</code>.
+      </li>
+      <li>Up, Down, Home and End move between operations.</li>
+      <li>
+        The chosen one carries <code>aria-current</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function initOperationListPage() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const list = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-operation-list");
+    if (!root || !list || root.hasAttribute("data-operations-bound")) return;
+    root.setAttribute("data-operations-bound", "");
+    const rows = [...list.querySelectorAll<HTMLElement>(":scope > :not([data-fp-part])")];
+    const showRows = () => list.append(...rows);
+
+    root.addEventListener("playground-change", (event) => {
+      const { name, value } = (event as CustomEvent<{ name: string; value: string | null }>).detail;
+      if (name !== "empty") return;
+      if (value) for (const row of rows) row.remove();
+      else if (!rows.some((row) => row.isConnected)) showRows();
+    });
+    root.addEventListener("playground-reset", showRows);
+  }
+
+  initOperationListPage();
+  document.addEventListener("astro:page-load", initOperationListPage);
+</script>

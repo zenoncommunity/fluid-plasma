@@ -1,0 +1,47 @@
+/*
+  design/fluid-plasma.figcraft: "03.04 Radio group". Muted 12px legend, rows
+  2px apart (18px side by side), help or error below.
+*/
+@scope (fp-radio-group) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
+
+  :scope[orientation="horizontal"] {
+    flex-flow: row wrap;
+    column-gap: 1.125rem;
+  }
+
+  .legend,
+  .message {
+    flex-basis: 100%;
+    margin: 0;
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-caption);
+    line-height: 1.25;
+    color: var(--fp-text-muted);
+  }
+
+  .legend {
+    margin-block-end: 0.25rem;
+  }
+
+  .message {
+    margin-block-start: 0.25rem;
+  }
+
+  .message[data-part="error"] {
+    color: var(--fp-status-error);
+  }
+
+  :scope[error] fp-radio input {
+    box-shadow: var(--fp-halo-ink-error);
+  }
+
+  :scope[disabled] :is(.legend, .message) {
+    color: var(--fp-text-inactive);
+  }
+}

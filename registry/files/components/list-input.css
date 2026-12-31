@@ -1,0 +1,199 @@
+/**
+ * design/fluid-plasma.figcraft: "02.08 List input". 36px mono cells with a
+ * remove control, a full-width add button, and a 24px handle when rows move.
+ */
+@scope (fp-list-input) {
+  [data-fp-part="label-row"] {
+    color: var(--fp-text-strong);
+    font-size: var(--fp-ui-fsize-label);
+  }
+
+  [data-fp-part="description"],
+  [data-fp-part="hint"] {
+    margin: 0;
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="records"] {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="columns"],
+  [data-fp-part="cells"] {
+    display: grid;
+    grid-template-columns: var(--fp-list-input-columns);
+    gap: 0.5rem;
+  }
+
+  [data-fp-part="columns"] {
+    padding-inline-end: 2.5rem;
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+  }
+
+  [data-fp-part="columns"][hidden] {
+    display: none;
+  }
+
+  :scope[data-reorderable] [data-fp-part="columns"] {
+    padding-inline-start: 2rem;
+  }
+
+  [data-fp-part="record"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+  }
+
+  :scope[data-reorderable] [data-fp-part="record"] {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 2rem;
+  }
+
+  [data-fp-part="cells"] input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 2.25rem;
+    padding-inline: 0.75rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+    caret-color: var(--fp-accent-brand);
+    caret-shape: block;
+    font: var(--fp-ui-fsize-small) var(--fp-font-code);
+  }
+
+  [data-fp-part="cells"] input:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="cells"] input[aria-invalid="true"] {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  [data-fp-part="handle"],
+  [data-fp-part="remove"] {
+    display: grid;
+    place-items: center;
+    block-size: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-text-muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  [data-fp-part="handle"] {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  [data-fp-part="handle"][aria-pressed="true"] {
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    cursor: grabbing;
+  }
+
+  [data-fp-part="handle"]:focus-visible,
+  [data-fp-part="remove"]:focus-visible,
+  [data-fp-part="add"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+
+  [data-fp-part="row-error"] {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--fp-status-error);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="empty"] {
+    display: grid;
+    place-items: center;
+    min-block-size: 4.5rem;
+    margin: 0;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: color-mix(in srgb, var(--fp-text-default) 4%, transparent);
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  [data-fp-part="add"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    block-size: 2.25rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-button-disabled);
+    color: var(--fp-text-default);
+    font: 600 var(--fp-ui-fsize-small) var(--fp-font-label);
+    cursor: pointer;
+  }
+
+  [data-fp-part="records"] button:disabled {
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  :scope[data-off] [data-fp-part="label-row"] {
+    color: var(--fp-text-muted);
+  }
+
+  :scope[data-off] [data-fp-part="cells"] input {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+  }
+}
+
+@scope (fp-list-input) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="record"] {
+      transition:
+        opacity 220ms var(--fp-motion-ease-snap),
+        transform 220ms var(--fp-motion-ease-snap),
+        background-color 120ms ease;
+    }
+
+    :scope [data-fp-part="record"] {
+      @starting-style {
+        opacity: 0;
+        transform: translateY(6px) scale(0.99);
+      }
+    }
+
+    :scope [data-fp-part="cells"] input {
+      transition:
+        box-shadow 180ms var(--fp-motion-ease-snap),
+        background-color 120ms ease;
+    }
+
+    :scope :is([data-fp-part="remove"], [data-fp-part="handle"], [data-fp-part="add"]) {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        background-color 120ms ease,
+        color 120ms ease;
+    }
+
+    :scope :is([data-fp-part="remove"], [data-fp-part="handle"]):active {
+      transform: scale(0.92);
+    }
+  }
+}

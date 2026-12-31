@@ -1,0 +1,33 @@
+@scope (fp-zts) {
+  :scope {
+    --_size: 2.5rem;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--_size);
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  :scope[size="s"] {
+    --_size: 1.5rem;
+  }
+
+  :scope[size="l"] {
+    --_size: 4rem;
+  }
+
+  :scope[size="xl"] {
+    --_size: 6rem;
+  }
+
+  svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  text {
+    font-family: var(--fp-font-code);
+    font-weight: var(--fp-weight-bold);
+  }
+}

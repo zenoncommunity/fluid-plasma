@@ -1,0 +1,72 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const names = ["Alex Kim", "Mo Reyes", "Jo Stone", "Ada Lovelace", "Grace Hopper"];
+const avatars = (count: number) =>
+  Array.from(
+    { length: count },
+    (_, i) => `<fp-avatar label="${names[i % names.length]}"></fp-avatar>`,
+  ).join("");
+const group = (attributes: string, count = 3) =>
+  `<fp-avatar-group label="Signers"${attributes}>${avatars(count)}</fp-avatar-group>`;
+---
+
+<ComponentDoc
+  title="Avatar group"
+  lede="Shows who is involved in little space."
+  hero={group(` size="l" total="7"`)}
+  preview={group(` total="7" data-playground-target`, 4)}
+  api={[
+    {
+      tag: "fp-avatar-group",
+      omit: ["text"],
+      options: { size: ["s", "m", "l"] },
+    },
+  ]}
+  anatomy={[
+    ["(default)", "Slot", "The avatars, most relevant first."],
+    ["count", "Counter", "How many people are folded away."],
+  ]}
+  rules={[
+    {
+      good: { html: group("", 9), text: "Let the count carry the rest." },
+      bad: { html: group(` max="12"`, 9), text: "Show everyone." },
+    },
+    {
+      good: { html: group(` total="7"`), text: "Set total when you hold only some avatars." },
+      bad: { html: group(""), text: "Hide that more people are involved." },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Avatar group</strong> to show several people in one small space. For one person,
+      use
+      <a href="/components/avatar">Avatar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Sizes</h3>
+  <p>The group sets the size of every avatar in it.</p>
+  <Demo html={[group(` size="s"`), group(""), group(` size="l"`)].join("\n")} />
+
+  <h3 id="overflow">Overflow</h3>
+  <p>
+    Past <code>max</code> avatars (3 by default), the rest fold into a count. Set <code>total</code>{" "}
+    when you hold avatars for only some of the people.
+  </p>
+  <Demo html={[group(` total="7"`), group(` max="2"`)].join("\n")} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The group is named by <code>label</code>. Name it for what these people have in common.
+      </li>
+      <li>The count is read as "4 more".</li>
+      <li>
+        Give each avatar its own <code>label</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

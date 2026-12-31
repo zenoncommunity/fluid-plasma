@@ -1,0 +1,109 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const picture = "/hal/math.jpg";
+
+const box = (content: string) =>
+  `<div style="display: grid; gap: var(--fp-space-2xs); inline-size: 100%">${content}</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["Bubble", "Words", "Holds the message."],
+  ["Avatar", "Sender", "Shown for another person."],
+  ["Details", "Delivery", "Time and copy, progress, or a failure with Retry."],
+];
+---
+
+<ComponentDoc
+  title="Chat message"
+  lede="One turn in a conversation."
+  heroLayout="stack"
+  hero={box(`<fp-chat-message time="14:30">Is the node back up?</fp-chat-message>
+<fp-chat-message from="person" author="Alex Kim" time="14:31">Yes, it is producing momentums again.</fp-chat-message>
+<fp-chat-message from="assistant" time="14:31">It caught up 40 momentums in the last minute.</fp-chat-message>`)}
+  previewLayout="stack"
+  preview={`<fp-chat-message data-playground-target from="person" author="Alex Kim" time="14:30">The node is back up.</fp-chat-message>`}
+  api={[
+    {
+      tag: "fp-chat-message",
+      omit: ["text"],
+      options: {
+        from: ["me", "person", "assistant"],
+        status: ["default", "sending", "streaming", "failed"],
+        image: ["none", picture],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(`<fp-chat-message status="failed">Send 5 ZNN.</fp-chat-message>`),
+        text: "Keep a failed message in place so it can be retried.",
+      },
+      bad: {
+        html: box(
+          `<fp-chat-system-message type="warning">A message was not sent</fp-chat-system-message>`,
+        ),
+        text: "Replace a failed message with a notice.",
+      },
+    },
+    {
+      good: {
+        html: box(`<fp-chat-system-message>Carol joined the chat</fp-chat-system-message>`),
+        text: "Show an event as a system message.",
+      },
+      bad: {
+        html: box(`<fp-chat-message from="assistant">Carol joined the chat</fp-chat-message>`),
+        text: "Send a notice as a message.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `<fp-chat-message from="person" author="Alex Kim">The node is back up.</fp-chat-message>`,
+        ),
+        text: "Name the other person.",
+      },
+      bad: {
+        html: box(`<fp-chat-message from="person">The node is back up.</fp-chat-message>`),
+        text: "Leave a person without a name.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Chat message</strong> for words that someone wrote, inside a{" "}
+      <a href="/components/chat-message-list">Chat message list</a>. For events, use{" "}
+      <a href="/components/chat-system-message">Chat system message</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="senders">Senders</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-message from="me" time="14:30">Send 5 ZNN to my savings.</fp-chat-message>
+<fp-chat-message from="person" author="Alex Kim" time="14:30">The node is back up.</fp-chat-message>
+<fp-chat-message from="assistant" time="14:30">Your plasma is low, so this will take longer.</fp-chat-message>`}
+  />
+
+  <h3 id="states">Delivery</h3>
+  <p>
+    A failed message offers Retry and fires <code>retry</code>.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-chat-message status="sending">Send 5 ZNN to my savings.</fp-chat-message>
+<fp-chat-message from="assistant" status="streaming">Your plasma is low</fp-chat-message>
+<fp-chat-message status="failed">Send 5 ZNN to my savings.</fp-chat-message>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Each message is an article named after its sender.</li>
+      <li>A failure is an alert. Sending and writing are status messages.</li>
+      <li>The copy button is named "Copy message", then "Copied" after a copy.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

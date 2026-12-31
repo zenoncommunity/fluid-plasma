@@ -1,0 +1,98 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const rules = [
+  {
+    good: {
+      html: `<fp-token removable>Amount over 100</fp-token>`,
+      text: "Keep each token to one short value.",
+    },
+    bad: {
+      html: `<fp-token removable>Show only amounts that are over 100 ZNN</fp-token>`,
+      text: "Write a sentence inside a token.",
+    },
+  },
+  {
+    good: {
+      html: `<fp-badge status="success">Confirmed</fp-badge>`,
+      text: "Report status with a badge.",
+    },
+    bad: {
+      html: `<fp-token tone="zen">Confirmed</fp-token>`,
+      text: "Report status with a token.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Token"
+  item="tokenizer"
+  lede="Shows a short value that can be removed."
+  hero={`<fp-token icon="zenon-syrius">Treasury</fp-token>
+<fp-token tone="zen" removable>Type is Send</fp-token>
+<fp-token tone="quasar" removable>Token is QSR</fp-token>
+<fp-token removable>Amount over 100</fp-token>`}
+  preview={`<fp-token data-playground-target removable>Mainnet</fp-token>`}
+  api={[
+    {
+      tag: "fp-token",
+      omit: ["text"],
+      options: {
+        tone: ["neutral", "zen", "quasar", "plasma"],
+        size: ["s", "m"],
+        icon: ["none", "zenon-syrius", "user", "zenon-explore"],
+      },
+    },
+  ]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Token</strong> for a picked value that people can take away, such as a recipient
+      or a filter. For status use <a href="/components/badge">Badge</a>. To let people type new
+      values use <a href="/components/tokenizer">Tokenizer</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="tones">Tones</h3>
+  <Demo
+    html={`<fp-token removable>Mainnet</fp-token>
+<fp-token tone="zen" removable>Mainnet</fp-token>
+<fp-token tone="quasar" removable>Mainnet</fp-token>
+<fp-token tone="plasma" removable>Mainnet</fp-token>`}
+  />
+
+  <h3 id="sizes">Sizes and states</h3>
+  <p>
+    Pressing the remove button fires <code>remove</code> and takes the token away. Cancel the event
+    to keep it.
+  </p>
+  <Demo
+    html={`<fp-token size="s" removable>Mainnet</fp-token>
+<fp-token icon="zenon-syrius">Treasury</fp-token>
+<fp-token removable disabled>Mainnet</fp-token>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The remove button is named after the token text.</li>
+      <li>A disabled token disables its remove button.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountTokenPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
+    const token = stage?.querySelector<HTMLElement>("fp-token");
+    if (!root || !stage || !token || root.hasAttribute("data-token-bound")) return;
+    root.setAttribute("data-token-bound", "");
+    root.addEventListener("playground-reset", () => stage.append(token));
+  }
+
+  mountTokenPlayground();
+  document.addEventListener("astro:page-load", mountTokenPlayground);
+</script>

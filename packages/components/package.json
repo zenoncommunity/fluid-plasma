@@ -1,0 +1,44 @@
+{
+  "name": "@znn/fp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Fluid Plasma web components for Zenon Network interfaces",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "customElements": "./custom-elements.json",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime/index.ts",
+    "./components/*": "./src/components/*",
+    "./styles": "./src/styles/plasma.css",
+    "./styles/*": "./src/styles/*",
+    "./custom-elements.json": "./custom-elements.json",
+    "./chips": "./src/components/badge-chips.ts"
+  },
+  "files": [
+    "src",
+    "custom-elements.json"
+  ],
+  "scripts": {
+    "cem": "node ../../tooling/cem/generate.mjs packages/components",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@elenajs/core": "1.0.1",
+    "d3-geo": "^3.1.2",
+    "prismjs": "^1.30.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@wc-toolkit/cem-inheritance": "1.2.5",
+    "@wc-toolkit/cem-utilities": "1.6.0",
+    "playwright": "^1.66.1",
+    "vitest": "^5.1.2"
+  }
+}

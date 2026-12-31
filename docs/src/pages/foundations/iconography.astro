@@ -1,0 +1,196 @@
+---
+import { iconRegistry } from "@znn/fp-icons/registry";
+import subset from "../../../../packages/iconography/icon-subset.json";
+import Code from "../../components/Code.astro";
+import Demo from "../../components/Demo.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const count = Object.keys(iconRegistry).filter((name) => !name.startsWith("zenon-")).length;
+const zenon = [
+  ["overview", "Network overview"],
+  ["momentum", "Momentums"],
+  ["transaction", "Transactions"],
+  ["account", "An account"],
+  ["account-chain", "An account chain"],
+  ["account-identicon", "An account identicon"],
+  ["tokens", "Tokens"],
+  ["pillar", "Pillars"],
+  ["sentinel", "Sentinels"],
+  ["sentry", "Sentries"],
+  ["accelerator-z", "Accelerator-Z"],
+  ["bridge", "The bridge"],
+  ["liquidity", "Liquidity"],
+  ["nodes", "Nodes"],
+  ["new-token", "Issue a token"],
+  ["stake", "Staking"],
+  ["swap", "Token swap"],
+  ["htlc", "Hash time-locked contracts"],
+  ["spork", "Sporks"],
+  ["syrius", "Syrius wallet"],
+  ["znn", "ZNN token"],
+  ["qsr", "QSR token"],
+  ["zts", "ZTS token"],
+  ["plasma", "Plasma"],
+  ["fused-qsr", "Fused QSR"],
+  ["staked-znn", "Staked ZNN"],
+  ["epoch", "Epoch"],
+  ["momentum-time", "Momentum time"],
+  ["copy", "Copy"],
+  ["settings", "Settings"],
+  ["explore", "Explore"],
+  ["chat", "Chat"],
+  ["sidebar-collapse", "Collapse the sidebar"],
+].map(([name, meaning]) => ({
+  name: `zenon-${name}`,
+  meaning,
+  line: `zenon-${name}` in iconRegistry,
+  color: `zenon-${name}` in subset.custom.color,
+}));
+const meanings = [
+  ["x", "Close or remove"],
+  ["caret-down", "Open or collapse"],
+  ["caret-left", "Previous"],
+  ["caret-right", "Next, or go deeper"],
+  ["check", "Selected or done"],
+  ["check-circle", "Success"],
+  ["x-circle", "Failure"],
+  ["warning", "Needs attention"],
+  ["info", "More information"],
+  ["magnifying-glass", "Search"],
+  ["funnel", "Filter"],
+  ["list", "Menu"],
+  ["dots-three-vertical", "More actions"],
+  ["copy", "Copy"],
+  ["upload-simple", "Upload"],
+  ["pencil-simple", "Edit"],
+  ["zenon-settings", "Settings"],
+  ["eye", "Show"],
+  ["eye-slash", "Hide"],
+  ["calendar-blank", "Date"],
+  ["clock", "Time, or pending"],
+  ["zenon-syrius", "Wallet"],
+];
+const statuses = [
+  ["success", "check-circle", "Sent"],
+  ["warning", "warning", "Low plasma"],
+  ["error", "x-circle", "Rejected"],
+  ["info", "info", "Syncing"],
+];
+---
+
+<DocLayout
+  heading="Iconography"
+  lede="One icon set in the color of the text beside it, with Zenon icons for the network."
+  title="Iconography"
+  description="The icon set, sizes, color and meaning."
+>
+  <h2 id="set">The set</h2>
+  <p>
+    Fluid Plasma uses <a href="https://phosphoricons.com">Phosphor</a> in the regular weight, under
+    the MIT license. {count} of its icons ship. The <a href="/components/icon#set">Icon page</a>{" "}
+    lists them all.
+  </p>
+  <Code
+    code={`import "./components/icon/all.ts";
+
+<fp-icon name="zenon-syrius"></fp-icon>`}
+  />
+  <p>
+    <code>./components/icon/fp-icon.ts</code> alone gives the element and the fallback icon. To ship
+    fewer icons, register only the ones you use.
+  </p>
+  <Code
+    code={`import { FpIcon } from "./components/icon/fp-icon.ts";
+import { iconZenonSyrius } from "./components/icon/icons/zenon-syrius.ts";
+
+FpIcon.register([iconZenonSyrius]);`}
+  />
+
+  <h2 id="size">Size</h2>
+  <p>
+    An icon is <code>1em</code>, so it follows the text around it. Set <code>size</code> only when
+    the icon stands on its own.
+  </p>
+  <Demo
+    layout="stack"
+    html={["--fp-fsize--1", "--fp-fsize-0", "--fp-fsize-2", "--fp-fsize-4"]
+      .map(
+        (size) =>
+          `<span style="display:flex;align-items:center;gap:var(--fp-space-2xs);font-size:var(${size})"><fp-icon name="zenon-syrius"></fp-icon> Wallet</span>`,
+      )
+      .join("")}
+  />
+
+  <h2 id="color">Color</h2>
+  <p>
+    Icons paint in <code>currentColor</code>. Use a status color only when the icon reports that
+    status, and keep words beside it.
+  </p>
+  <Demo
+    html={statuses
+      .map(
+        ([status, icon, text]) => `<fp-badge status="${status}" icon="${icon}">${text}</fp-badge>`,
+      )
+      .join("")}
+  />
+
+  <h2 id="meanings">One icon, one meaning</h2>
+  <p>Use the same icon for the same idea everywhere.</p>
+  <fp-table class="docs-table" label="Icon meanings" wrap>
+    <fp-table-head-cell width="5rem">Icon</fp-table-head-cell>
+    <fp-table-head-cell width="14rem" mono>
+      {" "}
+      Name{" "}
+    </fp-table-head-cell>
+    <fp-table-head-cell>Meaning</fp-table-head-cell>
+    {meanings.map(([name, meaning]) => (
+      <fp-table-row>
+        <fp-icon name={name} size="1.25rem" />
+        <code>{name}</code>
+        <span>{meaning}</span>
+      </fp-table-row>
+    ))}
+  </fp-table>
+
+  <h2 id="zenon">Zenon icons</h2>
+  <p>
+    Zenon draws its own icons for the parts of the network. The line icons sit with Phosphor and
+    take the text color. The color icons are for larger, standing marks and load separately.
+  </p>
+  <Code
+    code={`import "./components/icon/all.ts";
+import "./components/icon/color/index.ts";
+
+<fp-icon name="zenon-pillar"></fp-icon>
+<fp-icon name="zenon-pillar" weight="color"></fp-icon>`}
+  />
+  <fp-table class="docs-table" label="Zenon icons" wrap>
+    <fp-table-head-cell width="4rem">Line</fp-table-head-cell>
+    <fp-table-head-cell width="4rem">Color</fp-table-head-cell>
+    <fp-table-head-cell width="16rem" mono>
+      {" "}
+      Name{" "}
+    </fp-table-head-cell>
+    <fp-table-head-cell>Meaning</fp-table-head-cell>
+    {zenon.map((icon) => (
+      <fp-table-row>
+        <span>{icon.line && <fp-icon name={icon.name} size="1.5rem" />}</span>
+        <span>{icon.color && <fp-icon name={icon.name} weight="color" size="1.5rem" />}</span>
+        <code>{icon.name}</code>
+        <span>{icon.meaning}</span>
+      </fp-table-row>
+    ))}
+  </fp-table>
+
+  <h2 id="accessibility">Accessibility</h2>
+  <ul>
+    <li>An icon beside words is decoration. It is hidden from screen readers by default.</li>
+    <li>
+      An icon that carries meaning alone needs a <code>label</code>.
+    </li>
+    <li>
+      For an icon a person can press, use an <a href="/components/icon-button">Icon button</a> with
+      a label.
+    </li>
+  </ul>
+</DocLayout>

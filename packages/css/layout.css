@@ -1,0 +1,301 @@
+/*
+  Fluid Plasma layout primitives — Grid, Stack, Container, Inline, Cluster,
+  Sidebar, Center (+ Split / Frame variants).
+
+  Provenance (reference-first rule; full capture lands with task 4.2):
+  - Composition conventions (margin-reset + default-gap pattern, cluster /
+    flank / frame / split / stack relationships, attr-substring selectors):
+    Web Awesome `src/styles/utilities/layout.css` — MIT, Fonticons, Inc.,
+    verified in clone at commit 0378a08 (2026-09-01). Re-expressed from
+    scratch as `fp-*` classes; no Web Awesome code or values copied.
+  - Fluid math (clamps, one-up gutter pairs, 360→2560 model): Utopia /
+    utopia-core@1.6.0 — ISC, Trys Mudford. Consumed only through the
+    generated `--fp-*` clamp tokens in packages/tokens/fluid-tokens.css.
+  - 12-column / gutter container structure cross-checked against Bootstrap
+    5.3 layout (MIT) — relationships only, no Bootstrap classes or values.
+  - Naming vocabulary (Stack / Cluster / Sidebar / Center / Inline):
+    Every Layout — LOOK-ONLY (unverified license); vocabulary only.
+
+  Token contract: gutters and spacing consume `--fp-space-*` only. Raw
+  values appear solely as documented var() fallbacks:
+  - `90rem`  — --fp-container-max default cap (scales with root font size)
+  - `65ch`   — --fp-center-measure default readability measure
+  - `20ch`   — --fp-grid-min-col default intrinsic minimum (WA convention)
+  - `50%`    — --fp-sidebar-content-min default (WA content-percentage)
+  - `100%`   — relative fill, not an absolute size: frame media fill and
+    overflow guards inside the auto-grid min(), container min(), and the
+    sidebar content-min cap (keeps a wrapped fluid child from dragging
+    its line past the container)
+  - `48ch`   — grid narrow fold threshold (container query condition; see
+    the Grid block). Content-relative, not a viewport breakpoint: ch
+    resolves against the grid's own font, so the fold tracks text size.
+    ≈ two 20ch readable minima plus the 12-track gutter overhead.
+  Aspect ratios are unitless ratios; integers are grid tracks / flex
+  factors, not lengths.
+*/
+
+@layer fp.utilities {
+  :is(
+      [class*="fp-stack"],
+      [class*="fp-inline"],
+      [class*="fp-cluster"],
+      [class*="fp-split"],
+      [class*="fp-sidebar"],
+      [class*="fp-frame"],
+      [class*="fp-grid"]
+    )
+    > * {
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  :where(
+    [class*="fp-stack"],
+    [class*="fp-inline"],
+    [class*="fp-cluster"],
+    [class*="fp-split"],
+    [class*="fp-sidebar"],
+    [class*="fp-frame"],
+    [class*="fp-grid"]
+  ) {
+    gap: var(--fp-space-s);
+  }
+
+  /* Stack — vertical flow; rhythm lives on the parent, never on children. */
+  [class*="fp-stack"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :where([class*="fp-stack"]) {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  /* Inline — single-row cluster that refuses to wrap (toolbars, controls). */
+  [class*="fp-inline"] {
+    display: flex;
+  }
+
+  :where([class*="fp-inline"]) {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Cluster — wrapping horizontal group (tags, chips, button rows). */
+  [class*="fp-cluster"] {
+    display: flex;
+  }
+
+  :where([class*="fp-cluster"]) {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Split — ends pinned apart, wrapping to rows when they no longer fit. */
+  [class*="fp-split"] {
+    display: flex;
+  }
+
+  :where([class*="fp-split"]) {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Sidebar (flank) — fixed side column next to a fluid main region.
+     Intrinsic switch: the pair wraps when the main region would shrink
+     below --fp-sidebar-content-min. The min(..., 100%) cap lets a
+     wrapped child shrink to its line instead of overflowing it. Size
+     props are reset on the element so nesting does not inherit (WA
+     flank convention). */
+  [class*="fp-sidebar"] {
+    display: flex;
+    --fp-sidebar-size: initial;
+    --fp-sidebar-content-min: initial;
+  }
+
+  [class*="fp-sidebar"]:not([class*="fp-sidebar--end"]) > :first-child,
+  [class*="fp-sidebar"][class*="fp-sidebar--start"] > :first-child {
+    flex-basis: var(--fp-sidebar-size, auto);
+    flex-grow: 1;
+  }
+
+  [class*="fp-sidebar"]:not([class*="fp-sidebar--end"]) > :last-child,
+  [class*="fp-sidebar"][class*="fp-sidebar--start"] > :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-inline-size: min(var(--fp-sidebar-content-min, 50%), 100%);
+  }
+
+  [class*="fp-sidebar"][class*="fp-sidebar--end"] > :last-child {
+    flex-basis: var(--fp-sidebar-size, auto);
+    flex-grow: 1;
+  }
+
+  [class*="fp-sidebar"][class*="fp-sidebar--end"] > :first-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-inline-size: min(var(--fp-sidebar-content-min, 50%), 100%);
+  }
+
+  :where([class*="fp-sidebar"]) {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Center — content measure centered on the inline axis.
+     --block variant also centers on the block axis inside a
+     token-driven minimum height (page-hero pattern). */
+  .fp-center {
+    display: block;
+    max-inline-size: var(--fp-center-measure, 65ch);
+    margin-inline: auto;
+  }
+
+  .fp-center--block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: var(--fp-center-min-block, var(--fp-space-3xl));
+  }
+
+  /* Frame — fixed-ratio media box; content is cropped, not distorted. */
+  [class*="fp-frame"] {
+    display: flex;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  [class*="fp-frame"] > img,
+  [class*="fp-frame"] > video {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  :where([class*="fp-frame"]) {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fp-frame--square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .fp-frame--landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  .fp-frame--portrait {
+    aspect-ratio: 9 / 16;
+  }
+
+  /* Grid — 12-column fluid standard. Utopia model: column count and
+     spans hold while the container can show two readable half-columns;
+     only the gutter moves (fluid --fp-space clamp via the shared gap
+     above). The grid is its own inline-size container, so spans fold by
+     the space the grid actually has — a grid in a narrow sidebar region
+     folds while a page-wide grid does not, with no viewport queries.
+     --auto switches to intrinsic content-driven tracks (wa-grid
+     convention) for card walls without named breakpoints.
+     Note: container-type makes the grid size-independent of its content
+     in the inline axis (block-level grids are unaffected); shrink-wrapped
+     (floated/abspos) grids need an explicit width. */
+  [class*="fp-grid"] {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    container-type: inline-size;
+  }
+
+  .fp-grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--fp-grid-min-col, 20ch), 100%), 1fr));
+  }
+
+  .fp-grid__full {
+    grid-column: 1 / -1;
+  }
+
+  .fp-col-1 {
+    grid-column: span 1;
+  }
+
+  .fp-col-2 {
+    grid-column: span 2;
+  }
+
+  .fp-col-3 {
+    grid-column: span 3;
+  }
+
+  .fp-col-4 {
+    grid-column: span 4;
+  }
+
+  .fp-col-5 {
+    grid-column: span 5;
+  }
+
+  .fp-col-6 {
+    grid-column: span 6;
+  }
+
+  .fp-col-7 {
+    grid-column: span 7;
+  }
+
+  .fp-col-8 {
+    grid-column: span 8;
+  }
+
+  .fp-col-9 {
+    grid-column: span 9;
+  }
+
+  .fp-col-10 {
+    grid-column: span 10;
+  }
+
+  .fp-col-11 {
+    grid-column: span 11;
+  }
+
+  .fp-col-12 {
+    grid-column: span 12;
+  }
+
+  /* Narrow-container fold: when the grid's own inline size drops below
+     the fold width, every span runs full-width (single column). The
+     threshold is content-relative (ch resolves against the grid's font)
+     and must stay a literal — container query conditions cannot read
+     custom properties. */
+  @container (width < 48ch) {
+    .fp-col-1,
+    .fp-col-2,
+    .fp-col-3,
+    .fp-col-4,
+    .fp-col-5,
+    .fp-col-6,
+    .fp-col-7,
+    .fp-col-8,
+    .fp-col-9,
+    .fp-col-10,
+    .fp-col-11 {
+      grid-column: span 12;
+    }
+  }
+
+  /* Container — fluid page gutter plus a width cap (Utopia min/max
+     model cross-checked against Bootstrap fluid containers). The
+     gutter is the one-up clamp pair s→m, so it breathes with the
+     viewport across the whole design range. */
+  .fp-container {
+    inline-size: min(
+      100% - (var(--fp-container-gutter, var(--fp-space-s-m)) * 2),
+      var(--fp-container-max, 90rem)
+    );
+    margin-inline: auto;
+  }
+}

@@ -1,0 +1,83 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Toggle button"
+  lede="A button that stays on until it is pressed again."
+  item="toggle-group"
+  hero={`<fp-toggle-button icon="star" pressed>Watch pillar</fp-toggle-button>
+<fp-toggle-button icon="bell">Notify me</fp-toggle-button>`}
+  preview={`<fp-toggle-button icon="star" data-playground-target>Watch</fp-toggle-button>`}
+  api={[
+    {
+      tag: "fp-toggle-button",
+      omit: ["text", "count"],
+      options: { icon: ["none", "bell", "star", "eye"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-toggle-button icon="star">Watch</fp-toggle-button><fp-toggle-button icon="star" pressed>Watch</fp-toggle-button>`,
+        text: "Keep the same text on and off.",
+      },
+      bad: {
+        html: `<fp-toggle-button icon="star">Watch</fp-toggle-button><fp-toggle-button icon="star" pressed>Stop watching</fp-toggle-button>`,
+        text: "Change the text with the state.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-button icon="paper-plane-tilt">Send</fp-button>`,
+        text: "Use a button for an action.",
+      },
+      bad: {
+        html: `<fp-toggle-button icon="paper-plane-tilt" pressed>Send</fp-toggle-button>`,
+        text: "Use a toggle for an action. It stays on after the press.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Toggle button</strong> for one state that is on or off, such as watching a pillar.
+      For a setting in a form, use a <a href="/components/switch">Switch</a>. For several options,
+      use a <a href="/components/toggle-group">Toggle group</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>
+    A pressed toggle with text gets a check. Give an icon only toggle a <code>label</code>.
+  </p>
+  <Demo
+    html={`<fp-toggle-button icon="star">Watch</fp-toggle-button>
+<fp-toggle-button icon="star" pressed>Watch</fp-toggle-button>
+<fp-toggle-button icon="star" label="Watch"></fp-toggle-button>`}
+  />
+
+  <h3 id="sizes">Small and disabled</h3>
+  <p>
+    <code>size="s"</code> is 32px on its own and 24px inside a
+    <a href="/components/toggle-group#small">toggle group</a>.
+  </p>
+  <Demo
+    html={`<fp-toggle-button size="s">Watch</fp-toggle-button>
+<fp-toggle-button size="s" pressed>Watch</fp-toggle-button>
+<fp-toggle-button disabled>Watch</fp-toggle-button>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        It renders a native button with <code>aria-pressed</code>.
+      </li>
+      <li>
+        The text is the accessible name. <code>label</code> replaces it.
+      </li>
+      <li>Space and Enter flip it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

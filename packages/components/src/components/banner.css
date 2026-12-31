@@ -1,0 +1,108 @@
+/**
+ * design/fluid-plasma.figcraft: "09.01 Banner". A tinted bar with a 16px
+ * radius: glyph, copy, action and close. Neutral sits on silica.
+ */
+@scope (fp-banner) {
+  :scope {
+    --_tint: var(--fp-status-info-tint);
+    --_text: var(--fp-status-info-on-tint);
+    --_glyph: 1.125rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    min-block-size: 3.3125rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--_tint);
+    color: var(--_text);
+    font-family: var(--fp-font-body);
+    line-height: 1.3;
+  }
+
+  :scope[hidden] {
+    display: none;
+  }
+
+  :scope[status="success"] {
+    --_tint: var(--fp-status-success-tint);
+    --_text: var(--fp-status-success-on-tint);
+  }
+
+  :scope[status="warning"] {
+    --_tint: var(--fp-status-warning-tint);
+    --_text: var(--fp-status-warning-on-tint);
+  }
+
+  :scope[status="error"] {
+    --_tint: var(--fp-status-error-tint);
+    --_text: var(--fp-status-error-on-tint);
+  }
+
+  :scope[status="neutral"] {
+    --_tint: var(--fp-silica-4);
+    --_text: var(--fp-text-default);
+  }
+
+  :scope[size="s"] {
+    --_glyph: 0.875rem;
+
+    min-block-size: 2.5rem;
+  }
+
+  :scope > [data-fp-part="glyph"] {
+    flex: none;
+    font-size: var(--_glyph);
+  }
+
+  [data-fp-part="copy"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-fp-part="heading"] {
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: 600;
+  }
+
+  :scope[size="s"] [data-fp-part="heading"],
+  [data-fp-part="description"] {
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  [data-fp-part="action"] {
+    display: flex;
+    flex: none;
+  }
+
+  [data-fp-part="close"] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  [data-fp-part="close"]:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  [data-fp-part="close"]:focus-visible {
+    outline: none;
+    box-shadow: var(--fp-halo-page-focus);
+  }
+}

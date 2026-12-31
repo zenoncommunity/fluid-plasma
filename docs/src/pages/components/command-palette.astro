@@ -1,0 +1,124 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Openers from "../../components/Openers.astro";
+
+const commands = `  <fp-menu-label>Pages</fp-menu-label>
+  <fp-menu-item icon="zenon-syrius" value="wallet">Wallet</fp-menu-item>
+  <fp-menu-item icon="shield-check" data-keywords="staking">Pillars</fp-menu-item>
+  <fp-menu-label>Actions</fp-menu-label>
+  <fp-menu-item icon="paper-plane-tilt" shortcut="S">Send ZNN</fp-menu-item>
+  <fp-menu-item icon="lightning" shortcut="F">Fuse plasma</fp-menu-item>`;
+const palette = (attributes: string, rows = commands) => `<fp-command-palette ${attributes}>
+${rows}
+</fp-command-palette>`;
+const opener = (id: string) =>
+  `<fp-button variant="secondary" icon="magnifying-glass" data-open="${id}">Search commands</fp-button>`;
+
+const anatomy: [string, string, string][] = [
+  ["Search box", "Query", "Filters the commands as you type."],
+  ["fp-menu-label", "Group heading", "Hidden when none of its commands match."],
+  ["fp-menu-item", "Command", "One page or action, with an optional icon and shortcut."],
+  ["Placeholder rows", "Loading", "Shown while loading is set."],
+  ["Empty row", "No match", "Says that nothing matched the query."],
+];
+---
+
+<ComponentDoc
+  title="Command palette"
+  lede="Search every page and action from one box."
+  hero={palette(`inline label="Commands"`)}
+  preview={`${opener("playground-palette")}
+${palette(`id="playground-palette" inline label="Commands" data-playground-target`)}`}
+  api={[
+    {
+      tag: "fp-command-palette",
+      omit: ["text"],
+      note: "Turn inline off to try open.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: palette(
+          `inline label="Actions"`,
+          `  <fp-menu-item shortcut="S">Send ZNN</fp-menu-item>
+  <fp-menu-item shortcut="F">Fuse plasma</fp-menu-item>`,
+        ),
+        text: "Name each command after what it does.",
+      },
+      bad: {
+        html: palette(
+          `inline label="Nouns"`,
+          `  <fp-menu-item shortcut="S">ZNN</fp-menu-item>
+  <fp-menu-item shortcut="F">Plasma</fp-menu-item>`,
+        ),
+        text: "List bare nouns.",
+      },
+    },
+    {
+      good: {
+        html: palette(`inline label="Grouped"`),
+        text: "Group commands under headings.",
+      },
+      bad: {
+        html: palette(
+          `inline label="Ungrouped"`,
+          `  <fp-menu-item icon="paper-plane-tilt">Send ZNN</fp-menu-item>
+  <fp-menu-item icon="zenon-syrius">Wallet</fp-menu-item>
+  <fp-menu-item icon="lightning">Fuse plasma</fp-menu-item>
+  <fp-menu-item icon="shield-check">Pillars</fp-menu-item>`,
+        ),
+        text: "Mix pages and actions in one flat list.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Command palette</strong> to reach many pages and actions from the keyboard. For a
+      few actions on one item, use <a href="/components/menu">Menu</a>. To search content, use{" "}
+      <a href="/components/search-box">Search box</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="modal">Modal</h3>
+  <p>
+    Open it from your own button or shortcut. Picking a command fires <code>command-select</code>{" "}
+    and closes the palette. Cancel the event to keep it open.
+  </p>
+  <Demo html={`${opener("docs-palette")}\n${palette(`id="docs-palette"`)}`} />
+
+  <h3 id="states">In the page and loading</h3>
+  <p>
+    <code>inline</code> shows the panel without a modal. A <code>data-keywords</code> attribute on a
+    command adds words that also match.
+  </p>
+  <Demo
+    layout="stack"
+    html={`${palette(`inline label="Commands"`)}
+<fp-command-palette inline loading label="Commands, loading"></fp-command-palette>`}
+  />
+  <Openers />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The search box is a combobox and the list is a listbox.</li>
+      <li>
+        Focus stays in the search box. Up and down arrows move between commands and Enter picks one.
+      </li>
+      <li>
+        The modal is a native dialog named by <code>label</code>. The search box is named by{" "}
+        <code>placeholder</code>.
+      </li>
+      <li>Escape or a click on the scrim closes it, and focus returns to what opened it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  [data-playground-stage] > [data-open]:has(+ [inline]) {
+    display: none;
+  }
+</style>

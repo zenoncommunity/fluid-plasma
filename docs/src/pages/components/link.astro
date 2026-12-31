@@ -1,0 +1,94 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Link"
+  lede="Takes the reader to another page or place."
+  hero={`<p>Read the <fp-link href="#usage">staking terms</fp-link> before you delegate.</p>
+<fp-link type="standalone" href="#usage">View all momentums</fp-link>
+<fp-link type="external" href="#usage">Zenon explorer</fp-link>`}
+  preview={`<p>Read the <fp-link data-playground-target href="#fp-link">staking terms</fp-link> before you delegate.</p>`}
+  api={[
+    {
+      tag: "fp-link",
+      options: {
+        href: ["none", "#fp-link"],
+        target: ["none", "_blank"],
+        rel: ["none", "noreferrer", "nofollow"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<p>Read the <fp-link href="#usage">staking terms</fp-link>.</p>`,
+        text: "Name where the link goes.",
+      },
+      bad: {
+        html: `<p>To read the terms, <fp-link href="#usage">click here</fp-link>.</p>`,
+        text: "Hide the destination behind the action.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-link type="external" href="#usage">Zenon explorer</fp-link>`,
+        text: "Mark a link that leaves the product.",
+      },
+      bad: {
+        html: `<fp-link type="standalone" href="#usage">Zenon explorer</fp-link>`,
+        text: "Send people to another site without a mark.",
+      },
+    },
+    {
+      good: { html: `<fp-button>Stake</fp-button>`, text: "Use a button to run an action." },
+      bad: {
+        html: `<fp-link type="standalone" href="#usage">Stake</fp-link>`,
+        text: "Use a link to run an action.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Link</strong> when a press takes the reader somewhere else. When a press changes
+      something, use <a href="/components/button">Button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="types">Types</h3>
+  <p>
+    <code>inline</code> sits in a sentence. <code>standalone</code> stands on its own and underlines
+    on hover and focus. <code>external</code> ends in a link icon.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<p>Read the <fp-link href="#types">transaction</fp-link> before you sign it.</p>
+<p><fp-link type="standalone" href="#types">View all transactions</fp-link></p>
+<p><fp-link type="external" href="#types">Zenon explorer</fp-link></p>`}
+  />
+
+  <h3 id="new-tab">New tab</h3>
+  <p>
+    With <code>target="_blank"</code> the link sets <code>rel="noreferrer"</code> unless you set
+    your own <code>rel</code>.
+  </p>
+  <Demo
+    html={`<fp-link type="external" href="#new-tab" target="_blank">Open the explorer</fp-link>`}
+  />
+
+  <h3 id="disabled">Disabled</h3>
+  <Demo html={`<fp-link href="#disabled" disabled>Pending transaction</fp-link>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>A link is a real anchor, and its text is its name.</li>
+      <li>
+        A disabled link keeps its role, reports <code>aria-disabled</code>, drops its address and
+        leaves the tab order.
+      </li>
+      <li>Focus shows a halo.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

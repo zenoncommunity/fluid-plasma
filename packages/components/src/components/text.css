@@ -1,0 +1,96 @@
+@scope (fp-text) {
+  :scope {
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-fsize-0);
+    font-weight: var(--fp-weight-regular);
+    line-height: 1.5;
+    color: var(--fp-text-default);
+  }
+
+  :scope[size="caption"] {
+    font-size: var(--fp-fsize--1);
+    font-weight: var(--fp-weight-medium);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  :scope:is([size="title"], [size="heading"], [size="display"]) {
+    display: block;
+    font-family: var(--fp-font-heading);
+    text-wrap: balance;
+  }
+
+  :scope[size="title"] {
+    font-size: var(--fp-fsize-0-1);
+    font-weight: var(--fp-weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  :scope[size="heading"] {
+    font-size: var(--fp-fsize-2-3);
+    font-weight: var(--fp-weight-extrabold);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  :scope[size="display"] {
+    font-family: var(--fp-font-display);
+    font-size: var(--fp-fsize-3-4);
+    font-weight: var(--fp-weight-extrabold);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  :scope[weight="regular"] {
+    font-weight: var(--fp-weight-regular);
+  }
+  :scope[weight="medium"] {
+    font-weight: var(--fp-weight-medium);
+  }
+  :scope[weight="semibold"] {
+    font-weight: var(--fp-weight-semibold);
+  }
+  :scope[weight="bold"] {
+    font-weight: var(--fp-weight-bold);
+  }
+
+  :scope[tone="strong"] {
+    color: var(--fp-text-strong);
+  }
+  :scope[tone="muted"] {
+    color: var(--fp-text-muted);
+  }
+  :scope[tone="success"] {
+    color: var(--fp-status-success);
+  }
+  :scope[tone="error"] {
+    color: var(--fp-status-error);
+  }
+  :scope[tone="inactive"] {
+    color: var(--fp-text-inactive);
+  }
+  :scope[tone="inverse"] {
+    color: var(--fp-text-inverse);
+  }
+  :scope[tone="accent"] {
+    color: var(--fp-accent);
+  }
+
+  :scope[code] {
+    font-family: var(--fp-font-code);
+    overflow-wrap: anywhere;
+  }
+
+  :scope[clip] {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+}

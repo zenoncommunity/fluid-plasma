@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/all.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/fp-icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/fp-icon.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "FP_ICON_TAG",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"fp-icon\""
+        },
+        {
+          "kind": "variable",
+          "name": "FP_ICON_DEFAULT_WEIGHT",
+          "type": {
+            "text": "FpIconWeight"
+          },
+          "default": "\"regular\""
+        },
+        {
+          "kind": "variable",
+          "name": "FP_ICON_DEFAULT_SIZE",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"1em\""
+        },
+        {
+          "kind": "variable",
+          "name": "FP_ICON_FALLBACK_ICON",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"question\""
+        },
+        {
+          "kind": "function",
+          "name": "isIconWeight",
+          "return": {
+            "type": {
+              "text": "value is FpIconWeight"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FpIcon",
+          "members": [
+            {
+              "kind": "method",
+              "name": "register",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "icons",
+                  "type": {
+                    "text": "readonly FpIconData[]"
+                  }
+                }
+              ],
+              "description": "Adds icons or weights to what every fp-icon can draw, and redraws those on the page."
+            },
+            {
+              "kind": "method",
+              "name": "provide",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "icons",
+                  "type": {
+                    "text": "readonly FpIconData[]"
+                  }
+                }
+              ],
+              "description": "Like register, but keeps any weight that is already registered."
+            },
+            {
+              "kind": "method",
+              "name": "#add",
+              "static": true,
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "icons",
+                  "type": {
+                    "text": "readonly FpIconData[]"
+                  }
+                },
+                {
+                  "name": "replace",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#renderedAttrs",
+              "privacy": "private",
+              "type": {
+                "text": "OwnedAttrs | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#renderedPaths",
+              "privacy": "private",
+              "type": {
+                "text": "readonly FpIconPath[] | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#renderFailed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#watch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "A framework that re-renders its template sees an empty fp-icon there and\nremoves the svg. Draw it again when that happens."
+            },
+            {
+              "kind": "method",
+              "name": "#attrsUnchanged",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#snapshotAttrs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "OwnedAttrs"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "weight",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#resolveData",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ data: FpIconData | undefined; weight: FpIconWeight }"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#resolveSize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#render",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ensureSvg",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "SVGSVGElement"
+                }
+              },
+              "description": "Reuses the existing svg when there is one, so the icon keeps its DOM identity across renders."
+            },
+            {
+              "kind": "method",
+              "name": "#applySize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "svg",
+                  "type": {
+                    "text": "SVGSVGElement"
+                  }
+                },
+                {
+                  "name": "size",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#applyMirror",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "svg",
+                  "type": {
+                    "text": "SVGSVGElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#applyPaths",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "svg",
+                  "type": {
+                    "text": "SVGSVGElement"
+                  }
+                },
+                {
+                  "name": "paths",
+                  "type": {
+                    "text": "readonly FpIconPath[]"
+                  }
+                }
+              ],
+              "description": "Rewrites path data in place, adding or removing nodes only when the count changes."
+            },
+            {
+              "kind": "method",
+              "name": "#applyPaint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "SVGPathElement"
+                  }
+                },
+                {
+                  "name": "data",
+                  "type": {
+                    "text": "FpIconPath"
+                  }
+                },
+                {
+                  "name": "fresh",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncOptionalAttr",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "SVGPathElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | number | undefined"
+                  }
+                },
+                {
+                  "name": "fresh",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncPaintChannel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "SVGPathElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"fill\" | \"stroke\""
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                },
+                {
+                  "name": "fresh",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#managedA11y",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#syncAccessibility",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "weight"
+            },
+            {
+              "name": "size"
+            },
+            {
+              "name": "mirror"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "superclass": {
+            "name": "HostElement",
+            "module": "src/fp-icon.ts"
+          },
+          "tagName": "fp-icon",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FP_ICON_TAG",
+          "declaration": {
+            "name": "FP_ICON_TAG",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FP_ICON_DEFAULT_WEIGHT",
+          "declaration": {
+            "name": "FP_ICON_DEFAULT_WEIGHT",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FP_ICON_DEFAULT_SIZE",
+          "declaration": {
+            "name": "FP_ICON_DEFAULT_SIZE",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FP_ICON_FALLBACK_ICON",
+          "declaration": {
+            "name": "FP_ICON_FALLBACK_ICON",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isIconWeight",
+          "declaration": {
+            "name": "isIconWeight",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FpIcon",
+          "declaration": {
+            "name": "FpIcon",
+            "module": "src/fp-icon.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "fp-icon",
+          "declaration": {
+            "name": "FpIcon",
+            "module": "src/fp-icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/registry.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "iconRegistry",
+          "type": {
+            "text": "Readonly<Record<string, FpIconData>>"
+          },
+          "default": "{ \"arrow-counter-clockwise\": iconArrowCounterClockwise, \"arrow-down\": iconArrowDown, \"arrow-up\": iconArrowUp, \"arrows-out\": iconArrowsOut, bell: iconBell, \"calendar-blank\": iconCalendarBlank, \"caret-down\": iconCaretDown, \"caret-left\": iconCaretLeft, \"caret-right\": iconCaretRight, \"caret-up\": iconCaretUp, \"chat-circle\": iconChatCircle, check: iconCheck, \"check-circle\": iconCheckCircle, clock: iconClock, code: iconCode, copy: iconCopy, cube: iconCube, \"dots-three-vertical\": iconDotsThreeVertical, eye: iconEye, \"eye-slash\": iconEyeSlash, file: iconFile, \"fluid-plasma\": iconFluidPlasma, folder: iconFolder, \"fp-article\": iconFpArticle, \"fp-bar-chart\": iconFpBarChart, \"fp-bell\": iconFpBell, \"fp-calendar\": iconFpCalendar, \"fp-checkbox\": iconFpCheckbox, \"fp-compass\": iconFpCompass, \"fp-cube\": iconFpCube, \"fp-cursor-click\": iconFpCursorClick, \"fp-database\": iconFpDatabase, \"fp-layers\": iconFpLayers, \"fp-page-layout\": iconFpPageLayout, \"fp-shapes\": iconFpShapes, \"fp-swatches\": iconFpSwatches, \"fp-text-field\": iconFpTextField, \"fp-windows\": iconFpWindows, funnel: iconFunnel, \"grid-four\": iconGridFour, image: iconImage, info: iconInfo, key: iconKey, lightning: iconLightning, link: iconLink, list: iconList, \"magnifying-glass\": iconMagnifyingGlass, \"magnifying-glass-minus\": iconMagnifyingGlassMinus, \"magnifying-glass-plus\": iconMagnifyingGlassPlus, microphone: iconMicrophone, minus: iconMinus, moon: iconMoon, \"paper-plane-tilt\": iconPaperPlaneTilt, paperclip: iconPaperclip, pause: iconPause, \"pencil-simple\": iconPencilSimple, plus: iconPlus, question: iconQuestion, \"rocket-launch\": iconRocketLaunch, \"shield-check\": iconShieldCheck, \"sidebar-simple\": iconSidebarSimple, \"speaker-high\": iconSpeakerHigh, \"speaker-slash\": iconSpeakerSlash, star: iconStar, stop: iconStop, sun: iconSun, \"upload-simple\": iconUploadSimple, user: iconUser, warning: iconWarning, \"warning-circle\": iconWarningCircle, x: iconX, \"x-circle\": iconXCircle, \"zenon-accelerator-z\": iconZenonAcceleratorZ, \"zenon-account\": iconZenonAccount, \"zenon-account-chain\": iconZenonAccountChain, \"zenon-account-identicon\": iconZenonAccountIdenticon, \"zenon-bridge\": iconZenonBridge, \"zenon-chat\": iconZenonChat, \"zenon-copy\": iconZenonCopy, \"zenon-epoch\": iconZenonEpoch, \"zenon-explore\": iconZenonExplore, \"zenon-fused-qsr\": iconZenonFusedQsr, \"zenon-htlc\": iconZenonHtlc, \"zenon-liquidity\": iconZenonLiquidity, \"zenon-momentum\": iconZenonMomentum, \"zenon-momentum-time\": iconZenonMomentumTime, \"zenon-new-token\": iconZenonNewToken, \"zenon-nodes\": iconZenonNodes, \"zenon-overview\": iconZenonOverview, \"zenon-pillar\": iconZenonPillar, \"zenon-plasma\": iconZenonPlasma, \"zenon-qsr\": iconZenonQsr, \"zenon-sentinel\": iconZenonSentinel, \"zenon-sentry\": iconZenonSentry, \"zenon-settings\": iconZenonSettings, \"zenon-sidebar-collapse\": iconZenonSidebarCollapse, \"zenon-spork\": iconZenonSpork, \"zenon-stake\": iconZenonStake, \"zenon-staked-znn\": iconZenonStakedZnn, \"zenon-swap\": iconZenonSwap, \"zenon-syrius\": iconZenonSyrius, \"zenon-tokens\": iconZenonTokens, \"zenon-transaction\": iconZenonTransaction, \"zenon-znn\": iconZenonZnn, \"zenon-zts\": iconZenonZts, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "iconRegistry",
+          "declaration": {
+            "name": "iconRegistry",
+            "module": "src/registry.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

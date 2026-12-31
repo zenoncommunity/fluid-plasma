@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>27 epoch / color</title>
+  <g id="_27-epoch-color" data-name="27-epoch-color">
+    <polygon points="132.581,24.771 215.144,72.415 181.65,93.794 130.85,64.475" fill="#73eb48" />
+    <polygon points="219.725,80.356 219.725,175.644 184.399,157.319 184.399,98.681" fill="#73eb48" />
+    <polygon points="215.144,183.585 132.581,231.229 130.85,191.525 181.65,162.206" fill="#73eb48" />
+    <polygon points="123.419,231.229 40.856,183.585 74.35,162.206 125.15,191.525" fill="#73eb48" />
+    <polygon points="36.275,175.644 36.275,80.356 71.601,98.681 71.601,157.319" fill="#5b6066" />
+    <polygon points="40.856,72.415 123.419,24.771 125.15,64.475 74.35,93.794" fill="#5b6066" />
+    <line x1="144.594" y1="41.874" x2="194.274" y2="70.583" fill="none" stroke="#c2ff9e" stroke-width="7.126" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="128,99.495 152.636,113.748 152.636,142.252 128,156.505 103.364,142.252 103.364,113.748" fill="#e3e6e9" />
+  </g>
+  </svg>

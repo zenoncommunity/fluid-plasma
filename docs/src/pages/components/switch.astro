@@ -1,0 +1,89 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = "display:grid;justify-items:start;gap:var(--fp-space-2xs)";
+---
+
+<ComponentDoc
+  title="Switch"
+  lede="Turns a setting on or off at once."
+  hero={`<div style="${column}">
+  <fp-switch checked>Reward notifications</fp-switch>
+  <fp-switch checked>Auto lock wallet</fp-switch>
+  <fp-switch>Show balances in USD</fp-switch>
+</div>`}
+  preview={`<fp-switch data-playground-target>Reward notifications</fp-switch>`}
+  api={[{ tag: "fp-switch", omit: ["indeterminate"] }]}
+  rules={[
+    {
+      good: {
+        html: `<fp-checkbox>I accept the terms</fp-checkbox>`,
+        text: "Use a checkbox for consent.",
+      },
+      bad: {
+        html: `<fp-switch>I accept the terms</fp-switch>`,
+        text: "Use a switch for consent.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-switch checked>Notifications</fp-switch>`,
+        text: "Name the setting.",
+      },
+      bad: {
+        html: `<fp-switch checked>Turn notifications off</fp-switch>`,
+        text: "Name an action. The on state then reads backwards.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Switch</strong> when a flip acts now. If nothing should happen until the user
+      presses Save, use a <a href="/components/checkbox">Checkbox</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-switch checked>Notifications</fp-switch>
+<fp-switch>Show balances in USD</fp-switch>
+<fp-switch disabled>Biometric unlock (unavailable)</fp-switch>`}
+  />
+
+  <h3 id="saving">Saving</h3>
+  <p>
+    Set <code>saving</code> while the change is being stored. The thumb shows a spinner and the
+    state holds until you remove it.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-switch checked saving>Saving notifications</fp-switch>
+<fp-switch saving>Saving display currency</fp-switch>`}
+  />
+
+  <h3 id="states">Sizes, error and read only</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-switch size="s" checked>Small</fp-switch>
+<fp-switch error="Turn this on to continue.">Required setting</fp-switch>
+<fp-switch checked readonly>Managed by your organisation</fp-switch>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        It renders a native checkbox with <code>role="switch"</code>, so screen readers announce on
+        and off.
+      </li>
+      <li>
+        While saving, it sets <code>aria-busy</code>.
+      </li>
+      <li>
+        Without text, set <code>aria-label</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,166 @@
+---
+import FluidViewport from "../../components/FluidViewport.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+import { fluidWidths } from "../../lib/fluid-math.ts";
+import { pxBounds, pxRange } from "../../lib/range.js";
+import { fluidTokens } from "../../lib/tokens.js";
+
+const space = fluidTokens("--fp-space-").map((t) => ({ ...t, bounds: pxBounds(t.value)! }));
+const short = (name: string) => name.replace("--fp-space-", "");
+const steps = space.filter((t) => !short(t.name).includes("-"));
+const pairs = space.filter((t) => short(t.name).includes("-"));
+const widths = fluidWidths(steps[0]!.value)!;
+const insideMin = 20;
+const arrow = (x: number, dir: 1 | -1) => `${x},7 ${x - dir * 6},5 ${x - dir * 6},9`;
+---
+
+<DocLayout
+  heading="Spacing"
+  lede="Space grows with the viewport on the same curve as type."
+  title="Spacing"
+  description="Fluid space scale and one-up pairs."
+>
+  <p>
+    Drag the slider to preview any viewport width. Select a name to copy its token. Min applies at{" "}
+    {widths.min}px and below, max at {widths.max}px and above.
+  </p>
+  <div>
+    <FluidViewport />
+
+    <h2 id="steps">Steps</h2>
+    <p>
+      Each name is <code>--fp-space-</code> and the step.
+    </p>
+    <ul class="fs-steps">
+      {steps.map((t) => (
+        <li>
+          <span
+            class="fs-slot"
+            data-fs-draft-step={t.name}
+            data-fs-max={t.bounds.max}
+            style={`--fs-max: ${t.bounds.max / 16}rem`}
+          >
+            <span class="fs-square" />
+            <svg class="fs-draft-svg" aria-hidden="true" />
+          </span>
+          <fp-copy-text value={t.name} display={short(t.name)} label={`Copy ${t.name}`} />
+          <span class="fs-num">
+            <span data-fluid-value={t.name} />
+          </span>
+          <span>{pxRange(t.value)}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="pairs">Pairs</h2>
+    <p>A pair moves from one step on phones to the next on wide screens.</p>
+    <ul class="fs-pairs">
+      {pairs.map((t) => (
+        <li>
+          <fp-copy-text value={t.name} display={t.name} label={`Copy ${t.name}`} />
+          <span class="fs-compare">
+            <span>Min</span>
+            <svg class="fs-pair-ref" viewBox="0 0 136 14" aria-hidden="true">
+              <line x1="0.5" y1="2" x2="0.5" y2="12" class="fs-svg-ext fs-svg-ext--muted" />
+              <line
+                x1={t.bounds.min}
+                y1="2"
+                x2={t.bounds.min}
+                y2="12"
+                class="fs-svg-ext fs-svg-ext--muted"
+              />
+              {t.bounds.min >= insideMin ? (
+                <>
+                  <line
+                    x1="1.5"
+                    y1="7"
+                    x2={t.bounds.min - 1}
+                    y2="7"
+                    class="fs-svg-line fs-svg-line--muted"
+                  />
+                  <polygon points={arrow(0.5, -1)} class="fs-svg-arrow fs-svg-arrow--muted" />
+                  <polygon
+                    points={arrow(t.bounds.min, 1)}
+                    class="fs-svg-arrow fs-svg-arrow--muted"
+                  />
+                </>
+              ) : (
+                <>
+                  <line
+                    x1="0.5"
+                    y1="7"
+                    x2={t.bounds.min + 10}
+                    y2="7"
+                    class="fs-svg-line fs-svg-line--muted"
+                  />
+                  <polygon
+                    points={arrow(t.bounds.min, -1)}
+                    class="fs-svg-arrow fs-svg-arrow--muted"
+                  />
+                </>
+              )}
+            </svg>
+            <span>{t.bounds.min}px</span>
+            <span>Now</span>
+            <span
+              class="fs-track"
+              data-fs-draft-pair={t.name}
+              data-fs-min={t.bounds.min}
+              data-fs-max={t.bounds.max}
+            >
+              <svg class="fs-draft-svg" aria-hidden="true" />
+            </span>
+            <span class="fs-now">
+              <span class="fs-num">
+                <span data-fluid-value={t.name} />
+              </span>
+              <span class="fs-delta" data-fs-delta={t.name} aria-hidden="true" />
+            </span>
+            <span>Max</span>
+            <svg class="fs-pair-ref" viewBox="0 0 136 14" aria-hidden="true">
+              <line x1="0.5" y1="2" x2="0.5" y2="12" class="fs-svg-ext fs-svg-ext--muted" />
+              <line
+                x1={t.bounds.max}
+                y1="2"
+                x2={t.bounds.max}
+                y2="12"
+                class="fs-svg-ext fs-svg-ext--muted"
+              />
+              {t.bounds.max >= insideMin ? (
+                <>
+                  <line
+                    x1="1.5"
+                    y1="7"
+                    x2={t.bounds.max - 1}
+                    y2="7"
+                    class="fs-svg-line fs-svg-line--muted"
+                  />
+                  <polygon points={arrow(0.5, -1)} class="fs-svg-arrow fs-svg-arrow--muted" />
+                  <polygon
+                    points={arrow(t.bounds.max, 1)}
+                    class="fs-svg-arrow fs-svg-arrow--muted"
+                  />
+                </>
+              ) : (
+                <>
+                  <line
+                    x1="0.5"
+                    y1="7"
+                    x2={t.bounds.max + 10}
+                    y2="7"
+                    class="fs-svg-line fs-svg-line--muted"
+                  />
+                  <polygon
+                    points={arrow(t.bounds.max, -1)}
+                    class="fs-svg-arrow fs-svg-arrow--muted"
+                  />
+                </>
+              )}
+            </svg>
+            <span>{t.bounds.max}px</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</DocLayout>

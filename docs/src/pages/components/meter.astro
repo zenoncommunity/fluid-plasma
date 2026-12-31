@@ -1,0 +1,80 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Meter"
+  lede="Shows a reading within a known range."
+  hero={`<fp-meter label="Plasma" value="63"></fp-meter>
+<fp-meter label="Momentum weight" value="8"></fp-meter>`}
+  preview={`<fp-meter label="Plasma" value="11" data-playground-target></fp-meter>`}
+  api={[{ tag: "fp-meter", omit: ["text"] }]}
+  anatomy={[
+    ["label", "Name", "What is measured."],
+    ["reading", "Value", "The value and the top of the range."],
+    ["track", "Bar", "Filled in proportion to the value."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-progress-bar label="Syncing" value="40"></fp-progress-bar>`,
+        text: "Track a task with a progress bar.",
+      },
+      bad: {
+        html: `<fp-meter label="Syncing" value="40"></fp-meter>`,
+        text: "Use a meter to track a task.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-meter label="Plasma" value="63"></fp-meter>`,
+        text: "Name what is measured.",
+      },
+      bad: {
+        html: `<fp-meter label="Level" value="63"></fp-meter>`,
+        text: "Use a label that could mean anything.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Meter</strong> for an amount that can rise and fall, such as plasma. For a task
+      that runs to an end, use <a href="/components/progress-bar">Progress bar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">Readings</h3>
+  <p>
+    A value at or below <code>low</code> and above <code>min</code> takes the warning colour.{" "}
+    <code>loading</code> and <code>unavailable</code> replace the number.
+  </p>
+  <Demo
+    html={`<fp-meter label="Plasma" value="63"></fp-meter>
+<fp-meter label="Plasma" value="8"></fp-meter>
+<fp-meter label="Plasma" value="100"></fp-meter>
+<fp-meter label="Plasma" value="0"></fp-meter>
+<fp-meter label="Plasma" loading></fp-meter>
+<fp-meter label="Plasma" unavailable></fp-meter>`}
+  />
+
+  <h3 id="bolt">Plasma bolt</h3>
+  <p>
+    <code>appearance="bolt"</code> draws the reading as a bolt that fills from the bottom. It is for
+    plasma.
+  </p>
+  <Demo
+    html={[0, 25, 50, 75, 100]
+      .map((value) => `<fp-meter appearance="bolt" label="Plasma" value="${value}"></fp-meter>`)
+      .join("\n")}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>A reading is announced as a meter with its label, value and range.</li>
+      <li>While it loads or when it is unavailable, the host is a named group that says so.</li>
+      <li>The loading animation stops under reduced motion.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

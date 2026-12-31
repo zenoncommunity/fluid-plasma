@@ -1,0 +1,122 @@
+/**
+ * design/fluid-plasma.figcraft: "12.11 Operation" and "12.12 Operation list".
+ * 52px rows with a 16px radius inside a 316px ink panel with a 22px radius.
+ */
+@scope (fp-operation-list) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    box-sizing: border-box;
+    inline-size: 19.75rem;
+    max-inline-size: 100%;
+    padding: var(--fp-menu-inset);
+    border-radius: var(--fp-menu-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-small);
+  }
+
+  :scope > :not(fp-operation, [data-fp-part]) {
+    display: flex;
+    align-items: center;
+    min-block-size: 1.75rem;
+    margin: 0;
+    padding-inline: 0.625rem;
+    font-size: var(--fp-ui-fsize-count);
+  }
+
+  :scope[loading] > :not([data-fp-part]) {
+    display: none;
+  }
+
+  [data-fp-part="bones"] > span {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  [data-fp-part="bones"] > span::before,
+  [data-fp-part="bones"] > span::after {
+    content: "";
+    inline-size: 11.875rem;
+    max-inline-size: 100%;
+    block-size: 0.75rem;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+  }
+
+  [data-fp-part="bones"] > span::after {
+    inline-size: 6.875rem;
+    block-size: 0.625rem;
+  }
+
+  [data-fp-part="empty"] {
+    display: grid;
+    place-items: center;
+    min-block-size: 5.625rem;
+    text-align: center;
+  }
+}
+
+@scope (fp-operation) {
+  :scope {
+    display: block;
+    font-family: var(--fp-font-body);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="control"] {
+    display: grid;
+    justify-items: start;
+    gap: 0.1875rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 3.25rem;
+    margin: 0;
+    padding: 0.5625rem 0.75rem;
+    border: 0;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text);
+    font: inherit;
+    font-size: var(--fp-ui-fsize-caption);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  [data-fp-part="control"]:hover,
+  :scope[selected] [data-fp-part="control"] {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-raised);
+  }
+
+  [data-fp-part="control"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="method"] {
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-code);
+    overflow-wrap: anywhere;
+  }
+
+  :scope[selected] [data-fp-part="method"] {
+    color: var(--fp-accent-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fp-part="control"] {
+      transition: none;
+    }
+  }
+}

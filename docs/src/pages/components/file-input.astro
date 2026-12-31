@@ -1,0 +1,107 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(
+        `<fp-file-input label="Keystore file" help="A .dat file, up to 1 MB"></fp-file-input>`,
+      ),
+      text: "Say which files fit before people pick one.",
+    },
+    bad: {
+      html: fill(`<fp-file-input label="Keystore file"></fp-file-input>`),
+      text: "Leave people to guess the type and size.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-file-input label="Keystore file"></fp-file-input>`),
+      text: "Name the file you are asking for.",
+    },
+    bad: {
+      html: fill(`<fp-file-input label="Upload"></fp-file-input>`),
+      text: "Label the field with the action only.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["label", "Label", "Names the file."],
+  ["drop target", "Picker", "Opens the file dialog and accepts dropped files."],
+  ["remove button", "Action", "Takes the picked file away."],
+  ["file list", "Picked files", "One row per file when multiple is set."],
+  ["message", "Help or error", "Says what fits, or why a file was refused."],
+];
+---
+
+<ComponentDoc
+  title="File input"
+  lede="Picks a file by browsing or dropping it."
+  hero={column(
+    `<fp-file-input label="Keystore file" mode="dropzone" accept=".dat" limit="1048576" help="A .dat file, up to 1 MB"></fp-file-input>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-file-input data-playground-target label="Keystore file" help="A .dat file, up to 1 MB"></fp-file-input>`}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-file-input", omit: ["text"], options: { accept: ["none", ".dat", ".json,.txt"] } },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>File input</strong> when people send a file from their device, such as a keystore.
+      For typed values use <a href="/components/input">Input</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>The component builds these regions itself.</p>
+  </Fragment>
+
+  <h3 id="field">Field</h3>
+  <p>
+    <code>accept</code> and <code>limit</code> refuse files that do not fit. <code>limit</code> is
+    in bytes.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-file-input label="Keystore file" accept=".dat" limit="1048576" help="A .dat file, up to 1 MB"></fp-file-input>`}
+  />
+
+  <h3 id="dropzone">Drop zone</h3>
+  <p>Drag a file over it to see the drop gather.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-file-input label="Keystore file" mode="dropzone" accept=".dat" help="A .dat file, up to 1 MB"></fp-file-input>
+<fp-file-input label="Attachments" mode="dropzone" multiple></fp-file-input>`}
+  />
+
+  <h3 id="states">Loading, error and disabled</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-file-input label="Keystore file" loading></fp-file-input>
+<fp-file-input label="Keystore file" error="Not a keystore file"></fp-file-input>
+<fp-file-input label="Keystore file" disabled></fp-file-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The browse button works from the keyboard. It is described by the label, the file name and
+        the message.
+      </li>
+      <li>Help and error messages are announced when they change.</li>
+      <li>Each remove button says what it removes.</li>
+      <li>
+        While loading, the group sets <code>aria-busy</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

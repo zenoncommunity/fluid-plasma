@@ -1,0 +1,17 @@
+{
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "dist/",
+    "node_modules/",
+    ".astro/",
+    "skills/",
+    "bun.lock",
+    "package-lock.json",
+    "packages/fonts/",
+    "packages/tokens/fluid-tokens.css",
+    "packages/components/custom-elements.json",
+    "packages/iconography/custom-elements.json",
+    "registry/"
+  ]
+}

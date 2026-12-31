@@ -1,0 +1,79 @@
+---
+import { tokenAmount } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const surface = (attributes: string, text: string) =>
+  `<fp-surface ${attributes} style="min-inline-size: min(100%, 12rem)">${text}</fp-surface>`;
+---
+
+<ComponentDoc
+  title="Surface"
+  lede="A plain panel with an ink fill or a page elevation."
+  hero={`<fp-surface surface="ink" radius="xl" style="inline-size: min(100%, 22rem)"><strong>Balance</strong><br />${tokenAmount("1,250")}<br />${tokenAmount("9,800", "QSR")}</fp-surface>`}
+  preview={surface("data-playground-target", "Recent activity")}
+  api={[{ tag: "fp-surface", omit: ["text"] }]}
+  rules={[
+    {
+      good: {
+        html: surface("", "Recent activity"),
+        text: "Use one surface to group related content.",
+      },
+      bad: {
+        html: `<fp-surface><fp-surface orbit="2"><fp-surface orbit="3">Recent activity</fp-surface></fp-surface></fp-surface>`,
+        text: "Nest panels to make something look important.",
+      },
+    },
+    {
+      good: {
+        html: `${surface("", "12N11")}${surface("", "0x3639.com")}`,
+        text: "Give equal panels the same elevation.",
+      },
+      bad: {
+        html: `${surface("", "12N11")}${surface(`surface="ink"`, "0x3639.com")}`,
+        text: "Make one of two equal panels stand out.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Surface</strong> to set a group of content apart from the page. For an item with a
+      header and actions, use <a href="/components/card">Card</a>. To hide detail until asked, use{" "}
+      <a href="/components/collapsible">Collapsible</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="orbit">Elevation</h3>
+  <p>
+    Orbit 0 is the page. Use 1 for content panels, 2 for raised panels such as toolbars, 3 for
+    overlays, and -1 for wells inset into a panel.
+  </p>
+  <Demo
+    html={`<fp-surface orbit="-1">Inset</fp-surface>
+<fp-surface>Panel</fp-surface>
+<fp-surface orbit="2">Raised</fp-surface>
+<fp-surface orbit="3">Overlay</fp-surface>`}
+  />
+
+  <h3 id="ink">Ink</h3>
+  <p>
+    <code>surface="ink"</code> is dark in both themes. Text inside follows.
+  </p>
+  <Demo html={`<fp-surface surface="ink">Ink</fp-surface>`} />
+
+  <h3 id="radius">Radius</h3>
+  <Demo
+    html={`<fp-surface radius="s">Small</fp-surface>
+<fp-surface radius="m">Medium</fp-surface>
+<fp-surface>Large</fp-surface>
+<fp-surface radius="xl">Extra large</fp-surface>`}
+  />
+
+  <Fragment slot="accessibility">
+    <p>
+      A surface adds no role and no name. Use headings or a landmark inside it when the group needs
+      one.
+    </p>
+  </Fragment>
+</ComponentDoc>

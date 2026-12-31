@@ -1,0 +1,100 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = "display:grid;justify-items:start;gap:var(--fp-space-2xs)";
+---
+
+<ComponentDoc
+  title="Checkbox"
+  lede="Turns an option on or off, alone or in a set."
+  hero={`<div style="${column}">
+  <fp-checkbox checked>Auto compound rewards</fp-checkbox>
+  <fp-checkbox checked>Email me about pillar rewards</fp-checkbox>
+  <fp-checkbox>Show testnet pillars</fp-checkbox>
+</div>`}
+  preview={`<fp-checkbox data-playground-target>Auto compound rewards</fp-checkbox>`}
+  api={[{ tag: "fp-checkbox" }]}
+  rules={[
+    {
+      good: {
+        html: `<fp-checkbox checked>Email me about rewards</fp-checkbox>`,
+        text: "Say what checking the box turns on.",
+      },
+      bad: {
+        html: `<fp-checkbox>Do not turn off reward email</fp-checkbox>`,
+        text: "Phrase a label as a negative.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-checkbox>Send me pillar news</fp-checkbox>`,
+        text: "Let people opt in themselves.",
+      },
+      bad: {
+        html: `<fp-checkbox checked>Send me pillar news</fp-checkbox>`,
+        text: "Check an optional box for them.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Checkbox</strong> for a choice that takes effect when a form is sent. For a
+      setting that applies at once, use a <a href="/components/switch">Switch</a>. To pick exactly
+      one option, use a <a href="/components/radio">Radio</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>The text inside the element is the label. A press on it toggles the box.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-checkbox checked>Auto compound rewards</fp-checkbox>
+<fp-checkbox>Show testnet pillars</fp-checkbox>`}
+  />
+
+  <h3 id="indeterminate">Indeterminate</h3>
+  <p>
+    Use <code>indeterminate</code> on a parent box when only some of its children are checked. It
+    clears as soon as the user toggles it.
+  </p>
+  <Demo layout="stack" html={`<fp-checkbox indeterminate>All addresses</fp-checkbox>`} />
+
+  <h3 id="states">Error and read only</h3>
+  <p>
+    <code>error</code> marks the box, shows a message and blocks submission. <code>readonly</code>{" "}
+    shows a state that can't be changed here.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-checkbox error="Accept the terms to continue.">I accept the terms</fp-checkbox>
+<fp-checkbox checked readonly>Set by your node operator</fp-checkbox>`}
+  />
+
+  <h3 id="forms">In a form</h3>
+  <p>
+    Give it a <code>name</code>. A checked box sends its <code>value</code>, which is{" "}
+    <code>on</code> by default. <code>required</code> blocks submission until it is checked.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-checkbox name="terms" required>I understand this transaction can't be reversed</fp-checkbox>
+<fp-checkbox disabled>Hardware wallet (not connected)</fp-checkbox>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>It renders a native checkbox inside its label.</li>
+      <li>
+        Without text, set <code>aria-label</code>.
+      </li>
+      <li>
+        An error sets <code>aria-invalid</code> and describes the box with the message.
+      </li>
+      <li>
+        A read only box sets <code>aria-readonly</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,15 @@
+---
+import Directory from "../../components/Directory.astro";
+import { chartGroups, chartLinks } from "../../data/nav.js";
+import DocLayout from "../../layouts/DocLayout.astro";
+---
+
+<DocLayout
+  title="Charts"
+  heading="Charts"
+  description="Choose a chart for explorer data."
+  lede={`All ${chartLinks.length} charts grouped by task.`}
+  wide
+>
+  <Directory groups={chartGroups} />
+</DocLayout>

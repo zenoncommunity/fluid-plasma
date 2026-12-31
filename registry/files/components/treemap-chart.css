@@ -1,0 +1,47 @@
+@scope (fp-treemap-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fp-space-3xs) var(--fp-space-xs);
+    margin-block-end: var(--fp-space-3xs);
+  }
+
+  .ct-crumbs button {
+    padding: var(--fp-space-3xs) 0;
+    border: 0;
+    background: none;
+    color: var(--fp-text-muted);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .ct-crumbs button[aria-current] {
+    color: var(--fp-text-strong);
+    text-decoration: none;
+  }
+
+  .ct-tile-name,
+  .ct-tile-value {
+    fill: var(--fp-text-strong);
+  }
+
+  .ct-tile {
+    fill: color-mix(in srgb, var(--_to) var(--_share, 24%), transparent);
+    stroke: transparent;
+    stroke-width: 1.5;
+  }
+
+  [data-tone="neutral"] .ct-tile {
+    fill: color-mix(in srgb, var(--fp-text-muted) 16%, transparent);
+  }
+
+  .ct-cell[data-active] .ct-tile {
+    stroke: var(--_mark);
+  }
+}

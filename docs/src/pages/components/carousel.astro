@@ -1,0 +1,79 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import { pillarNames } from "../../data/pillars.ts";
+
+const pillars = pillarNames.slice(0, 8);
+const carousel = (attributes: string, slides: string[]) => `<fp-carousel ${attributes}>
+${slides.map((slide) => `  <fp-surface surface="ink">${slide}</fp-surface>`).join("\n")}
+</fp-carousel>`;
+const narrow = (content: string) =>
+  `<div style="inline-size: min(100%, 17rem); min-inline-size: 0">${content}</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["(default)", "Slides", "One element per slide."],
+  ["Position bars", "Jump", "One for each place the track can rest."],
+  ["Previous and next", "Step", "Disabled at the ends."],
+];
+---
+
+<ComponentDoc
+  title="Carousel"
+  lede="A row of cards to drag or step through."
+  hero={carousel(`label="Pillars"`, pillars)}
+  heroLayout="stack"
+  preview={carousel(`label="Pillars" data-playground-target`, pillars)}
+  previewLayout="stack"
+  api={[{ tag: "fp-carousel", omit: ["text"], options: { index: ["0", "1", "2"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: narrow(carousel(`label="Pillars"`, ["12N11", "0x3639.com"])),
+        text: "Use it for items that are fine to miss.",
+      },
+      bad: {
+        html: narrow(carousel(`label="Steps"`, ["Read the warning", "Confirm"])),
+        text: "Hide required reading off to the side.",
+      },
+    },
+    {
+      good: {
+        html: narrow(carousel(`label="Pillars"`, ["12N11", "0x3639.com"])),
+        text: "Keep each slide short.",
+      },
+      bad: {
+        html: narrow(
+          carousel(`label="Pillars"`, [
+            "View the momentums produced by 12N11 in each epoch and compare the totals with its expected production.",
+            "0x3639.com",
+          ]),
+        ),
+        text: "Put paragraphs on a slide.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Carousel</strong> to browse a row of like items in little space. When the reader
+      must see them all, use <a href="/components/list">List</a> or{" "}
+      <a href="/components/table">Table</a>. For pictures at full size, use{" "}
+      <a href="/components/lightbox">Lightbox</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo layout="stack" html={carousel(`label="Pillars"`, pillars)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Name it with <code>label</code>. Each slide is announced with its position.
+      </li>
+      <li>The track takes focus. Left and right arrows, Home and End move it.</li>
+      <li>Tabbing into a slide brings it into view.</li>
+      <li>With reduced motion the cards do not lean.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

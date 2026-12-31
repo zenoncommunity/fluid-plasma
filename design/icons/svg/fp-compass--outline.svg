@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>42 compass / outline</title>
+  <g id="_42-compass-outline" data-name="42-compass-outline">
+    <path d="M232 128 C232 185.44 185.44 232 128 232 C70.56 232 24 185.44 24 128 C24 70.56 70.56 24 128 24 C185.44 24 232 70.56 232 128 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="180,76 148,148 76,180 108,108" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

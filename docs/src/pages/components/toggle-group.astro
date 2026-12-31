@@ -1,0 +1,143 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const anatomy: [string, string, string][] = [
+  ["fp-toggle-group", "Group", "Holds the selected values and moves focus with the arrow keys."],
+  ["fp-toggle-button", "Option", "One choice, with text, an icon or both."],
+  ["Thumb", "Selection mark", "Slides to the picked option in a single choice segment."],
+  ["Total", "Chips only", "Shows how much is left after the picked filters."],
+];
+
+const chips = `<fp-toggle-group variant="chips" selection="multiple" label="Hide transactions" total="24" unit="transactions">
+  <fp-toggle-button count="7">Transfers</fp-toggle-button>
+  <fp-toggle-button count="6">Staking</fp-toggle-button>
+  <fp-toggle-button count="4">Plasma</fp-toggle-button>
+</fp-toggle-group>`;
+---
+
+<ComponentDoc
+  title="Toggle group"
+  lede="A short set of options, one or several at a time."
+  hero={chips}
+  preview={`<fp-toggle-group label="Action" value="Send" data-playground-target>
+  <fp-toggle-button count="7" data-playground-target>Send</fp-toggle-button>
+  <fp-toggle-button count="6">Receive</fp-toggle-button>
+  <fp-toggle-button count="4">Fuse</fp-toggle-button>
+</fp-toggle-group>`}
+  api={[
+    {
+      tag: "fp-toggle-group",
+      omit: ["text"],
+      options: { value: ["Send", "Receive", "Fuse"] },
+      note: "total and unit show when variant is chips.",
+    },
+    {
+      tag: "fp-toggle-button",
+      omit: ["text", "size"],
+      options: { icon: ["none", "arrow-up", "arrow-down", "lightning"] },
+      note: "These controls edit the first option in the preview. count shows when variant is chips.",
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: `<fp-toggle-group label="Range" value="Day"><fp-toggle-button>Day</fp-toggle-button><fp-toggle-button>Week</fp-toggle-button><fp-toggle-button>Month</fp-toggle-button></fp-toggle-group>`,
+        text: "Offer a few short options.",
+      },
+      bad: {
+        html: `<fp-toggle-group label="Range" value="Day"><fp-toggle-button>Day</fp-toggle-button><fp-toggle-button>Week</fp-toggle-button><fp-toggle-button>Month</fp-toggle-button><fp-toggle-button>Quarter</fp-toggle-button><fp-toggle-button>Year</fp-toggle-button><fp-toggle-button>All time</fp-toggle-button></fp-toggle-group>`,
+        text: "Use it for a long list.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-button-group label="Wallet"><fp-button>Copy</fp-button><fp-button>Rename</fp-button></fp-button-group>`,
+        text: "Put actions in a button group.",
+      },
+      bad: {
+        html: `<fp-toggle-group label="Wallet" value="Copy"><fp-toggle-button>Copy</fp-toggle-button><fp-toggle-button>Rename</fp-toggle-button></fp-toggle-group>`,
+        text: "Put actions in a toggle group. One stays selected.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Toggle group</strong> to switch how a view looks or what it shows. To move between
+      sections of content, use <a href="/components/tabs">Tabs</a>. For actions, use{" "}
+      <a href="/components/button-group">Button group</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="single">Single choice</h3>
+  <Demo
+    layout="center"
+    html={`<fp-toggle-group label="Action" value="Send">
+  <fp-toggle-button>Send</fp-toggle-button>
+  <fp-toggle-button>Receive</fp-toggle-button>
+  <fp-toggle-button>Fuse</fp-toggle-button>
+</fp-toggle-group>`}
+  />
+
+  <h3 id="small">Small</h3>
+  <p>
+    Give every option <code>size="s"</code> for a compact 32px track with 24px items, for filters
+    beside a chart or a table. A <a href="/components/select">Select</a> with <code>size="xs"</code>
+    is the same height.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-toggle-group label="Range" value="30D">
+  <fp-toggle-button size="s">30D</fp-toggle-button>
+  <fp-toggle-button size="s">90D</fp-toggle-button>
+  <fp-toggle-button size="s">1Y</fp-toggle-button>
+  <fp-toggle-button size="s">All</fp-toggle-button>
+</fp-toggle-group>
+<fp-select label="Range" hide-label size="xs" value="30d" style="--fp-select-width: 6rem">
+  <fp-option value="30d">30D</fp-option>
+  <fp-option value="90d">90D</fp-option>
+</fp-select>`}
+  />
+
+  <h3 id="multiple">Multiple and icons</h3>
+  <p>
+    <code>value</code> lists the selected options, separated by commas. An option reports its own{" "}
+    <code>value</code>, or its text.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-toggle-group selection="multiple" label="Columns" value="Send,Fuse">
+  <fp-toggle-button>Send</fp-toggle-button>
+  <fp-toggle-button>Receive</fp-toggle-button>
+  <fp-toggle-button>Fuse</fp-toggle-button>
+</fp-toggle-group>
+<fp-toggle-group label="View" value="list">
+  <fp-toggle-button icon="list" label="List" value="list"></fp-toggle-button>
+  <fp-toggle-button icon="image" label="Pictures" value="pictures"></fp-toggle-button>
+</fp-toggle-group>`}
+  />
+
+  <h3 id="chips">Filter chips</h3>
+  <p>
+    Up to three chips neck into the total. <code>count</code> is what each one removes. The total
+    goes up to 99.
+  </p>
+  <Demo layout="center" html={chips} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The element has <code>role="group"</code> and takes its name from <code>label</code>.
+      </li>
+      <li>
+        Each option is a button with <code>aria-pressed</code>.
+      </li>
+      <li>
+        In a segment, Tab reaches one option. Arrow keys, Home and End move focus. Space and Enter
+        pick.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

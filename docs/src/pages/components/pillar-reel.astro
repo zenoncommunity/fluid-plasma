@@ -1,0 +1,74 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import { pillarNames } from "../../data/pillars.ts";
+
+const names = pillarNames.slice(0, 7);
+const pillars = JSON.stringify(
+  names.map((name, i) => ({ name, weight: 243040 - i * 1210, epoch: "162/166", rank: i + 1 })),
+);
+const reel = (attrs: string) => `<fp-pillar-reel pillars='${pillars}' ${attrs}></fp-pillar-reel>`;
+---
+
+<ComponentDoc
+  title="Pillar reel"
+  lede="The pillar producing momentums now, between the one before and the one after."
+  hero={reel(`current="4" remaining="4" data-live`)}
+  preview={reel(`current="4" remaining="4" data-playground-target data-live`)}
+  api={[{ tag: "fp-pillar-reel", omit: ["text", "pillars"] }]}
+  rules={[
+    {
+      good: {
+        html: reel(`current="4" remaining="4"`),
+        text: "Give the reel the whole producing order. Name a single pillar with a chip.",
+      },
+      bad: {
+        html: `<fp-pillar-reel pillars='[{"name":"12N11","weight":243040,"epoch":"162/166","rank":1}]'></fp-pillar-reel>`,
+        text: "Show one pillar as a reel.",
+      },
+    },
+    {
+      good: {
+        html: reel(`current="2" remaining="7"`),
+        text: "Land as soon as the producer is known.",
+      },
+      bad: {
+        html: reel(`rolling`),
+        text: "Leave the reel rolling as decoration.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Set <code>rolling</code> while the next producer is being chosen. Remove it to land on{" "}
+      <code>current</code>. Your app counts down <code>remaining</code>. Without it the side cards
+      say Previous and Next in place of seconds, and the ring is hidden.
+    </p>
+  </Fragment>
+
+  <h3 id="data">Data</h3>
+  <p>
+    <code>pillars</code> is a list in producing order. Each entry has <code>name</code>,{" "}
+    <code>weight</code>, <code>epoch</code> and <code>rank</code>. Set it as an array or a JSON
+    attribute.
+  </p>
+
+  <h3 id="rolling">Rolling</h3>
+  <Demo html={reel(`rolling`)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The reel is a group named by <code>label</code>. The landed card is marked as current.
+      </li>
+      <li>Each pillar on show is read once.</li>
+      <li>
+        While it rolls the group is busy and the cards are hidden from assistive technology. The
+        reel says it is choosing the next pillar. Reduced motion shows those words.
+      </li>
+      <li>A landing is not announced. Update a live region if it must be heard.</li>
+      <li>Reduced motion shows a still frame and lands at once. It pauses off screen.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

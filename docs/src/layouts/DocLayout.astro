@@ -1,0 +1,332 @@
+---
+import "../../../packages/components/src/styles/plasma.css";
+import giphursFontUrl from "../../../packages/fonts/Giphurs/fonts/webfonts/Giphurs[wght]-latin.woff2?url";
+import "../styles/doc.css";
+import PageActions from "../components/PageActions.astro";
+import PlasmaMark from "../components/PlasmaMark.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { allRoutes, componentGroups, groups, sectionGroupOf } from "../data/nav.js";
+import { buildInfo } from "../lib/build-info.js";
+import { ClientRouter } from "astro:transitions";
+
+interface Props {
+  title: string;
+  description?: string;
+  heading?: string;
+  lede?: string;
+  code?: string;
+  wide?: boolean;
+  actions?: { page: string; source?: string };
+}
+
+const {
+  title,
+  description = "Fluid Plasma is the design system for Zenon Network of Momentum. Explore light-DOM web components, design tokens, iconography, and charts.",
+  heading,
+  lede,
+  code,
+  wide = false,
+  actions,
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://fp.zenon.community");
+const pageTitle = title === "Fluid Plasma" ? title : `${title} | Fluid Plasma`;
+const socialImage = new URL("/og.png", canonicalUrl);
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (path: string) =>
+  path === currentPath ||
+  (path !== "/" && path !== "/charts" && currentPath.startsWith(`${path}/`));
+const sections = groups.flatMap((group) => [
+  ...(group.links.length > 0 ? [group] : []),
+  ...(group.subgroups ?? []),
+]);
+const articleHtml = await Astro.slots.render("default");
+const routeBase = currentPath.replace(/\/(api|lab)$/, "");
+const routeIndex = allRoutes.findIndex((route) => route.path === routeBase);
+const previous = !wide && routeIndex > 0 ? allRoutes[routeIndex - 1] : undefined;
+const next = !wide && routeIndex >= 0 ? allRoutes[routeIndex + 1] : undefined;
+
+const route = allRoutes[routeIndex];
+const categoryPage = componentGroups.find((group) => `/components/${group.slug}` === currentPath);
+const subgroupGroup = sectionGroupOf(routeBase);
+const isComponent = Boolean(subgroupGroup);
+const isComponentsIndex = currentPath === "/components";
+const parents: { label: string; href?: string }[] = isComponent
+  ? [
+      { label: "Components", href: "/components" },
+      { label: subgroupGroup!.label, href: `/components/${subgroupGroup!.slug}` },
+    ]
+  : categoryPage
+    ? [{ label: "Components", href: "/components" }]
+    : route && !isComponentsIndex && currentPath !== "/charts"
+      ? [{ label: route.group }]
+      : [];
+const trail: { label: string; href?: string }[] = [
+  { label: "Overview", href: "/" },
+  ...parents,
+  ...(route && routeBase !== currentPath
+    ? [{ label: route.label, href: route.path }, { label: "Lab" }]
+    : [
+        {
+          label:
+            (currentPath === "/charts" ? heading : route?.label) ??
+            categoryPage?.label ??
+            heading ??
+            title,
+        },
+      ]),
+];
+
+const build = buildInfo();
+const resolvedActions =
+  actions ??
+  (heading
+    ? {
+        page: categoryPage
+          ? "docs/src/pages/components/[group].astro"
+          : currentPath === "/components"
+            ? "docs/src/pages/components/index.astro"
+            : currentPath === "/charts"
+              ? "docs/src/pages/charts/index.astro"
+              : `docs/src/pages${currentPath}.astro`,
+      }
+    : undefined);
+
+const SHELL_TAGS = new Set([
+  "fp-icon",
+  "fp-icon-button",
+  "fp-kbd",
+  "fp-tooltip",
+  "fp-sidebar",
+  "fp-sidebar-item",
+  "fp-breadcrumbs",
+  "fp-crumb",
+  "fp-page-title",
+  "fp-outline",
+]);
+const pageNeeds = new Set<string>();
+for (const match of articleHtml.matchAll(/<(fp-[a-z0-9-]+)/g)) {
+  if (!SHELL_TAGS.has(match[1])) pageNeeds.add(match[1]);
+}
+if (articleHtml.includes('weight="color"') || articleHtml.includes("weight='color'")) {
+  pageNeeds.add("@color");
+}
+if (/\bchip[=":]/.test(articleHtml) || articleHtml.includes('data-api-control="chip"')) {
+  pageNeeds.add("@chips");
+}
+const fpNeeds = [...pageNeeds].sort().join(" ");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030303" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fluid Plasma" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    <meta name="color-scheme" content="light dark" />
+    {fpNeeds && <meta name="fp-needs" content={fpNeeds} />}
+    <link rel="preload" as="font" type="font/woff2" href={giphursFontUrl} crossorigin />
+    <script is:inline>
+      try {
+        const mode = localStorage.getItem("fp-docs-mode");
+        if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+        const speed = localStorage.getItem("fp-docs-speed");
+        if (speed === "0.25") document.documentElement.dataset.fpSpeed = speed;
+      } catch {}
+    </script>
+    <ClientRouter />
+    <style is:global>
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+      }
+    </style>
+    <script>
+      import "@znn/fp-icons/all";
+      import "@znn/fp/components/breadcrumbs.ts";
+      import "@znn/fp/components/icon-button.ts";
+      import "@znn/fp/components/kbd.ts";
+      import "@znn/fp/components/outline.ts";
+      import "@znn/fp/components/page-title.ts";
+      import "@znn/fp/components/sidebar.ts";
+      import "@znn/fp/components/tooltip.ts";
+      import { ensureComponents, initSearchPalette } from "../lib/fp-loader.ts";
+      import "../scripts/doc.js";
+      import "../lib/pillar-live.ts";
+
+      initSearchPalette();
+      await ensureComponents(document);
+      document.addEventListener("astro:before-preparation", (event) => {
+        const prep = event as Event & {
+          loader: () => Promise<void>;
+          newDocument: Document;
+        };
+        const load = prep.loader;
+        prep.loader = async () => {
+          await load();
+          await ensureComponents(prep.newDocument);
+        };
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {" "}
+      Skip to content{" "}
+    </a>
+
+    <div class="docs-chrome" transition:persist="chrome">
+      <div class="docs-chrome-start">
+        <a class="docs-mark" href="/" aria-label="Fluid Plasma home">
+          <PlasmaMark size={32} />
+          <Wordmark />
+        </a>
+        <fp-icon-button
+          class="docs-menu"
+          variant="secondary"
+          icon="list"
+          label="Menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+          data-nav-toggle
+        ></fp-icon-button>
+      </div>
+      <button
+        type="button"
+        class="docs-search"
+        data-search-open
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <fp-icon name="magnifying-glass"></fp-icon>
+        <span>Search…</span>
+        <fp-kbd class="docs-search-kbd" surface="ink">
+          {" "}
+          Ctrl+K{" "}
+        </fp-kbd>
+      </button>
+      <div class="docs-chrome-end">
+        <fp-tooltip content="Dark mode" placement="bottom" data-mode-tip>
+          <fp-icon-button
+            variant="secondary"
+            icon="moon"
+            label="Dark mode"
+            data-mode-toggle
+          ></fp-icon-button>
+        </fp-tooltip>
+        <fp-tooltip content="Slow motion (0.25x)" placement="bottom-end">
+          <fp-icon-button
+            variant="secondary"
+            label="Slow motion"
+            aria-pressed="false"
+            data-speed-toggle
+          >
+            <svg class="docs-speed-icon" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+              <path d="M12.72 5c-2.165 0-3.708.656-4.817 1.76c-1.081 1.078-1.677 2.514-2.106 3.932l-.698 2.31H2.752a.75.75 0 0 0-.75.75c0 1.343.763 2.483 1.872 3.1l-.588 1.432A1.968 1.968 0 0 0 5.103 21h2.194c.762 0 1.455-.441 1.779-1.13l.706-1.504c1.97.273 3.969.276 5.94.01l.701 1.493A1.97 1.97 0 0 0 18.202 21h2.172a1.965 1.965 0 0 0 1.817-2.716L21.663 17H24c1.012 0 2-.783 2-1.886V14c0-1.705-1.48-2.997-3.182-2.997h-2.95l-.093-.31c-.433-1.432-1.064-2.866-2.179-3.94C16.457 5.654 14.886 5 12.72 5m8.51 10.5l-.907-2.998h2.495c.985 0 1.682.728 1.682 1.497v1.114c0 .136-.17.386-.5.386zm-1.068 1.794l.642 1.56a.468.468 0 0 1-.43.646h-2.172a.47.47 0 0 1-.421-.268l-.526-1.12a22 22 0 0 0 2.907-.818m-11.911.804l-.533 1.134a.47.47 0 0 1-.42.268H5.102a.468.468 0 0 1-.43-.645l.633-1.54q.111.014.225.021q1.341.471 2.72.762m-3.605-3.597l-.271.897a2.14 2.14 0 0 1-.72-.897zm2.587-3.375c.408-1.349.916-2.493 1.729-3.303C9.747 7.04 10.888 6.5 12.72 6.5c1.836 0 3.015.542 3.835 1.332c.844.813 1.38 1.958 1.784 3.294l1.427 4.716a20.4 20.4 0 0 1-13.958 0z"></path>
+            </svg>
+          </fp-icon-button>
+        </fp-tooltip>
+      </div>
+    </div>
+
+    <div class:list={["docs-shell", wide && "docs-shell--wide"]}>
+      <div class="docs-sidebar" id="sidebar" data-sidebar-scroll transition:persist="sidebar">
+        <fp-sidebar label="Documentation" role="navigation" aria-label="Documentation">
+          {sections.map((section) => (
+            <>
+              <p slot="heading">{section.label}</p>
+              {section.links.map((link) => (
+                <fp-sidebar-item href={link.path} current={isActive(link.path) ? "" : undefined}>
+                  <a href={link.path} aria-current={isActive(link.path) ? "page" : undefined}>
+                    {link.label}
+                  </a>
+                </fp-sidebar-item>
+              ))}
+            </>
+          ))}
+        </fp-sidebar>
+      </div>
+
+      <main id="main" class="docs-main">
+        {heading && (
+          <div class="doc-top">
+            <fp-breadcrumbs class="docs-trail">
+              {trail.map((step, i) => (
+                <fp-crumb
+                  href={step.href}
+                  icon={i === 0 ? "grid-four" : undefined}
+                  label={i === 0 ? step.label : undefined}
+                  current={i === trail.length - 1 ? "" : undefined}
+                >
+                  {i === 0 ? "" : step.label}
+                </fp-crumb>
+              ))}
+            </fp-breadcrumbs>
+            {resolvedActions && (
+              <PageActions
+                title={title}
+                page={resolvedActions.page}
+                source={resolvedActions.source}
+                version={`${build.name} ${build.version}`}
+                revision={build.revision}
+              />
+            )}
+          </div>
+        )}
+        {heading && (
+          <fp-page-title class="docs-title" code={code}>
+            <h1 slot="title">{heading}</h1>
+            {lede && <p slot="description" set:html={lede} />}
+          </fp-page-title>
+        )}
+        <article class="article" set:html={articleHtml} />
+        {(previous || next) && (
+          <nav class="pager" aria-label="Pagination">
+            {previous && (
+              <a class="pager-prev" href={previous.path} rel="prev">
+                <span class="pager-label">Previous</span>
+                <strong>{previous.label}</strong>
+              </a>
+            )}
+            {next && (
+              <a class="pager-next" href={next.path} rel="next">
+                <span class="pager-label">Next</span>
+                <strong>{next.label}</strong>
+              </a>
+            )}
+          </nav>
+        )}
+      </main>
+
+      {!wide && (
+        <aside class="docs-outline">
+          <fp-outline for="#main" />
+        </aside>
+      )}
+    </div>
+
+    <fp-command-palette
+      id="docs-search"
+      label="Search the docs"
+      placeholder="Search components, tokens, guides"
+      transition:persist="search"
+    ></fp-command-palette>
+  </body>
+</html>

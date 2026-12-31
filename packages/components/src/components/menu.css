@@ -1,0 +1,298 @@
+/**
+ * design/fluid-plasma.figcraft: "05.01 Menu item", "05.02 Menu label",
+ * "05.03 Menu", "05.04 Context menu" and "05.05 More menu". An ink surface with
+ * a 22px radius, a 6px inset, 36px rows with a 16px radius and a 2px gap.
+ */
+@scope (fp-menu, fp-context-menu, fp-more-menu) {
+  :scope {
+    position: relative;
+    display: inline-block;
+    font-family: var(--fp-font-label);
+    text-align: start;
+  }
+
+  [data-fp-part="layer"],
+  [data-fp-part="panel"] {
+    margin: 0;
+  }
+
+  [data-fp-part="layer"] {
+    position: fixed;
+    inset: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  [data-fp-part="layer"][data-closing] {
+    pointer-events: none;
+  }
+
+  [data-fp-part="panel"] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    inline-size: var(--fp-menu-inline-size, 17.5rem);
+    max-inline-size: calc(100vw - 1rem);
+    padding: var(--fp-menu-inset);
+    border-radius: var(--fp-menu-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    color-scheme: dark;
+  }
+
+  :scope[data-floating] > [data-fp-part="panel"] {
+    position: absolute;
+    z-index: 2;
+    display: none;
+  }
+
+  :scope[data-floating] > [data-fp-part="panel"][data-shown] {
+    display: flex;
+  }
+
+  :scope[data-floating] > [data-fp-part="panel"][data-closing] {
+    pointer-events: none;
+  }
+
+  :scope[data-floating][open],
+  :scope[data-floating][data-liquid] {
+    z-index: 20;
+  }
+
+  [data-liquid="true"][data-fp-part="panel"],
+  [data-liquid="true"] > [data-fp-part="panel"] {
+    box-shadow: none;
+  }
+
+  [data-fp-part="status"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.375rem;
+    padding-inline: 0.75rem;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-label);
+  }
+}
+
+@scope (fp-menu) {
+  fp-menu-item > :scope {
+    position: absolute;
+    inset-block-start: calc(0px - var(--fp-menu-inset));
+    inset-inline-start: calc(100% + 0.75rem);
+    z-index: 3;
+    display: none;
+    --fp-menu-inline-size: 10rem;
+  }
+
+  fp-menu-item > :scope::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    inline-size: 0.75rem;
+  }
+
+  fp-menu-item > :scope[data-flip] {
+    inset-inline: auto calc(100% + 0.75rem);
+  }
+
+  fp-menu-item > :scope[data-flip]::before {
+    inset-inline: 100% auto;
+  }
+
+  fp-menu-item[data-submenu-open] > :scope {
+    display: block;
+  }
+}
+
+@scope (fp-context-menu) {
+  :scope {
+    display: block;
+    --fp-menu-inline-size: 13.75rem;
+  }
+
+  [data-fp-part="anchor"] {
+    position: fixed;
+    inline-size: 0;
+    block-size: 0;
+    pointer-events: none;
+  }
+
+  [slot="target"] {
+    -webkit-touch-callout: none;
+  }
+}
+
+@scope (fp-more-menu) {
+  :scope {
+    --fp-menu-inline-size: 13.75rem;
+  }
+
+  [data-fp-part="trigger"] {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  :scope[size="s"] [data-fp-part="trigger"] {
+    inline-size: 2rem;
+    block-size: 2rem;
+    font-size: 0.9375rem;
+  }
+
+  [data-fp-part="trigger"]:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  [data-fp-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-page-focus);
+  }
+
+  :scope[data-liquid="true"] [data-fp-part="trigger"]:not(:focus-visible) {
+    box-shadow: none;
+  }
+
+  [data-fp-part="trigger"]:disabled {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+    cursor: default;
+  }
+}
+
+@scope (fp-menu-item) {
+  :scope {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: var(--fp-ui-row-height);
+    padding-inline: 0.625rem;
+    border-radius: var(--fp-menu-row-radius);
+    corner-shape: var(--fp-corner-shape);
+    outline: 2px solid transparent;
+    font-size: var(--fp-ui-fsize-label);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  :scope:hover,
+  :scope[data-active],
+  :scope[data-submenu-open] {
+    background: var(--fp-ink-line);
+  }
+
+  :scope:focus-visible {
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  :scope[tone="danger"] {
+    color: var(--fp-ink-error);
+  }
+
+  :scope[aria-disabled="true"] {
+    background: transparent;
+    color: var(--fp-text-inactive);
+    cursor: default;
+  }
+
+  :scope[hidden] {
+    display: none;
+  }
+
+  :scope > [data-fp-part="icon"] {
+    order: -1;
+    flex: none;
+    font-size: 1rem;
+  }
+
+  :scope > [data-fp-part="shortcut"],
+  :scope > [data-fp-part="check"],
+  :scope > [data-fp-part="caret"] {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  :scope > [data-fp-part="shortcut"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0 0.4375rem;
+    border-radius: 0.4375rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  :scope > [data-fp-part="shortcut"] ~ [data-fp-part="check"] {
+    margin-inline-start: 0;
+  }
+
+  :scope > [data-fp-part="check"] {
+    color: var(--fp-accent-brand);
+  }
+}
+
+@scope (fp-menu-label) {
+  :scope {
+    display: block;
+    flex: none;
+  }
+
+  :scope[data-kind="title"] {
+    box-sizing: border-box;
+    min-block-size: 1.75rem;
+    padding: 0.5rem 0.625rem 0;
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  :scope[data-kind="divider"] {
+    block-size: 1px;
+    margin-block: 0.25rem;
+    background: var(--fp-ink-line);
+  }
+
+  :scope[hidden] {
+    display: none;
+  }
+}
+
+@scope (fp-more-menu) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="trigger"] {
+      transition: transform 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="trigger"]:active {
+      transform: scale(0.97);
+    }
+  }
+}

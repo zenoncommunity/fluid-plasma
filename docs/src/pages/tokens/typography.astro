@@ -1,0 +1,264 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+import { pxBounds, pxRange } from "../../lib/range.js";
+import { fluidTokens } from "../../lib/tokens.js";
+import "../../styles/tokens.css";
+import "../../styles/typography.css";
+
+const steps = fluidTokens("--fp-fsize-")
+  .filter((t) => /^--fp-fsize--?\d$/.test(t.name))
+  .reverse()
+  .map((step) => ({ ...step, bounds: pxBounds(step.value) }));
+
+const roles = [
+  ["display", "--fp-fsize-3-4", "extrabold", "Momentum", "One per page."],
+  ["heading", "--fp-fsize-2-3", "extrabold", "Network of Momentum", "Opens a page."],
+  ["subheading", "--fp-fsize-1-2", "bold", "Pillars and sentinels", "Opens a section."],
+  ["title", "--fp-fsize-0-1", "bold", "Delegation rewards", "Names a card, a row, a dialog."],
+  ["body", "--fp-fsize-0", "regular", "Delegate ZNN to a pillar.", "Reading text."],
+  ["caption", "--fp-fsize--1", "medium", "Updated 2 minutes ago", "Secondary detail."],
+];
+
+const weights = [
+  ["regular", "Body copy."],
+  ["medium", "Small labels and captions."],
+  ["semibold", "Emphasis inside a sentence."],
+  ["bold", "Titles."],
+  ["extrabold", "Headings and display."],
+];
+---
+
+<DocLayout
+  heading="Typography"
+  lede="Giphurs for text, CodexMono for code, on one fluid scale."
+  title="Typography"
+  description="Giphurs, CodexMono, and the fluid type scale."
+>
+  <h2 id="faces">Two typefaces</h2>
+  <div class="type-faces">
+    <section class="type-face" aria-labelledby="giphurs">
+      <div class="type-showcase">
+        <p class="type-specimen type-specimen--sans" aria-hidden="true">
+          Aa
+        </p>
+        <p class="type-charset" aria-hidden="true">
+          ABCDEFGH<strong>I</strong>JKLMNOPQRSTUVWXYZ
+          <br />
+          abcdef<strong>g</strong>hijk<strong>l</strong>mnopqrstuvwxyz 0123<strong>4</strong>56789
+        </p>
+      </div>
+      <div class="type-details">
+        <h3 id="giphurs">Giphurs</h3>
+        <p class="type-story">
+          A plain sans between Arial and Inter, with an open <span class="type-glyph">4</span>, a
+          single-story <span class="type-glyph">g</span> and a capital{" "}
+          <span class="type-glyph">I</span> that differs from lowercase{" "}
+          <span class="type-glyph">l</span>.
+        </p>
+        <ul class="type-facts">
+          <li>2,500+ glyphs</li>
+          <li>600+ languages</li>
+          <li>Weight 100 to 1000</li>
+          <li>Fixed-width digits</li>
+        </ul>
+        <p class="type-credit">
+          By <a href="https://github.com/Corne2Plum3/Giphurs">Corne2Plum3</a>. SIL OFL 1.1.
+        </p>
+      </div>
+    </section>
+
+    <section class="type-face" aria-labelledby="codexmono">
+      <div class="type-showcase">
+        <p class="type-specimen type-specimen--mono" aria-hidden="true">
+          iiWW
+        </p>
+        <p class="type-bricks" aria-label="An address set in CodexMono">
+          z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz
+        </p>
+      </div>
+      <div class="type-details">
+        <h3 id="codexmono">CodexMono</h3>
+        <p class="type-story">
+          A monospace where every character fills a 600-unit cell and wide characters take two. Used
+          for addresses, hashes and code.
+        </p>
+        <ul class="type-facts">
+          <li>600-unit cell</li>
+          <li>Weight 100 to 800</li>
+          <li>Version 1.0.2</li>
+        </ul>
+        <p class="type-credit">From the Monolex project. SIL OFL 1.1.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2 id="roles">Roles</h2>
+  <p>Pick a role, not a size.</p>
+  <ul class="tk-board">
+    {roles.map(([role, token, weight, sample, use]) => (
+      <li class="tk-row">
+        <span class="tk-meta">
+          <code>{role}</code>
+          <code>{token}</code>
+          <span>{use}</span>
+        </span>
+        <span
+          class="type-sample"
+          style={`font-size: var(${token}); font-weight: var(--fp-weight-${weight})`}
+        >
+          {sample}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="scale">Scale</h2>
+  <p>
+    Sizes move with the viewport at{" "}
+    <span class="tk-vp-inline" data-viewport-width>
+      {" "}
+      -{" "}
+    </span>
+    . Resize the window to watch the scale adapt.
+  </p>
+  <ul class="tk-board">
+    {steps.map((step) => (
+      <li
+        class="tk-row tk-row--fluid"
+        data-fluid-row
+        data-min={step.bounds?.min}
+        data-max={step.bounds?.max}
+      >
+        <span class="tk-meta">
+          <code>{step.name}</code>
+          <span>{pxRange(step.value)}</span>
+        </span>
+        <span class="type-sample" data-step style={`font-size: var(${step.name})`}>
+          Aa Zenon
+        </span>
+        <span class="tk-live" data-now>
+          -
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <code>--fp-fsize--2</code> is about 8px. It completes the scale and is not for reading.
+  </p>
+
+  <h2 id="weights">Weights</h2>
+  <ul class="tk-board">
+    {weights.map(([name, use]) => (
+      <li class="tk-row">
+        <span class="tk-meta">
+          <code>{`--fp-weight-${name}`}</code>
+          <span>{use}</span>
+        </span>
+        <span
+          class="type-sample"
+          style={`font-size: var(--fp-fsize-1); font-weight: var(--fp-weight-${name})`}
+        >
+          Fluid Plasma
+        </span>
+      </li>
+    ))}
+  </ul>
+</DocLayout>
+
+<script>
+  interface ScaleRow {
+    row: HTMLElement;
+    sample: HTMLElement;
+    cell: HTMLElement | null;
+    min: number;
+    max: number;
+  }
+
+  let settleTimer: number | undefined;
+  let rafId = 0;
+  let vpEl: HTMLElement | null = null;
+  let scaleRows: ScaleRow[] = [];
+  let activeTargets: HTMLElement[] = [];
+
+  function setActive(active: boolean) {
+    for (const el of activeTargets) {
+      if (active) el.dataset.active = "true";
+      else delete el.dataset.active;
+    }
+  }
+
+  function updateNow(animate: boolean) {
+    if (!scaleRows.length) return;
+    const widths = scaleRows.map(({ sample }) =>
+      Number.parseFloat(getComputedStyle(sample).fontSize),
+    );
+    if (vpEl) vpEl.textContent = `${Math.round(window.innerWidth)}px`;
+
+    for (let i = 0; i < scaleRows.length; i++) {
+      const { row, cell, min, max } = scaleRows[i];
+      const size = widths[i];
+      if (cell) cell.textContent = `${size.toFixed(1)}px`;
+      if (Number.isFinite(min) && Number.isFinite(max) && max > min) {
+        const p = Math.min(1, Math.max(0, (size - min) / (max - min)));
+        row.style.setProperty("--tk-p", p.toFixed(4));
+      }
+    }
+
+    if (animate) {
+      setActive(true);
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => setActive(false), 280);
+    }
+  }
+
+  function onResize() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      updateNow(true);
+    });
+  }
+
+  function teardown() {
+    window.removeEventListener("resize", onResize);
+    window.clearTimeout(settleTimer);
+    settleTimer = undefined;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    vpEl = null;
+    scaleRows = [];
+    activeTargets = [];
+  }
+
+  function mountNow() {
+    teardown();
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-fluid-row]")];
+    if (!rows.length) return;
+    vpEl = document.querySelector<HTMLElement>("[data-viewport-width]");
+    scaleRows = rows.flatMap((row) => {
+      const sample = row.querySelector<HTMLElement>("[data-step]");
+      if (!sample) return [];
+      return [
+        {
+          row,
+          sample,
+          cell: row.querySelector<HTMLElement>("[data-now]"),
+          min: Number(row.dataset.min),
+          max: Number(row.dataset.max),
+        },
+      ];
+    });
+    activeTargets = [
+      ...(vpEl ? [vpEl] : []),
+      ...scaleRows.map((entry) => entry.row),
+      ...scaleRows.flatMap((entry) => (entry.cell ? [entry.cell] : [])),
+    ];
+    updateNow(false);
+    window.addEventListener("resize", onResize, { passive: true });
+  }
+
+  document.addEventListener("astro:before-swap", teardown);
+  document.addEventListener("astro:page-load", mountNow);
+</script>

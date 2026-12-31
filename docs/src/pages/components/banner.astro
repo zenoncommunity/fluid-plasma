@@ -1,0 +1,100 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const action = (label: string) =>
+  `<fp-button slot="action" variant="outline" size="s">${label}</fp-button>`;
+---
+
+<ComponentDoc
+  title="Banner"
+  lede="A message that stays until the condition changes."
+  hero={`<fp-banner status="warning" heading="Plasma is low" description="Fuse QSR to send without waiting.">${action("Fuse QSR")}</fp-banner>`}
+  heroLayout="stack"
+  preview={`<fp-banner status="info" heading="Node is 40 momentums behind" description="Balances may be out of date." data-playground-target>${action("Details")}</fp-banner>`}
+  previewLayout="stack"
+  api={[{ tag: "fp-banner", omit: ["text"] }]}
+  anatomy={[
+    ["glyph", "Status icon", "Chosen from status."],
+    ["heading", "Message", "The condition in a few words."],
+    ["description", "Detail", "What it means or what to do. Shown at size m."],
+    ["action", "Slot", 'One button placed with slot="action".'],
+    ["close", "Button", "Added by dismissible."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-toast status="success" heading="Address copied" persistent></fp-toast>`,
+        text: "Report a one-off action with a toast.",
+      },
+      bad: {
+        html: `<fp-banner status="success" heading="Address copied"></fp-banner>`,
+        text: "Use a banner for a one-off action.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-banner status="error" size="s" heading="Node is unreachable"></fp-banner>`,
+        text: "Name the condition in the heading.",
+      },
+      bad: {
+        html: `<fp-banner status="error" size="s" heading="Something went wrong"></fp-banner>`,
+        text: "Write a heading that fits any problem.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Banner</strong> for a condition that lasts, such as a node that is behind. For a
+      report about something that just happened, use <a href="/components/toast">Toast</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="statuses">Statuses</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-banner status="info" heading="Node is 40 momentums behind" description="Balances may be out of date." dismissible>${action("Details")}</fp-banner>
+<fp-banner status="success" heading="Signature is valid" description="Signed by z1qzal6…xp4s"></fp-banner>
+<fp-banner status="warning" heading="Plasma is low" description="Fuse QSR to send without waiting."></fp-banner>
+<fp-banner status="error" heading="Node is unreachable" description="Balances may be out of date.">${action("Retry")}</fp-banner>
+<fp-banner status="neutral" heading="Read only mode"></fp-banner>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    Size <code>s</code> shows the heading only.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-banner size="s" status="info" heading="Node is 40 momentums behind" dismissible></fp-banner>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>error</code> and <code>warning</code> banners are alerts. The others are status
+        messages.
+      </li>
+      <li>The close button is named "Dismiss".</li>
+      <li>
+        Closing fires <code>banner-dismiss</code>. Cancel the event to keep the banner on screen.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function initBannerPage() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    if (!root || root.hasAttribute("data-banner-bound")) return;
+    root.setAttribute("data-banner-bound", "");
+    root.addEventListener("playground-reset", () => {
+      const banner = root.querySelector<HTMLElement>("[data-playground-stage] > fp-banner");
+      if (banner) banner.hidden = false;
+    });
+  }
+
+  initBannerPage();
+  document.addEventListener("astro:page-load", initBannerPage);
+</script>

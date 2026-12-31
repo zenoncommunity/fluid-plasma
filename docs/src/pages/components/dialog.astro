@@ -1,0 +1,155 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Openers from "../../components/Openers.astro";
+
+const dialog = (attributes: string, body: string, actions: string) =>
+  `<fp-dialog ${attributes}>
+  <p>${body}</p>
+${actions}
+</fp-dialog>`;
+const choices = (cancel: string, confirm: string, variant = "primary") =>
+  `  <fp-button slot="actions" variant="nested">${cancel}</fp-button>
+  <fp-button slot="actions" variant="${variant}">${confirm}</fp-button>`;
+const send = choices("Cancel", "Send");
+
+const anatomy: [string, string, string][] = [
+  ["Heading", "Title", "Names the dialog. Set with heading."],
+  ["Close", "Dismiss", "Disabled while busy."],
+  ["(default)", "Body", "The question or the form."],
+  ["Error", "Failure", "Says why the last action failed."],
+  ["slot=actions", "Buttons", "Pinned under the body."],
+];
+---
+
+<ComponentDoc
+  title="Dialog"
+  lede="A modal that asks for a decision or a short form."
+  hero={dialog(`inline size="s" heading="Send 120 ZNN?"`, "To z1qzal6…xp4s", send)}
+  preview={`<fp-button data-open="playground-dialog">Open dialog</fp-button>
+${dialog(
+  `id="playground-dialog" inline size="s" heading="Send 120 ZNN?" data-playground-target`,
+  "To z1qzal6…xp4s",
+  `  <fp-button slot="actions" variant="nested" data-close="playground-dialog">Cancel</fp-button>
+  <fp-button slot="actions" variant="primary">Send</fp-button>`,
+)}`}
+  api={[{ tag: "fp-dialog", omit: ["text"], note: "Turn inline off to try open." }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: dialog(
+          `inline size="s" heading="Remove wallet?"`,
+          "You need the phrase to restore it.",
+          choices("Keep wallet", "Remove wallet", "destructive"),
+        ),
+        text: "Name the choice on each button.",
+      },
+      bad: {
+        html: dialog(
+          `inline size="s" heading="Are you sure?"`,
+          "This action will be performed.",
+          choices("No", "OK"),
+        ),
+        text: "Ask a question that the buttons do not answer.",
+      },
+    },
+    {
+      good: {
+        html: dialog(
+          `inline size="s" heading="Send 120 ZNN?" error="Not enough plasma. Fuse QSR and try again."`,
+          "To z1qzal6…xp4s",
+          send,
+        ),
+        text: "Say why it failed and how to fix it.",
+      },
+      bad: {
+        html: dialog(
+          `inline size="s" heading="Send 120 ZNN?" error="Error 402"`,
+          "To z1qzal6…xp4s",
+          send,
+        ),
+        text: "Show only an error code.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Dialog</strong> when the reader must decide or fill in a short form before going
+      on. For details beside a list, use <a href="/components/drawer">Drawer</a>. For a report that
+      needs no answer, use <a href="/components/toast">Toast</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="modal">Modal</h3>
+  <p>
+    Cancel <code>dialog-close</code> to keep the dialog open.
+  </p>
+  <Demo
+    html={`<fp-button data-open="docs-dialog">Send 120 ZNN</fp-button>
+${dialog(
+  `id="docs-dialog" heading="Send 120 ZNN?" size="s"`,
+  "To z1qzal6…xp4s",
+  `  <fp-button slot="actions" variant="nested" data-close="docs-dialog">Cancel</fp-button>
+  <fp-button slot="actions" variant="primary">Send</fp-button>`,
+)}`}
+  />
+
+  <h3 id="types">Destructive and form</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-dialog inline type="destructive" size="m" heading="Remove wallet?">
+  <p>You need the phrase to restore it.</p>
+  <fp-button slot="actions" variant="nested">Cancel</fp-button>
+  <fp-button slot="actions" variant="destructive">Remove wallet</fp-button>
+</fp-dialog>
+<fp-dialog inline type="form" heading="Add a node">
+  <p>Use a node you trust.</p>
+  <fp-input hide-label label="Node address" placeholder="wss://node.example"></fp-input>
+  <fp-button slot="actions" variant="nested">Cancel</fp-button>
+  <fp-button slot="actions" variant="primary">Add node</fp-button>
+</fp-dialog>`}
+  />
+
+  <h3 id="states">Busy and error</h3>
+  <p>
+    While <code>busy</code>, Escape, the scrim and the close button do nothing.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-dialog inline busy size="s" heading="Sending 120 ZNN">
+  <p>To z1qzal6…xp4s</p>
+  <fp-button slot="actions" loading>Send</fp-button>
+</fp-dialog>
+${dialog(
+  `inline size="s" heading="Send 120 ZNN?" error="Not enough plasma. Fuse QSR and try again."`,
+  "To z1qzal6…xp4s",
+  send,
+)}`}
+  />
+  <Openers />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The modal is a native dialog named by <code>heading</code>.
+      </li>
+      <li>
+        <code>type="destructive"</code> makes it an alert dialog.
+      </li>
+      <li>
+        The <code>error</code> text is announced as an alert. <code>busy</code> sets{" "}
+        <code>aria-busy</code>.
+      </li>
+      <li>Escape, the scrim and the close button ask to close it.</li>
+      <li>On close, focus returns to what opened it.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  [data-playground-stage] > [data-open]:has(+ [inline]) {
+    display: none;
+  }
+</style>

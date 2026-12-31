@@ -1,0 +1,130 @@
+/**
+ * design/fluid-plasma.figcraft: "08.10 Toast". A 360px ink panel with a 20px
+ * radius, a status glyph, the heading and a close control.
+ */
+@scope (fp-toast) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    inline-size: 22.5rem;
+    max-inline-size: 100%;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-radius: 1.25rem;
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text);
+    font-family: var(--fp-font-body);
+    line-height: 1.3;
+  }
+
+  :scope[hidden] {
+    display: none;
+  }
+
+  [data-fp-part="row"] {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 1.9375rem;
+  }
+
+  [data-fp-part="row"] > [data-fp-part="glyph"],
+  [data-fp-part="spinner"] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    font-size: 1.125rem;
+  }
+
+  [data-fp-part="row"] > [data-fp-part="glyph"] {
+    color: var(--fp-ink-text);
+  }
+
+  :scope[status="info"] [data-fp-part="row"] > [data-fp-part="glyph"] {
+    color: var(--fp-ink-info);
+  }
+
+  :scope[status="success"] [data-fp-part="row"] > [data-fp-part="glyph"] {
+    color: var(--fp-ink-success);
+  }
+
+  :scope[status="warning"] [data-fp-part="row"] > [data-fp-part="glyph"] {
+    color: var(--fp-ink-warning);
+  }
+
+  :scope[status="error"] [data-fp-part="row"] > [data-fp-part="glyph"] {
+    color: var(--fp-ink-error);
+  }
+
+  [data-fp-part="heading"] {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--fp-ink-text-strong);
+    font-size: var(--fp-ui-fsize-small);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  [data-fp-part="count"] {
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+  }
+
+  [data-fp-part="action"] {
+    display: flex;
+    flex: none;
+  }
+
+  [data-fp-part="close"] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-ink-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  [data-fp-part="close"]:hover {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  [data-fp-part="close"]:focus-visible {
+    outline: none;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [data-fp-part="description"] {
+    font-size: var(--fp-ui-fsize-caption);
+    overflow-wrap: anywhere;
+  }
+}
+
+@scope (fp-toast) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope {
+      transition:
+        transform 260ms var(--fp-motion-ease-snap),
+        opacity 260ms var(--fp-motion-ease-snap);
+    }
+
+    @starting-style {
+      :scope {
+        transform: translateY(12px) scale(0.97);
+        opacity: 0;
+      }
+    }
+  }
+}

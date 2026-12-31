@@ -1,0 +1,90 @@
+.block {
+  margin-block-start: var(--fp-space-3xl);
+}
+
+.block:first-child {
+  margin-block-start: 0;
+}
+
+.block > h2 {
+  margin: 0 0 var(--fp-space-l);
+  scroll-margin-block-start: calc(var(--top) + var(--fp-space-s));
+  font-size: var(--fp-fsize-1);
+  font-weight: var(--fp-weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.block-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fp-space-3xs) var(--fp-space-s);
+  margin-block: 0 var(--fp-space-2xs);
+  font-size: var(--fp-ui-fsize-label);
+}
+
+.block-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fp-space-l);
+}
+
+.block-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--fp-space-l);
+}
+
+.block-row > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.block-part {
+  min-inline-size: 0;
+}
+
+.block-row > .block-part {
+  flex: 1 1 100%;
+}
+
+.block-row > .block-part--sidebar {
+  flex: 0 1 15rem;
+}
+
+.block-row > fp-command-palette {
+  display: block;
+  flex: 0 1 32.5rem;
+}
+
+.block-row > .block-part--operations {
+  flex: 1 1 24rem;
+}
+
+.block-row > .block-part--detail {
+  flex: 1 1 14rem;
+}
+
+.block-row > fp-stat-tile {
+  flex: 1 1 12rem;
+}
+
+.block-aside {
+  display: grid;
+  flex: 1 1 14rem;
+  justify-items: start;
+  gap: var(--fp-space-s);
+}
+
+.block-aside p {
+  margin: 0;
+}
+
+.block fp-mobile-nav {
+  --fp-mobile-nav-block-size: 32rem;
+}
+
+.block-chat {
+  max-inline-size: 48rem;
+  --fp-chat-block-size: auto;
+}

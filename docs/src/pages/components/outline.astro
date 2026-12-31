@@ -1,0 +1,111 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import Code from "../../components/Code.astro";
+
+const contents = `  <a href="#usage">When to use it</a>
+  <a href="#examples">Examples</a>
+  <a href="#links" data-level="3">From links</a>
+  <a href="#accessibility">Accessibility</a>`;
+
+const box = (content: string) => `<div style="inline-size: 16rem; max-inline-size: 100%">
+${content}
+</div>`;
+
+const links = (label: string, names: string[]) =>
+  `<fp-outline label="${label}">${names.map((name) => `<a href="#usage">${name}</a>`).join("")}</fp-outline>`;
+
+const anatomy: [string, string, string][] = [
+  ["Title", "Name", "Shows the label."],
+  ["Links", "Entries", "Anchors you write, or ones built from headings."],
+  ["Rail", "Marker", "Carries the bead to the current entry."],
+];
+---
+
+<ComponentDoc
+  title="Outline"
+  lede="A table of contents for one page, with a bead that follows the section you are reading."
+  hero={box(`<fp-outline label="Contents">
+${contents}
+</fp-outline>`)}
+  preview={box(`<fp-outline data-playground-target label="Contents">
+  <a href="#fp-outline">Attributes</a>
+  <a href="#fp-outline">Methods</a>
+</fp-outline>`)}
+  api={[{ tag: "fp-outline", omit: ["text"], options: { for: ["none", "[data-playground]"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(links("Short contents", ["Install", "Delegate", "Rewards"])),
+        text: "Keep each entry short.",
+      },
+      bad: {
+        html: box(
+          links("Long contents", [
+            "Everything you need to know before you install",
+            "How you can delegate to a pillar of your choice",
+            "When the rewards will arrive in your wallet",
+          ]),
+        ),
+        text: "Use full sentences as entries.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `<fp-outline label="Nested contents"><a href="#usage">Delegate</a><a href="#usage" data-level="3">Pick a pillar</a><a href="#usage">Rewards</a></fp-outline>`,
+        ),
+        text: "Indent the entries that belong to a section.",
+      },
+      bad: {
+        html: box(links("Flat contents", ["Delegate", "Pick a pillar", "Rewards"])),
+        text: "Flatten sections and their parts.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Outline</strong> on a long page with several headings. To move between pages, use{" "}
+      <a href="/components/sidebar">Sidebar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="headings">From headings</h3>
+  <p>
+    Point <code>for</code> at a container and the outline lists its <code>h2</code> and{" "}
+    <code>h3</code> headings. It skips headings inside <code>[data-outline-skip]</code>.
+  </p>
+  <Code code={`<fp-outline for="#main"></fp-outline>`} />
+
+  <h3 id="links">From links</h3>
+  <p>
+    Or write the links yourself, with <code>data-level="3"</code> on nested ones.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-outline label="On this example">
+  <a href="#headings">From headings</a>
+  <a href="#links">From links</a>
+  <a href="#motion" data-level="3">Motion</a>
+  <a href="#accessibility">Accessibility</a>
+</fp-outline>`}
+  />
+
+  <h3 id="motion">Motion</h3>
+  <p>
+    The bead stretches as it travels. With reduced motion it jumps to the current entry. The
+    slow-motion button in the header slows it down.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The outline is a navigation landmark named by its title.</li>
+      <li>
+        The current entry carries <code>aria-current="location"</code>.
+      </li>
+      <li>The rail is drawn on a canvas and adds no content.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

@@ -1,0 +1,23 @@
+@scope (fp-scatter-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-dot {
+    fill: var(--_mark);
+  }
+
+  .ct-dot.ct-hollow {
+    fill: transparent;
+    stroke: var(--_mark);
+    stroke-width: 1.5;
+  }
+
+  .ct-node-name {
+    fill: var(--fp-text-strong);
+    paint-order: stroke;
+    stroke: var(--fp-orbit-0);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+}

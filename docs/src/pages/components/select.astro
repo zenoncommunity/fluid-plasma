@@ -1,0 +1,176 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const pillars = `  <fp-option value="12N11">12N11</fp-option>
+  <fp-option value="0x3639.com">0x3639.com</fp-option>
+  <fp-option value="edgepillar.com">edgepillar.com</fp-option>
+  <fp-option value="Toker" disabled>Toker (inactive)</fp-option>`;
+
+const hero = `<fp-select label="Delegate to" value="12N11" help="You can switch every epoch.">
+${pillars}
+</fp-select>
+<fp-select label="Token" value="znn" help="Rewards arrive in this token.">
+  <fp-option value="znn">ZNN</fp-option>
+  <fp-option value="qsr">QSR</fp-option>
+</fp-select>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-switch checked>Auto-compound</fp-switch>`),
+      text: "Show a yes or no as a switch.",
+    },
+    bad: {
+      html: fill(
+        `<fp-select label="Auto-compound" value="yes"><fp-option value="yes">Yes</fp-option><fp-option value="no">No</fp-option></fp-select>`,
+      ),
+      text: "Hide a yes or no behind a menu.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-select label="Pillar" value="12N11">${pillars}</fp-select>`),
+      text: "Keep a label above the picked value.",
+    },
+    bad: {
+      html: fill(`<fp-select label="Pillar" hide-label value="12N11">${pillars}</fp-select>`),
+      text: "Hide the label and leave a bare value.",
+    },
+  },
+];
+
+const anatomy: [string, string, string][] = [
+  ["fp-option", "Item", "One choice. Its type can also make a title or a divider."],
+  ['slot="title"', "Menu heading", "A heading above the options."],
+  ['slot="empty"', "Empty message", 'Shows when there are no options. Defaults to "No results".'],
+];
+---
+
+<ComponentDoc
+  title="Select"
+  lede="Picks from a list that opens in a menu."
+  hero={hero}
+  preview={`<fp-select data-playground-target label="Pillar" placeholder="Choose a pillar">
+${pillars}
+</fp-select>`}
+  api={[
+    {
+      tag: "fp-select",
+      omit: ["text"],
+      options: {
+        value: ["", "12N11", "0x3639.com"],
+        placement: ["bottom-start", "bottom-end", "top-start", "top-end"],
+      },
+    },
+  ]}
+  rules={rules}
+  anatomy={anatomy}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Select</strong> when a list is too long to show in full. To let people type to
+      filter it use <a href="/components/combobox">Combobox</a>. For two or three choices use{" "}
+      <a href="/components/radio">Radio</a> or <a href="/components/toggle-group">Toggle group</a>.
+      For on or off use <a href="/components/switch">Switch</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>The options are child elements. The field and the menu are built in.</p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    html={`<fp-select label="Pillar" placeholder="Choose a pillar">
+  <fp-option value="12N11">12N11</fp-option>
+  <fp-option value="0x3639.com">0x3639.com</fp-option>
+  <fp-option value="edgepillar.com">edgepillar.com</fp-option>
+  <fp-option value="Toker" disabled>Toker (inactive)</fp-option>
+</fp-select>`}
+  />
+
+  <h3 id="groups">Groups</h3>
+  <p>
+    Use <code>type="title"</code> and <code>type="divider"</code> options to structure long lists.
+  </p>
+  <Demo
+    html={`<fp-select label="Token" placeholder="Choose a token">
+  <fp-option type="title">Native</fp-option>
+  <fp-option value="znn">ZNN</fp-option>
+  <fp-option value="qsr">QSR</fp-option>
+  <fp-option type="divider"></fp-option>
+  <fp-option type="title">Bridged</fp-option>
+  <fp-option value="wznn">wZNN</fp-option>
+</fp-select>`}
+  />
+
+  <h3 id="multiple">Multiple</h3>
+  <p>
+    With <code>multiple</code>, selections show as removable chips.
+  </p>
+  <Demo
+    html={`<fp-select label="Networks" multiple value="main">
+  <fp-option value="main">Mainnet</fp-option>
+  <fp-option value="test">Testnet</fp-option>
+  <fp-option value="dev">Devnet</fp-option>
+</fp-select>`}
+  />
+
+  <h3 id="messages">Help and error</h3>
+  <Demo
+    html={`<fp-select label="Pillar" help="You can switch every epoch." placeholder="Choose a pillar">
+  <fp-option value="12N11">12N11</fp-option>
+</fp-select>
+<fp-select label="Token" error="Choose a token." placeholder="Choose a token">
+  <fp-option value="znn">ZNN</fp-option>
+</fp-select>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>xs</code> is the compact 32px field. It matches a small
+    <a href="/components/toggle-group#small">toggle group</a>.
+  </p>
+  <Demo
+    html={`<fp-select label="Compact" size="xs" value="a"><fp-option value="a">12N11</fp-option></fp-select>
+<fp-select label="Small" size="s" value="a"><fp-option value="a">12N11</fp-option></fp-select>
+<fp-select label="Medium" value="a"><fp-option value="a">12N11</fp-option></fp-select>
+<fp-select label="Large" size="l" value="a"><fp-option value="a">12N11</fp-option></fp-select>`}
+  />
+
+  <h3 id="states">Loading, empty and disabled</h3>
+  <p>
+    A list with no options says so in its menu. Put your own message in <code>slot="empty"</code>.
+  </p>
+  <Demo
+    html={`<fp-select label="Pillars" loading placeholder="Choose a pillar"></fp-select>
+<fp-select label="Sentinels" placeholder="Choose a sentinel"></fp-select>
+<fp-select label="Network" disabled value="main"><fp-option value="main">Mainnet</fp-option></fp-select>`}
+  />
+
+  <h3 id="keyboard">Keyboard</h3>
+  <ul>
+    <li>Enter, Space or an arrow key opens the list. Escape closes it and returns focus.</li>
+    <li>Arrow keys, Home, End and the Page keys move between options.</li>
+    <li>Typing jumps to a match. With multiple, Backspace removes the last chip.</li>
+  </ul>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> is the visible label and the accessible name. Without it, the placeholder
+        is the name.
+      </li>
+      <li>
+        <code>hide-label</code> keeps the label for screen readers only.
+      </li>
+      <li>
+        The field is a <code>combobox</code> and the menu is a <code>listbox</code>. Help and error
+        text describe the field.
+      </li>
+      <li>Each chip remove button names its option.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

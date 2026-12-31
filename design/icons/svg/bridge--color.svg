@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>11 bridge / color</title>
+  <g id="_11-bridge-color" data-name="11-bridge-color">
+    <rect x="77.351" y="47.375" width="11.37" height="169.519" fill="#c3c8cd" />
+    <rect x="88.721" y="47.375" width="11.37" height="169.519" fill="#9aa0a6" />
+    <rect x="73.216" y="39.106" width="31.01" height="12.404" fill="#e3e6e9" />
+    <rect x="155.909" y="47.375" width="11.37" height="169.519" fill="#c3c8cd" />
+    <rect x="167.279" y="47.375" width="11.37" height="169.519" fill="#9aa0a6" />
+    <rect x="151.774" y="39.106" width="31.01" height="12.404" fill="#e3e6e9" />
+    <path d="M88.721 55.644 C103.192 154.875 152.808 154.875 167.279 55.644 M88.721 55.644 C78.385 101.125 59.779 140.404 26.702 154.875 M167.279 55.644 C177.615 101.125 196.221 140.404 229.298 154.875" fill="none" stroke="#e3e6e9" stroke-width="8.269" stroke-linecap="round" />
+    <line x1="53.577" y1="141.438" x2="53.577" y2="169.346" fill="none" stroke="#9aa0a6" stroke-width="6.202" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="128" y1="130.067" x2="128" y2="169.346" fill="none" stroke="#9aa0a6" stroke-width="6.202" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="202.423" y1="141.438" x2="202.423" y2="169.346" fill="none" stroke="#9aa0a6" stroke-width="6.202" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="20.5" y="163.144" width="215" height="16.539" fill="#c3c8cd" />
+    <rect x="20.5" y="179.683" width="215" height="10.336" fill="#7d8389" />
+  </g>
+  </svg>

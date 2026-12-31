@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>06 tokens / color</title>
+  <g id="_06-tokens-color" data-name="06-tokens-color">
+    <path d="M61.029 67.118 L61.029 93.5 C61.029 113.675 91.013 130.029 128 130.029 C164.987 130.029 194.971 113.675 194.971 93.5 L194.971 67.118 Z" fill="#5b6066" />
+    <ellipse cx="128" cy="67.118" rx="66.971" ry="36.529" fill="#c3c8cd" />
+    <ellipse cx="128" cy="67.118" rx="36.834" ry="20.091" fill="#9aa0a6" />
+    <path d="M73.104 62.754 C76.828 50.08 95.84 40.162 119.984 38.3" fill="none" stroke="#ffffff" stroke-width="8.118" stroke-linecap="round" />
+    <path d="M24.5 128 L24.5 154.382 C24.5 174.557 54.484 190.912 91.471 190.912 C128.457 190.912 158.441 174.557 158.441 154.382 L158.441 128 Z" fill="#2c6e19" />
+    <ellipse cx="91.471" cy="128" rx="66.971" ry="36.529" fill="#73eb48" />
+    <ellipse cx="91.471" cy="128" rx="36.834" ry="20.091" fill="#4db02c" />
+    <path d="M36.575 123.637 C40.299 110.962 59.311 101.045 83.454 99.182" fill="none" stroke="#c2ff9e" stroke-width="8.118" stroke-linecap="round" />
+    <path d="M97.559 162.5 L97.559 188.882 C97.559 209.057 127.543 225.412 164.529 225.412 C201.516 225.412 231.5 209.057 231.5 188.882 L231.5 162.5 Z" fill="#1d55a8" />
+    <ellipse cx="164.529" cy="162.5" rx="66.971" ry="36.529" fill="#4c9cff" />
+    <ellipse cx="164.529" cy="162.5" rx="36.834" ry="20.091" fill="#2f74d0" />
+    <path d="M109.634 158.137 C113.357 145.462 132.37 135.545 156.513 133.682" fill="none" stroke="#a9d0ff" stroke-width="8.118" stroke-linecap="round" />
+  </g>
+  </svg>

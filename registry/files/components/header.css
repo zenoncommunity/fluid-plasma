@@ -1,0 +1,263 @@
+/*
+  design/fluid-plasma.figcraft: "07.01 Header desktop" and "07.02 Header
+  mobile". A pill bar: 56px with 32px before the brand on wide screens, 52px
+  with 18px on small ones. Nav items are 36px pills.
+*/
+@scope (fp-header) {
+  :scope {
+    --_bg: var(--fp-ink);
+    --_fg: var(--fp-ink-text);
+    --_strong: var(--fp-ink-text-strong);
+    --_wash: var(--fp-ink-line);
+    --_halo: var(--fp-halo-ink-focus);
+    --_light: var(--fp-top-light);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--fp-space-3xs);
+    min-block-size: 3.25rem;
+    padding-inline: 1.125rem 0.5rem;
+    border-radius: var(--fp-radius-pill);
+    background: var(--_bg);
+    color: var(--_strong);
+    box-shadow: var(--_light);
+    font-family: var(--fp-font-label);
+  }
+
+  :scope[surface="page"] {
+    --_bg: var(--fp-orbit-1);
+    --_fg: var(--fp-text-muted);
+    --_strong: var(--fp-text-strong);
+    --_wash: var(--fp-silica-3);
+    --_halo: var(--fp-halo-page-focus);
+    --_light: 0 0 0 0 transparent;
+  }
+
+  :scope > [slot="brand"] {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-block-size: var(--fp-ui-control-height);
+    margin-inline-end: 1.75rem;
+    border-radius: var(--fp-radius-pill);
+    color: var(--_strong);
+    font-weight: var(--fp-weight-semibold);
+    text-decoration: none;
+  }
+
+  :scope > [slot="brand"] svg {
+    inline-size: auto;
+    block-size: 0.9rem;
+  }
+
+  :scope > [slot="nav"] {
+    display: none;
+  }
+
+  :scope > [slot="nav"] > a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--fp-ui-row-height);
+    padding-inline: 0.75rem;
+    border-radius: var(--fp-radius-pill);
+    color: var(--_fg);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: var(--fp-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  :scope > [slot="nav"] > a:hover {
+    background: var(--_wash);
+    color: var(--_strong);
+  }
+
+  :scope > [slot="nav"] > a[aria-current="page"] {
+    background: var(--_wash);
+    color: var(--_strong);
+    font-weight: var(--fp-weight-semibold);
+  }
+
+  :scope > :is([slot="brand"], [data-fp-part="toggle"]):focus-visible,
+  :scope > [slot="nav"] > a:focus-visible,
+  :scope [data-fp-part="pill"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--_halo);
+  }
+
+  :scope > [slot="actions"] {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    margin-inline-start: auto;
+    --fp-button-ghost-fg: var(--_strong);
+    --fp-button-ghost-hover: var(--_wash);
+    --fp-button-halo: var(--_halo);
+  }
+
+  :scope [data-fp-part="pill"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fp-space-2xs);
+    min-inline-size: var(--fp-ui-row-height);
+    min-block-size: var(--fp-ui-row-height);
+    padding-inline: 0.875rem;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--_wash);
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--fp-ui-fsize-small);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  :scope [data-fp-part="pill"]:hover {
+    color: var(--_strong);
+  }
+
+  :scope [data-fp-part="pill"][aria-pressed="true"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  :scope [data-fp-part="pill"] kbd {
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-count);
+  }
+
+  :scope > [data-fp-part="toggle"] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--fp-ui-row-height);
+    block-size: var(--fp-ui-row-height);
+    margin-inline-start: 0.125rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: transparent;
+    color: var(--_strong);
+    cursor: pointer;
+  }
+
+  :scope:not(:has(> [slot="actions"])) > [data-fp-part="toggle"] {
+    margin-inline-start: auto;
+  }
+
+  :scope > [data-fp-part="toggle"]:hover,
+  :scope > [data-fp-part="toggle"][aria-expanded="true"] {
+    background: var(--_wash);
+  }
+
+  :scope > [data-fp-part="toggle"][hidden] {
+    display: none;
+  }
+
+  :scope:not([controls])[open] > [slot="nav"] {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline: 0;
+    z-index: 30;
+    display: grid;
+    gap: 0.125rem;
+    padding: var(--fp-menu-inset);
+    border-radius: var(--fp-menu-radius);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--_bg);
+    box-shadow: var(--_light), var(--fp-shadow-3);
+  }
+
+  :scope:not([controls])[open] > [slot="nav"] > a {
+    border-radius: var(--fp-menu-row-radius);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope:not([hydrated]) > [slot="nav"] {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  @media (width >= 64rem) {
+    :scope {
+      min-block-size: 3.5rem;
+      padding-inline: var(--fp-header-inset, 2rem) 0.625rem;
+    }
+
+    :scope > [slot="brand"] svg {
+      block-size: 1.16rem;
+    }
+
+    :scope > [slot="nav"],
+    :scope:not([controls])[open] > [slot="nav"] {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    :scope > [slot="nav"] > a,
+    :scope:not([controls])[open] > [slot="nav"] > a {
+      border-radius: var(--fp-radius-pill);
+      corner-shape: round;
+    }
+
+    :scope > [slot="actions"] {
+      gap: var(--fp-space-2xs);
+    }
+
+    :scope > [data-fp-part="toggle"] {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope > [slot="nav"] > a {
+      transition: none;
+    }
+  }
+}
+
+@scope (fp-header) {
+  [data-fp-part="marker"] {
+    z-index: 2;
+    fill: var(--fp-accent-brand);
+  }
+
+  :scope[surface="page"] [data-fp-part="marker"] {
+    fill: var(--fp-accent);
+  }
+
+  :scope[data-liquid] > [slot="nav"] > a:is(:hover, [aria-current="page"]) {
+    background: transparent;
+  }
+
+  :scope[data-liquid] > [slot="nav"] > a[aria-current="page"] {
+    color: var(--fp-accent-brand);
+  }
+
+  :scope[data-liquid][surface="page"] > [slot="nav"] > a[aria-current="page"] {
+    color: var(--fp-accent);
+  }
+
+  :scope[data-condensed] {
+    min-block-size: 2.75rem;
+    margin-inline: 8%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :scope[condense] {
+      transition:
+        margin 420ms var(--fp-motion-ease-snap),
+        min-block-size 420ms var(--fp-motion-ease-snap);
+    }
+  }
+}

@@ -1,0 +1,110 @@
+---
+import { tokenName } from "../../lib/amount.ts";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const mark = (attrs: string) => `<fp-zts ${attrs}></fp-zts>`;
+const named = (attrs: string, name: string) =>
+  `<span style="display: inline-flex; align-items: center; gap: var(--fp-space-2xs)">${mark(attrs)}${name}</span>`;
+const pair = (design: string, name: string) =>
+  `${mark(`design="${design}" size="xl" label="${name} ZNN"`)}
+${mark(`design="${design}" token="qsr" size="xl" label="${name} QSR"`)}`;
+---
+
+<ComponentDoc
+  title="Token mark"
+  lede="The mark of ZNN, QSR or another Zenon token."
+  hero={`${mark(`size="xl" label="ZNN"`)}
+${mark(`token="qsr" size="xl" label="QSR"`)}
+${mark(`token="zts" size="xl" label="Other token"`)}`}
+  preview={`<fp-zts data-playground-target size="xl" label="ZNN"></fp-zts>`}
+  api={[
+    {
+      tag: "fp-zts",
+      omit: ["text"],
+      options: {
+        token: ["znn", "qsr", "zts"],
+        design: ["coin", "column", "ring", "plates", "vault"],
+        size: ["s", "m", "l", "xl"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${tokenName("ZNN")} ${tokenName("QSR")}`,
+        text: "Write the token beside its mark.",
+      },
+      bad: {
+        html: `<span>120 ${mark("")}</span> <span>1,200 ${mark(`token="qsr"`)}</span>`,
+        text: "Let the mark stand in for the name of the token.",
+      },
+    },
+    {
+      good: {
+        html: named(`token="zts" symbol="M"`, "40 MYTKN"),
+        text: "Give another token the generic coin and its own letter.",
+      },
+      bad: {
+        html: named("", "40 MYTKN"),
+        text: "Borrow the ZNN or QSR coin for another token.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Token mark</strong> to tell tokens apart in balances, lists and headings.{" "}
+      <code>coin</code> names a token. The other four designs show a staked amount.
+    </p>
+  </Fragment>
+
+  <h3 id="other">Other tokens</h3>
+  <p>
+    <code>token="zts"</code> draws the generic coin with a P. <code>symbol</code> sets one other
+    letter in CodexMono.
+  </p>
+  <Demo
+    html={["", `symbol="M"`, `symbol="X"`]
+      .map((symbol) => mark(`token="zts" ${symbol} size="l" label="Other token"`))
+      .join(" ")}
+  />
+
+  <h3 id="column">Faceted column</h3>
+  <Demo html={pair("column", "Staked")} />
+
+  <h3 id="ring">Share ring</h3>
+  <p>
+    The ring has twelve segments. <code>share</code> goes from 0 to 1 and lights the nearest whole
+    number of them, at least one above zero. Show the exact figure in words.
+  </p>
+  <Demo
+    html={["0.08", "0.25", "0.5", "1"]
+      .map((share) => mark(`design="ring" share="${share}" size="xl" label="Share ${share}"`))
+      .join(" ")}
+  />
+
+  <h3 id="plates">Floating plates</h3>
+  <Demo html={pair("plates", "Staked")} />
+
+  <h3 id="vault">Empty vault</h3>
+  <p>For a token with nothing staked.</p>
+  <Demo html={pair("vault", "Nothing staked in")} />
+
+  <h3 id="sizes">Sizes</h3>
+  <p>
+    <code>s</code> is 24px, <code>m</code> 40px, <code>l</code> 64px and <code>xl</code> 96px.
+  </p>
+  <Demo html={["s", "m", "l", "xl"].map((size) => mark(`size="${size}"`)).join(" ")} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>Without a label the mark is decoration and hidden from assistive technology.</li>
+      <li>
+        With <code>label</code> it is an image with that name. The lit share is not read out, so put
+        it in the label or beside the mark.
+      </li>
+      <li>The staked designs have no art for other tokens. They show the coin instead.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

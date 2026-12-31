@@ -1,0 +1,333 @@
+/*
+  design/fluid-plasma.figcraft: "02.07 Input group". Dispersed keeps an ink
+  field and its action apart; coalesced joins them into one ink bar.
+*/
+@scope (fp-input-group) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-inline-size: 0;
+    position: relative;
+    font-family: var(--fp-font-body);
+  }
+
+  :scope:not([hydrated]) {
+    flex-direction: row;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+
+  .row[data-fp-motion] {
+    pointer-events: none;
+  }
+
+  .row[data-fp-motion] > :is(input, button) {
+    pointer-events: auto;
+  }
+
+  .row > :is(input, fp-input, fp-search-box),
+  :scope:not([hydrated]) > :is(input, fp-input, fp-search-box) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .row > input,
+  :scope:not([hydrated]) > input {
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-field);
+    color-scheme: dark;
+    caret-color: var(--fp-accent-brand);
+    caret-shape: block;
+  }
+
+  .row > input::placeholder {
+    color: var(--fp-ink-text);
+  }
+
+  .row:not([data-fp-motion]) > input,
+  :scope:not([hydrated]) > input {
+    block-size: var(--fp-control-height-s);
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    outline: 1px solid transparent;
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    box-shadow: var(--fp-top-light);
+  }
+
+  .row:not([data-fp-motion]) > input:focus {
+    outline-width: 2px;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  .row > button,
+  :scope:not([hydrated]) > button {
+    position: relative;
+    display: inline-grid;
+    grid-template-rows: auto 0;
+    place-content: center;
+    place-items: center;
+    flex: none;
+    min-inline-size: var(--fp-control-height-s);
+    block-size: var(--fp-control-height-s);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-small);
+    cursor: pointer;
+  }
+
+  .row:not([data-fp-motion]) > button:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  .row > button:disabled:not([data-loading]) {
+    background: var(--fp-button-disabled);
+    color: var(--fp-text-inactive);
+    cursor: not-allowed;
+  }
+
+  .row button:is([data-loading], [data-sent]),
+  .row fp-button button[data-sent],
+  .row fp-icon-button button[data-sent] {
+    color: transparent;
+  }
+
+  .row button:is([data-loading], [data-sent]) > :not(.busy, .sent, canvas) {
+    visibility: hidden;
+  }
+
+  .row > button[data-loading] {
+    cursor: progress;
+  }
+
+  .row button[data-sent] {
+    cursor: default;
+  }
+
+  .busy,
+  .sent {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .sent {
+    color: var(--_fg, var(--fp-button-on-accent));
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .sent[data-on] {
+    opacity: 1;
+  }
+
+  .sent > svg {
+    flex: none;
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    fill: currentColor;
+  }
+
+  .tip {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .note {
+    position: absolute;
+    inset-block-end: calc(100% + 1.25rem);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.46875rem;
+    box-sizing: border-box;
+    inline-size: max-content;
+    block-size: 2.125rem;
+    padding-inline: 0.84375rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-ink-text-strong);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+
+  .note > svg {
+    flex: none;
+    inline-size: 1.0625rem;
+    block-size: 1.0625rem;
+    fill: var(--fp-ink-success);
+  }
+
+  .note:dir(rtl) {
+    translate: 50% 0;
+  }
+
+  .status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .row:not([data-fp-motion]) > input:disabled {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+  }
+
+  :scope:is([error]:not([error=""]), [state="error"])[appearance="dispersed"] .field {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  :scope[appearance="coalesced"] .row {
+    min-block-size: var(--fp-control-height-s);
+    padding-inline: 1rem 0.4375rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    outline: 1px solid transparent;
+    background: var(--fp-ink);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+  }
+
+  :scope[appearance="coalesced"] .row:hover {
+    background: var(--fp-ink-hover);
+  }
+
+  :scope[appearance="coalesced"] .row:has(input:focus) {
+    outline-width: 2px;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  :scope[appearance="coalesced"] .row > input,
+  :scope[appearance="coalesced"] .row .field {
+    align-self: stretch;
+    block-size: auto;
+    min-block-size: 0;
+    padding-inline: 0;
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :scope[appearance="coalesced"] .row > button {
+    min-inline-size: 4.5rem;
+    block-size: 1.9375rem;
+    padding-inline: 0.75rem;
+    border-radius: calc(var(--fp-radius-s) * 1.125);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  :scope[appearance="coalesced"] .row > fp-button {
+    --_height: 1.9375rem;
+    --_radius: calc(var(--fp-radius-s) * 1.125);
+    --_shape: var(--fp-corner-shape);
+  }
+
+  :scope[appearance="coalesced"] .row > fp-button button {
+    min-inline-size: 4.5rem;
+  }
+
+  :scope[appearance="coalesced"]:is([error]:not([error=""]), [state="error"]) .row {
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-error);
+  }
+
+  :scope[appearance="coalesced"][disabled] .row {
+    background: var(--fp-button-disabled);
+    box-shadow: none;
+    color: var(--fp-text-inactive);
+  }
+
+  .message {
+    margin: 0;
+    font-size: var(--fp-ui-fsize-caption);
+    line-height: 1.25;
+    color: var(--fp-status-error);
+  }
+
+  canvas {
+    pointer-events: none;
+  }
+}
+
+@scope (fp-input-group) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope .row {
+      transition:
+        box-shadow 180ms var(--fp-motion-ease-snap),
+        outline-color 180ms var(--fp-motion-ease-snap),
+        background-color 120ms ease;
+    }
+
+    :scope .row > button,
+    :scope .row > fp-button {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        background-color 120ms ease,
+        color 120ms ease var(--fp-motion-fast),
+        opacity 120ms ease;
+    }
+
+    :scope .row button:is([data-loading], [data-sent]) {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        background-color 120ms ease;
+    }
+
+    :scope .row > button:active:not([aria-disabled]),
+    :scope .row > fp-button:active:not(:has([aria-disabled], [aria-busy])) {
+      transform: scale(0.96);
+    }
+
+    .sent {
+      transform: scale(0.95);
+      transition:
+        opacity var(--fp-motion-fast) var(--fp-motion-ease-out),
+        transform var(--fp-motion-fast) var(--fp-motion-ease-out);
+    }
+
+    .sent[data-on] {
+      transform: none;
+      transition:
+        opacity var(--fp-motion-base) var(--fp-motion-ease-snap),
+        transform var(--fp-motion-base) var(--fp-motion-ease-snap);
+
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+
+    .busy {
+      transition: opacity var(--fp-motion-fast) var(--fp-motion-ease-out);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+}

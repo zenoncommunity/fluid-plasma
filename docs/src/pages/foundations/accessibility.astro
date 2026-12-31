@@ -1,0 +1,60 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+---
+
+<DocLayout
+  heading="Accessibility"
+  lede={`Every component meets WCAG 2.2 AA. Most of that comes from rendering native HTML: real buttons, inputs and labels in the light DOM, where assistive technology already understands them.`}
+  title="Accessibility"
+  description="Keyboard, focus, contrast and naming rules every component follows."
+>
+  <h2 id="names">Accessible names</h2>
+  <ul>
+    <li>Buttons, checkboxes, radios and switches are named by their text.</li>
+    <li>
+      Inputs, textareas and search boxes are named by <code>label</code>, or <code>aria-label</code>{" "}
+      when there's no visible label.
+    </li>
+    <li>
+      Icon buttons need <code>label</code>; avatars and spinners need <code>label</code> too.
+    </li>
+    <li>Components missing a name print a warning in the browser console.</li>
+  </ul>
+
+  <h2 id="keyboard">Keyboard</h2>
+  <ul>
+    <li>Everything interactive is reachable with Tab and shows a focus halo.</li>
+    <li>Radios in a group move with the arrow keys; Tab enters and leaves the group.</li>
+    <li>Select opens with Enter, Space or Down, and closes with Escape, returning focus.</li>
+    <li>Tooltips appear on focus as well as hover, and close with Escape.</li>
+  </ul>
+
+  <h2 id="contrast">Contrast</h2>
+  <p>
+    Text meets 4.5:1 against its surface; icons, control borders and focus rings meet 3:1. The token
+    build fails if any pair falls short.
+  </p>
+
+  <h2 id="motion">Motion</h2>
+  <p>
+    With reduced motion requested, transitions collapse to an instant change, spinners draw a still
+    frame, and nothing moves on its own.
+  </p>
+
+  <h2 id="forms">Forms and errors</h2>
+  <ul>
+    <li>
+      Help and error text are linked to their field with <code>aria-describedby</code>.
+    </li>
+    <li>
+      Errors set <code>aria-invalid</code> and appear only after the user has interacted.
+    </li>
+    <li>Native validation messages are used, so they're announced in the user's language.</li>
+  </ul>
+
+  <h2 id="no-js">Without JavaScript</h2>
+  <p>
+    Components are styled from their attributes before scripts load, so layout doesn't shift.
+    Content stays readable if scripts fail; Select and Tooltip need JavaScript to open.
+  </p>
+</DocLayout>

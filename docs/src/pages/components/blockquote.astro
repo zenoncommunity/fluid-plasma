@@ -1,0 +1,69 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const words = "Every account keeps its own chain. Momentums put them in order.";
+const quote = (attributes: string, body = words) =>
+  `<fp-blockquote${attributes}>${body}</fp-blockquote>`;
+const upgrade = "Nodes must upgrade before the next spork.";
+---
+
+<ComponentDoc
+  title="Blockquote"
+  lede="Sets apart words that come from somewhere else."
+  hero={quote(` source="Zenon whitepaper"`)}
+  preview={quote(` source="Zenon whitepaper" href="https://zenon.network" data-playground-target`)}
+  api={[{ tag: "fp-blockquote", omit: ["text"] }]}
+  anatomy={[
+    ["(default)", "Quote", "The words being quoted."],
+    ["source", "Caption", "Who is quoted. Links when href is set."],
+  ]}
+  rules={[
+    {
+      good: {
+        html: quote(` source="Release notes"`, upgrade),
+        text: "Say where the words come from.",
+      },
+      bad: { html: quote("", upgrade), text: "Quote words with no source." },
+    },
+    {
+      good: {
+        html: `<fp-banner status="warning" heading="Back up your keys"></fp-banner>`,
+        text: "Show your own warning in a banner.",
+      },
+      bad: {
+        html: quote("", "Back up your keys!"),
+        text: "Use a quote to draw attention to your warning.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Blockquote</strong> for the exact words of someone else. For your own warning, use{" "}
+      <a href="/components/banner">Banner</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo layout="stack" html={quote("")} />
+
+  <h3 id="source">With a source</h3>
+  <p>
+    Add <code>href</code> to link the source.
+  </p>
+  <Demo
+    layout="stack"
+    html={`${quote(` source="Zenon whitepaper"`)}
+${quote(` source="Zenon Network" href="https://zenon.network"`)}`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The quote is a native blockquote inside a figure, with the source as its caption.</li>
+      <li>
+        A safe <code>href</code> also becomes the quote's <code>cite</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

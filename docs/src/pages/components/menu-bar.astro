@@ -1,0 +1,126 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const places = `
+  <fp-menu-bar-item icon="zenon-overview" label="Home" current></fp-menu-bar-item>
+  <fp-menu-bar-item icon="zenon-pillar" label="Pillars"></fp-menu-bar-item>
+  <fp-menu-bar-item icon="cube" label="Momentums"></fp-menu-bar-item>
+  <fp-menu-bar-item icon="zenon-settings" label="Settings"></fp-menu-bar-item>
+`;
+
+const actions = `
+  <fp-menu-bar-item icon="pencil-simple" label="Rename"></fp-menu-bar-item>
+  <fp-menu-bar-item icon="copy" label="Duplicate"></fp-menu-bar-item>
+  <fp-menu-bar-item icon="arrow-counter-clockwise" label="Sync" disabled></fp-menu-bar-item>
+  <hr />
+  <fp-menu-bar-item icon="x" label="Delete"></fp-menu-bar-item>
+`;
+
+const bar = (label: string, icons: string[], attributes = "") =>
+  `<fp-menu-bar label="${label}"${attributes}>${icons
+    .map((icon) => `<fp-menu-bar-item icon="${icon}" label="${icon}"></fp-menu-bar-item>`)
+    .join("")}</fp-menu-bar>`;
+
+const anatomy: [string, string, string][] = [
+  ["fp-menu-bar-item", "Control", "A link with href, a button without it. Named by its label."],
+  ["hr", "Divider", "Separates groups of controls."],
+];
+---
+
+<ComponentDoc
+  title="Menu bar"
+  lede="A short bar of icon controls for places or actions."
+  hero={`<fp-menu-bar label="Sections">${places}</fp-menu-bar>
+<fp-menu-bar type="toolbar" label="Account actions">${actions}</fp-menu-bar>`}
+  preview={`<fp-menu-bar data-playground-target label="Sections">
+  <fp-menu-bar-item data-playground-target icon="zenon-overview">Home</fp-menu-bar-item>
+  <fp-menu-bar-item icon="zenon-pillar" label="Pillars" current></fp-menu-bar-item>
+  <fp-menu-bar-item icon="zenon-settings" label="Settings"></fp-menu-bar-item>
+</fp-menu-bar>`}
+  api={[
+    { tag: "fp-menu-bar", omit: ["text"] },
+    {
+      tag: "fp-menu-bar-item",
+      note: "These controls edit the first item in the preview.",
+      options: {
+        icon: ["zenon-overview", "zenon-syrius", "cube", "zenon-explore"],
+        href: ["none", "#fp-menu-bar-item"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: bar("Main places", ["zenon-overview", "zenon-pillar", "zenon-settings"]),
+        text: "Keep a few items.",
+      },
+      bad: {
+        html: bar("Too many controls", [
+          "cube",
+          "key",
+          "zenon-explore",
+          "star",
+          "bell",
+          "folder",
+          "file",
+          "image",
+        ]),
+        text: "Line up many icons the reader has to guess.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-menu-bar type="toolbar" label="Grouped actions"><fp-menu-bar-item icon="pencil-simple" label="Rename"></fp-menu-bar-item><fp-menu-bar-item icon="copy" label="Duplicate"></fp-menu-bar-item><hr /><fp-menu-bar-item icon="x" label="Delete"></fp-menu-bar-item></fp-menu-bar>`,
+        text: "Set a destructive action apart.",
+      },
+      bad: {
+        html: `<fp-menu-bar type="toolbar" label="Mixed actions"><fp-menu-bar-item icon="pencil-simple" label="Rename"></fp-menu-bar-item><fp-menu-bar-item icon="x" label="Delete"></fp-menu-bar-item><fp-menu-bar-item icon="copy" label="Duplicate"></fp-menu-bar-item></fp-menu-bar>`,
+        text: "Hide delete among everyday actions.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Menu bar</strong> for a few places or actions that stay in reach. For actions with
+      words, use <a href="/components/button-group">Button group</a>. For a list behind one trigger,
+      use <a href="/components/menu">Menu</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="menubar">Menu bar</h3>
+  <p>
+    The default <code>menubar</code> type moves between places. It runs across or down.
+  </p>
+  <Demo
+    html={`<fp-menu-bar label="Sections">${places}</fp-menu-bar>
+<fp-menu-bar orientation="vertical" label="Sections, vertical">${places}</fp-menu-bar>`}
+  />
+
+  <h3 id="toolbar">Toolbar</h3>
+  <p>
+    <code>type="toolbar"</code> groups actions. Put an <code>hr</code> between groups.
+  </p>
+  <Demo
+    html={`<fp-menu-bar type="toolbar" label="Account actions">${actions}</fp-menu-bar>
+<fp-menu-bar type="toolbar" orientation="vertical" label="Account actions, vertical">${actions}</fp-menu-bar>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        One control takes Tab. Arrow keys follow the orientation, and Home and End jump to the ends.
+        Disabled items are skipped.
+      </li>
+      <li>
+        Each item needs a <code>label</code>. It becomes the accessible name.
+      </li>
+      <li>
+        A current item carries <code>aria-current="page"</code>. A button with <code>pressed</code>{" "}
+        reports <code>aria-pressed</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

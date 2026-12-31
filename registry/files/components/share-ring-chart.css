@@ -1,0 +1,53 @@
+@scope (fp-share-ring-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-ring-track,
+  .ct-ring-value {
+    fill: none;
+    transition: opacity var(--fp-motion-base) var(--fp-motion-ease-out);
+  }
+
+  .ct-ring-track {
+    stroke: var(--fp-border-default);
+  }
+
+  .ct-ring-value {
+    stroke: var(--_current);
+  }
+
+  .ct-ring-iso-track {
+    fill: var(--fp-border-default);
+  }
+
+  .ct-ring-iso-track-side {
+    fill: color-mix(in srgb, var(--fp-border-default) 72%, var(--fp-ink));
+  }
+
+  .ct-ring-iso-value {
+    fill: var(--_current);
+  }
+
+  .ct-ring-iso-value-side {
+    fill: color-mix(in srgb, var(--_current) 62%, var(--fp-ink));
+  }
+
+  [data-part] .ct-ring-rest,
+  [data-rest] .ct-ring-part {
+    opacity: 0.4;
+  }
+
+  .ct-ring-head {
+    fill: var(--fp-text-strong);
+    font-size: var(--fp-fsize-1);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-ring-track,
+    .ct-ring-value {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,79 @@
+---
+import "../../../packages/components/src/styles/plasma.css";
+import "../styles/doc.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>404 Page not found | Fluid Plasma</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const mode = localStorage.getItem("fp-docs-mode");
+        if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main>
+      <!-- Brand kit / 404 Illustration, FigCraft frame 88565 -->
+      <svg viewBox="0 0 640 328" width="640" height="328" aria-hidden="true">
+        <path
+          transform="translate(14 -24)"
+          fill="currentColor"
+          d="M14.746 226.031L14.746 259.063L102.043 259.063L102.043 302.121L139.351 302.121L139.351 259.063L170.612 259.063L170.612 226.031L139.351 226.031L139.351 182.973L102.043 182.973L102.043 226.031L54.266 226.031L124.015 83.879L84.053 83.879Z"
+        ></path>
+        <path
+          transform="translate(444 -24)"
+          fill="currentColor"
+          d="M14.746 226.031L14.746 259.063L102.043 259.063L102.043 302.121L139.351 302.121L139.351 259.063L170.612 259.063L170.612 226.031L139.351 226.031L139.351 182.973L102.043 182.973L102.043 226.031L54.266 226.031L124.015 83.879L84.053 83.879Z"
+        ></path>
+        <path
+          transform="translate(217 60)"
+          fill="var(--fp-accent)"
+          d="M200.024 104.677C196.034 117.584 186.931 128.347 180.135 138.456C173.33 148.557 166.666 156.11 159.215 165.307C151.756 174.495 145.521 185.212 135.42 193.606C125.311 202 112.264 212.257 98.585 215.647C84.898 219.046 66.785 218.991 53.31 213.972C39.833 208.953 26.303 197.067 17.722 185.531C9.14 173.997 4.542 158.23 1.822 144.754C-0.898 131.278 -0.173 117.373 1.409 104.677C2.991 91.973 6.303 79.697 11.338 68.536C16.365 57.375 23.24 46.597 31.595 37.688C39.95 28.779 50.309 21.009 61.47 15.085C72.639 9.154 85.312 4.314 98.585 2.14C111.858 -0.042 127.282 -1.258 141.109 2.007C154.936 5.273 171.038 11.898 181.529 21.726C192.02 31.562 200.968 47.166 204.054 60.984C207.141 74.811 204.015 91.762 200.024 104.677Z"
+        ></path>
+        <path
+          transform="translate(419 46)"
+          fill="var(--fp-accent)"
+          d="M34.867 18.246C34.171 20.496 32.584 22.372 31.4 24.135C30.214 25.895 29.052 27.212 27.753 28.815C26.453 30.417 25.366 32.285 23.605 33.748C21.843 35.211 19.569 36.999 17.184 37.59C14.799 38.182 11.641 38.173 9.292 37.298C6.943 36.423 4.585 34.351 3.089 32.34C1.593 30.33 0.792 27.581 0.318 25.232C-0.157 22.883 -0.03 20.46 0.246 18.246C0.521 16.032 1.099 13.892 1.976 11.947C2.853 10.001 4.051 8.122 5.507 6.569C6.964 5.017 8.769 3.662 10.715 2.63C12.662 1.596 14.871 0.752 17.184 0.373C19.498 -0.007 22.187 -0.219 24.597 0.35C27.007 0.919 29.814 2.074 31.643 3.787C33.471 5.502 35.031 8.221 35.569 10.63C36.107 13.04 35.562 15.995 34.867 18.246Z"
+        ></path>
+      </svg>
+      <h1>Page not found</h1>
+      <a href="/">Back to Fluid Plasma</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    min-block-size: 100dvh;
+    place-content: center;
+    justify-items: center;
+    gap: var(--fp-space-s);
+    padding: var(--fp-space-s) var(--fp-space-l-xl);
+    text-align: center;
+  }
+
+  svg {
+    max-inline-size: min(100%, 80dvh);
+    block-size: auto;
+  }
+
+  h1 {
+    font-size: var(--fp-fsize-2);
+    line-height: 1.2;
+  }
+
+  a {
+    color: var(--fp-text-default);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

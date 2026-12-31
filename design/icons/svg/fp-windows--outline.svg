@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>44 windows / outline</title>
+  <g id="_44-windows-outline" data-name="44-windows-outline">
+    <path d="M40 80 L176 80 C185 80 192 87 192 96 L192 208 C192 217 185 224 176 224 L40 224 C31 224 24 217 24 208 L24 96 C24 87 31 80 40 80 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 80 L64 48 C64 39 71 32 80 32 L216 32 C225 32 232 39 232 48 L232 160 C232 169 225 176 216 176 L192 176" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="24" y1="124" x2="192" y2="124" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

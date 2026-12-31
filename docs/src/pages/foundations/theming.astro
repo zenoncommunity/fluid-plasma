@@ -1,0 +1,72 @@
+---
+import Code from "../../components/Code.astro";
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const roles = [
+  ["--fp-orbit-0", "Page background"],
+  ["--fp-orbit-1", "Cards and panels"],
+  ["--fp-text-default", "Body text"],
+  ["--fp-text-muted", "Supporting text"],
+  ["--fp-border-default", "Dividers and outlines"],
+  ["--fp-accent", "Accent text and links"],
+  ["--fp-accent-brand", "Primary button fill"],
+];
+---
+
+<DocLayout
+  heading="Theming"
+  lede="Components read tokens. Change a token and every component follows."
+  title="Theming"
+  description="Light and dark modes, and overriding tokens."
+>
+  <h2 id="modes">Light and dark</h2>
+  <p>
+    The page follows the operating system. Set <code>data-mode</code> on the root element, or on any
+    region, to force a mode.
+  </p>
+  <Code
+    code={`<html>
+<html data-mode="light">
+<html data-mode="dark">`}
+  />
+
+  <h2 id="roles">Role tokens</h2>
+  <p>Override a role, not a component.</p>
+  <fp-table class="docs-table" label="Role tokens" wrap>
+    <fp-table-head-cell width="16rem" mono>
+      {" "}
+      Token{" "}
+    </fp-table-head-cell>
+    <fp-table-head-cell>Paints</fp-table-head-cell>
+    {roles.map(([token, use]) => (
+      <fp-table-row>
+        <code>{token}</code>
+        <span>{use}</span>
+      </fp-table-row>
+    ))}
+  </fp-table>
+
+  <h2 id="overrides">Overriding tokens</h2>
+  <p>
+    Any rule you write beats a token default. Scope it to a <code>data-theme</code> attribute, a
+    class or one component.
+  </p>
+  <Code
+    code={`[data-theme="explorer"] {
+  --fp-accent: light-dark(#0b5cad, #7cb8ff);
+  --fp-accent-brand: #7cb8ff;
+  --fp-button-accent-to: #a8d0ff;
+  --fp-radius-m: 8px;
+}
+
+fp-button {
+  --fp-button-radius: var(--fp-radius-s);
+}`}
+  />
+
+  <h2 id="layers">Cascade layers</h2>
+  <p>
+    Layers run <code>fp.reset</code>, <code>fp.tokens</code>, <code>fp.base</code>,{" "}
+    <code>fp.components</code>, <code>fp.utilities</code>. Your unlayered CSS beats all of them.
+  </p>
+</DocLayout>

@@ -1,0 +1,267 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const names = ["Sign", "Publish", "Confirm", "Receive"];
+const steps = names.map((name) => `<fp-step label="${name}"></fp-step>`).join("");
+const list = (attributes: string, body = steps) =>
+  `<fp-progress-steps${attributes}>${body}</fp-progress-steps>`;
+const pair = (first: string, second: string) =>
+  list(` current="1"`, `<fp-step label="${first}"></fp-step><fp-step label="${second}"></fp-step>`);
+---
+
+<ComponentDoc
+  title="Progress steps"
+  lede="Shows progress through a sequence of logical, named steps."
+  hero={list(` current="2"`)}
+  heroLayout="stack"
+  preview={`<fp-progress-steps current="2" interactive data-playground-target>
+  <fp-step label="Sign" state="done"></fp-step>
+  <fp-step state="done" data-playground-target>Publish</fp-step>
+  <fp-step label="Confirm" state="current"></fp-step>
+  <fp-step label="Receive" state="pending"></fp-step>
+</fp-progress-steps>`}
+  previewLayout="stack"
+  api={[
+    { tag: "fp-progress-steps", omit: ["text"] },
+    {
+      tag: "fp-step",
+      note: "These controls edit the second step in the preview. Setting state drops current, so the steps keep the states they were given.",
+    },
+  ]}
+  anatomy={[
+    ["fp-progress-steps", "Root list", "Owns orientation, layout, and compact collapse."],
+    [
+      "fp-step",
+      "Stage",
+      "Carries progress state, indicator, label, description, and optional content.",
+    ],
+    ["bar", "Progress bar", "6px segmented fill per step in separated layout."],
+    ["connector-before", "Track connector", "Line from the previous indicator in on-track layout."],
+    ["connector-after", "Track connector", "Line to the next indicator in on-track layout."],
+    [
+      "connector-content",
+      "Track connector",
+      "Line beside slotted content in vertical on-track layout.",
+    ],
+    ["indicator", "Indicator", "Auto check or blob, step number, status glyph, or custom icon."],
+    [
+      "summary",
+      "Compact summary",
+      "Current-step label and navigation controls shown below narrow tracks.",
+    ],
+  ]}
+  rules={[
+    {
+      good: { html: pair("Sign", "Publish"), text: "Name each step with a short verb." },
+      bad: { html: pair("Step 1", "Step 2"), text: "Number steps without naming them." },
+    },
+    {
+      good: { html: list(` current="2" failed`), text: "Mark the step that failed." },
+      bad: {
+        html: list(` current="2"`),
+        text: "Leave a failed step looking as if it still runs.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Progress steps</strong> for multi-step workflows like signing, publishing, or
+      verification flows. For a single measured amount, use{" "}
+      <a href="/components/progress-bar">Progress bar</a>.
+    </p>
+  </Fragment>
+  <Fragment slot="anatomy">
+    <p>
+      Set <code>current</code> on the list to derive each step state, or omit it and author{" "}
+      <code>state</code> on each <code>fp-step</code>. Switch between <code>separated</code> and{" "}
+      <code>on-track</code> with <code>layout</code>.
+    </p>
+  </Fragment>
+
+  <h3 id="progress">Progress</h3>
+  <Demo
+    layout="stack"
+    html={[
+      list(` current="0"`),
+      list(` current="2"`),
+      list(` current="4"`),
+      list(` current="2" failed`),
+    ].join("\n")}
+  />
+
+  <h3 id="on-track">On-track layout</h3>
+  <Demo
+    layout="stack"
+    html={[
+      list(` layout="on-track" current="2" interactive`),
+      list(
+        ` layout="on-track" orientation="vertical" current="2" interactive`,
+        `<fp-step label="Create workspace" description="Name and configure your workspace"></fp-step>
+<fp-step label="Invite members" description="Add collaborators by address"></fp-step>
+<fp-step label="Connect node" description="Verify RPC and WebSocket endpoints"></fp-step>
+<fp-step label="Launch" description="Publish to the network"></fp-step>`,
+      ),
+    ].join("\n")}
+  />
+
+  <h3 id="indicators">Indicator modes</h3>
+  <Demo
+    html={`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--fp-space-m);inline-size:100%">
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">None</div>
+    ${list(` orientation="vertical" indicator="none" current="2"`)}
+  </div>
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Auto</div>
+    ${list(` orientation="vertical" indicator="auto" current="2"`)}
+  </div>
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Number</div>
+    ${list(` orientation="vertical" indicator="number" current="2"`)}
+  </div>
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Custom icon</div>
+    ${list(
+      ` orientation="vertical" current="2"`,
+      `<fp-step label="Sign" icon="pencil-simple"></fp-step>
+<fp-step label="Publish" icon="upload-simple"></fp-step>
+<fp-step label="Confirm" icon="shield-check"></fp-step>
+<fp-step label="Receive" icon="rocket-launch"></fp-step>`,
+    )}
+  </div>
+</div>`}
+  />
+
+  <h3 id="status">Validation status</h3>
+  <Demo
+    html={list(
+      ` orientation="vertical" current="3"`,
+      `<fp-step label="Address verified" description="z1qzal6…xp4s" status="success"><fp-badge slot="end" status="success">OK</fp-badge></fp-step>
+<fp-step label="Plasma checked" description="Low balance warning" status="warning"></fp-step>
+<fp-step label="Signature rejected" description="Retry with hardware key" status="error"></fp-step>
+<fp-step label="Broadcast" description="Awaiting confirmation" status="accent"></fp-step>
+<fp-step label="Memo note" description="Skipped" optional disabled></fp-step>
+<fp-step label="Account activated"></fp-step>`,
+    )}
+  />
+
+  <h3 id="content">Custom content</h3>
+  <Demo
+    layout="stack"
+    html={`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--fp-space-l);inline-size:100%">
+  ${list(
+    ` orientation="vertical" current="0" interactive`,
+    `<fp-step label="Project details" description="Name it and point us at the source">
+    <div slot="content" style="display:grid;gap:var(--fp-space-2xs)">
+      <fp-input label="Project name" value="My awesome project"></fp-input>
+      <fp-button size="s" variant="primary" style="justify-self:start">Continue</fp-button>
+    </div>
+  </fp-step>
+  <fp-step label="Review the build" description="Detected from your default branch"></fp-step>
+  <fp-step label="Deploy" description="Ships to production"></fp-step>`,
+  )}
+  ${list(
+    ` orientation="vertical" layout="on-track" current="0" interactive`,
+    `<fp-step label="Transaction details" description="Review recipient and amount">
+    <div slot="content" style="display:flex;gap:var(--fp-space-2xs);align-items:center">
+      <fp-badge status="info">120 ZNN</fp-badge>
+      <fp-button size="s" variant="primary">Continue</fp-button>
+    </div>
+  </fp-step>
+  <fp-step label="Sign" description="Approve on your device"></fp-step>
+  <fp-step label="Broadcast" description="Submit to a momentum"></fp-step>`,
+  )}
+</div>`}
+  />
+
+  <h3 id="density">Density</h3>
+  <Demo
+    html={`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--fp-space-m);inline-size:100%">
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Compact</div>
+    ${list(` orientation="vertical" density="compact" current="1"`)}
+  </div>
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Balanced</div>
+    ${list(` orientation="vertical" density="balanced" current="1"`)}
+  </div>
+  <div>
+    <div style="font-size:var(--fp-ui-fsize-caption);color:var(--fp-text-muted);margin-block-end:var(--fp-space-2xs)">Spacious</div>
+    ${list(` orientation="vertical" density="spacious" current="1"`)}
+  </div>
+</div>`}
+  />
+
+  <h3 id="compact">Narrow horizontal collapse</h3>
+  <Demo
+    layout="stack"
+    html={`<div style="max-inline-size:320px;inline-size:100%">
+  ${list(` current="1" interactive`, `<fp-step label="Sign" description="Approve payload"></fp-step><fp-step label="Publish" description="Send to peers"></fp-step><fp-step label="Confirm" description="Wait for momentum"></fp-step><fp-step label="Receive" description="Finalize balance"></fp-step>`)}
+</div>
+<div style="max-inline-size:320px;inline-size:100%">
+  ${list(` current="2" layout="on-track" collapse="label"`)}
+</div>
+<div style="max-inline-size:320px;inline-size:100%">
+  ${list(` current="2" collapse="bare"`)}
+</div>`}
+  />
+
+  <Fragment slot="preview-actions">
+    <fp-button size="s" variant="ghost" icon="caret-left" data-steps-nav="back">
+      Back
+    </fp-button>
+    <fp-button size="s" variant="ghost" trailing="caret-right" data-steps-nav="advance">
+      Next
+    </fp-button>
+  </Fragment>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Rendered as a list (<code>role="list"</code>) named by <code>label</code>, not a navigation
+        landmark. While compact controls show, the list sits beside them inside a group.
+      </li>
+      <li>
+        A finished or failed step, or one with a status, speaks it after its name. The running step
+        sets <code>aria-current="step"</code>.
+      </li>
+      <li>
+        In interactive mode, each step header is a native button; disabled steps keep focus with{" "}
+        <code>aria-disabled="true"</code> and are skipped by compact Previous and Next controls.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  function mountStepsPlayground() {
+    const root = document.querySelector<HTMLElement>("[data-playground]");
+    const list = root?.querySelector<HTMLElement>("[data-playground-stage] > fp-progress-steps");
+    if (!root || !list || root.hasAttribute("data-steps-bound")) return;
+    root.setAttribute("data-steps-bound", "");
+    root.addEventListener("playground-change", (event) => {
+      const { name } = (event as CustomEvent<{ name: string }>).detail;
+      if (name === "state") list.setAttribute("current", "-1");
+      if (name === "failed" && !(Number(list.getAttribute("current")) >= 0)) {
+        list.setAttribute("current", "2");
+      }
+    });
+    root.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLElement>("[data-steps-nav]");
+      if (!button) return;
+      const length = list.querySelectorAll(":scope > fp-step").length;
+      const raw = Number(list.getAttribute("current"));
+      const current = Number.isFinite(raw) && raw >= 0 ? raw : 0;
+      const next =
+        button.dataset.stepsNav === "back"
+          ? Math.max(0, current - 1)
+          : Math.min(length, current + 1);
+      list.setAttribute("current", String(next));
+    });
+  }
+
+  mountStepsPlayground();
+  document.addEventListener("astro:page-load", mountStepsPlayground);
+</script>

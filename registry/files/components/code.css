@@ -1,0 +1,353 @@
+/*
+  design/fluid-plasma.figcraft: "11.05 Code". Blocks are an ink squircle with
+  the curved top light: 16/20px padding, 13px CodexMono on a 23px line, a
+  32px copy button 8px from the corner and a 40px "show more" foot.
+*/
+@scope (fp-code) {
+  :scope {
+    position: relative;
+    display: block;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+    box-shadow: var(--fp-top-light);
+  }
+
+  :scope:has(> .more) {
+    padding-block-end: 0.75rem;
+  }
+
+  :scope:not([hydrated]) {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.75;
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  :scope[type="inline"] {
+    display: inline;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
+
+  :scope[type="inline"]:not([hydrated]),
+  :scope[type="inline"] code {
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-silica-4);
+    color: var(--fp-text-default);
+    font-family: var(--fp-font-code);
+    font-size: 0.85em;
+    white-space: normal;
+  }
+
+  :scope[type="inline"] code {
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+  }
+
+  :scope[type="inline"]:not([hydrated]) {
+    overflow-x: visible;
+  }
+
+  .frame {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    overflow: hidden;
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.75;
+  }
+
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 2.5rem;
+    background: linear-gradient(to bottom, transparent, var(--fp-ink));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms var(--fp-motion-ease-out);
+  }
+
+  .gutter,
+  .scroller {
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-small);
+    line-height: 1.75;
+    tab-size: 2;
+  }
+
+  .gutter {
+    flex: none;
+    padding-block: 1rem;
+    padding-inline-start: 1.25rem;
+    color: var(--fp-ink-text);
+    text-align: end;
+    white-space: pre;
+    user-select: none;
+  }
+
+  .scroller {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding-block: 1rem;
+    padding-inline: 1.25rem 3rem;
+    overflow-x: auto;
+    border-radius: var(--fp-radius-l);
+    corner-shape: var(--fp-corner-shape);
+    background: none;
+    color: inherit;
+    scrollbar-color: var(--fp-ink-raised) transparent;
+  }
+
+  .gutter + .scroller {
+    padding-inline-start: 1rem;
+  }
+
+  .scroller code {
+    font: inherit;
+  }
+
+  .scroller:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus-inset);
+  }
+
+  :scope[collapsed] .frame {
+    max-block-size: calc(var(--_rows, 15) * 1lh + 2rem);
+  }
+
+  :scope[collapsed] .frame::after {
+    opacity: 1;
+  }
+
+  :scope[wrap] .scroller {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+
+  :scope[type="single"] .scroller {
+    padding-block: 0.75rem;
+    white-space: pre;
+  }
+
+  .copy {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.9375rem;
+    block-size: 1.9375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5625rem;
+    corner-shape: var(--fp-corner-shape);
+    background: transparent;
+    color: var(--fp-ink-text);
+    cursor: pointer;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      box-shadow var(--fp-motion-base) var(--fp-motion-ease-out),
+      transform 140ms var(--fp-motion-ease-out);
+  }
+
+  .copy:active {
+    transform: scale(0.94);
+  }
+
+  :scope[type="single"] .copy {
+    inset-block: 0;
+    margin-block: auto;
+  }
+
+  .copy:hover,
+  .copy:focus-visible,
+  :scope:is([data-copied], [data-failed]) .copy {
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+  }
+
+  .copy:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  .copy fp-icon {
+    position: absolute;
+    font-size: 1rem;
+    transition:
+      opacity 180ms var(--fp-motion-ease-out),
+      filter 180ms var(--fp-motion-ease-out),
+      transform 180ms var(--fp-motion-ease-out);
+  }
+
+  .copy fp-icon:not([name="copy"]) {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.86);
+  }
+
+  .copy fp-icon[name="check"] {
+    color: var(--fp-accent-brand);
+  }
+
+  .copy fp-icon[name="warning"] {
+    color: var(--fp-ink-error);
+  }
+
+  :scope:is([data-copied], [data-failed]) .copy fp-icon[name="copy"] {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.86);
+  }
+
+  :scope[data-copied] .copy fp-icon[name="check"],
+  :scope[data-failed] .copy fp-icon[name="warning"] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .more {
+    display: block;
+    block-size: 1.75rem;
+    margin-inline: auto;
+    margin-block: 0.5rem 0;
+    padding-inline: 1.375rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: var(--fp-weight-semibold);
+    cursor: pointer;
+    position: relative;
+    transition:
+      background-color var(--fp-motion-fast) var(--fp-motion-ease-out),
+      transform 140ms var(--fp-motion-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .more:hover {
+      background: var(--fp-ink-raised);
+    }
+  }
+
+  .more:active {
+    transform: scale(0.96);
+  }
+
+  .more:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-top-light), var(--fp-halo-ink-focus);
+  }
+
+  .status {
+    position: absolute;
+    inset-block-end: calc(100% + 0.4375rem);
+    inset-inline-end: 0;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4375rem 0.8125rem;
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    color: var(--fp-ink-text-strong);
+    font-family: var(--fp-font-body);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .status:empty {
+    visibility: hidden;
+    padding: 0;
+  }
+
+  .status [data-fp-part="note-glyph"] {
+    flex: none;
+    color: var(--fp-ink-success);
+    font-size: 0.9375rem;
+  }
+
+  :scope[data-failed] .status [data-fp-part="note-glyph"] {
+    color: var(--fp-ink-error);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy fp-icon {
+      transition: opacity 140ms var(--fp-motion-ease-out);
+    }
+
+    .copy fp-icon:not([name="copy"]),
+    :scope:is([data-copied], [data-failed]) .copy fp-icon[name="copy"] {
+      filter: none;
+      transform: none;
+    }
+
+    .copy,
+    .more {
+      transition: background-color var(--fp-motion-fast) var(--fp-motion-ease-out);
+    }
+
+    .copy:active,
+    .more:active {
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Token colors, painted through the CSS Custom Highlight API
+ * (::highlight()) rather than a DOM span per token. Only blocks are painted:
+ * the colors are ink colors and inline code sits on the page. Browsers
+ * without CSS.highlights show plain, unstyled code, never unreadable.
+ */
+fp-code:not([type="inline"]) code::highlight(fp-code-comment),
+fp-code:not([type="inline"]) code::highlight(fp-code-punctuation) {
+  color: var(--fp-ink-text);
+}
+
+fp-code:not([type="inline"]) code::highlight(fp-code-tag),
+fp-code:not([type="inline"]) code::highlight(fp-code-property) {
+  color: var(--fp-ink-info);
+}
+
+fp-code:not([type="inline"]) code::highlight(fp-code-attribute),
+fp-code:not([type="inline"]) code::highlight(fp-code-function) {
+  color: var(--fp-ink-success);
+}
+
+fp-code:not([type="inline"]) code::highlight(fp-code-string) {
+  color: var(--fp-ink-text-strong);
+}
+
+fp-code:not([type="inline"]) code::highlight(fp-code-keyword) {
+  color: var(--fp-accent-tertiary-brand);
+}
+
+fp-code:not([type="inline"]) code::highlight(fp-code-value) {
+  color: var(--fp-ink-warning);
+}

@@ -1,0 +1,104 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const stack = (attrs: string) => `<fp-momentum-stack ${attrs}></fp-momentum-stack>`;
+const states = ["momentum", "anchored", "contract", "pending", "draft", "live", "next"];
+const usages = ["all-plasma", "mostly-plasma", "mostly-pow", "all-pow"];
+const shadows = [
+  "plain",
+  "attested",
+  "pending",
+  "next",
+  "selected",
+  "block-count",
+  "fill-meter",
+  "in-transit",
+];
+const set = (attribute: string, values: string[], more = "") => {
+  const items = values
+    .map(
+      (value) =>
+        `<span style="display: grid; justify-items: center; align-content: end; gap: var(--fp-space-2xs)">${stack(`${more} ${attribute}="${value}"`)}<code>${value}</code></span>`,
+    )
+    .join("\n");
+  return `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--fp-space-m) var(--fp-space-s); inline-size: 100%">
+${items}
+</div>`;
+};
+---
+
+<ComponentDoc
+  title="Momentum stack"
+  lede="A momentum with its anchor, contract and resource use."
+  hero={`${stack(`state="momentum"`)}
+${stack(`state="anchored"`)}
+${stack(`state="contract"`)}`}
+  preview={`<fp-momentum-stack data-playground-target state="anchored"></fp-momentum-stack>`}
+  api={[
+    {
+      tag: "fp-momentum-stack",
+      omit: ["text"],
+      options: {
+        state: states,
+        usage: ["", "none", ...usages],
+        shadow: ["", "none", ...shadows],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${stack(`state="live"`)}${stack(`state="next"`)}`,
+        text: "Use live for the momentum being filled and next for the one after.",
+      },
+      bad: {
+        html: `${stack(`state="next"`)}${stack(`state="live"`)}`,
+        text: "Put the next momentum before the live one.",
+      },
+    },
+    {
+      good: {
+        html: `${stack(`state="anchored" usage="mostly-pow"`)}<span>Mostly PoW</span>`,
+        text: "Name the split between plasma and PoW when it matters.",
+      },
+      bad: {
+        html: stack(`state="anchored" usage="mostly-pow"`),
+        text: "Expect the colors to carry the figure.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Momentum stack</strong> for one momentum in a chain view. For a single cube, use{" "}
+      <a href="/components/momentum">Momentum</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="states">States</h3>
+  <Demo html={set("state", states)} />
+
+  <h3 id="usage">Plasma and PoW</h3>
+  <p>
+    <code>usage</code> replaces the split that the state shows. <code>none</code> removes it.
+  </p>
+  <Demo html={set("usage", usages, `state="anchored"`)} />
+
+  <h3 id="shadow">Shadows</h3>
+  <p>
+    <code>shadow</code> replaces the shape under the stack. <code>block-count</code> and{" "}
+    <code>fill-meter</code> are fixed drawings. They do not count anything.
+  </p>
+  <Demo html={set("shadow", shadows, `state="momentum"`)} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The stack is one image named from its state, resource use and any replaced shadow.{" "}
+        <code>label</code> replaces that name.
+      </li>
+      <li>Nothing moves.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

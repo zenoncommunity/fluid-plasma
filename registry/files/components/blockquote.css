@@ -1,0 +1,60 @@
+/** design/fluid-plasma.figcraft: "11.04 Blockquote". A 3px rule, 14px from the words. */
+@scope (fp-blockquote) {
+  :scope {
+    display: block;
+    font-family: var(--fp-font-prose);
+    font-size: var(--fp-ui-fsize-field);
+    line-height: 1.3;
+  }
+
+  [data-fp-part="figure"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.0625rem;
+  }
+
+  [data-fp-part="figure"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 3px;
+    border-radius: var(--fp-radius-pill);
+    background: var(--fp-border-default);
+  }
+
+  [data-fp-part="quote"] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--fp-text-muted);
+    white-space: pre-line;
+  }
+
+  [data-fp-part="quote"] p {
+    margin: 0;
+  }
+
+  [data-fp-part="source"] {
+    margin: 0;
+    text-align: start;
+    color: var(--fp-text-default);
+    font-size: var(--fp-ui-fsize-caption);
+    font-weight: 600;
+  }
+
+  [data-fp-part="link"] {
+    color: inherit;
+  }
+
+  [data-fp-part="link"]:focus-visible {
+    outline: 2px solid transparent;
+    border-radius: 0.25rem;
+    corner-shape: var(--fp-corner-shape);
+    box-shadow: var(--fp-halo-page-focus);
+  }
+}

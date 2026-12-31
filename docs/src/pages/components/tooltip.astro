@@ -1,0 +1,125 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const toolbar = `<fp-tooltip content="Copy address" open>
+  <fp-icon-button variant="secondary" icon="copy" label="Copy"></fp-icon-button>
+</fp-tooltip>
+<fp-tooltip content="Rename wallet">
+  <fp-icon-button variant="secondary" icon="pencil-simple" label="Rename"></fp-icon-button>
+</fp-tooltip>
+<fp-tooltip content="Remove wallet">
+  <fp-icon-button variant="secondary" icon="x" label="Remove"></fp-icon-button>
+</fp-tooltip>`;
+
+const bubble = (text: string, control: string) =>
+  `<span class="guidance-bubble">${text && `<span>${text}</span>`}${control}</span>`;
+const revoke = `<fp-button variant="secondary">Revoke</fp-button>`;
+const remove = `<fp-icon-button variant="destructive" icon="x" label="Delete"></fp-icon-button>`;
+
+const anatomy: [string, string, string][] = [
+  ["(default)", "Trigger", "The control that shows the hint on hover or focus."],
+  ["slot=content", "Hint", "Replaces the content attribute when you need your own markup."],
+  ["Bubble", "Surface", "Holds the hint. Below or above, it hangs from a liquid drop."],
+  ["Arrow", "Pointer", "Points at the trigger when the liquid drop is not drawn."],
+];
+---
+
+<ComponentDoc
+  title="Tooltip"
+  lede="Shows a short hint when its trigger is hovered or focused."
+  hero={toolbar}
+  preview={`<fp-tooltip content="Copy address" placement="right" data-playground-target>
+  <fp-icon-button variant="secondary" icon="copy" label="Copy"></fp-icon-button>
+</fp-tooltip>`}
+  api={[
+    {
+      tag: "fp-tooltip",
+      omit: ["text"],
+      options: {
+        placement: ["top", "right", "bottom", "left"],
+        trigger: ["hover focus", "hover", "focus"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: bubble("Revokes your stake", revoke),
+        text: "Keep it to a few words that add to the label.",
+      },
+      bad: {
+        html: bubble("Fees are not refunded. Read the terms before you continue.", revoke),
+        text: "Put essential information inside it.",
+      },
+    },
+    {
+      good: { html: bubble("Delete", remove), text: "Name icon buttons for sighted readers." },
+      bad: { html: bubble("", remove), text: "Leave an icon button without a hint." },
+    },
+    {
+      good: {
+        html: `<fp-button disabled>Send</fp-button><fp-text tone="muted">Not enough plasma</fp-text>`,
+        text: "Explain a disabled control in text beside it.",
+      },
+      bad: {
+        html: bubble("Not enough plasma", `<fp-button disabled>Send</fp-button>`),
+        text: "Attach a tooltip to a disabled control. It cannot receive focus.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Tooltip</strong> to name an icon button or add a few words to a control. For a
+      longer note behind its own button, use <a href="/components/info-tip">Info tip</a>. For a
+      panel with controls in it, use <a href="/components/popover">Popover</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <Demo
+    layout="center"
+    html={`<fp-tooltip content="Copy address">
+  <fp-icon-button variant="secondary" icon="copy" label="Copy"></fp-icon-button>
+</fp-tooltip>
+<fp-tooltip content="Rewards are paid every epoch" placement="bottom">
+  <fp-button variant="secondary" icon="info">Rewards</fp-button>
+</fp-tooltip>`}
+  />
+
+  <h3 id="placement">Placement</h3>
+  <p>
+    <code>placement</code> sets the preferred side: <code>top</code>, <code>bottom</code>,{" "}
+    <code>left</code> or <code>right</code>, with an optional <code>-start</code> or{" "}
+    <code>-end</code>. The tooltip flips when there is no room.
+  </p>
+  <Demo
+    layout="center"
+    html={`<fp-tooltip content="Copy address" placement="top">
+  <fp-button variant="secondary">Top</fp-button>
+</fp-tooltip>
+<fp-tooltip content="Copy address" placement="bottom">
+  <fp-button variant="secondary">Bottom</fp-button>
+</fp-tooltip>
+<fp-tooltip content="Copy address" placement="left">
+  <fp-button variant="secondary">Left</fp-button>
+</fp-tooltip>
+<fp-tooltip content="Copy address" placement="right">
+  <fp-button variant="secondary">Right</fp-button>
+</fp-tooltip>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The hint is the trigger's description, set with <code>aria-describedby</code>. It does not
+        replace the trigger's name.
+      </li>
+      <li>It opens on hover and on focus. Escape closes it.</li>
+      <li>A disabled control cannot receive focus, so keyboard readers never see its tooltip.</li>
+      <li>With reduced motion the liquid drop is not drawn.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

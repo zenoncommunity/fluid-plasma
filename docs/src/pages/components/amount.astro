@@ -1,0 +1,165 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import {
+  QSR_TOKEN_STANDARD as QSR,
+  ZNN_TOKEN_STANDARD as ZNN,
+} from "../../../../packages/components/src/runtime/amount.ts";
+
+const OTHER = "zts1qpzry9x8gf2tvdw0s3jn54";
+const SECOND = "zts1khce6mua7lqpzry9x8gf2t";
+
+const amount = (value: string, symbol: string, token: string, extra = "") =>
+  `<fp-amount value="${value}" decimals="8" symbol="${symbol}" token="${token}"${extra}></fp-amount>`;
+const name = (symbol: string, token: string) =>
+  `<fp-amount symbol="${symbol}" token="${token}"></fp-amount>`;
+const znn = (value = "12000000000", extra = "") => amount(value, "ZNN", ZNN, extra);
+
+const table = (heading: string, rows: string[][]) =>
+  `<fp-table label="${heading}" style="inline-size: 100%"><fp-table-head-cell>${rows[0]![0]}</fp-table-head-cell><fp-table-head-cell align="end">${rows[0]![1]}</fp-table-head-cell>${rows
+    .slice(1)
+    .map(
+      ([label, cell]) => `<fp-table-row><span>${label}</span><span>${cell}</span></fp-table-row>`,
+    )
+    .join("")}</fp-table>`;
+
+const mixed = table("Balances", [
+  ["Account", "Balance"],
+  ["Savings", znn("12000000000", " mark")],
+  ["Fused", amount("150000000000", "QSR", QSR, " mark")],
+  ["Other", amount("825000000", "TKN", OTHER, " mark")],
+]);
+const single = table("Stakes", [
+  ["Pillar", `Stake ${name("ZNN", ZNN)}`],
+  ["12N11", znn("41200000000000", " bare short")],
+  ["0x3639.com", znn("4000000000", " bare short")],
+]);
+---
+
+<ComponentDoc
+  title="Amount"
+  lede="A token amount, written the same way everywhere."
+  hero={`<fp-text size="title" tone="strong">${znn()}</fp-text>`}
+  preview={znn("123456789012", " data-playground-target")}
+  api={[
+    {
+      tag: "fp-amount",
+      omit: ["text"],
+      options: { symbol: ["ZNN", "QSR"], decimals: ["8", "2", "18"] },
+    },
+  ]}
+  anatomy={[
+    ["number", "Number", "Exact, in the code face."],
+    ["ticker", "Ticker", "After the number."],
+    ["token", "Token standard", "Shortened, for any token but ZNN and QSR."],
+    ["fp-zts", "Mark", "First in a name, last in a mixed table."],
+  ]}
+  rules={[
+    {
+      good: { html: znn(), text: "Write the ticker after the number." },
+      bad: {
+        html: `<span><fp-zts size="s"></fp-zts> 120.00</span>`,
+        text: "Put a mark before a number, or let it replace the ticker.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-text size="title" tone="strong">${znn()}</fp-text>`,
+        text: "Show headline values and amounts in text without a mark.",
+      },
+      bad: {
+        html: `<fp-text size="title" tone="strong">${znn("12000000000", " mark")}</fp-text>`,
+        text: "Add a mark to a large value.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-text>${znn("41234500000000")}</fp-text>`,
+        text: "Show the full value in text, headlines and hover.",
+      },
+      bad: {
+        html: `<fp-text>${znn("41234500000000", " short")}</fp-text>`,
+        text: "Shorten a number outside a table or a chart axis.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Amount</strong> for every token balance, transfer and fee. It takes the exact base
+      unit integer as <code>value</code>, with <code>decimals</code> and <code>symbol</code>, and
+      never passes through a float. Pass the token standard as <code>token</code>.
+    </p>
+    <ul>
+      <li>The ticker follows the number. It is never a prefix.</li>
+      <li>A name is the mark, then the ticker.</li>
+      <li>Amounts in text and large headline values take no mark.</li>
+      <li>The mark follows the amount only in a table that mixes tokens.</li>
+      <li>A column of one token names it in the header and keeps the cells bare.</li>
+      <li>Shortened numbers belong in tables and chart axes only.</li>
+      <li>A fiat value puts the currency sign first. No price source exists yet.</li>
+    </ul>
+  </Fragment>
+
+  <h3 id="names">Names</h3>
+  <p>
+    Leave <code>value</code> out to name a token in a list, a row title or a heading. Symbols are
+    not unique on the network, so every token but ZNN and QSR also shows its token standard.
+  </p>
+  <Demo
+    html={`<div style="display: grid; gap: var(--fp-space-2xs)">
+${name("ZNN", ZNN)}
+${name("QSR", QSR)}
+${name("TKN", OTHER)}
+${name("TKN", SECOND)}
+</div>`}
+  />
+
+  <h3 id="mixed">Mixed tokens</h3>
+  <p>
+    Set <code>mark</code> on each cell and align the column to the end. The names share one width,
+    so the numbers line up.
+  </p>
+  <Demo html={mixed} />
+
+  <h3 id="single">One token</h3>
+  <p>
+    Name the token in the header and set <code>bare</code> on the cells. <code>short</code> keeps a
+    narrow column readable, and the full value stays in the title.
+  </p>
+  <Demo html={single} />
+
+  <h3 id="exact">Exact values</h3>
+  <Demo
+    html={`${znn("1")}
+${znn("900719925474099312345678")}
+<fp-amount value="1500" decimals="0" symbol="TKN" token="${OTHER}"></fp-amount>`}
+  />
+
+  <h3 id="rolling">Changing values</h3>
+  <p>
+    Set <code>roll</code> to move only the digits that change. It is off under reduced motion.
+  </p>
+  <Demo
+    html={`<fp-text size="title" tone="strong">${znn("12000000000", ' roll id="rolling-amount"')}</fp-text>
+<fp-button id="rolling-next" variant="secondary">Change the amount</fp-button>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>It reads as one plain value, such as 120.00 ZNN.</li>
+      <li>A shortened number reads in full. The moving digits are hidden.</li>
+      <li>The mark is decoration. The ticker names the token.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<script>
+  import type { FpAmount } from "@znn/fp/components/amount.ts";
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("#rolling-next")) return;
+    const amount = document.querySelector<FpAmount>("#rolling-amount");
+    if (amount) amount.value = String(BigInt(amount.value) + 375000000n);
+  });
+</script>

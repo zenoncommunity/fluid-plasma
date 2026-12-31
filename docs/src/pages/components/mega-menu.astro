@@ -1,0 +1,156 @@
+---
+import { brandSvg, zenonWordmark } from "@znn/fp-icons/brand";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const row = (icon: string, title: string, note: string) => `
+      <a href="#usage">
+        <fp-icon name="${icon}"></fp-icon><strong>${title}</strong><span>${note}</span>
+      </a>`;
+
+const columns = `
+    <div slot="column">
+      <h3>Explore</h3>${row("cube", "Momentums", "The latest from pillars")}${row(
+        "zenon-transaction",
+        "Transactions",
+        "Transfers as they land",
+      )}${row("zenon-tokens", "Tokens", "Supply and holders")}
+    </div>
+    <div slot="column">
+      <h3>Run</h3>${row("shield-check", "Pillars", "Delegate or run one")}${row(
+        "eye",
+        "Sentinels",
+        "Run one for rewards",
+      )}${row("zenon-settings", "Node setup", "Start your own node")}
+    </div>`;
+
+const featured = `
+    <a slot="featured" href="#usage">
+      <fp-icon name="rocket-launch"></fp-icon>
+      <strong>Run a node</strong>
+      <span>Keep your own ledger.</span>
+      <span data-action>Set up<fp-icon name="caret-right"></fp-icon></span>
+    </a>`;
+
+const items = `
+  <fp-nav-item expandable data-value="network">Network</fp-nav-item>
+  <fp-nav-item href="#usage">Wallet</fp-nav-item>`;
+
+const wordmark = `
+  <span slot="brand">${brandSvg(zenonWordmark, { label: "Zenon" })}</span>`;
+
+const small = (value: string, label: string, links: string) =>
+  `<div style="inline-size: 100%"><fp-mega-menu inline value="${value}" label="${label}"><fp-nav-item expandable data-value="${value}">Network</fp-nav-item><div slot="panel" data-value="${value}"><div slot="column">${links}</div></div></fp-mega-menu></div>`;
+
+const link = (icon: string, title: string, note: string) =>
+  `<a href="#usage"><fp-icon name="${icon}"></fp-icon><strong>${title}</strong><span>${note}</span></a>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot brand", "Wordmark", "The product name at the start of the bar."],
+  ["fp-nav-item", "Trigger or link", "An expandable item opens a panel."],
+  ["slot panel", "Panel", "One per expandable item, paired by data-value or by order."],
+  ["slot column", "Column", "A heading and links with an icon, a title and a note."],
+  ["slot featured", "Accent card", "One link that gets more room."],
+];
+---
+
+<ComponentDoc
+  title="Mega menu"
+  lede="Opens a wide panel of described links from a top bar."
+  heroLayout="stack"
+  hero={`<fp-mega-menu inline value="network" label="Network menu">${wordmark}${items}
+  <div slot="panel" data-value="network">${columns}${featured}
+  </div>
+</fp-mega-menu>`}
+  previewLayout="stack"
+  preview={`<fp-mega-menu data-playground-target inline value="network" label="Preview menu">
+  <fp-nav-item expandable data-value="network">Network</fp-nav-item>
+  <fp-nav-item href="#fp-mega-menu">Wallet</fp-nav-item>
+  <div slot="panel" data-value="network">
+    <div slot="column">${row("cube", "Momentums", "The latest from pillars")}${row("zenon-tokens", "Tokens", "Supply and holders")}
+    </div>
+  </div>
+</fp-mega-menu>`}
+  api={[{ tag: "fp-mega-menu", omit: ["text"], options: { value: ["none", "network"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: small(
+          "do-notes",
+          "Described menu",
+          link("cube", "Momentums", "The latest from pillars"),
+        ),
+        text: "Describe each destination in a few words.",
+      },
+      bad: {
+        html: small("dont-notes", "Bare menu", link("cube", "Momentums", "")),
+        text: "Open a wide panel for bare names.",
+      },
+    },
+    {
+      good: {
+        html: small(
+          "do-icons",
+          "Distinct icons",
+          link("cube", "Momentums", "The latest from pillars") +
+            link("zenon-tokens", "Tokens", "Supply and holders"),
+        ),
+        text: "Give each destination its own icon.",
+      },
+      bad: {
+        html: small(
+          "dont-icons",
+          "Repeated icons",
+          link("cube", "Momentums", "The latest from pillars") +
+            link("zenon-tokens", "Tokens", "Supply and holders"),
+        ),
+        text: "Repeat one icon on every row.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Mega menu</strong> in a top bar with many destinations that need a word of
+      explanation. To lead with accent cards, use{" "}
+      <a href="/components/mega-menu-bento">Mega menu bento</a>. For a short list of actions, use{" "}
+      <a href="/components/menu">Menu</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="on-a-page">Over a page</h3>
+  <p>
+    Without <code>inline</code> the panel opens over the content below the bar. It closes on an
+    outside press, on a link or when focus leaves. Opening or closing fires <code>menu-toggle</code>
+    .
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-mega-menu label="Network menu, closed" style="inline-size: 100%">${items}
+  <div slot="panel" data-value="network">${columns}
+  </div>
+</fp-mega-menu>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The bar is a navigation landmark named by <code>label</code>.
+      </li>
+      <li>
+        Each expandable item is a button that reports <code>aria-expanded</code>.
+      </li>
+      <li>Arrow Down opens its panel and moves to the first link.</li>
+      <li>Escape closes an overlaid panel and returns to the item.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
+
+<style is:global>
+  #on-a-page ~ .demo .demo-stage:has(fp-mega-menu) {
+    min-block-size: 25rem;
+    align-content: flex-start;
+    justify-content: flex-start;
+  }
+</style>

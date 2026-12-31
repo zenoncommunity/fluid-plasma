@@ -1,0 +1,49 @@
+@scope (fp-epoch-bars-chart) {
+  :scope {
+    inline-size: 100%;
+  }
+
+  .ct-bar {
+    fill: var(--_bar);
+  }
+
+  .ct-item[data-current] .ct-bar {
+    fill: var(--_current);
+  }
+
+  .ct-item[data-current] .ct-over {
+    fill: var(--_mark);
+  }
+
+  .ct-face-top {
+    fill: color-mix(in srgb, var(--_bubble) 70%, var(--fp-ink));
+  }
+
+  .ct-face-left {
+    fill: color-mix(in srgb, var(--_bubble) 48%, var(--fp-ink));
+  }
+
+  .ct-face-right {
+    fill: color-mix(in srgb, var(--_bubble) 36%, var(--fp-ink));
+  }
+
+  .ct-item[data-current] .ct-face-top {
+    fill: var(--_bubble);
+  }
+
+  .ct-item[data-current] .ct-face-left {
+    fill: color-mix(in srgb, var(--_bubble) 72%, var(--fp-ink));
+  }
+
+  .ct-item[data-current] .ct-face-right {
+    fill: color-mix(in srgb, var(--_bubble) 56%, var(--fp-ink));
+  }
+
+  .ct-missed {
+    fill: var(--fp-status-error);
+  }
+
+  .ct-nodata {
+    fill: var(--fp-border-strong);
+  }
+}

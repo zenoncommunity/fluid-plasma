@@ -1,0 +1,107 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const trigger = `<fp-button slot="trigger" variant="secondary" icon="info">What is plasma?</fp-button>`;
+const placement = (
+  side: string,
+  label: string,
+) => `<fp-popover heading="Plasma" placement="${side}">
+  <fp-button slot="trigger" variant="secondary">${label}</fp-button>
+  Pays for your transactions.
+</fp-popover>`;
+const panel = (body: string) =>
+  `<fp-surface surface="ink" radius="m" style="max-inline-size: 16rem"><strong>Plasma</strong><br />${body}</fp-surface>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot=trigger", "Opener", "The control that opens and closes the panel."],
+  ["Heading", "Title", "Set with heading. Comes with a close button."],
+  ["(default)", "Body", "The panel content."],
+  ["Pointer", "Anchor", "Points back at the trigger when the liquid drop is not moving."],
+];
+---
+
+<ComponentDoc
+  title="Popover"
+  lede="A small panel anchored to the control that opens it."
+  hero={`<div style="padding-block-end: calc(var(--fp-space-2xl) * 2)"><fp-popover heading="Plasma" open>
+  ${trigger}
+  Plasma pays for your transactions. Fuse QSR to get more.
+</fp-popover></div>`}
+  preview={`<fp-popover data-playground-target>
+  ${trigger}
+  Plasma pays for your transactions.
+</fp-popover>`}
+  api={[
+    {
+      tag: "fp-popover",
+      omit: ["text"],
+      options: { placement: ["bottom", "top", "right", "left"] },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: panel("Pays for your transactions."),
+        text: "Keep it to one subject the reader asked about.",
+      },
+      bad: {
+        html: panel(
+          "Pays for your transactions. Pillars produce momentums. Sentinels relay. Rewards are paid every epoch.",
+        ),
+        text: "Fill it with everything you know.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-dialog inline size="s" heading="Remove wallet?"><p>This cannot be undone.</p><fp-button slot="actions" variant="nested">Keep wallet</fp-button><fp-button slot="actions" variant="destructive">Remove wallet</fp-button></fp-dialog>`,
+        text: "Ask for a decision in a dialog.",
+      },
+      bad: {
+        html: `<fp-surface surface="ink" radius="m" style="max-inline-size: 16rem"><strong>Remove wallet?</strong><br />This cannot be undone.<br /><fp-button variant="destructive" size="s">Remove wallet</fp-button></fp-surface>`,
+        text: "Ask for a decision in a panel that any outside click closes.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Popover</strong> for a little detail or a few controls that belong to one button.
+      For a preview that opens on hover, use <a href="/components/hover-card">Hover card</a>. For a
+      decision, use <a href="/components/dialog">Dialog</a>. For a list of actions, use{" "}
+      <a href="/components/menu">Menu</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="placement">Placement</h3>
+  <p>
+    <code>placement</code> sets the preferred side. The panel flips when there is no room. Above and
+    below, it pours from the trigger as a liquid drop. Beside it, a still drop points back.
+  </p>
+  <Demo
+    layout="center"
+    html={[
+      placement("top", "Above"),
+      placement("bottom", "Below"),
+      placement("left", "Left"),
+      placement("right", "Right"),
+    ].join("\n")}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The panel is a <code>dialog</code>. Its name is the <code>heading</code>, or the{" "}
+        <code>label</code> when there is no heading.
+      </li>
+      <li>
+        The trigger gets <code>aria-haspopup</code>, <code>aria-expanded</code> and{" "}
+        <code>aria-controls</code>.
+      </li>
+      <li>Opening from the keyboard moves focus into the panel.</li>
+      <li>Escape and the close button return focus to the trigger. A click outside closes it.</li>
+      <li>With reduced motion the liquid drop is drawn still.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

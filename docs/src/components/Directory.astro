@@ -1,0 +1,129 @@
+---
+interface Props {
+  groups: {
+    slug: string;
+    label: string;
+    href?: string;
+    links: { label: string; path: string; desc: string }[];
+  }[];
+}
+const { groups } = Astro.props;
+---
+
+<div class="directory">
+  {groups.map((group) => (
+    <section class="directory-group" aria-labelledby={`cat-${group.slug}`}>
+      <div class="directory-head">
+        <h2 id={`cat-${group.slug}`}>
+          {group.href ? <a href={group.href}>{group.label}</a> : group.label}
+        </h2>
+        <span class="directory-count">{group.links.length}</span>
+      </div>
+      <ul class="directory-list">
+        {group.links.map((item) => (
+          <li>
+            <a class="directory-item" href={item.path}>
+              <span class="directory-label">{item.label}</span>
+              <span class="directory-desc">{item.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--fp-space-xl) var(--fp-space-l);
+    margin-block-start: var(--fp-space-s);
+  }
+
+  .directory-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fp-space-xs);
+    min-inline-size: 0;
+  }
+
+  .directory-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--fp-space-2xs);
+    padding-block-end: var(--fp-space-3xs);
+    border-block-end: var(--fp-border-width) solid var(--fp-border-subtle);
+  }
+
+  .directory-head h2 {
+    margin: 0;
+    font-family: var(--fp-font-heading);
+    font-size: var(--fp-fsize-0);
+    font-weight: var(--fp-weight-semibold);
+    letter-spacing: -0.01em;
+  }
+
+  .directory-head a {
+    color: var(--fp-text-strong);
+    text-decoration: none;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+  }
+
+  .directory-head a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .directory-count {
+    flex: none;
+    color: var(--fp-text-muted);
+    font-family: var(--fp-font-code);
+    font-size: var(--fp-ui-fsize-caption);
+  }
+
+  .directory-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fp-space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .directory-item {
+    display: grid;
+    gap: 0.125rem;
+    padding-block: var(--fp-space-3xs);
+    padding-inline: var(--fp-space-2xs);
+    margin-inline: calc(var(--fp-space-2xs) * -1);
+    border-radius: var(--fp-radius-m);
+    corner-shape: var(--fp-corner-shape);
+    text-decoration: none;
+    transition: background-color var(--fp-motion-fast) var(--fp-motion-ease-out);
+  }
+
+  .directory-item:hover {
+    background: var(--panel);
+  }
+
+  .directory-label {
+    color: var(--fp-text-strong);
+    font-family: var(--fp-font-label);
+    font-size: var(--fp-ui-fsize-label);
+    font-weight: var(--fp-weight-medium);
+  }
+
+  .directory-desc {
+    color: var(--fp-text-muted);
+    font-size: var(--fp-ui-fsize-caption);
+    line-height: 1.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .directory-item {
+      transition: none;
+    }
+  }
+</style>

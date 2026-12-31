@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>18 htlc / color</title>
+  <g id="_18-htlc-color" data-name="18-htlc-color">
+    <path d="M88 107.5 L88 71.5 C88 49.409 105.909 31.5 128 31.5 C150.091 31.5 168 49.409 168 71.5 L168 107.5" fill="none" stroke="#9aa0a6" stroke-width="22" />
+    <path d="M56 99.5 L200 99.5 C208.837 99.5 216 106.663 216 115.5 L216 219.5 C216 228.337 208.837 235.5 200 235.5 L56 235.5 C47.163 235.5 40 228.337 40 219.5 L40 115.5 C40 106.663 47.163 99.5 56 99.5 Z" fill="#c3c8cd" />
+    <polyline points="128,137.5 128,171.5 154,185.5" fill="none" stroke="#26282a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  </svg>

@@ -1,0 +1,91 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const column = (content: string) =>
+  `<div class="demo-stage" data-layout="stack" style="align-items: center">${content}</div>`;
+const fill = (content: string) => `<div style="flex: 1; min-inline-size: 0">${content}</div>`;
+
+const rules = [
+  {
+    good: {
+      html: fill(`<fp-input label="Phone number" value="5551234"></fp-input>`),
+      text: "Type codes and phone numbers into a text field.",
+    },
+    bad: {
+      html: fill(`<fp-number-input label="Phone number" value="5551234"></fp-number-input>`),
+      text: "Step through a code or a phone number.",
+    },
+  },
+  {
+    good: {
+      html: fill(
+        `<fp-number-input label="Amount" units="ZNN" value="120" max="340" help="Balance 340 ZNN"></fp-number-input>`,
+      ),
+      text: "Show the limit before people hit it.",
+    },
+    bad: {
+      html: fill(
+        `<fp-number-input label="Amount" units="ZNN" value="120" max="340"></fp-number-input>`,
+      ),
+      text: "Hide the limit until the value breaks it.",
+    },
+  },
+  {
+    good: {
+      html: fill(`<fp-number-input label="Amount" units="ZNN" value="120"></fp-number-input>`),
+      text: "Name the unit inside the field.",
+    },
+    bad: {
+      html: fill(`<fp-number-input label="Amount" value="120"></fp-number-input>`),
+      text: "Show a bare number for money.",
+    },
+  },
+];
+---
+
+<ComponentDoc
+  title="Number input"
+  lede="Takes an amount with steppers and a range."
+  hero={column(
+    `<fp-number-input label="Stake amount" units="ZNN" min="0" max="340" value="120" help="Balance 340 ZNN"></fp-number-input>`,
+  )}
+  heroLayout="stack"
+  preview={`<fp-number-input data-playground-target label="Amount" units="ZNN" min="0" max="340" value="120"></fp-number-input>`}
+  previewLayout="stack"
+  api={[{ tag: "fp-number-input", omit: ["text"] }]}
+  rules={rules}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Number input</strong> for a count or an amount that people nudge up and down. For
+      codes and other digits use <a href="/components/input">Input</a>. For a rough value use{" "}
+      <a href="/components/slider">Slider</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="basic">Basic</h3>
+  <p>Hold a stepper to repeat. Arrow keys step by one step and Page keys by ten.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-number-input label="Amount" units="ZNN" min="0" max="340" placeholder="0.00" help="Balance 340 ZNN"></fp-number-input>`}
+  />
+
+  <h3 id="states">Small, read only and error</h3>
+  <Demo
+    layout="stack"
+    html={`<fp-number-input label="Amount" size="s" value="120" units="ZNN"></fp-number-input>
+<fp-number-input label="Amount" value="120" units="ZNN" readonly></fp-number-input>
+<fp-number-input label="Amount" value="400" max="340" units="ZNN" error="Above your balance"></fp-number-input>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>The steppers are buttons named "Increase" and "Decrease" followed by the label.</li>
+      <li>A stepper is disabled when the value reaches its limit.</li>
+      <li>
+        A value outside <code>min</code> and <code>max</code> sets <code>aria-invalid</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

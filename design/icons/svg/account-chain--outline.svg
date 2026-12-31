@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>05 account-chain / outline</title>
+  <g id="_05-account-chain-outline" data-name="05-account-chain-outline">
+    <path d="M64 40 L104 64 L104 112 L64 136 L24 112 L24 64 Z M24 64 L64 88 L104 64 M64 88 L64 136" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192 120 L232 144 L232 192 L192 216 L152 192 L152 144 Z M152 144 L192 168 L232 144 M192 168 L192 216" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="104" y1="112" x2="152" y2="144" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const waiting = `<fp-spinner label="Waiting for confirmation"></fp-spinner>`;
+---
+
+<ComponentDoc
+  title="Spinner"
+  lede="Shows that work is in progress when you cannot say how long it will take."
+  hero={`<fp-spinner size="xl" label="Waiting for confirmation"></fp-spinner>
+<fp-spinner variant="pair" size="xl" label="Swapping ZNN and QSR"></fp-spinner>`}
+  preview={`<fp-spinner size="l" data-playground-target></fp-spinner>`}
+  api={[
+    {
+      tag: "fp-spinner",
+      omit: ["text"],
+      options: {
+        variant: ["moon", "droplet", "pair"],
+        size: ["s", "m", "l", "xl"],
+        tone: ["accent", "current", "on-accent"],
+      },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `${waiting}<span>Waiting for confirmation</span>`,
+        text: "Say what the reader is waiting for.",
+      },
+      bad: { html: waiting, text: "Spin with no words." },
+    },
+    {
+      good: { html: `<fp-spinner size="l"></fp-spinner>`, text: "Show one spinner for a region." },
+      bad: {
+        html: `<fp-spinner size="l"></fp-spinner><fp-spinner size="l"></fp-spinner><fp-spinner size="l"></fp-spinner>`,
+        text: "Spin several at once.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Spinner</strong> for a wait with no known length. Inside a button, use the{" "}
+      <a href="/components/button">Button</a>
+      <code>loading</code> attribute. When the amount is known, use{" "}
+      <a href="/components/progress-bar">Progress bar</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="variants">Variants</h3>
+  <p>
+    <code>moon</code> is the default. <code>droplet</code> suits very small spots. <code>pair</code>{" "}
+    is for waits that involve two sides, such as a swap.
+  </p>
+  <Demo
+    html={`<fp-spinner variant="droplet" size="l"></fp-spinner>
+<fp-spinner size="l"></fp-spinner>
+<fp-spinner variant="pair" size="l"></fp-spinner>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    html={`<fp-spinner size="s"></fp-spinner>
+<fp-spinner></fp-spinner>
+<fp-spinner size="l"></fp-spinner>
+<fp-spinner size="xl" label="Waiting for confirmation"></fp-spinner>`}
+  />
+
+  <h3 id="tone">Tone</h3>
+  <p>
+    <code>accent</code> is Zen green. <code>current</code> follows the text colour.{" "}
+    <code>on-accent</code> is for green fills.
+  </p>
+  <Demo html={`<fp-spinner tone="current"></fp-spinner>`} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The spinner is an image named by <code>label</code>. Set it to what is happening, such as
+        "Waiting for confirmation".
+      </li>
+      <li>With reduced motion it draws a still frame.</li>
+      <li>It pauses while off screen.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

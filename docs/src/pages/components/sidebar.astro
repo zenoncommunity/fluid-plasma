@@ -1,0 +1,119 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const wallet = `  <p slot="heading">Wallet</p>
+  <fp-sidebar-item href="#usage" icon="zenon-overview" current>Overview</fp-sidebar-item>
+  <fp-sidebar-item href="#usage" icon="zenon-syrius" count="3">Addresses</fp-sidebar-item>
+  <fp-sidebar-item href="#usage" icon="paper-plane-tilt">Send</fp-sidebar-item>
+  <p slot="heading">Network</p>
+  <fp-sidebar-item href="#usage" icon="cube">Pillars</fp-sidebar-item>`;
+
+const box = (content: string) => `<div style="inline-size: 15rem; max-inline-size: 100%">
+${content}
+</div>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot head", "Product name", "A wordmark or name above the items."],
+  ["slot heading", "Group heading", "Names the items that follow it."],
+  ["fp-sidebar-item", "Row", "A link with href, a button without it. Holds an icon and a count."],
+];
+---
+
+<ComponentDoc
+  title="Sidebar"
+  lede="A panel of grouped navigation links with one lit item."
+  hero={box(`<fp-sidebar label="Wallet">
+  <strong slot="head">Syrius</strong>
+${wallet}
+</fp-sidebar>`)}
+  preview={box(`<fp-sidebar data-playground-target label="Wallet">
+  <p slot="heading">Wallet</p>
+  <fp-sidebar-item href="#fp-sidebar" icon="zenon-overview">Overview</fp-sidebar-item>
+  <fp-sidebar-item data-playground-target href="#fp-sidebar-item" icon="zenon-syrius" count="3">Addresses</fp-sidebar-item>
+</fp-sidebar>`)}
+  api={[
+    { tag: "fp-sidebar", omit: ["text"] },
+    {
+      tag: "fp-sidebar-item",
+      note: "These controls edit the Addresses row in the preview.",
+      options: {
+        href: ["none", "#fp-sidebar-item"],
+        icon: ["none", "zenon-syrius", "paper-plane-tilt", "cube"],
+      },
+    },
+  ]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: box(
+          `<fp-sidebar label="Grouped links"><p slot="heading">Wallet</p><fp-sidebar-item>Send</fp-sidebar-item><fp-sidebar-item>Addresses</fp-sidebar-item><p slot="heading">Network</p><fp-sidebar-item>Pillars</fp-sidebar-item><fp-sidebar-item>Sentinels</fp-sidebar-item></fp-sidebar>`,
+        ),
+        text: "Group links under short headings.",
+      },
+      bad: {
+        html: box(
+          `<fp-sidebar label="Flat links"><fp-sidebar-item>Send</fp-sidebar-item><fp-sidebar-item>Pillars</fp-sidebar-item><fp-sidebar-item>Addresses</fp-sidebar-item><fp-sidebar-item>Sentinels</fp-sidebar-item></fp-sidebar>`,
+        ),
+        text: "Mix unrelated links in one flat list.",
+      },
+    },
+    {
+      good: {
+        html: box(
+          `<fp-sidebar label="One lit link"><fp-sidebar-item icon="zenon-overview" current>Overview</fp-sidebar-item><fp-sidebar-item icon="paper-plane-tilt">Send</fp-sidebar-item></fp-sidebar>`,
+        ),
+        text: "Light the one page in front of the reader.",
+      },
+      bad: {
+        html: box(
+          `<fp-sidebar label="Two lit links"><fp-sidebar-item icon="zenon-overview" current>Overview</fp-sidebar-item><fp-sidebar-item icon="paper-plane-tilt" current>Send</fp-sidebar-item></fp-sidebar>`,
+        ),
+        text: "Light more than one item.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Sidebar</strong> when a product has many destinations that stay in view on wide
+      screens. For a few destinations, use <a href="/components/header">Header</a>. On small
+      screens, use <a href="/components/mobile-nav">Mobile nav</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="ink">Ink</h3>
+  <p>The default is the dark panel. A disabled item cannot be activated.</p>
+  <Demo
+    layout="stack"
+    html={`<fp-sidebar label="Wallet">
+${wallet}
+  <fp-sidebar-item icon="zenon-sentinel" disabled>Sentinels</fp-sidebar-item>
+</fp-sidebar>`}
+  />
+
+  <h3 id="page">Page</h3>
+  <p>
+    <code>surface="page"</code> follows the page colors.
+  </p>
+  <Demo
+    layout="stack"
+    html={`<fp-sidebar surface="page" label="Explorer">
+  <fp-sidebar-item icon="zenon-momentum" current>Momentums</fp-sidebar-item>
+  <fp-sidebar-item icon="zenon-pillar">Pillars</fp-sidebar-item>
+</fp-sidebar>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The panel is a navigation landmark named by <code>label</code>.
+      </li>
+      <li>
+        The lit item carries <code>aria-current="page"</code>.
+      </li>
+      <li>A disabled link drops its address. A disabled button is natively disabled.</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

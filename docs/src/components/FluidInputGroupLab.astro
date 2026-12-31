@@ -1,0 +1,150 @@
+---
+import { FLUID_PARAMS } from "../lib/fluid-form.js";
+import "../styles/fluid-lab.css";
+
+const groups = [...new Set(FLUID_PARAMS.map((entry) => entry.group))].map((name) => ({
+  name,
+  items: FLUID_PARAMS.filter((entry) => entry.group === name),
+}));
+---
+
+<section data-fluid-lab>
+  <h2 id="birth">Birth and swallow</h2>
+  <p>
+    A flat single-color silhouette on a signed-distance field. The field keeps its length. On focus
+    it gives birth to the button: a bud forms at its end, stretches away, pinches off and settles as
+    a second squircle. On blur the button is swallowed: it slides back, then travels into the field,
+    slowly at first and faster at the end, and shrinks until it disappears. The halo is subtle and
+    only marks the field. Flat silhouette after{" "}
+    <a href="https://github.com/hiaaryan/sileo">Sileo</a> and{" "}
+    <a href="https://www.arlan.me/vault/liquid-ui">Arlan's Liquid UI</a>.
+  </p>
+  <div class="fluid-stage">
+    <form class="fluid-form" data-fluid="birth">
+      <input type="text" aria-label="Recipient address" placeholder="Recipient address" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <label class="fluid-scrub">
+    <span>Scrub</span>
+    <input type="range" min="0" max="1" step="0.01" value="0" data-fluid-scrub />
+  </label>
+
+  <h2 id="parameters">Parameters</h2>
+  <details class="fluid-params" open>
+    <summary>Animation parameters</summary>
+    <p>
+      Sliders apply live. Set the time scale below 1 to slow everything down. The scrub bar drives
+      progress by hand.
+    </p>
+    <div class="fluid-params-grid">
+      {groups.map((group) => (
+        <fieldset>
+          <legend>{group.name}</legend>
+          {group.items.map((item) => (
+            <label>
+              <span>{item.label}</span>
+              <input
+                type="range"
+                data-param={item.key}
+                min={item.min}
+                max={item.max}
+                step={item.step}
+                value={item.value}
+              />
+              <output data-param-out={item.key}>{item.value}</output>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <div class="fluid-params-actions">
+      <button type="button" data-params-reset>
+        Reset
+      </button>
+      <button type="button" data-params-copy>
+        Copy changed values
+      </button>
+    </div>
+    <pre data-params-json aria-live="polite">No changes.</pre>
+  </details>
+</section>
+
+<script>
+  import { fluidDefaults, mountFluidForm } from "../lib/fluid-form.js";
+
+  type Mounted = { scrub: (value: number) => void; dispose: () => void; redraw: () => void };
+  const defaults = fluidDefaults();
+  const params: Record<string, number> = { ...defaults };
+  let mounted: Mounted | null = null;
+
+  function mountLab() {
+    const root = document.querySelector<HTMLElement>("[data-fluid-lab]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "true";
+    Object.assign(params, defaults);
+    const form = root.querySelector<HTMLFormElement>("[data-fluid='birth']");
+    const input = form?.querySelector("input");
+    const button = form?.querySelector("button");
+    if (!form || !input || !button) return;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    mounted = mountFluidForm(form, input, button, params) as Mounted;
+
+    const scrub = root.querySelector<HTMLInputElement>("[data-fluid-scrub]");
+    scrub?.addEventListener("input", () => mounted?.scrub(Number(scrub.value)));
+
+    const readout = root.querySelector<HTMLElement>("[data-params-json]");
+    const showChanges = () => {
+      const changed = Object.fromEntries(
+        Object.entries(params).filter(([key, value]) => value !== defaults[key]),
+      );
+      if (readout) {
+        readout.textContent = Object.keys(changed).length
+          ? JSON.stringify(changed, null, 2)
+          : "No changes.";
+      }
+    };
+
+    const outputs = new Map<string, HTMLElement>();
+    for (const out of root.querySelectorAll<HTMLElement>("[data-param-out]")) {
+      const key = out.dataset.paramOut;
+      if (key) outputs.set(key, out);
+    }
+
+    const sliders = [...root.querySelectorAll<HTMLInputElement>("[data-param]")];
+    for (const slider of sliders) {
+      slider.addEventListener("input", () => {
+        const key = slider.dataset.param ?? "";
+        params[key] = Number(slider.value);
+        const out = outputs.get(key);
+        if (out) out.textContent = String(params[key]);
+        mounted?.redraw();
+        showChanges();
+      });
+    }
+
+    root.querySelector("[data-params-reset]")?.addEventListener("click", () => {
+      for (const slider of sliders) {
+        const key = slider.dataset.param ?? "";
+        params[key] = defaults[key];
+        slider.value = String(defaults[key]);
+        const out = outputs.get(key);
+        if (out) out.textContent = String(defaults[key]);
+      }
+      mounted?.redraw();
+      showChanges();
+    });
+
+    root.querySelector("[data-params-copy]")?.addEventListener("click", () => {
+      void navigator.clipboard?.writeText(readout?.textContent ?? "");
+    });
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    mounted?.dispose();
+    mounted = null;
+  });
+  document.addEventListener("astro:page-load", mountLab);
+  mountLab();
+</script>

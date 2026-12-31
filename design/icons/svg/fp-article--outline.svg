@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>48 article / outline</title>
+  <g id="_48-article-outline" data-name="48-article-outline">
+    <path d="M40 40 L216 40 C225 40 232 47 232 56 L232 200 C232 209 225 216 216 216 L40 216 C31 216 24 209 24 200 L24 56 C24 47 31 40 40 40 Z" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="72" y1="88" x2="184" y2="88" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="72" y1="128" x2="184" y2="128" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="72" y1="168" x2="144" y2="168" fill="none" stroke="#f5f5f5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+/**
+ * design/fluid-plasma.figcraft: "06.07 Nav icon". A round tile with the curved
+ * top light in every tone: 28px with a 14px icon, 36px with 18px and 44px with
+ * 22px.
+ */
+@scope (fp-nav-icon) {
+  :scope {
+    --_size: 2.25rem;
+    --_icon: 1.125rem;
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--fp-radius-pill);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-accent-brand);
+    box-shadow: var(--fp-top-light);
+    color: var(--fp-button-on-accent);
+    font-size: var(--_icon);
+    line-height: 1;
+  }
+
+  :scope[tone="quasar"] {
+    background: var(--fp-accent-secondary-brand);
+  }
+
+  :scope[tone="ink"] {
+    background: var(--fp-ink);
+    color: var(--fp-ink-text-strong);
+  }
+
+  :scope[size="s"] {
+    --_size: 1.75rem;
+    --_icon: 0.875rem;
+  }
+
+  :scope[size="l"] {
+    --_size: 2.75rem;
+    --_icon: 1.375rem;
+  }
+}
+
+@scope (fp-nav-icon) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope {
+      transition:
+        transform 160ms var(--fp-motion-ease-snap),
+        box-shadow 160ms var(--fp-motion-ease-snap);
+    }
+
+    :is(a:active) > :scope {
+      transform: scale(0.94);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :is(a:hover) > :scope {
+        transform: scale(1.06);
+      }
+    }
+  }
+}

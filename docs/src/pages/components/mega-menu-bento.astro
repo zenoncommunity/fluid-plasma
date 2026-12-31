@@ -1,0 +1,212 @@
+---
+import { brandSvg, zenonWordmark } from "@znn/fp-icons/brand";
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+import { bentoArt } from "../../data/bento-art.js";
+
+const row = (icon: string, title: string, note: string) => `
+      <a href="#usage">
+        <fp-icon name="${icon}"></fp-icon><strong>${title}</strong><span>${note}</span>
+      </a>`;
+
+const rows = {
+  momentums: row("cube", "Momentums", "The latest from pillars"),
+  transactions: row("zenon-transaction", "Transactions", "Transfers as they land"),
+  tokens: row("zenon-tokens", "Tokens", "Supply and holders"),
+  pillars: row("shield-check", "Pillars", "Delegate or run one"),
+  sentinels: row("eye", "Sentinels", "Run one for rewards"),
+  setup: row("zenon-settings", "Node setup", "Start your own node"),
+};
+
+const card = (tone: string, drawing: string, title: string, note: string, action = "") => `
+    <a slot="card" data-tone="${tone}" href="#usage">
+      ${drawing}
+      <strong>${title}</strong>
+      <span>${note}</span>${
+        action
+          ? `
+      <span data-action>${action}<fp-icon name="caret-right"></fp-icon></span>`
+          : ""
+      }
+    </a>`;
+
+const node = (layout: "tall" | "hero" | "mosaic") =>
+  card("zen", bentoArt.node[layout], "Run a node", "Keep your own ledger.", "Set up");
+
+const panels = {
+  tall: `${node("tall")}
+    <div slot="column">
+      <h3>Explore</h3>${rows.transactions}${rows.pillars}${rows.sentinels}${rows.setup}
+    </div>${card("quasar", bentoArt.momentums.tall, "Momentums", "The latest from pillars")}${card(
+      "raised",
+      bentoArt.tokens.tall,
+      "Tokens",
+      "Supply and holders",
+    )}${card("plasma", bentoArt.plasma.tall, "Plasma", "Fuse QSR to send")}`,
+  hero: `${card("quasar", bentoArt.momentums.hero, "Momentums", "The latest from pillars")}${card(
+    "raised",
+    bentoArt.tokens.hero,
+    "Tokens",
+    "Supply and holders",
+  )}${card("plasma", bentoArt.plasma.hero, "Plasma", "Fuse QSR to send")}${node("hero")}
+    <div slot="column">${rows.transactions}${rows.pillars}${rows.sentinels}${rows.setup}
+    </div>`,
+  mosaic: `
+    <div slot="column">
+      <h3>Explore</h3>${rows.momentums}${rows.transactions}${rows.tokens}
+      <h3>Run</h3>${rows.pillars}${rows.sentinels}${rows.setup}
+    </div>${node("mosaic")}${card(
+      "raised",
+      bentoArt.accelerator.mosaic,
+      "Accelerator-Z",
+      "Fund what gets built",
+    )}${card("quasar", bentoArt.staking.mosaic, "Staking", "Stake ZNN, earn QSR")}${card(
+      "plasma",
+      bentoArt.plasma.mosaic,
+      "Plasma",
+      "Fuse QSR to send",
+    )}`,
+};
+
+const menu = (layout: keyof typeof panels, brand = "") =>
+  `<fp-mega-menu-bento inline value="1" layout="${layout}" label="Network menu, ${layout}" style="inline-size: 100%">${brand}
+  <fp-nav-item expandable>Network</fp-nav-item>
+  <fp-nav-item href="#usage">Wallet</fp-nav-item>
+  <div slot="panel">${panels[layout]}
+  </div>
+</fp-mega-menu-bento>`;
+
+const wordmark = `
+  <span slot="brand">${brandSvg(zenonWordmark, { label: "Zenon" })}</span>`;
+
+const snippet = `<fp-mega-menu-bento layout="tall">
+  <fp-nav-item expandable>Network</fp-nav-item>
+  <div slot="panel">
+    <a slot="card" data-tone="zen" href="/nodes">
+      <strong>Run a node</strong>
+      <span>Keep your own ledger.</span>
+    </a>
+    <div slot="column">
+      <h3>Explore</h3>
+      <a href="/transactions">
+        <fp-icon name="zenon-transaction"></fp-icon>
+        <strong>Transactions</strong>
+        <span>Transfers as they land</span>
+      </a>
+    </div>
+  </div>
+</fp-mega-menu-bento>`;
+const small = (label: string, cards: string) =>
+  `<div style="inline-size: 100%"><fp-mega-menu-bento inline value="1" layout="tall" label="${label}"><fp-nav-item expandable>Network</fp-nav-item><div slot="panel">${cards}</div></fp-mega-menu-bento></div>`;
+
+const plain = (tone: string, title: string, note: string) =>
+  `<a slot="card" data-tone="${tone}" href="#usage"><strong>${title}</strong><span>${note}</span></a>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot brand", "Wordmark", "The product name at the start of the bar."],
+  ["fp-nav-item", "Trigger or link", "An expandable item opens a panel."],
+  ["slot panel", "Panel", "One per expandable item."],
+  ["slot card", "Accent card", "A link with a tone, a title, a note and an optional drawing."],
+  ["slot column", "Rows", "A heading and links with an icon, a title and a note."],
+];
+---
+
+<ComponentDoc
+  title="Mega menu bento"
+  lede="A mega menu that leads with accent cards beside its links."
+  heroLayout="stack"
+  hero={menu("tall", wordmark)}
+  previewLayout="stack"
+  preview={`<fp-mega-menu-bento data-playground-target inline value="1" layout="tall" label="Preview menu">
+  <fp-nav-item expandable>Network</fp-nav-item>
+  <div slot="panel">
+    ${plain("zen", "Run a node", "Keep your own ledger.")}
+    ${plain("quasar", "Momentums", "The latest from pillars")}
+    ${plain("raised", "Tokens", "Supply and holders")}
+    ${plain("plasma", "Plasma", "Fuse QSR to send")}
+  </div>
+</fp-mega-menu-bento>`}
+  api={[{ tag: "fp-mega-menu-bento", omit: ["text"], options: { value: ["none", "1"] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: small("One lead card", plain("zen", "Run a node", "Keep your own ledger.")),
+        text: "Lead with the one destination that matters most.",
+      },
+      bad: {
+        html: small(
+          "Every card accented",
+          plain("zen", "Run a node", "") +
+            plain("quasar", "Momentums", "") +
+            plain("plasma", "Plasma", ""),
+        ),
+        text: "Accent everything so nothing leads.",
+      },
+    },
+    {
+      good: {
+        html: small("Card with a note", plain("quasar", "Staking", "Stake ZNN, earn QSR")),
+        text: "Say what the reader gets.",
+      },
+      bad: {
+        html: small(
+          "Card with a long note",
+          plain(
+            "quasar",
+            "Staking",
+            "Staking lets you lock your ZNN for a period of time you choose, and in return the network pays you QSR every epoch.",
+          ),
+        ),
+        text: "Put a paragraph on a card.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Mega menu bento</strong> when a few destinations deserve a large card. When all
+      links weigh the same, use <a href="/components/mega-menu">Mega menu</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="tall">Tall</h3>
+  <p>The default layout. Card order is feature, wide, small, small.</p>
+  <Demo layout="stack" html={menu("tall", wordmark)} code={snippet} />
+
+  <h3 id="hero">Hero</h3>
+  <p>Card order is wide, small, small, feature.</p>
+  <Demo
+    layout="stack"
+    html={menu("hero")}
+    code={snippet.replace('layout="tall"', 'layout="hero"')}
+  />
+
+  <h3 id="mosaic">Mosaic</h3>
+  <p>Card order is feature, small, wide, tall.</p>
+  <Demo
+    layout="stack"
+    html={menu("mosaic")}
+    code={snippet.replace('layout="tall"', 'layout="mosaic"')}
+  />
+
+  <h3 id="cards">Cards</h3>
+  <p>
+    Tones are <code>zen</code>, <code>quasar</code>, <code>plasma</code> and <code>raised</code>.
+  </p>
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        The bar is a navigation landmark named by <code>label</code>.
+      </li>
+      <li>
+        Each expandable item is a button that reports <code>aria-expanded</code>.
+      </li>
+      <li>Arrow Down opens its panel and moves to the first link.</li>
+      <li>
+        Without <code>inline</code>, Escape closes the panel and returns to the item.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

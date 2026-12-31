@@ -1,0 +1,99 @@
+/**
+ * design/fluid-plasma.figcraft: "02.13 Complex selector". The shared field over
+ * a panel of 36px choices, one row per part, the picked one in Zen.
+ */
+@scope (fp-complex-selector) {
+  [data-fp-part="trail"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--fp-ink-text);
+  }
+
+  [data-fp-part="layer"] > [data-fp-part="panel"] {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 18.75rem;
+    padding: 0.75rem;
+  }
+
+  [data-fp-part="heading"] {
+    color: var(--fp-ink-text);
+    font-size: var(--fp-ui-fsize-count);
+    font-weight: 600;
+  }
+
+  [data-fp-part="choices"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  [role="radio"] {
+    display: flex;
+    flex: 1 1 6rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.25rem;
+    padding-inline: 0.625rem;
+    border: 0;
+    border-radius: var(--fp-radius-s);
+    corner-shape: var(--fp-corner-shape);
+    background: var(--fp-ink-line);
+    color: var(--fp-ink-text-strong);
+    font: 600 var(--fp-ui-fsize-small) var(--fp-font-label);
+    cursor: pointer;
+  }
+
+  [role="radio"][aria-checked="true"] {
+    background: var(--fp-accent-brand);
+    color: var(--fp-button-on-accent);
+  }
+
+  [role="radio"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--fp-halo-ink-focus);
+  }
+
+  [role="radio"]:disabled {
+    color: var(--fp-ink-text);
+    cursor: not-allowed;
+  }
+}
+
+@scope (fp-complex-selector) {
+  @media (prefers-reduced-motion: no-preference) {
+    :scope [data-fp-part="layer"]:not([data-liquid="true"]) > [data-fp-part="panel"] {
+      transform-origin: top center;
+      transition:
+        opacity 200ms var(--fp-motion-ease-snap),
+        transform 200ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [data-fp-part="layer"]:not([data-liquid="true"]) > [data-fp-part="panel"] {
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.96) translateY(-4px);
+      }
+    }
+
+    :scope [data-fp-part="field"] {
+      transition:
+        box-shadow 180ms var(--fp-motion-ease-snap),
+        outline-color 180ms var(--fp-motion-ease-snap),
+        background-color 120ms ease;
+    }
+
+    :scope [role="radio"] {
+      transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 160ms var(--fp-motion-ease-snap);
+    }
+
+    :scope [role="radio"]:active {
+      transform: scale(0.97);
+    }
+  }
+}

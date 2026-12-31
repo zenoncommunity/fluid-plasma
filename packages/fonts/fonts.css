@@ -1,0 +1,67 @@
+@font-face {
+	font-family: "Giphurs";
+	src:
+		url("./Giphurs/fonts/webfonts/Giphurs[wght]-latin.woff2") format("woff2"),
+		url("./Giphurs/fonts/variable/Giphurs[wght].ttf") format("truetype");
+	font-weight: 100 1000;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "CodexMono";
+	src:
+		url("./CodexMono/fonts/woff2/CodexMono.woff2") format("woff2"),
+		url("./CodexMono/fonts/ttf/CodexMono.ttf") format("truetype");
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+/*
+ * Giphurs runs both taller (ascent+descent ~1.28em vs Arial's ~1.12em) and
+ * wider (~5% more advance width per character at regular weight) than the
+ * system sans it swaps in from. Left alone, the swap regrows every line box
+ * and reflows paragraphs onto an extra line. size-adjust matches the
+ * average character width first; ascent/descent-override are then divided
+ * by that same factor, since size-adjust scales them too, so the final
+ * line box still lands on Giphurs' real metrics. Bold heading text gets its
+ * own fallback below: a real bold master's glyphs are wide enough on their
+ * own that this ratio would overcorrect them.
+ */
+@font-face {
+	font-family: "Giphurs Fallback";
+	src:
+		local("Arial"),
+		local("Liberation Sans"),
+		local("Helvetica Neue"),
+		local("Helvetica");
+	size-adjust: 105.15%;
+	ascent-override: 95.11%;
+	descent-override: 26.38%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Giphurs Heading Fallback";
+	src:
+		local("Arial Bold"),
+		local("Liberation Sans Bold"),
+		local("Helvetica Neue Bold"),
+		local("Helvetica Bold");
+	size-adjust: 100.49%;
+	ascent-override: 99.51%;
+	descent-override: 27.6%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "CodexMono Fallback";
+	src:
+		local("Courier New"),
+		local("Liberation Mono"),
+		local("Consolas");
+	ascent-override: 102%;
+	descent-override: 30%;
+	line-gap-override: 0%;
+}

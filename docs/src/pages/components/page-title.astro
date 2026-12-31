@@ -1,0 +1,90 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+
+const address = "z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz";
+
+const full = `<fp-page-title code="${address}">
+  <span slot="eyebrow">Pillar</span>
+  <h4 slot="title">12N11</h4>
+  <fp-badge slot="badge" status="success">Active</fp-badge>
+  <div slot="actions"><fp-button size="s">Delegate</fp-button></div>
+  <p slot="description">Producing momentums since the first epoch.</p>
+</fp-page-title>`;
+
+const block = (content: string) =>
+  `<fp-page-title style="inline-size: 100%">${content}</fp-page-title>`;
+
+const anatomy: [string, string, string][] = [
+  ["slot eyebrow", "Category", "A short word above the title."],
+  ["slot title", "Heading", "The heading element, usually an h1."],
+  ["slot badge", "State", "Badges beside the title."],
+  ["slot actions", "Actions", "Buttons at the end of the title row."],
+  ["Code line", "Copy", "Shows the code value with a copy button."],
+  ["slot description", "Summary", "A sentence or two about the page."],
+];
+---
+
+<ComponentDoc
+  title="Page title"
+  lede="The heading block at the top of a page."
+  heroLayout="stack"
+  hero={full}
+  previewLayout="stack"
+  preview={`<fp-page-title data-playground-target>
+  <h4 slot="title">12N11</h4>
+  <p slot="description">Producing momentums since the first epoch.</p>
+</fp-page-title>`}
+  api={[{ tag: "fp-page-title", omit: ["text"], options: { code: ["none", address] } }]}
+  anatomy={anatomy}
+  rules={[
+    {
+      good: {
+        html: block(
+          `<h4 slot="title">12N11</h4><fp-badge slot="badge" status="success">Active</fp-badge>`,
+        ),
+        text: "Name the thing and add its state as a badge.",
+      },
+      bad: {
+        html: block(`<h4 slot="title">Welcome to the page about your active pillar</h4>`),
+        text: "Write a greeting in place of a name.",
+      },
+    },
+    {
+      good: {
+        html: block(
+          `<h4 slot="title">12N11</h4><div slot="actions"><fp-button size="s">Delegate</fp-button></div>`,
+        ),
+        text: "Offer the one main action of the page.",
+      },
+      bad: {
+        html: block(
+          `<h4 slot="title">12N11</h4><div slot="actions"><fp-button size="s">Delegate</fp-button><fp-button size="s">Share</fp-button><fp-button size="s">Edit</fp-button></div>`,
+        ),
+        text: "Line up several primary actions.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Page title</strong> once, at the top of a page about one thing. To show where the
+      page sits, add <a href="/components/breadcrumbs">Breadcrumbs</a> above it.
+    </p>
+  </Fragment>
+
+  <h3 id="full">All parts</h3>
+  <p>
+    Every slot is optional. A copy of the code fires <code>code-copy</code>.
+  </p>
+  <Demo layout="stack" html={full} />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        Use a real heading in <code>slot="title"</code>.
+      </li>
+      <li>The copy button is named after the code. It announces "Copied" or "Couldn't copy".</li>
+    </ul>
+  </Fragment>
+</ComponentDoc>

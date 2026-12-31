@@ -1,0 +1,93 @@
+---
+import ComponentDoc from "../../components/ComponentDoc.astro";
+import Demo from "../../components/Demo.astro";
+---
+
+<ComponentDoc
+  title="Icon button"
+  lede="A round button that shows only an icon."
+  hero={`<fp-icon-button size="l" icon="arrow-up" label="Send ZNN"></fp-icon-button>
+<fp-icon-button size="l" variant="secondary" icon="arrow-down" label="Receive ZNN"></fp-icon-button>
+<fp-icon-button size="l" variant="secondary" icon="copy" label="Copy address"></fp-icon-button>
+<fp-icon-button size="l" variant="ghost" icon="dots-three-vertical" label="More actions"></fp-icon-button>`}
+  preview={`<fp-icon-button icon="copy" label="Copy address" data-playground-target></fp-icon-button>`}
+  api={[
+    {
+      tag: "fp-icon-button",
+      omit: ["text", "trailing"],
+      options: { icon: ["copy", "plus", "x", "pencil-simple"] },
+    },
+  ]}
+  rules={[
+    {
+      good: {
+        html: `<fp-icon-button variant="secondary" icon="copy" label="Copy address"></fp-icon-button>`,
+        text: "Use an icon people already know.",
+      },
+      bad: {
+        html: `<fp-icon-button variant="secondary" icon="cube" label="Copy address"></fp-icon-button>`,
+        text: "Pick an icon people have to guess.",
+      },
+    },
+    {
+      good: {
+        html: `<fp-button variant="secondary">Fuse plasma</fp-button>`,
+        text: "Give an unfamiliar action a button with words.",
+      },
+      bad: {
+        html: `<fp-icon-button variant="secondary" icon="lightning" label="Fuse plasma"></fp-icon-button>`,
+        text: "Hide an unfamiliar action behind an icon.",
+      },
+    },
+  ]}
+>
+  <Fragment slot="usage">
+    <p>
+      Use <strong>Icon button</strong> for a familiar action where space is tight: copy, edit,
+      delete. When the action needs words, use <a href="/components/button">Button</a>. For a
+      setting that stays on, use <a href="/components/toggle-button">Toggle button</a>.
+    </p>
+  </Fragment>
+
+  <h3 id="variants">Variants</h3>
+  <Demo
+    html={`<fp-icon-button icon="plus" label="Add"></fp-icon-button>
+<fp-icon-button variant="secondary" icon="copy" label="Copy"></fp-icon-button>
+<fp-icon-button variant="destructive" icon="x" label="Delete"></fp-icon-button>
+<fp-icon-button variant="outline" icon="pencil-simple" label="Edit"></fp-icon-button>
+<fp-icon-button variant="ghost" icon="dots-three-vertical" label="More actions"></fp-icon-button>`}
+  />
+
+  <h3 id="sizes">Sizes</h3>
+  <Demo
+    html={`<fp-icon-button size="s" variant="secondary" icon="copy" label="Copy, small"></fp-icon-button>
+<fp-icon-button variant="secondary" icon="copy" label="Copy, medium"></fp-icon-button>
+<fp-icon-button size="l" variant="secondary" icon="copy" label="Copy, large"></fp-icon-button>`}
+  />
+
+  <h3 id="states">Loading and disabled</h3>
+  <p>
+    <code>loading</code> shows a spinner and blocks clicks. <code>disabled</code> stops the button
+    from being pressed.
+  </p>
+  <Demo
+    html={`<fp-icon-button icon="arrow-counter-clockwise" label="Refresh" loading></fp-icon-button>
+<fp-icon-button variant="secondary" icon="arrow-counter-clockwise" label="Refresh" loading></fp-icon-button>
+<fp-icon-button icon="arrow-counter-clockwise" label="Refresh" disabled></fp-icon-button>`}
+  />
+
+  <Fragment slot="accessibility">
+    <ul>
+      <li>
+        <code>label</code> is required. It becomes the accessible name.
+      </li>
+      <li>
+        <code>aria-label</code> wins over <code>label</code>. <code>aria-labelledby</code> is
+        forwarded to the native control.
+      </li>
+      <li>
+        While loading, the button sets <code>aria-busy</code>.
+      </li>
+    </ul>
+  </Fragment>
+</ComponentDoc>
